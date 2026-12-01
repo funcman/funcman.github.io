@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh_cn" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一个游戏程序员。曾经参与开发过<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侣奇缘3</a>、<a href='http://sh.70yx.com'>水浒传</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米运动</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米动</a>和<a href='https://www.taptap.com/app/143658'>无限激战</a>">
+	<meta property="og:description" content="一个游戏程序员。曾经参与开发过<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侣奇缘3</a>、<a href='http://sh.70yx.com'>水浒传</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米运动</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米动</a>和<a href='https://www.taptap.com/app/143658'>无限激战</a>">
+	<meta property="og:title" content="好玩不是编译通过" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://funcman.me/fun_is_not_a_green_build.html" />
+		<meta property="og:image" content="https://funcman.me/images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="https://funcman.me/theme/css/poole.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/hyde.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/syntax.css" />
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+<link href="https://funcman.me/rss.xml" type="application/atom+xml" rel="alternate" title="funcman's blog Full Atom Feed" />
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="/">
+					<img class="profile-picture" src="https://funcman.me/images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<p class="lead"></p>
+			<p class="lead">一个游戏程序员。曾经参与开发过<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侣奇缘3</a>、<a href='http://sh.70yx.com'>水浒传</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米运动</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米动</a>和<a href='https://www.taptap.com/app/143658'>无限激战</a> </p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+			<a class="sidebar-social-item" href="https://funcman.me/rss.xml">
+				<i class="fa-solid fa-rss"></i>
+			</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">好玩不是编译通过</h1>
+	<span class="post-date">2026年12月01日 星期二</span>
+	<p>游戏编译过了，CI 一片绿。发给同事玩十分钟，他问你：“后面还有别的吗？”</p>
+<p>你知道他说的已经不是 bug 了。</p>
+<p>最近冯骥写了篇<a href="https://mp.weixin.qq.com/s/Cx4glqRTxpIbUv6MiAA-9w">《后 AI 时代最重要的问题》</a>，<a href="https://www.gamersky.com/news/202611/2255092.shtml">游民星空也有全文转载</a>。他把 AI 在绝大多数领域超过绝大多数人的智力水平当作讨论的起点，进一步设想大部分生产环节不再需要人插手。既然模型受益于人类共同积累的知识，他主张保留按劳分配，再把 AI 替代劳动所创造的超额财富拿出一部分，按人头平分。他还问了个我很喜欢的问题：到了那时候，一个人可不可以心安理得地做个不出什么成绩的普通人？</p>
+<p>我一天到晚用 AI，也自己掏钱买 token。我同意他担心的几件事，比如内容越来越容易做，靠做内容吃饭的人却未必更容易赚钱。但看到从“模型在很多事上比人强”一路走到“大部分生产用不着人”，我还是犯了程序员的毛病：中间那几步，能不能展开看看？</p>
+<h2>这段快了十倍，整帧快了多少？</h2>
+<p>做游戏优化，碰到有人说一段代码快了十倍，我会先问它原来占了几毫秒。假设一帧的关键路径要跑 20 毫秒，那段代码只占 2 毫秒，其余部分都没变，优化之后整帧是 18.2 毫秒。加速是真的，60 FPS 还是没到。</p>
+<p>AI 写代码也一样。一次批量迁移，原来大半天都在改文件，现在模型几分钟就能改完。要是后面还得等漫长的打包、真机验证和合入窗口，发布未必能提前多少。要是 review 找出了以前不会有的错误，等待甚至可能变长。反过来，如果改文件恰好卡着整条管线，而且出来的东西好验收，省下来的时间就真能让项目往前走。</p>
+<p><strong>一道工序快了多少，要量。整个项目快了多少，要再量一次。</strong>我想看的，是同类任务从领需求到合入花了多久，返工了几轮，人在哪些地方要接手。模型换了，项目也在变，拿上次的结果拍这次的排期，照样容易翻车。</p>
+<p>冯骥问的是更远的事。即使我们量到某些项目已经能少用很多人，离“社会不再需要大多数人参与生产”也还有一段。每个项目的人少了，同时开工的项目可能多了，也可能没人愿意为更多项目付钱。制作成本、需求和分发都在里面搅和。模型榜单上可没有“最后雇了多少人”这一栏。</p>
+<h2>模型交的是候选，谁来点通过？</h2>
+<p>我经常跟 AI 玩海龟汤，琢磨剧情怎么往前推。它很快就能编出一个像模像样的故事。你追问两句，发现上一段的凶手知道一件他根本没机会知道的事。每句话单看都挺顺，一串起来，案子破不了。</p>
+<p>我在<a href="./continuous_vectors_and_discrete_symbols.html">《连续的向量，离散的符号》</a>里绕过这个问题。拿“预测下一个 token”一句话判定模型不会推理，省事。看见它做对一道题，就把正确性一股脑归到模型头上，一样省事。</p>
+<p>比如做形式化证明，可以让模型提候选，让程序组织搜索，再让 Lean 检查证明。生成、搜索、验证各干各的活。按 <a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">Lean 官方验证手册</a>的说法，内核接受的是给定定义和公理下、写在那里的命题的证明。至于你写进去的命题是不是原来想证的那个，得另看。写错断言还满屏绿色，写过测试的人应该很熟。</p>
+<p>我对 AI 乐观的地方就在这儿。能快速提一堆候选，配上靠得住的检查，过去嫌麻烦的方案就有机会试一遍。模型强一点，可能少试几回，也可能让一堆绕路的代码直接退休。可 Harness 里还有给上下文、管权限、跑测试、出错后恢复这些活。换了个好模型，上错分支照样上错分支。</p>
+<p>我一般先拿便宜模型试，任务真卡住了再换。批量改资源引用，能全量扫描，能打包验证，改坏了能回退，就不必每一轮都请最贵的来。换成一个很难复现的运行时问题，便宜模型来回改三次还得我收拾，我宁愿一开始就上更合适的工具。好不好用，得等这活干完才知道。</p>
+<h2>审核的人能按停吗？</h2>
+<p>有些任务，做起来费劲，检查其中几条要求却很容易。资源路径有没有断，编译器和打包工具可以帮忙。角色在这一幕为什么突然变卦，就得有人把前面的剧情也看进去。生成同一角色的十张图很快，判断剪进过场以后还是不是同一个人，又是另一项工作。</p>
+<p>这就是我愿意做 Human-in-the-loop 的原因。生成和试错可以放手，人还有得挑，也能改主意。但要是排期已经定死，一个人只有半天看完一百份产物，发现问题也不能退回，那个签字顶多说明系统里有个签字框。</p>
+<p>还有些东西，验收表写完也管不住。代码能跑，所有资源都合规，剧情没穿帮，游戏依然可能很无聊。<strong>好玩不是编译通过。</strong>有时候得把一段已经做完的引导砍掉，有时候就靠一个同事试玩时多嘴一句：“我想翻过那堵墙，为什么非要跟着箭头走？”这些事得有人玩、有人提，也得有人有权改。</p>
+<p>所以我更想听制作人讲，AI 接进真实管线以后，美术有多少张图真进了包，程序在哪些环节少返了工，省出来的时间有没有给团队多做一轮试玩。这些问题跟游戏科学内部究竟怎么做是两码事，光看一篇公开文章我当然不知道。我好奇的是，任何一家公司如果一边告诉创作者手艺越来越不值钱，一边指望他为清单以外的细节多磨两小时，它准备怎么说服人家？</p>
+<p>工具便宜了，小团队也许终于做得起以前做不起的东西。大团队也能用同一套工具，手里还握着品牌和渠道。要判断哪一边占了便宜，得去看同类游戏能不能被看见、卖得怎样，以及入行的人还能从哪里拿到第一份工作。我以前写<a href="./is_making_a_game_doomed.html">《现在做游戏，是不是必死无疑？》</a>时，最烦的就是拿全行业的热闹替自己的项目做分析。这次也一样。</p>
+<h2>省下来的时间归谁？</h2>
+<p>假设 AI 真让一个团队少干了一天。制作人可以拿这一天多做一次试玩，可以让大家早点回家，也可以往排期里再塞一天的活。工具做的是同一件事，三种日子差得还挺远。</p>
+<p>全民分红把这个问题推到了公司之外。冯骥说，模型用上了几代人留下的知识，所以普通人有理由分享由此产生的丰裕。这给出了为什么该分的理由。我还想知道，分什么，谁能决定怎么分。</p>
+<p>同样是生产成本下降，有的收益留在企业，有的会随着竞争变成更便宜的商品，也可能变成原先做不起的服务。买东西少花钱当然是好事，但你不能拿省下来的价格去给全体居民发一遍现金。如果要发，就得说明钱从哪里来。若只对 AI 带来的超额利润征收，得先说清“没有用 AI 本来能赚多少”用什么来估。企业换工具的时候往往也换产品、改定价，几件事一块发生，那份增量可没有单独亮个灯。若从一般税收里出，问题就落在税负由谁承担、跟现有保障怎么衔接，以及谁有资格领。</p>
+<p>这些问题没有一个靠更强的模型就能拍板。我也给不出一套全民分红方案。眼前倒有个用不着等的版本：既然公司希望员工拿 AI 改流程，工具预算谁出，学习和试错算不算工时，省下来的时间能不能让团队自己留一点？真心想分享 AI 红利，先给大家发点 token，也是可以的嘛。发完再看看，大家到底是能早点下班了，还是得多接两张单。</p>
+<h2>人的价值，用不着等 AI 来证明</h2>
+<p>冯骥文里我最赞同的一点，是人用不着拿生产成绩给自己挣一个活得体面的资格。他也说这份尊严是天生的。顺着这话想下去，就用不着等机器接手大部分劳动，才开始改那些逼人拿绩效证明自己的规矩。</p>
+<p>婴儿不会创造产值，病人有时得靠别人照顾，老人可能再也回不到工作岗位。难道他们的尊严要跟着工时一起往下掉？尊严归尊严，能不能安心养病、能不能拒绝一份糟糕的工作，还得看手上有什么资源、制度给不给人留余地。光说人很高贵，房租不会替你少交一百块。</p>
+<p>我还会继续用 AI。能少改一百个文件，我为什么非要自己改？但我更在意的是，省下改这一百个文件的时间以后，我能不能把手柄拿起来，把自己做的游戏再玩一遍。或者，今天就到这儿，回家。</p>
+<p>顺便说一句，这篇也是我让 AI 帮忙整理的。Human-in-the-loop，身体力行。🤦</p>
+</div>
+		</div>
+	</body>
+</html>
