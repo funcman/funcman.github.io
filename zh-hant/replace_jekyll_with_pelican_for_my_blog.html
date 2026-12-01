@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="改用Pelican重建這個部落格" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/replace_jekyll_with_pelican_for_my_blog.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/replace_jekyll_with_pelican_for_my_blog.html">
+					<link rel="alternate" hreflang="zh-CN" href="../replace_jekyll_with_pelican_for_my_blog.html">
+					<link rel="alternate" hreflang="en" href="../en/replace_jekyll_with_pelican_for_my_blog.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>改用Pelican重建這個部落格 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../replace_jekyll_with_pelican_for_my_blog.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/replace_jekyll_with_pelican_for_my_blog.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/replace_jekyll_with_pelican_for_my_blog.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">改用Pelican重建這個部落格</h1>
+	<time class="post-date" datetime="2021-09-19">2021年09月19日 星期日</time>
+	<p>這裡簡單發一篇部落格，講一下我在使用了Pelican來重建這個部落格。至於迴歸部落格的感言什麼的，回頭再說了。</p>
+<p>之所以不再使用Jekyll，主要是不想在電腦上安裝過多的開發環境了。而且Github Pages會是不是升級Jekyll環境，我還得跟著升級，太麻煩了。</p>
+<p>Pelican的好處是非常簡單，很容易生成靜態頁面，且我會用到Python。</p>
+<p>Pelican的用法網上很多，這裡主要記錄一下特別的地方。</p>
+<p>首先是圖片等涉及靜態路徑的，需要在<strong>pelicanconf.py</strong>裡設定<strong>STATIC_PATHS</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">STATIC_PATHS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">&#39;images&#39;</span><span class="p">,</span>
+<span class="p">]</span>
+</code></pre></div>
+
+<p>並且Markdown中，引用圖片需要這樣：</p>
+<div class="highlight"><pre><span></span><code>![<span class="nt">JUST FUCKING DO IT</span>](<span class="na">{static}/images/just-fucking-do-it.png</span>)
+</code></pre></div>
+
+<p>然後是favicon，我是這麼設定的，並且把<strong>favicon.ico</strong>放在<strong>/content/extra/</strong>目錄下：</p>
+<div class="highlight"><pre><span></span><code><span class="n">STATIC_PATHS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">&#39;images&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;extra&#39;</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">EXTRA_PATH_METADATA</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;extra/robots.txt&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;path&#39;</span><span class="p">:</span> <span class="s1">&#39;robots.txt&#39;</span><span class="p">},</span>
+    <span class="s1">&#39;extra/favicon.ico&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;path&#39;</span><span class="p">:</span> <span class="s1">&#39;favicon.ico&#39;</span><span class="p">},</span>
+    <span class="s1">&#39;extra/CNAME&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;path&#39;</span><span class="p">:</span> <span class="s1">&#39;CNAME&#39;</span><span class="p">},</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>顯而易見，我的<strong>extra</strong>目錄下還放了<strong>CNAME</strong>和<strong>rebots.txt</strong>，Pelican在生成時，會把他們都放到<strong>output</strong>目錄的根部。</p>
+<p>透過執行<code>pelican content</code>很容易就在<strong>output</strong>下生成了全部的靜態網頁，把這些頁面透過git更新到Github Pages上即可完成釋出。因為我之前用的是Jekyll，所以我刪除了原有的全部檔案。另外，這個部落格的Pelican的工程需要單獨開倉庫儲存。</p>
+<p>另外，Pelican可以更換主題，可以透過網站<a href="http://www.pelicanthemes.com">Pelican Themes</a>找到你喜歡的主題。等我發完這篇，我就來弄主題。</p>
+<p>大致就是這樣。</p>
+</div>
+		</div>
+	</body>
+</html>

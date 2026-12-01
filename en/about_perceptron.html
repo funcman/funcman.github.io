@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="A Closer Look at the Perceptron" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/about_perceptron.html" />
+					<link rel="alternate" hreflang="en" href="../en/about_perceptron.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_perceptron.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_perceptron.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>A Closer Look at the Perceptron · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../about_perceptron.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_perceptron.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_perceptron.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">A Closer Look at the Perceptron</h1>
+	<time class="post-date" datetime="2026-09-02">2026-09-02</time>
+	<p>I’ve been learning machine learning, starting with the perceptron. I thought a model this simple, dating back to 1958, would take me half an hour. Then the questions piled up. Why is the bias necessary? What does a hyperplane look like beyond two dimensions? Is training really just finding a dividing line? How can you plot high-dimensional data in two dimensions? I ended up implementing the perceptron in C++ and trying it on real data.</p>
+<p>These are my notes from that process. My previous post, <a href="./various_notations_for_weighted_sums.html">Different Ways to Write Weighted Sums</a>, grew out of the same work.</p>
+<h2>A brief timeline</h2>
+<p>Where does the perceptron fit in the history of neural networks?</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Year</th>
+<th style="text-align: left;">Events</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1958</td>
+<td style="text-align: left;">Frank Rosenblatt introduces the <strong>perceptron</strong>, a simple fully connected single-layer network.</td>
+</tr>
+<tr>
+<td style="text-align: left;">1986</td>
+<td style="text-align: left;">Rumelhart and colleagues popularize <strong>backpropagation</strong>, making multilayer perceptrons practical.</td>
+</tr>
+<tr>
+<td style="text-align: left;">1989</td>
+<td style="text-align: left;">Yann LeCun and colleagues apply a <strong>convolutional neural network</strong> to handwritten digit recognition, a precursor to LeNet.</td>
+</tr>
+<tr>
+<td style="text-align: left;">1998</td>
+<td style="text-align: left;"><strong>LeNet-5</strong> is published and becomes an early, widely known CNN architecture.</td>
+</tr>
+</tbody>
+</table>
+<p>The whole network is about 30 years ahead of CNN. CNN emerged in order to address two problems in the processing of images in a full-connected network: too many parameters and neglect of the spatial structure between pixels. And this one goes back to 1958's perceptron, which is the main character to talk about.</p>
+<h2>What is a perceptron?</h2>
+<h3>Structure: a weighted sum and a step function</h3>
+<p>A perceptron is a <strong>binary linear classifier</strong>. It computes a weighted sum of its inputs, adds a bias, and applies a step function that returns either 0 or 1.</p>
+<p><img alt="Sensor Structure and Step-in Activation Function" src="../images/perceptron-structure.png"></p>
+<p>Mathematical expression:</p>
+<div class="math">$$\hat{y} = f\Big(\sum_{i=1}^{n} w_i x_i + b\Big), \qquad f(z) = \begin{cases} 1, &amp; z &gt; 0 \\ 0, &amp; z \le 0 \end{cases}$$</div>
+<h3>Geometry: a dividing line</h3>
+<p>The rules of the perceptron are: <span class="math">\(\sum_i w_i x_i + b &gt; 0\)</span>. On the 2D plane, all points set up by the equal sign form a straight line, dividing the plane into two and a half: one side output and one side output 0.</p>
+<p>The most intuitive contrast between the two classic questions of AND and XOR:</p>
+<p><img alt="Linear symmetry between AND and XOR issues" src="../images/perceptron-and-xor.png"></p>
+<ul>
+<li><strong>AND Question</strong>: four points can be perfectly separated by a straight line and sensory skills;</li>
+<li><strong>XOR Question</strong>: No matter how straight the line is, it's not going to be able to separate. That's the lethal limit of the perceptron. <strong>It only solves the linear problem.</strong>.</li>
+</ul>
+<h3>The error-driven learning rule</h3>
+<p>The way the sensor learns is simple: <strong>If you're wrong, reweight the decision-making boundary in a less wrong direction.</strong>.</p>
+<div class="math">$$w \leftarrow w + \eta (y - \hat{y}) x$$</div>
+<p>of which <span class="math">\(\eta\)</span> The study rate (e.g. 0.1)<span class="math">\(y\)</span> It's a real label.<span class="math">\(\hat{y}\)</span> It's a projection. Intuitive understanding:</p>
+<ul>
+<li>It's real, but it's projected to be 0:0 error. <span class="math">\(y-\hat{y}=+1\)</span>Weights increase. Let's go. <span class="math">\(\sum w_i x_i\)</span> (a) Growing larger;</li>
+<li>It's real zero, but it's predicted to be 1:1 error. <span class="math">\(-1\)</span>(b) A reduction in weight;</li>
+<li>The forecast is right: no update.</li>
+</ul>
+<p><img alt="The Learning Process of Sensors" src="../images/perceptron-learning.png"></p>
+<p>The above figure is a real simulation: starting with random weights, each round takes the wrong-sharp samples out, the decision-making boundary moves over one step at a time, and the fourth round is correctly classified and closed.</p>
+<p>There's a famous behind this. <strong>Sensor's down to the theorem.</strong>(Rosenblatt self-proven): This algorithm guarantees a constriction within a limited number of steps, as long as the data is linear. In turn, when the data is linear, it's forever convulsing -- that's the case with XOR. This "shock" is not a theoretical threat, and the last test of this paper will see it.</p>
+<h2>Why do we need a bias?</h2>
+<p>It's my first place to really get stuck. <span class="math">\(b\)</span> Looks like a irrelevant constant, but its mathematical nature is: <strong>Give the decision-making boundary a "freedom level of transfer."</strong>.</p>
+<p><img alt="The function of bias." src="../images/perceptron-bias.png"></p>
+<p>It can be understood at three levels:</p>
+<p>**Geometry: There is no bias, and the border must pass its roots. ** Decision-making boundaries are satisfaction. <span class="math">\(\sum_i w_i x_i + b = 0\)</span> All points. If Forced <span class="math">\(b=0\)</span>, the equation becomes <span class="math">\(w \cdot x = 0\)</span>It's the original. <span class="math">\(x=0\)</span> Natural satisfaction -- borders crucified to the point of origin, with only the freedom of "turning." This is the dilemma of the left half of the top figure: the data set can be separated by an oblique line, but not by all the straight lines of the point.</p>
+<p>**Algebra level:<span class="math">\(b\)</span> It's the constant of the straight equation. ** The standard two-dimensional line is: <span class="math">\(ax + by + c = 0\)</span>，<span class="math">\(c\)</span> Decision of location,<span class="math">\(a\)</span>、<span class="math">\(b\)</span> Decide on the direction. <span class="math">\(w\)</span> Direction,<span class="math">\(b\)</span> Mind your place, one can't be. That's enough. <span class="math">\(b\)</span>The ability to express itself is simply cut to pieces.</p>
+<p>**A unified perspective:<span class="math">\(b\)</span> is the weight of the "Virtual Input of Constant One". ** It's a very elegant understanding: to expand the input vector by a dimension.</p>
+<div class="math">$$\tilde{x} = (x_1, \dots, x_n, 1), \qquad \tilde{w} = (w_1, \dots, w_n, b)$$</div>
+<p>Well.. <span class="math">\(\tilde{w} \cdot \tilde{x} = \sum_i w_i x_i + b\)</span>And the sensor is back in the form of a "pure weighting sum" that doesn't require special treatment. This is how it works in a lot of nervous network frameworks, and this is the technique used in the C++ code at the end.</p>
+<p>And you can also use the intuitive example: imagine the sensor as the admission system, without prejudice to the "weighted total must be greater than 0" -- the threshold of 0 is dead. The bias allows you to adjust the intake line independently of the weights of the sections.</p>
+<p>One sentence: <strong>The bias is not to add flowers, but to be part of a linear model's ability to fully express itself.</strong>.</p>
+<h2>Hyperplanes in higher dimensions</h2>
+<p>Here is a concept that deserves clarification: is the straight line a hyperplane in two-dimensional space? The answer is yes, but only on an exceptional basis.</p>
+<p>The definition of super-platform is:<strong><span class="math">\(n\)</span> In the space, the dimensions are <span class="math">\(n-1\)</span> Linear Subspace</strong>. "hyper" does not mean that it's higher than the plane, but that it's just a dimension lower than it is in space.</p>
+<p><img alt="The shape of the hyperplane in 2 peacekeeping and 3-dimensional space" src="../images/perceptron-hyperplane.png"></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Space dimension</th>
+<th style="text-align: left;">What's the hyperplane?</th>
+<th style="text-align: left;">Hyper-Stand Dimensions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2-D</td>
+<td style="text-align: left;">Line</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">3-D</td>
+<td style="text-align: left;">Plane</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">784 D (28 x 28 pixels of grey scale)</td>
+<td style="text-align: left;">Unimaginable flat structure.</td>
+<td style="text-align: left;">783</td>
+</tr>
+</tbody>
+</table>
+<p>No matter how many dimensions, the hyperplatform has two constant properties: one dimension less than space; It happens to cut into two and a half spaces. The decision-making boundary of the sensor is satisfied at any dimension, so it's always a hyperplane -- you can see it as a line in two dimensions, it exists in 784 dimensions but it can't be painted.</p>
+<h2>Training finds a separating hyperplane. Is it the best one?</h2>
+<p>And here we can conclude: the sensor training is looking for the split hyperplane. That's what I said. <strong>In a big direction, but with two more limits.</strong>.</p>
+<p>First, the sensor is not "calculating" super-platforms, but it's an iterative test coming close: every update. <span class="math">\(w \leftarrow w + \eta(y-\hat{y})x\)</span>Geometrical equivalents rotate and peacefully move borders, moving them in the direction of reducing errors.</p>
+<p>Secondly, and more crucial: <strong>The insatiable theorem is only a guarantee of a "a certain" hyperplane that can be perfectly classified, not the "best."</strong>. It may have passed the edge of the sample and be very sensitive to the noise.</p>
+<p><img alt="The perceptron compared to the SVM's super flat face." src="../images/perceptron-vs-svm.png"></p>
+<p>This is the watershed between the sensor and the SVM:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Sensor.</th>
+<th style="text-align: left;">SVM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Objective</td>
+<td style="text-align: left;">I found it. <strong>One. </strong>It'll be fine if it's separated.</td>
+<td style="text-align: left;">Look. <strong>Maximum interval </strong>That one.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nature of resolution</td>
+<td style="text-align: left;">It's not the only one that can solve it.</td>
+<td style="text-align: left;">The best, the only.</td>
+</tr>
+<tr>
+<td style="text-align: left;">For new samples</td>
+<td style="text-align: left;">It's probably on the edge of the old sample, so it's easy to roll over.</td>
+<td style="text-align: left;">As far away as possible from both of them.</td>
+</tr>
+</tbody>
+</table>
+<p>So then SVM solved the problem of finding the best hyperplane, the multi-layer neural network solved the problem of "data is not linear" -- the two panels of the sensor, each of which created a technical route.</p>
+<h2>What does the weighted sum measure?</h2>
+<p>This is the second place that I'm really stuck in: when I look at the map of the sensor, I think it's a "magnification" of the Gavid to a 2-dimensional plane, but I don't know what the mathematical meaning is. Opening up is actually two issues.</p>
+<p><strong>Question one:<span class="math">\(z = \sum_i w_i x_i + b\)</span> What's the result? ** It's a scale, but it's a big geometry. It's... </strong>Zoomed version of "Significant Distance"**：</p>
+<ul>
+<li><span class="math">\(z &gt; 0\)</span>: Point on the straight side of the boundary (<span class="math">\(w\)</span> to the side of the pointer) and output 1;</li>
+<li><span class="math">\(z &lt; 0\)</span>Negative side, output 0;</li>
+<li><span class="math">\(|z|\)</span> The size is proportional to the vertical distance from point to boundary (exactly, distance) <span class="math">\(= |z| / \|w\|\)</span>）.</li>
+</ul>
+<p>I'll put it in the same way:<span class="math">\(z\)</span> It's a vector. <span class="math">\(x\)</span> Normal <span class="math">\(w\)</span> Heading up. <strong>Project length</strong>( times) <span class="math">\(\|w\|\)</span> Plus. <span class="math">\(b\)</span>）.</p>
+<p><img alt="Geometric meaning of weighted sum and high-dimensional slices" src="../images/perceptron-weighted-sum.png"></p>
+<p><strong>Question two: 784-D data on which two-dimensional maps are drawn? ** The answer is, we don't have a map, just... </strong>Slice**.</p>
+<p>Take a positive picture of a cube, two-dimensional, but three-dimensional, you just can't see the depth axis. Photo data is the same -- a 28x28 greyscale map, and the pixels are even with a 784-dimensional vector; A 2D sprawl only shows it <span class="math">\(x_i\)</span>、<span class="math">\(x_j\)</span> Two coordinates, the rest of 782 dimensions still exist, just without drawing.</p>
+<p>And it's not a close metaphor, it's a precise mathematical fact: after fixing another 782 variables,<span class="math">\(w_i x_i + w_j x_j + (\text{常数}) = 0\)</span> Yes. <span class="math">\((x_i, x_j)\)</span> There's a straight line on the plane. <strong>783 The cross line between the two-dimensional coordinates is necessarily a straight line.</strong>.</p>
+<p>I'm not sure I'm going to be able to do this.<span class="math">\(\sum_i w_i x_i\)</span> There's a lot of equivalents in the formula itself.<a href="./various_notations_for_weighted_sums.html">Previous</a>Lee, don't repeat it here.</p>
+<h2>Can we observe it in one dimension?</h2>
+<p>Following the cut: Since 2D is just a slice, can you use 1D to observe the split? The answer is yes, but a D-observation can throw away information and even be misleading.</p>
+<p>Put the border equation <span class="math">\(w_1 x_1 + w_2 x_2 + b = 0\)</span> Lee. <span class="math">\(x_2\)</span> Fixed, deciphering is a 1D threshold point:</p>
+<div class="math">$$x_1 = -\frac{w_2 x_2 + b}{w_1}$$</div>
+<p>The problem is: <strong>This threshold depends on the dimension you're hiding.</strong>.</p>
+<p><img alt="1D slice compared to 2D observation" src="../images/perceptron-slice-1d-2d.png"></p>
+<p>The top left is the complete 2D view, the middle and right is the line. <span class="math">\(x_2 = 1.0\)</span> and <span class="math">\(x_2 = 3.2\)</span> Cut out two 1D numeric axes -- the same hyperplane, cut out the threshold of one in 3.1, one in 1.0, completely different. And in the middle of that, two red dots and blue squares projection close to the threshold, you can't judge their true spatial relationship on 1D.</p>
+<p>For example, 1D observation image looks at the room through a door sew, 2D observation image looks through a window -- the window is still a projection, but can see how at least two dimensions decide on the classification together.</p>
+<p>Of course, 1D is not useless: to analyse the contribution of individual characteristics, to understand the decision tree (the decision tree is intrinsically a 1D threshold split), to explain to non-technicals that "this indicator exceeds a certain value, and the 1D threshold is the most intuitive. Just be clear to me: <strong>It's just a shadow on the direction you've chosen for the slices.</strong>.</p>
+<h2>Implementing a perceptron in C++</h2>
+<p>The theory is over, let's write it down. The sensor is simple enough to the core code.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 单层感知机：ŷ = step(w·x + b)</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Perceptron</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">w</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span><span class="w">                 </span><span class="c1">// 学习率 η</span>
+
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Perceptron</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">predict</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 错误驱动：预测错了才更新 w ← w + η(y-ŷ)x</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">update</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">predict</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="n">b</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p><code>predict</code> It's from before. <span class="math">\(\hat{y} = f(\sum_i w_i x_i + b)\)</span>，<code>update</code> It's the rules of learning. <span class="math">\(w \leftarrow w + \eta(y-\hat{y})x\)</span>There's nothing else.</p>
+<h3>The AND gate converges in six epochs</h3>
+<p>Feed it with 4 samples of the AND problem. Output:</p>
+<div class="highlight"><pre><span></span><code>AND: epoch 6 收敛, w=(0.20, 0.10), b=-0.20
+  (0, 0) -&gt; 0 (期望 0)
+  (0, 1) -&gt; 0 (期望 0)
+  (1, 0) -&gt; 0 (期望 0)
+  (1, 1) -&gt; 1 (期望 1)
+</code></pre></div>
+
+<p>Number six, the line to be learned is <span class="math">\(0.2x_1 + 0.1x_2 - 0.2 = 0\)</span>that is, <span class="math">\(2x_1 + x_2 = 2\)</span>It's perfect. <span class="math">\((1,1)\)</span> Separated from the other three points. Just as the insinuation theorem says: linear, within a limited number of steps.</p>
+<h3>Real data: watching the weights oscillate</h3>
+<p>Take it and run a real task: a classic handwritten digital picture data set, 60,000 training + 10,000 test graphs, 28 x 28 greyscales each, 10 categories. The file format is simple -- 4 byte large-end magic + dimension information + original pixel byte, which can be parsed by more than 10 lines of code. The data can be downloaded from the official mirror:<a href="https://storage.googleapis.com/cvdf-datasets/mnist/">storage.googleapis.com/cvdf-datasets/mnist</a>.</p>
+<p>Sensor is a second-classifier. <strong>one-vs-rest</strong>: Train 10 sensors, no. <span class="math">\(k\)</span> The answer is "Isn't it a number?" <span class="math">\(k\)</span>"; Increase in projection <span class="math">\(z\)</span> The biggest one. pixels are unified to <span class="math">\([0,1]\)</span>, enter a further one-dimensional constant 1 at the end, and you add the weight to the weight of the bias -- that's the technique that's said in that section. Actual output (learning rate 0.1, update by sample, 10 rounds):</p>
+<div class="highlight"><pre><span></span><code>epoch  1: 测试集准确率 85.95%
+epoch  2: 测试集准确率 85.88%
+epoch  3: 测试集准确率 86.05%
+epoch  4: 测试集准确率 87.42%
+epoch  5: 测试集准确率 84.95%
+epoch  6: 测试集准确率 85.07%
+epoch  7: 测试集准确率 89.03%
+epoch  8: 测试集准确率 87.95%
+epoch  9: 测试集准确率 88.52%
+epoch 10: 测试集准确率 87.52%
+</code></pre></div>
+
+<p>Note the shape of this curve: <strong>It's not stable, it's not subdued, it's just between 85% and 89%.</strong>- Round 4 87.42 per cent, while Round 5 fell to 84.95 per cent. This is the other side of the condensing theorem: the pixel space for hand-written numbers is not linear, there is no super-platform with zero error, and the sensor can only be fixed for ever. The concussion of the theoretical prophecy is actually seen.</p>
+<h3>What do two hidden layers buy us?</h3>
+<p>I've been running the same data from a three-storey, full-link network before, measuring test accuracy. <strong>97.35% </strong>And the accuracy rate has steadily increased with the training. Put it together and watch:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Single-level sensor X10</th>
+<th style="text-align: left;">Three-tier, fully connected.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Structure</td>
+<td style="text-align: left;">784 ⁇ 10 (linearly)</td>
+<td style="text-align: left;">784 → 256 → 128 → 10</td>
+</tr>
+<tr>
+<td style="text-align: left;">Decision-making boundaries</td>
+<td style="text-align: left;">10 Super plane</td>
+<td style="text-align: left;">A partial "fraging face."</td>
+</tr>
+<tr>
+<td style="text-align: left;">Test set accuracy rate</td>
+<td style="text-align: left;">85%-89%. The shock didn't stop.</td>
+<td style="text-align: left;">97.35%, steady contraction</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mode of training</td>
+<td style="text-align: left;">Error-driven update rule</td>
+<td style="text-align: left;">Inverse Dissemination + SGD</td>
+</tr>
+</tbody>
+</table>
+<p>And the difference between this is about 10 points, and that's what the two layers of the hidden layer buys: "Only straight lines" to "Fig-flip." The complete IDX resolution and data loading code is not attached (reading magic, reading dimensions, bytes, all manual work), and the core logic is all in the 30 lines above.</p>
+<h2>Conclusion</h2>
+<p>A circle of studies, perceptrons, the old model of 1958, more than I thought, chewing:</p>
+<ul>
+<li>A very simple structure: weighting sum + bias + step leap function, 30 row C++ can be achieved;</li>
+<li>Geometry: Linear Catalogues, Decision Boundaries are supra plane;</li>
+<li>(a) Learning methods: the trajectories driven by error, which are not necessarily linear;</li>
+<li>Two shortboards: only "feasible" is not guaranteed "best" and linear is indissoluble directly — an accurate rate of impact is not condensed; this is the real hammer of the shortboard;</li>
+<li>Historical status: Its failure directly gave rise to multi-layered neural networks and SVM.</li>
+</ul>
+<p>Without the failure of a sensor, there may not be any subsequent in-depth learning — that is not an exaggeration. And my own harvest is that when you learn this kind of model, <strong>I'm asking each symbol in geometric terms. </strong>What's the bias, the mark? <span class="math">\(z\)</span> What is it, how it's made? Write the code again, it's much more useful than the back formula.</p>
+<p>This is a collection of learning notes, which I do not necessarily understand correctly, and where there is a mistake, the lecture is welcome.</p>
+<p><strong>References</strong></p>
+<ul>
+<li>F. Rosenblatt, <em>The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</em>, 1958</li>
+<li>M. Minsky &amp; S. Papert, <em>Perceptrons: An Introduction to Computational Geometry</em>, 1969</li>
+<li>LEE YEL'S STATISTICAL LEARNING METHODOLOGY Chapter 2: Sensitivity machines</li>
+<li>Zhou Ji-hwa, Chapter 5: Neural Networks</li>
+<li>Handwritten digital dataset (IDX format):<a href="https://storage.googleapis.com/cvdf-datasets/mnist/">storage.googleapis.com/cvdf-datasets/mnist</a></li>
+</ul>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

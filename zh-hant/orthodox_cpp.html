@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="Orthodox C++" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/orthodox_cpp.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/orthodox_cpp.html">
+					<link rel="alternate" hreflang="zh-CN" href="../orthodox_cpp.html">
+					<link rel="alternate" hreflang="en" href="../en/orthodox_cpp.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Orthodox C++ · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../orthodox_cpp.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/orthodox_cpp.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/orthodox_cpp.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Orthodox C++</h1>
+	<time class="post-date" datetime="2021-12-17">2021年12月17日 星期五</time>
+	<p>本文翻譯自<a href="https://gist.github.com/bkaradzic/2e39896bc7d8c34e042b">https://gist.github.com/bkaradzic/2e39896bc7d8c34e042b</a>，原作者是<a href="https://twitter.com/bkaradzic">Бранимир Караџић</a>。</p>
+<h2>什麼是Orthodox C++？</h2>
+<p>Orthodox C++（有時被稱為<strong>C+</strong>）是C++的最小子集，它改進了C，但避免了所謂的現代C++中所有不必要的東西。它與<a href="https://stackoverflow.com/questions/3661237/what-is-modern-c">現代C++</a>的預設恰好相反。</p>
+<h2>為什麼否定現代C++?</h2>
+<p>在1990年末，我們也是當時的現代C++潮人，我們會用最新的功能。我們告訴大家就應該用這些特性。隨著時間的推移，我們搞清了使用一些語言特性其實是大可不必的，這很明顯，我們用的特性已經被證明是不好的（像RTTI、異常和流），非必要的程式碼複雜性搞得適得其反。如果你認為這是無稽之談，那就再多等幾年，到時<a href="http://archive.md/2016.05.17-214038/https://www.linkedin.com/pulse/why-i-dont-spend-time-modern-c-anymore-henrique-bucher-phd">你也會討厭現代C++</a>（LinkedIn的歸檔文章：《為什麼我不再花時間研究現代C++了》）。</p>
+<p><img alt="一副漫畫" src="../images/modern-cpp-caricature.png"></p>
+<h2>為什麼要用Orthodox C++？</h2>
+<p>基於Orthodox C++限制所編寫的程式碼，將更容易理解，更簡單，並且可以用更老的編譯器構建。用Orthodox C++子集編寫的專案，將更容易被其他C++專案接受，因為Orthodox C++用到的子集，不太會與採用者的C++子集偏好相沖突。</p>
+<h2>使用Orthodox C++編寫的Hello World</h2>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;hello, world</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>我該使用什麼？</h2>
+<ul>
+<li>類C的C++是個好的開始，如果程式碼不需要更多的複雜性，就不要增加不必要的C++複雜性。一般情況下，程式碼對於熟知C語言的人來說，應該是可讀的。</li>
+<li>不要做<a href="http://archive.md/2014.04.28-125041/http://www.boost.org/doc/libs/1_55_0/libs/geometry/doc/html/geometry/design.html">這事</a>，Orthodox C++“設計原理”的結尾，應該緊跟“很簡單，且可用。<strong>EOF</strong>”。</li>
+<li>不要使用<a href="https://web.archive.org/web/20190116034706/http://www.lighterra.com/papers/exceptionsharmful/">異常</a>。</li>
+</ul>
+<blockquote>
+<p>異常處理是唯一的需要複雜的執行時系統支撐的C++語言特性，也是唯一的即使你不用也要付出執行時消耗的C++特性——很多時候，它會在每個物件的構造、析構以及try塊的進入/退出時，額外地加入隱藏程式碼，還總是很大地限制編譯器能做的最佳化。然而，C++的異常又是編譯期是不執行的，所以你甚至不知道是否忘了處理一些錯誤的情況！從風格上看，處理錯誤的異常，與C的錯誤返回碼風格並不匹配，這導致了程式設計風格的真實分裂，因為C++程式碼必然會呼叫底層C庫。</p>
+</blockquote>
+<ul>
+<li>不要使用RTTI。</li>
+<li>不要使用被C++執行時包裝的C執行時，包括（<code>&lt;cstdio&gt;</code>、<code>&lt;cmath&gt;</code>等），要使用C執行時（<code>&lt;stdio.h&gt;</code>、<code>&lt;math.h&gt;</code>等）。</li>
+<li>不要使用流（<code>&lt;iostream&gt;</code>、<code>&lt;stringstream&gt;</code>等），使用printf風格的函式代替。</li>
+<li>不要使用任何由STL分配的記憶體，除非你不關心記憶體管理。詳見<a href="https://www.youtube.com/watch?v=LIb3L4vKZ7U">CppCon 2015：《std::allocator歸於分配，std::vector歸於糾結》（Andrei Alexandrescu）</a>這個講座，以瞭解更多資訊。</li>
+<li>不要過度使用超程式設計來進行學術自慰。要適度，只在必要時，在能降低程式碼複雜度時，使用它。</li>
+<li>對當前的標準C++&lt;年份&gt;中引入的任何特性，要有警惕性，最好等到這些特性在標準的下一次迭代中得到了改進。例如，C++11中的“constexpr”待到C++14中再採用（<a href="http://archive.md/2018.02.01-171248/https://twitter.com/lefticus/status/958931109009440768">來自Jason Turner</a>，cppbestpractices.com的站長）。</li>
+</ul>
+<h2>使用現代C++&lt;年份&gt;的功能都還安全嗎？</h2>
+<p>由於編譯器、作業系統發行版等，對C++標準採用的滯後。通常不能立即開始使用那些新的、有用的語言特性。一般性指導是：如果今年是C++<em>年份</em>+5，就可以安全地開始<strong>有選擇性地</strong>使用C++_年份_的特性。例如，如果標準是C++11，而今年&gt;=2016，則基本是安全的。如果編譯你的程式碼需要的標準是C++17，並且今年是2016年，那麼顯然你是在實踐“簡歷驅動開發”方法論。如果你在做開源專案，那你就不是在造別人能用的東西。</p>
+<p><strong>更新</strong> 截至2019年1月14日, Orthodox C++委員會已認可對C++14的使用。</p>
+<h2>還有其他類似的想法？</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Embedded_C%2B%2B">Embedded C++</a></li>
+<li><a href="http://archive.md/2016.08.07-162105/https://namandixit.github.io/blog/nominal-c++/">Nominal C++</a></li>
+<li><a href="http://archive.md/2016.08.07-162220/http://flohofwoe.blogspot.nl/2013/06/sane-c.html">Sane C++</a></li>
+<li><a href="http://archive.md/2017.03.19-055108/https://hacksoflife.blogspot.nl/2017/03/why-your-c-should-be-simple.html">為什麼你的C++應該變簡單</a></li>
+<li><a href="https://web.archive.org/web/20190227061553/https://c0de517e.blogspot.com/2019/02/c-its-not-you-its-me.html">C++，非你。是我。</a></li>
+<li><a href="https://www.youtube.com/watch?v=lTXHOOwfTAo">《保持C-mple》Alexander Radchenko於悉尼C++聚會</a></li>
+<li><a href="https://web.archive.org/web/20200521234043/https://satish.net.in/20180302/">一種C++方言</a></li>
+</ul>
+<h2>程式碼示例</h2>
+<ul>
+<li>任何被C++編譯器透過的C原始碼</li>
+<li><a href="https://github.com/id-Software/DOOM-3-BFG">DOOM 3 BFG</a></li>
+<li><a href="https://github.com/qtproject">Qt</a> (使用無RTTI、無異常構建的)</li>
+<li><a href="https://github.com/ocornut/imgui">dear imgui</a></li>
+<li><a href="https://github.com/bkaradzic/bgfx">bgfx</a></li>
+<li><a href="https://github.com/ConfettiFX/The-Forge">TheForge</a></li>
+<li><a href="https://github.com/floooh/oryol">Oryol</a></li>
+<li><a href="https://github.com/networknext/sdk">Network Next SDK</a></li>
+</ul>
+</div>
+		</div>
+	</body>
+</html>

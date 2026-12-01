@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="友盡遊戲的設計與技術選型" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/friendslop_game_tech_selection.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/friendslop_game_tech_selection.html">
+					<link rel="alternate" hreflang="zh-CN" href="../friendslop_game_tech_selection.html">
+					<link rel="alternate" hreflang="en" href="../en/friendslop_game_tech_selection.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>友盡遊戲的設計與技術選型 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../friendslop_game_tech_selection.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/friendslop_game_tech_selection.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/friendslop_game_tech_selection.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">友盡遊戲的設計與技術選型</h1>
+	<time class="post-date" datetime="2026-09-04">2026年09月04日 星期五</time>
+	<p>2025年下半年開始，獨立遊戲圈出現了一個半開玩笑的新詞：<strong>Friendslop</strong>——"朋友垃圾遊戲"，或者按國內玩家的叫法，<strong>友盡遊戲</strong>。它指的是這樣一類作品：2到12人合作、物理引擎驅動、畫面廉價但荒誕、內建近距離語音、專為"和朋友一起玩"設計。這個詞條甚至已經被Wikipedia收錄，而行業分析報告則用了更體面的名字："怪咖獨立合作"（weirdo indie co-op）——帶有古怪機制、物理互動和近距離語音的遊戲被證明特別成功，因為它們產生可分享的瞬間，在社交媒體上自然傳播，省掉了昂貴的買量成本<a href="https://vibecode.game/blog/aaa-is-not-dead-its-irrelevant/" title="AAA Is Not Dead, It's Irrelevant — 关于Friendslop趋势、Yapyap首周50万、Evil Landfall发行品牌与PEAK联合创作者喊话的分析">1</a>。</p>
+<p>這個品類的成績單是嚇人的：《Lethal Company》單人開發，2023年12月Steam同時線上峰值超過23.9萬<a href="https://www.pingaim.net/games/lethal-company/" title="Lethal Company Network Guide — NGO + Facepunch.Steamworks + Dissonance VOIP技术栈与23.9万峰值在线记录">2</a>；《R.E.P.O.》2025年2月上線後長期霸榜；PEAK由Aggro Crab和Landfall兩個小組合作完成，成為2025年最大的黑馬之一<a href="https://aggrocrab.com/" title="Aggro Crab官网 — PEAK为Aggro Crab与Landfall合作开发">3</a>；2026年2月，被形容為"反向R.E.P.O."的Yapyap首周賣出50萬份<a href="https://vibecode.game/blog/aaa-is-not-dead-its-irrelevant/" title="AAA Is Not Dead, It's Irrelevant — 关于Friendslop趋势、Yapyap首周50万、Evil Landfall发行品牌与PEAK联合创作者喊话的分析">1</a>；Landfall甚至專門成立了發行品牌Evil Landfall來投資友盡遊戲，其CEO已經在每天回覆"這遊戲很像PEAK，請投資我"式的郵件<a href="https://vibecode.game/blog/aaa-is-not-dead-its-irrelevant/" title="AAA Is Not Dead, It's Irrelevant — 关于Friendslop趋势、Yapyap首周50万、Evil Landfall发行品牌与PEAK联合创作者喊话的分析">1</a>。PEAK的聯合創作者在2026年3月對獨立開發者喊話："求求你們，趁這個潮流沒死，快做友盡遊戲。"<a href="https://vibecode.game/blog/aaa-is-not-dead-its-irrelevant/" title="AAA Is Not Dead, It's Irrelevant — 关于Friendslop趋势、Yapyap首周50万、Evil Landfall发行品牌与PEAK联合创作者喊话的分析">1</a></p>
+<p>本文不打算再複述一遍"為什麼這個品類火了"——這方面的分析已經夠多了。我想做的是反方向的事：<strong>假設你已經決定做一款友盡遊戲，技術選型應該怎麼做？</strong>重點放在網路架構上，因為這個品類有一個非常反直覺的特性：它是聯機遊戲裡最不挑網路技術的品類，但卻是最挑網路<strong>成本結構</strong>的品類。客戶端引擎和美術管線也會各用一章講透，因為這兩個決策和網路架構是強耦合的。</p>
+<p>案例材料主要來自這幾款遊戲：《Lethal Company》（單人開發）、《R.E.P.O.》（瑞典小團隊semiwork）、《漁力全開》（Dazed Games，2人）、《午夜輪班》（Bun Muen，1人）、Content Warning與PEAK（Landfall系）、以及2026年8月發售的Big Walk（House House，《搗蛋鵝》原班人馬，4人團隊磨了6年）。</p>
+<h2>一、品類畫像：設計特徵如何決定技術需求</h2>
+<p>技術選型的第一步永遠不是看技術，而是看設計。友盡遊戲有一套高度趨同的設計配方，而每一項設計特徵都會精確地投射成一條技術約束：</p>
+<table>
+<thead>
+<tr>
+<th>設計特徵</th>
+<th>技術後果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2~8人房間制，好友局為主，無陌生人匹配</td>
+<td>不需要匹配系統，大廳可以極簡；"拉朋友入坑"意味著<strong>聯機成功率是第一指標</strong></td>
+</tr>
+<tr>
+<td>單局20~60分鐘，有明確開始和結束</td>
+<td>不需要持久化世界，房間即一切</td>
+</tr>
+<tr>
+<td>物理引擎驅動"湧現式喜劇"</td>
+<td>物理同步是最大的技術難點，確定性同步不可行</td>
+</tr>
+<tr>
+<td>近距離語音即玩法本體</td>
+<td>語音不是附屬功能，是必須自建或整合的核心繫統</td>
+</tr>
+<tr>
+<td>為直播/短影片設計，靠傳播獲客</td>
+<td>畫面要在240p的切片裡也清晰可讀；遊戲要能承受<strong>突發爆量</strong></td>
+</tr>
+<tr>
+<td>極小團隊（1~4人），咖啡錢定價</td>
+<td><strong>運維成本必須趨近於零</strong>；一切"需要養一個伺服器團隊"的方案直接出局</td>
+</tr>
+<tr>
+<td>慢節奏、非競技、純PVE合作</td>
+<td>延遲容忍度高；反作弊幾乎不重要；不需要回滾/幀同步</td>
+</tr>
+</tbody>
+</table>
+<p>把這張表壓縮成一句話：<strong>友盡遊戲的網路架構，本質上是"用最少的伺服器錢，換取最高的聯機成功率和可接受的體驗下限"的最佳化問題。</strong>注意這裡沒有"最低的延遲"——延遲在這個品類裡排不進前三。</p>
+<p>這也解釋了為什麼這些遊戲的技術棧看起來"很土"：沒有專用伺服器叢集、沒有自研網路協議、沒有ECS。因為正確的選擇恰好就是土的。下面逐層展開。</p>
+<h2>二、先立規矩：這個品類不需要什麼</h2>
+<p>在討論"選什麼"之前，先排除掉幾個行業內習慣性的過度設計。這幾條每一條都有團隊踩過坑。</p>
+<p><strong>不需要回滾（Rollback）和幀同步（Lockstep）。</strong>回滾網路程式碼是格鬥遊戲和FPS的解決方案，代價是遊戲邏輯必須完全確定性、可快進快退重放。友盡遊戲的核心是物理混沌——而基於浮點的物理引擎在跨機器、跨幀率下根本無法保證確定性。更重要的是沒有必要：你的玩家不是在格鬥遊戲裡拼2幀的目押，而是在試圖把一臺冰箱搬下樓梯。狀態同步完全夠用。</p>
+<p><strong>不需要權威伺服器級別的反作弊。</strong>好友局PVE裡，作弊破壞的是作弊者自己的體驗。市面上存在大量針對《漁力全開》這類遊戲的修改器，但這並沒有傷害它的銷量。只有當排行榜、交易、陌生人匹配出現時，反作弊才升級為需求——而這些功能友盡遊戲恰恰沒有。</p>
+<p><strong>不需要MMO級的伺服器框架。</strong>這是我最想強調的一條，因為它是一個真實的選型陷阱。有人會想："既然要寫服務端，不如上個成熟的框架，比如KBEngine Nex——它有實體同步、AOI、熱更新，社群版連KCP都內建了。"這個思路對MMO是對的，對友盡遊戲是災難。KBEngine系架構是為無縫大世界設計的：LoginApp、BaseApp、CellApp、DbMgr一整套多程序分散式元件，你部署完之後會發現大部分程序在為一個3人房間空轉。用KBEngine做《午夜輪班》，就像用Kubernetes叢集部署個人部落格——能跑，但你在為一堆你用不上的能力支付學習、部署和運維成本。這類框架真正的用武之地在第三章末尾再談。</p>
+<p><strong>不需要自建語音伺服器叢集。</strong>語音有成熟的第三方方案，見第七章。</p>
+<p>排除法做完，剩下的問題就很集中了：玩家之間怎麼連上、狀態怎麼同步、語音怎麼走。這就是網路架構的主線。</p>
+<h2>三、網路架構的三條主流路線</h2>
+<p>縱觀近幾年所有爆款友盡遊戲，網路架構收斂到了三條路線上。沒有第四條——任何試圖發明第四條路線的獨立團隊，最後都會繞回來。</p>
+<p><img alt="友盡遊戲網路架構三條主流路線拓撲對比：P2P Host + 平臺免費中繼 / 託管雲 Relay / 平臺服務混合，以及與自建權威服務端的對照" src="../images/friendslop-network-topology.png"></p>
+<h3>3.1 路線A：P2P Host-based + 平臺免費中繼</h3>
+<p>這是<strong>絕大多數友盡遊戲的實際選擇</strong>，也是新品預設應該選擇的路線。</p>
+<p>拓撲結構：一名玩家作為Host（房主），Host的機器既是客戶端又是權威伺服器，其他玩家直連Host。所有遊戲邏輯（AI、物理仲裁、階段推進）跑在Host端，Client發輸入、收狀態、做插值。</p>
+<p>《漁力全開》是這個路線的標準樣本：遊戲沒有部署任何中央遊戲伺服器，聯機完全依賴Steam好友邀請，由房主建立房間，設計上限4人。這個選擇讓Dazed Games這家2人工作室的伺服器月賬單是<strong>零元</strong>。但代價也寫在玩家評價裡：房主NAT型別過嚴時隊友連不進來、主機掉線全房間解散、跨運營商直連丟包嚴重導致"開船卡頓、甩狙有拖拽感"、不同網路環境下進房黑屏。國內玩家的標準解法是開加速器，用虛擬區域網繞過公網NAT問題——網路穩定性的風險被完全轉嫁給了玩家。</p>
+<p>《Lethal Company》是這條路線的天花板：Unity引擎，網路層用Netcode for GameObjects（NGO）做上層同步，傳輸層用Facepunch.Steamworks接入Steam的P2P網路，語音用Dissonance VOIP做距離衰減<a href="https://www.pingaim.net/games/lethal-company/" title="Lethal Company Network Guide — NGO + Facepunch.Steamworks + Dissonance VOIP技术栈与23.9万峰值在线记录">2</a>。單人開發者Zeekerss靠這套組合撐起了23.9萬的同時線上峰值——而他自己的伺服器成本依然是零。</p>
+<p><img alt="Lethal Company — 工業設施內的合作搜刮場景" src="../images/friendslop-lethal-company.jpg"></p>
+<p>這條路線的關鍵技術元件是<strong>Steamworks Networking</strong>。很多人對"Steam P2P"有誤解，以為玩家之間是直連的。實際上Valve提供的是一整套託管基礎設施：開發者只需要知道對方的SteamID，呼叫<code>ConnectP2P</code>即可發起連線，完全不需要處理IP地址；Steam底層自動嘗試NAT穿透，<strong>穿透失敗時自動回退到Steam Datagram Relay（SDR）中繼網路</strong>——流量走Valve自建的全球骨幹網，玩家IP不會暴露給彼此<a href="https://partner.steamgames.com/doc/features/multiplayer/networking" title="Steamworks官方文档：Steam Networking — 基于SteamID寻址、自动NAT穿透与SDR中继回退">4</a>。這一切對開發者完全免費（有速率限制，但對友盡遊戲的頻寬量級來說綽綽有餘）。</p>
+<p>這裡要澄清一個在開發者社群反覆引起爭論的概念：<strong>經過中繼的"P2P"不是真正的P2P</strong>。真實拓撲是 peer→relay→peer，多了一個雙向hop，延遲比直連高；而且從遊戲架構的角度看，它依然是Host-Client的星型結構，所謂P2P只是指"沒有專用伺服器"。這個區別很重要，因為它決定了你的延遲預算和故障模型——但它是Steam/PlayFab/EOS所有"P2P"宣傳背後的統一真相。</p>
+<p><strong>路線A的適用條件</strong>：Steam獨佔或Steam首發；玩家數≤8；接受"房主網路=全房間體驗"的現實；不想付任何伺服器錢。</p>
+<p><strong>路線A的固有風險</strong>（寫進設計文件，不要假裝不存在）：</p>
+<table>
+<thead>
+<tr>
+<th>風險</th>
+<th>緩解手段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host Advantage（房主零延遲）</td>
+<td>PVE遊戲裡影響小；關鍵判定（命中、抓取）統一由Host仲裁</td>
+</tr>
+<tr>
+<td>房主掉線=全房間解散</td>
+<td>局內自動存檔+允許原房主重開房間續局；Host遷移成本高，通常不做</td>
+</tr>
+<tr>
+<td>NAT穿透失敗率（無中繼兜底時）</td>
+<td>必須用帶中繼回退的方案（SDR），不要裸寫UDP打洞</td>
+</tr>
+<tr>
+<td>房主上行頻寬隨人數線性增長</td>
+<td>人數上限設計保守（4~6人），同步量做減法</td>
+</tr>
+<tr>
+<td>國內跨運營商/校園網環境惡劣</td>
+<td>這是無解的，加速器是玩家的標準配置，官方文件裡寫清楚即可</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 路線B：託管雲Relay（Photon模式）</h3>
+<p>第二條路線是把"中繼"這件事外包給商業雲服務，代表是Photon。</p>
+<p>《R.E.P.O.》的技術棧是：Unity + Photon Unity Networking（PUN）做聯機 + Photon Voice做近距離語音<a href="https://blog.photonengine.com/tag/pun/" title="Photon官方博客：R.E.P.O.案例 — PUN + Photon Voice + 全球云托管">5</a>。Content Warning同樣以Photon為主要網路方案<a href="https://github.com/RugbugRedfern/Mycelium-Networking-For-Content-Warning" title="Mycelium Networking — Landfall要求模组作者不要经Photon发送大量数据（带宽费用由官方承担），社区因此改走Steam通道">6</a>。這條路線裡，所有客戶端都連線到Photon的雲端伺服器，由雲端轉發訊息，房間內通常由Master Client承擔邏輯權威。本質上是"把SDR換成了Photon的資料中心"，換來的是跨平臺能力和更省心的房間管理API。</p>
+<p><img alt="R.E.P.O. — 物理驅動的合作恐怖場景" src="../images/friendslop-repo.jpg"></p>
+<p>這條路線的優點是開發速度快——PUN可以在幾個小時內跑通一個聯機原型，房間建立/加入/玩家列表全是現成API。但代價是一個嚴肅的商業風險：<strong>按CCU（同時線上）計費，而友盡遊戲恰恰是最容易爆量的品類</strong>。</p>
+<p>這裡有一個非常能說明問題的真實案例。Content Warning的模組社群流傳著一份官方態度：Landfall明確請求模組作者<strong>不要透過Photon傳送大量自定義資料，因為這部分頻寬費用是Landfall在付</strong>——於是社群專門造了一個叫Mycelium Networking的庫，讓模組的RPC改走Steam的免費P2P通道，繞開Photon計費<a href="https://github.com/RugbugRedfern/Mycelium-Networking-For-Content-Warning" title="Mycelium Networking — Landfall要求模组作者不要经Photon发送大量数据（带宽费用由官方承担），社区因此改走Steam通道">6</a>。爆款遊戲的開發商要替模組作者的流量買單，這件事本身就說明託管雲計費模式和病毒式傳播品類之間存在結構性摩擦。</p>
+<p>PlayFab的政策變化是另一個警示。微軟在2026年3月把PlayFab免費額度從10萬終身賬戶斷崖式砍到1000個——做個數學就知道這意味著什麼：Discord封閉測試200人一週內就會產生1000~3000個賬戶，Steam新品節試玩首周輕鬆破萬。也就是說<strong>任何有點水花的遊戲都會立刻撞牆進入計費區</strong>，而PlayFab的計費模型複雜到"需要一張電子表格才能算清"。基礎設施層面Azure不會崩，崩的是你的賬單。</p>
+<p><strong>路線B的適用條件</strong>：需要跨平臺（Steam之外的生態沒有SDR這種免費午餐）；團隊不想碰任何伺服器運維；並且已經做過爆量場景的成本測算——用官方計費計算器按"10萬CCU"這種悲觀情形算一遍，看這個數你能不能接受。</p>
+<h3>3.3 路線C：平臺服務混合（Big Walk模式）</h3>
+<p>2026年8月4日發售的Big Walk展示了第三條路線，也是跨平臺友盡遊戲目前的最優解：<strong>Host-based邏輯 + Epic Online Services（EOS）做跨平臺連線層</strong>。</p>
+<p>從官方FAQ可以還原出完整的架構<a href="https://bigwalk.game/faq/" title="Big Walk官方FAQ — Host保存进度、Join Code、无匹配、跨平台联机、近距离语音设计">7</a>：沒有專用伺服器，主機玩家本地儲存存檔、世界狀態和遊戲進度；主機啟動會話後，其他玩家透過平臺好友列表（同平臺）或Join Code（跨平臺）加入；主機關閉會話時全員斷開，沒有主機遷移——如果原房主不上線，這個進度的旅程就只能等。EOS在其中承擔的是：跨平臺身份認證（統一Steam/PS5/Switch 2/Mac玩家）、NAT穿透與中繼、好友與邀請系統。遊戲支援2~12人，主機開局時選擇2人/3人/4+人的世界版本來適配謎題難度。</p>
+<p>這個架構對House House這樣的4人團隊是精明的分工：<strong>EOS免費</strong>，替他們解決了跨平臺聯機中最髒最累的部分（穿透、中繼、身份），而遊戲狀態託管在玩家主機上，House House自己依然不養伺服器。</p>
+<p><img alt="Big Walk — 跨平臺合作冒險與溝通解謎" src="../images/friendslop-big-walk.jpg"></p>
+<p>不過路線C引入了一個友盡遊戲開發者必須提前知道的<strong>玩家側成本：主機會員牆</strong>。規則是平臺層面的，與你的網路架構無關——即使你自建伺服器出錢讓玩家免費聯機也沒用：</p>
+<table>
+<thead>
+<tr>
+<th>平臺</th>
+<th>玩家線上門檻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steam（PC/Mac）</td>
+<td>免費，無會員概念</td>
+</tr>
+<tr>
+<td>Xbox主機</td>
+<td>付費遊戲需Game Pass Core（約$74.99/年），F2P豁免</td>
+</tr>
+<tr>
+<td>PlayStation</td>
+<td>付費遊戲需PS Plus，F2P豁免</td>
+</tr>
+<tr>
+<td>Switch / Switch 2</td>
+<td>付費遊戲需Nintendo Switch Online（約$19.99/年），F2P豁免</td>
+</tr>
+</tbody>
+</table>
+<p>Big Walk的實際執行就是這個規則：PS5玩家要PS Plus，Switch 2玩家要NSO，Steam玩家免費<a href="https://www.g2a.com/news/features/big-walk-platforms-and-crossplay-explained/" title="Big Walk平台与跨平台联机说明 — 2~12人、PS Plus/NSO会员要求、$19.99定价">8</a>。主機平臺收的是"線上功能准入費"而不是伺服器租金——你修路，他們收高速通行費。這直接影響了你的平臺策略：<strong>友盡遊戲優先上Steam不是沒有原因的</strong>，無會員牆意味著"拉朋友入坑"的轉化鏈路最短。主機版要麼接受使用者被會員牆過濾一遍，要麼把遊戲改成F2P繞過（但那需要重做商業模式）。</p>
+<p>平臺側的P2P能力現狀也值得記一筆：Steamworks完全公開免費且帶SDR兜底；Xbox Live原生P2P需ID@Xbox稽核，生態正被PlayFab Party吸收；PSN有原生NAT穿透/中繼基礎設施但SDK受NDA保護；Switch是Pia庫（P2P/本地無線/區域網三模式）+ NPLN後端（建在Google Cloud上），註冊免費但文件同樣封閉，且因為跨平臺剛需，Switch是四大平臺中開發者自建/用第三方網路比例最高的——任天堂自己也把Nakama、Edgegap、Photon請進了官方開發者門戶。</p>
+<h3>3.4 什麼時候才輪得到自建服務端</h3>
+<p>三條路線之外，確實存在第四種選擇：自建後端（Nakama、Colyseus、KBEngine Nex等）。但對友盡遊戲，它的觸發條件非常明確，滿足任意一條才考慮：</p>
+<ol>
+<li><strong>需要伺服器權威的排行榜/經濟系統</strong>。注意是"排行榜校驗"而不是"排行榜"——Colyseus、Nakama都內建排行榜，但客戶端直接報分的排行榜等於沒有排行榜。至少要有一個服務端RPC做成績合理性校驗。</li>
+<li><strong>需要跨平臺且不依賴單一平臺生態</strong>。比如你想做手遊+PC+主機通吃，EOS不覆蓋你的目標平臺組合。</li>
+<li><strong>長線運營</strong>：賬號體系、好友、公會、雲存檔、賽季——這些是Nakama開箱即用的東西，自己造輪子要幾個月。</li>
+<li><strong>房間數和併發大到P2P/託管雲不划算</strong>。Photon按CCU計費，Nakama自託管按機器計費，存在一個交叉點——但友盡遊戲的房間制意味著這個交叉點比你想象的遠得多。</li>
+</ol>
+<p>如果觸發了，選型的梯度是這樣的：<strong>Colyseus</strong>（Node.js房間框架，純實時同步，賬號社交全沒有）&lt; <strong>Nakama</strong>（Go，賬號/聊天/好友/排行榜/錢包/匹配全套，200萬CCU叢集壓測背書，64核128G單機跑真實MMO邏輯大約1~3萬線上）&lt; <strong>KBEngine Nex</strong>（MMO級分散式，內建KCP，Python熱更——殺雞用牛刀，除非你的友盡遊戲規劃裡藏著個MMO）。</p>
+<p>對Nakama有兩個常見誤判要修正。一是"Nakama能不能做P2P"——不能，官方立場明確，它是伺服器架構；它的Relayed Multiplayer本身就是服務端中繼，所有流量過伺服器，所以不存在NAT穿透問題，代價是多一個hop的延遲。二是"不用Nakama是不是因為缺KCP"——對友盡遊戲這個擔憂是多餘的，詳見下一章。</p>
+<h2>四、傳輸層：KCP是偽需求，Relay不是P2P</h2>
+<p>傳輸層是獨立開發者最容易過度設計的環節。先給結論：<strong>友盡遊戲用TCP/WebSocket都夠，KCP（以及一切可靠UDP方案）在這個品類裡是偽需求。</strong></p>
+<p>理由要分兩層說。第一層是玩法節奏：KCP的核心收益場景是FPS/MOBA那種高頻、不可預測輸入的快節奏對抗——丟包時TCP的隊頭阻塞會讓後續資料等重傳，表現為"卡一下再跳一大段"。友盡遊戲的操作密度比MOBA低一個數量級以上，10Hz的狀態同步加客戶端插值就能抹平絕大部分網路抖動。官方用純TCP在Nakama上跑過Zynga的30人吃雞Tiny Royale，你的4人合作遊戲沒理由更嬌貴。</p>
+<p>第二層是工程成本賬。很多人覺得"加個KCP不難"——做出能跑的demo確實不難，Go生態裡kcp-go現成，Nakama的客戶端SDK甚至留了傳輸層介面。難的是生產可用和之後幾年揹著fork走：服務端socket層是核心程式碼不是外掛點；KCP本身是可靠有序流，你想要的"丟了就丟了"還得再疊一層裸UDP雙通道；上游每次發版你都要合併衝突（寫fork三週，養fork三年）；UDP的負載均衡、DDoS防護、運營商封禁降級全是新坑。正確的策略順序是：先用現成方案把遊戲做出來實測弱網表現，KCP屬於"實測證明TCP不夠之後再上"的最佳化項，不要預防性過度設計。</p>
+<p>順帶把一個概念釘死，因為社群裡太多爭論源於混淆：<strong>網路拓撲的P2P和遊戲架構的P2P是兩回事。</strong>前者指連線形態（直連還是過中繼），後者指權威分佈（每個客戶端各自模擬還是Host統一仲裁）。2026年的現實是：幾乎所有自稱"P2P"的商業方案（SDR、PlayFab Party、EOS Relay）預設拓撲都是peer→relay→peer，架構上全是星型Host-Client。真正的全連線P2P網格架構因為作弊、延遲由最差玩家決定、desync全域性毀滅、無法中途加入這四大絕症，早在二十年前就死透了。你在設計文件裡寫"P2P架構"時，最好明確自己指的是哪一層。</p>
+<p>關於國內網路環境還有一句實話：跨運營商、多層NAT、校園網這三個debuff疊加，使得任何穿透方案在國內的失敗率都顯著高於歐美。這不是你的技術能解決的問題——把"推薦使用加速器"寫進FAQ，是國內發行這類遊戲的行業慣例，《漁力全開》的玩家們早就自己形成了這個共識。</p>
+<h2>五、網路庫橫評：爆款們實際用了什麼</h2>
+<p>確定架構路線之後，網路庫的選擇空間其實很小。以Unity生態為主戰場（為什麼是Unity見第八章），主要候選的全景如下：</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>架構支援</th>
+<th>成本</th>
+<th>特點</th>
+<th>爆款採用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netcode for GameObjects (NGO)</td>
+<td>Host/Dedicated均可</td>
+<td>免費（傳輸另計）</td>
+<td>Unity官方，生態標準答案</td>
+<td>Lethal Company</td>
+</tr>
+<tr>
+<td>Photon PUN</td>
+<td>Client-hosted（Master權威）</td>
+<td>按CCU計費</td>
+<td>上手最快，房間API最全</td>
+<td>R.E.P.O.、Content Warning</td>
+</tr>
+<tr>
+<td>Fish-Net</td>
+<td>Host/Dedicated均可</td>
+<td>免費開源（MIT）</td>
+<td>效能最強，頻寬比Mirror低90%+，有LTS承諾</td>
+<td>社群新貴</td>
+</tr>
+<tr>
+<td>Mirror</td>
+<td>Host/Dedicated均可</td>
+<td>免費開源（MIT）</td>
+<td>社群最大、文件最全、無LTS</td>
+<td>大量中小專案</td>
+</tr>
+<tr>
+<td>Photon Fusion</td>
+<td>伺服器權威/tick-based</td>
+<td>按CCU計費</td>
+<td>效能強，學習曲線陡</td>
+<td>偏競技向</td>
+</tr>
+<tr>
+<td>Steamworks（裸用）</td>
+<td>P2P傳輸層</td>
+<td>免費</td>
+<td>只是傳輸層，上層同步自己寫</td>
+<td>通常配合上層框架</td>
+</tr>
+</tbody>
+</table>
+<p>幾個值得展開的判斷：</p>
+<p><strong>NGO + Facepunch.Steamworks是Steam獨佔新品的預設答案。</strong>Lethal Company證明了這套組合的天花板足夠高。NGO提供NetworkBehaviour、RPC、NetworkVariable這一套引擎內嵌同步抽象，Facepunch.Steamworks把傳輸層換成Steam的免費P2P+SDR。缺點也明顯：NGO長期被社群詬病迭代慢、坑多（官方論壇裡"斷線流程到底怎麼走"這類基礎問題常年有人問），而且官方教程越來越傾向於把開發者導向收費的Unity Relay服務——NAT穿透這種本該開箱即用的能力在NGO裡至今不是開箱的，這是Unity商業策略在網路層的投射。</p>
+<p><strong>Fish-Net是當下技術口碑最好的開源選項。</strong>它的元件體系是這個品類最需要的：NetworkObject管生命週期和所有權、NetworkTransform/NetworkAnimator做狀態同步、NetworkObserver做可見性裁剪（AOI）、PlayerSpawner管進房生成，還有一整套客戶端預測支援（OfflineRigidbody防止預測重放時物理被重複模擬，NetworkTrigger/Collision號稱是唯一能正確模擬預測中Enter/Exit事件的框架）。SyncVar/SyncList一套資料同步型別齊全。第三方實測裡，200 CCU時Fish-Net伺服器效能僅下降7.4%，Mirror同場景下降83%<a href="https://oceanviewgames.co.uk/blog/posts/cross-platform-multiplayer-networking-unity" title="FishNet、Mirror、Photon跨平台联机实测对比 — 200 CCU性能数据">9</a>。唯一的短板是社群規模小於Mirror，高階功能偶爾要讀原始碼。</p>
+<p><strong>Photon PUN的正確開啟方式是"為跨平臺和省心付費"。</strong>它的隱藏成本前面已經講過（Content Warning模組事件），但它依然是把"聯機原型"壓縮到以小時計的最短路徑。</p>
+<p><strong>自研引擎的出路。</strong>如果你的客戶端是自研引擎（in-house engine），上述Unity系方案全部失效——Fish-Net深度繫結Unity元件系統，程式碼根本編譯不出來。此時分層選：傳輸層用ENet或Valve開源的GameNetworkingSockets（C/C++，可移植到主機）；需要後端能力就用Nakama的官方C++ SDK（注意它是回撥驅動+手動tick模型，必須在引擎主迴圈裡定期調<code>tick()</code>，回撥在呼叫執行緒執行，JSON庫要自己帶）；實體同步想白嫖現成的，KBEngine Nex支援生成C++客戶端SDK——但再次提醒，那是MMO框架，想清楚再碰。</p>
+<p><strong>驗證"某遊戲用了什麼網路庫"的方法論</strong>也值得一說：看遊戲安裝目錄下的DLL名單（FishNet.<em>.dll、Mirror.</em>.dll一目瞭然）、看模組社群的patch工具（Lethal Company模組要用Unity Netcode Patcher，直接證明它是NGO）、看崩潰報告裡的引擎版本號（《漁力全開》的Unity 6000.4.4f1就是這麼被確認的）。獨立廠商大多不發技術部落格，逆向線索比官方宣告可靠。</p>
+<h2>六、物理同步：這個品類獨有的技術難點</h2>
+<p>友盡遊戲的靈魂是物理引擎製造的意外——魚釣到一半開始追殺你、搬冰箱的人腳滑滾下樓梯、隊友被海鷗叼走。這些"名場面"全部是湧現出來的，不是指令碼寫的。但<strong>物理 + 聯機是一個固有矛盾</strong>，處理不好，名場面就會變成不同步災難現場。</p>
+<p>矛盾的本質：物理模擬是混沌系統，初始條件的微小差異會被指數放大；而浮點運算在不同機器上存在精度差異，幀率也不一致。所以<strong>確定性物理同步（只同步輸入，各端各自模擬）在跨平臺聯機中不可行</strong>——這是物理引擎的數學性質決定的，不是工程能力問題。幀同步那套"鎖步+確定性"的路線對物理沙盒直接封死。</p>
+<p>行業裡沉澱下來的可行方案是<strong>基於所有權的物理同步（owner-based physics）</strong>，規則體系大致是：</p>
+<ol>
+<li><strong>每個物理物件有且只有一個模擬權威端</strong>。沒被互動的物體由Host模擬；被某玩家抓起的物體，所有權轉移給該玩家客戶端模擬——因為持有者對"手感"最敏感，本地模擬零延遲。</li>
+<li><strong>權威端同步結果，其他端只做渲染端跟隨</strong>。同步的是位置/旋轉/速度快照，接收端插值平滑，非權威端的物理體設為kinematic（不參與本地碰撞求解）。</li>
+<li><strong>所有權轉移要有握手協議</strong>。抓取時發"請求所有權"，Host仲裁（防止兩人同時抓住一個箱子各說各話），確認後轉移。這是PUN的Ownership Transfer、Fish-Net的NetworkObject所有權都在解決的問題，不要自己發明。</li>
+<li><strong>關鍵事件由Host統一仲裁</strong>。死亡、掉落、金額結算、階段切換——這些"不可調和"的狀態只能有一個裁決者，就是Host。客戶端本地可以預測表現（音效、動畫先播），但結果以Host廣播為準。</li>
+</ol>
+<p>在這個框架下，<strong>插值（Interpolation）和預測（Prediction）的取捨</strong>很清晰：友盡遊戲以插值為主、預測為輔。遠端玩家和世界物體全部插值（100ms左右的緩衝延遲在慢節奏合作中無感）；只有本地玩家的角色控制器值得做預測+Host校正——而且就算不做，純Host權威的移動在很多爆款裡也活得很好，代價是Host Advantage，PVE裡可以接受。Fish-Net把客戶端預測做成了一等公民（代價是你要處理預測重放期間的物理隔離，OfflineRigidbody這類元件就是幹這個的），NGO/Mirror則基本只有插值——這個差異選型時要知道，但對友盡遊戲它很少成為決定因素。</p>
+<p>最後一個實操建議：<strong>物理物件的同步量級要做減法</strong>。不是每個滾動的蘋果都值得10Hz同步。給物體設"睡眠閾值"（速度低於某值停止同步）、給場景物體分級（關鍵互動物高頻同步、背景雜物低頻或不同步）、數量上設上限。R.E.P.O.那種一屋子可互動物品的遊戲，頻寬預算就是這麼省出來的。</p>
+<h2>七、語音即玩法：Proximity Voice 的技術棧</h2>
+<p>傳統聯機遊戲裡，語音是個加分項；友盡遊戲裡，<strong>語音是核心玩法的一部分</strong>。Big Walk官方FAQ直接建議玩家不要用Discord——因為它的聲音系統有距離衰減、走廊回聲、牆壁阻隔、對講機改聲道，用外部語音等於關掉了一半的遊戲設計<a href="https://bigwalk.game/faq/" title="Big Walk官方FAQ — Host保存进度、Join Code、无匹配、跨平台联机、近距离语音设计">7</a>。R.E.P.O.裡怪物會被玩家的聲音吸引，恐慌時的尖叫既是情緒表達也是遊戲機制。</p>
+<p><img alt="Content Warning — 近距離語音與恐怖拍攝玩法" src="../images/friendslop-content-warning.jpg"></p>
+<p>技術選型上的現成方案：</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>模式</th>
+<th>成本</th>
+<th>適配場景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dissonance VOIP</td>
+<td>接底層網路棧（NGO/Mirror/Fish-Net都有整合）</td>
+<td>一次性買斷（Asset Store付費外掛）</td>
+<td>Unity + 自建網路層，Lethal Company同款<a href="https://www.pingaim.net/games/lethal-company/" title="Lethal Company Network Guide — NGO + Facepunch.Steamworks + Dissonance VOIP技术栈与23.9万峰值在线记录">2</a></td>
+</tr>
+<tr>
+<td>Photon Voice</td>
+<td>走Photon雲</td>
+<td>按CCU計費（與PUN分開計費）</td>
+<td>已用PUN的專案，R.E.P.O.同款<a href="https://blog.photonengine.com/tag/pun/" title="Photon官方博客：R.E.P.O.案例 — PUN + Photon Voice + 全球云托管">5</a></td>
+</tr>
+<tr>
+<td>Vivox（Unity官方語音）</td>
+<td>雲中繼</td>
+<td>免費額度+按量</td>
+<td>需要文字過濾、跨平臺的專案</td>
+</tr>
+<tr>
+<td>EOS Voice</td>
+<td>Epic雲</td>
+<td>免費</td>
+<td>已接EOS的跨平臺專案（Big Walk路線）</td>
+</tr>
+<tr>
+<td>WebRTC自建</td>
+<td>P2P直連</td>
+<td>免費但自研</td>
+<td>極小房間+有自己的信令層時</td>
+</tr>
+<tr>
+<td>Steam語音</td>
+<td>Steam生態</td>
+<td>免費</td>
+<td>粗粒度，無空間衰減，通常不夠用</td>
+</tr>
+</tbody>
+</table>
+<p>三個設計要點決定了語音系統不能當外掛隨便糊上去：<strong>空間化</strong>（距離衰減只是底線，遮擋、混響、介質轉換是氛圍的來源）；<strong>與遊戲機制聯動</strong>（聲音招怪、對講機頻道、死亡後變鬼魂頻道）；<strong>音量與恐慌的動態範圍</strong>（安靜潛行時耳語可聞，混亂時全員尖叫不糊成一團——這考驗的是混音和壓縮器策略，不是網路）。</p>
+<p>成本上語音是友盡遊戲頻寬的最大頭：一路語音流的位元速率遠超全部遊戲狀態同步之和。這也是為什麼語音方案的選擇要和網路架構聯動決策——選PUN就順手Photon Voice打包計費，選EOS就用它的免費語音，選NGO就配Dissonance走Steam免費通道。語音獨立選型、各付各的錢是最蠢的組合。</p>
+<h2>八、客戶端引擎：為什麼是Unity，以及Unity的風險</h2>
+<p>這一章要先說事實，再說風險。</p>
+<p><strong>事實層面</strong>，這個品類幾乎被Unity壟斷：Lethal Company、R.E.P.O.、Content Warning、PEAK、《漁力全開》（Unity 6000.4.4f1）、《午夜輪班》全是Unity。原因是結構性的：</p>
+<ol>
+<li><strong>PhysX + 成熟的剛體/布娃娃封裝</strong>。物理沙盒玩法的開發成本在Unity裡最低——不是Unity的物理最強，而是"物理+動畫+網路+編輯器"的閉環最完整。</li>
+<li><strong>網路庫生態</strong>。第五章那張表就是答案：NGO/Fish-Net/Mirror/PUN全在Unity生態裡，還有現成的Steamworks封裝。</li>
+<li><strong>Asset Store</strong>。語音（Dissonance）、動畫、特效、臨時佔位資產，單人團隊的錢能直接換成開發時間。</li>
+<li><strong>單人可維護性</strong>。編輯器即生產力，一個人在Unity裡能同時幹程式、關卡、TA的活。</li>
+</ol>
+<p>但只講事實不講風險，就是給讀者挖坑。<strong>Unity這家公司過去三年的商業行為，要求每個選型者把"引擎供應商風險"寫進決策表裡。</strong></p>
+<p>完整的時間線值得每個開發者記住<a href="https://www.cgchannel.com/2024/09/unity-scraps-controversial-runtime-fee-but-raises-prices/" title="Unity取消Runtime Fee但涨价 — 千人联名抗议、Riccitiello去职、Pro涨8%/Enterprise涨25%">10</a><a href="https://unity.com/blog/unity-is-canceling-the-runtime-fee" title="Unity官方公告：取消Runtime Fee，恢复按席位订阅制（2024-09-12）">12</a>：</p>
+<ul>
+<li><strong>2023年9月12日</strong>，Unity突然宣佈Runtime Fee：從2024年1月起，超過收入/安裝量閾值的遊戲要按<strong>每次安裝</strong>付費（Personal檔<span class="math">\(0.20/次，Pro档\)</span>0.15遞減至$0.02）。最惡劣的是它最初打算追溯適用於已發售遊戲，而且"安裝量"這個資料由Unity自己統計——開發者社群立刻指出了install bombing（惡意刷安裝量讓你破產）、慈善包、XGP入庫、盜版安裝全要計費這些荒誕場景。超過1000名開發者聯名抗議，多家工作室公開威脅遷移引擎。</li>
+<li>10天內Unity縮水方案，但費用本身沒撤，掛著又拖了一年。CEO John Riccitiello"退休"，Create部門負責人Marc Whitten離職。</li>
+<li><strong>2024年9月12日</strong>，新CEO Matt Bromberg宣佈徹底取消Runtime Fee，承認"不能與客戶為敵"。費用從未真正收取——但它證明了<strong>這個公司有能力、有意願單方面改寫已發售遊戲的商業條款</strong>。</li>
+<li>取消的代價立刻轉嫁：2025年1月起Pro漲價8%（<span class="math">\(2,040→\)</span>2,200/席/年）、Enterprise漲價25%；<strong>2026年1月起再漲5%（Pro $2,310/席/年）</strong>，官方話術是"可預測的年度調價"<a href="https://80.lv/articles/unity-announces-its-upcoming-2026-price-changes" title="Unity 2026年调价公告 — Pro涨至$2,310/席/年，6.3起Havok物理不再随附">13</a>。同時Unity 6.3起Havok物理不再隨Pro贈送，Personal版強制聯網登入（離線最多3天）。</li>
+<li>大背景是2022年與廣告技術公司ironSource的合併、2024年1月裁掉1800人（25%員工）——Unity的營收壓力是結構性的，訂閱費逐年上漲是這個結構的直接表達。</li>
+</ul>
+<p>把這些翻譯成選型語言：<strong>Unity的技術生態依然是這個品類的最優解，但你租的是一塊地主隨時可能漲租的地。</strong>務實的對沖策略：</p>
+<ul>
+<li><strong>把遊戲邏輯與引擎API之間墊一層自己的抽象</strong>。不是要你真的能一週內遷移引擎，而是讓"遷移"從"重寫"降級為"重寫適配層"。物理引數、網路協議、存檔格式設計成引擎無關的。</li>
+<li><strong>關注替代品的成熟度曲線</strong>。Godot 4.x的3D能力和C#支援每年都在爬坡，MIT協議意味著它永遠沒有Runtime Fee這類問題；Unreal的5%版稅模式（百萬美元門檻後）對高價遊戲不划算，對$10的友盡遊戲反而值得算一遍賬——Unreal的複製系統（Replication）是引擎原生網路層，不用像Unity那樣外掛網路庫。</li>
+<li><strong>版本釘死</strong>。選定一個LTS版本後，除非有安全補丁，整個專案週期不升級引擎。條款可以變，但你已接受的那版Editor條款對你釘住的版本持續有效——這是2024年10月條款更新裡官方自己確認的規則<a href="https://unity.com/blog/unity-is-canceling-the-runtime-fee" title="Unity官方公告：取消Runtime Fee，恢复按席位订阅制（2024-09-12）">12</a>。</li>
+</ul>
+<p>如果你是從零開始、對3D要求不高的團隊，認真評估Godot的時間點已經到了；如果目標是主機平臺或需要最厚的中介軟體生態，Unity仍然是對的，只是籤合同前把上一節的時間線再讀一遍。</p>
+<h2>九、美術製作管線：廉價感是精心設計的產能策略</h2>
+<p>友盡遊戲的美術常被外行概括為"畫面糙"，這是徹底的誤讀。Low-poly + 布娃娃物理不是美術風格的選擇題，而是<strong>極小團隊產能約束下的生產管線決策</strong>——它同時解決了資產產能、動畫成本、效能預算和傳播可讀性四個問題。逐個拆開看。</p>
+<h3>9.1 角色：為剪影和物理而生</h3>
+<p>看這個品類的角色設計譜系，會發現驚人的一致性：R.E.P.O.的Semibot是獨輪小機器人，表情只靠眼部液晶屏和頭部伸縮完成；Content Warning的角色是頂著一張ASCII臉的軟體小人；PEAK的童子軍是圓滾滾的豆形人；Lethal Company乾脆全員穿制服，個體差異只剩體型。這些設計共享一套工程邏輯：</p>
+<ul>
+<li><strong>無嘴、無手指、無真實骨骼臉</strong>。面部繫結和口型同步是角色管線裡最貴的部分，全部砍掉。表情用貼圖切換（LCD臉）或兩三個骨骼的擠壓拉伸解決。</li>
+<li><strong>剪影可讀性優先</strong>。直播切片常常是240p的糊畫質，觀眾要在一秒內認出"這是哪個遊戲、誰在倒黴"。誇張的剪影（獨輪、豆形、潛水服）在縮圖尺寸下依然可辨——這是為傳播設計的，不是為美術設定集設計的。</li>
+</ul>
+<p><img alt="PEAK — 遠景下依然可辨的豆形人剪影" src="../images/friendslop-peak.jpg"></p>
+<ul>
+<li><strong>物理代替動畫</strong>。這是Landfall系作品的招牌（從Totally Accurate系列一脈相承）：角色用主動布娃娃（active ragdoll）/程式化動畫驅動，走路姿勢本身就是笑點。關鍵收益是——<strong>你不再需要為"被魚抽飛""從樓梯滾下去""被隊友拖拽"各做一套動畫，物理引擎自己生產無窮無盡的表演</strong>。動畫師的預算從"幾百個動作片段"降到"幾個基礎狀態+一堆物理引數"。</li>
+</ul>
+<p>對1~2人團隊，角色管線的推薦配置是：Blender建模（免費，且這個品類的模型複雜度完全在Blender舒適區內）→ 簡化骨骼繫結（十幾根骨頭，不碰面部）→ 動作庫解決基礎位移（Mixamo免費庫或者乾脆程式化）→ 特殊狀態交給物理。<strong>不要做表情系統，不要做毛髮，不要做布料模擬</strong>——每一樣都是產能黑洞。</p>
+<h3>9.2 場景與道具：模組化套件 + 單圖集</h3>
+<p>友盡遊戲的場景有兩個硬需求：<strong>能物理互動的東西要多</strong>（滿屋子能抓起來扔的東西），<strong>同屏物件要多但幀率不能塌</strong>（物理+語音+網路都在吃CPU）。對應的美術策略：</p>
+<ul>
+<li><strong>模組化套件（Modular Kit）</strong>。場景不是"做一張地圖"，而是做一套可拼裝的積木：牆段、門段、地板、轉角，幾十種模組拼出無限組合。這也直接服務程式化生成——Lethal Company的衛星表面是手工做的，但室內設施是程式拼裝的；R.E.P.O.的地圖同樣是程式生成。模組介面尺寸必須嚴格網格化（2m/4m模數），美術規範寫死，否則程式拼裝時縫隙百出。</li>
+<li><strong>調色盤圖集（Palette Atlas）代替逐物貼圖</strong>。Low-poly風格的標準操作：所有道具共用一張256×256的色塊圖集，UV直接指到純色塊上，不畫貼圖、不展複雜UV、不走PBR流程（金屬度/粗糙度貼圖全省）。一個道具的美術工時從"天"降到"小時"。光照氛圍靠後處理（AO、Bloom、霧效）統一拉起來，而不是靠單件資產的精度。</li>
+<li><strong>頂點色做變化</strong>。植被、岩石這類自然物用頂點色+一張漸變紋理出變化，零額外貼圖記憶體。</li>
+<li><strong>可互動物視覺分級</strong>。能抓的、能碎的、純背景的三類物件要有穩定的視覺語言（描邊、配色、體積暗示），玩家才能一眼讀出"這屋裡什麼能玩"。這不只是體驗問題——它同時是同步預算的標註系統：背景雜物從一開始就不進網路同步名單。</li>
+</ul>
+<h3>9.3 資產來源：Asset Store的正確用法</h3>
+<p>獨立圈對"素材拼接"（asset flip）有病恥感，但這個品類的成功者用得很坦然——Lethal Company大量使用了Asset Store素材，玩家不在乎，因為最終體驗是獨特的。正確的姿勢是：<strong>佔位期大膽用，發售前做風格化統一</strong>。所有外購資產過一遍統一的調色盤和後處理，把"拼湊感"洗成"風格感"。絕對不能省的是角色和核心互動道具——這兩個是辨識度所在，必須原創。</p>
+<h3>9.4 音訊：比美術更便宜的氛圍槓桿</h3>
+<p>這個品類的恐怖/喜劇氛圍一半靠音訊。好訊息是音訊的投入產出比極高：失真的無線電音效、低取樣率的怪物叫聲、lo-fi的環境底噪——<strong>低保真在這裡是風格而不是缺陷</strong>，和手機麥克風+免費音效庫+基礎混音器的配置完美匹配。唯一的硬性投入是前面說的語音系統的空間化處理。音樂可以極簡甚至缺席（Lethal Company幾乎沒有配樂，寂靜本身就是配樂）。</p>
+<h3>9.5 AI工具的位置</h3>
+<p>2026年了這個問題繞不開。在友盡遊戲管線裡，AI輔助的實際位置是：<strong>概念圖發散（前期風格探索）和貼圖/圖示初稿</strong>可以用，角色和核心道具的最終資產不要直接用AI成品——版權風險（Steam已要求披露AI生成內容）和風格一致性問題都會在後端反噬。程式化生成（關卡拼裝、戰利品詞條）是另一個賽道，和AI無關，照常使用。</p>
+<h3>9.6 工程化雜項</h3>
+<ul>
+<li><strong>版本控制</strong>：美術資產上Git LFS或Unity Version Control（2026年起後者雲席位已取消按人頭收費）。倉庫規範比工具選擇重要：模型原始檔（.blend）和匯出檔案（.fbx）分目錄，命名規範寫死在CONTRIBUTING裡——2人團隊也需要，因為半年後你自己就是"另一個人"。</li>
+<li><strong>效能預算表先行</strong>：開做之前就定死單場景三角面數上限、物理體上限、同屏同步物件上限，美術在預算內自由發揮。這個品類的美術自由度恰恰來自預算表畫得早。</li>
+</ul>
+<h2>十、決策樹：把所有章節收攏成一頁</h2>
+<p>看到這裡，全部結論可以壓縮成一棵決策樹：</p>
+<div class="highlight"><pre><span></span><code>Q1: 首发平台只有Steam吗？
+ ├─ 是 → 网络: NGO或Fish-Net + Facepunch.Steamworks（SDR免费兜底）
+ │       语音: Dissonance走Steam通道
+ │       后端: 无。排行榜等爆火之后再说
+ │       → 服务器月成本: ¥0
+ │
+ └─ 否（跨平台）
+    Q2: 能接EOS吗？（PC+主机，且接受绑定Epic生态）
+     ├─ 能 → Big Walk模式: Host-based + EOS（穿透/中继/语音全免费）
+     │       → 服务器月成本: ¥0，代价是跨平台工作量
+     │
+     └─ 不能 → Photon PUN + Photon Voice（按CCU计费）
+              先用官方计算器按10万CCU的悲观情形算一遍账单
+              爆火前写好限流和降级预案
+
+Q3: （任意路线）出现以下任一信号时，引入自建后端:
+    - 排行榜被刷分到不能看 → 加Nakama做成绩校验RPC
+    - 需要账号/好友/云存档长线运营 → Nakama全家桶
+    - 规划里出现持久化大世界/百人同服 → 这才轮到KBEngine Nex
+    （信号没出现时，一行业务后端代码都不要写）
+</code></pre></div>
+
+<p>引擎與美術的結論一併收攏：</p>
+<table>
+<thead>
+<tr>
+<th>決策項</th>
+<th>預設答案</th>
+<th>例外條件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>引擎</td>
+<td>Unity（釘死LTS版本，邏輯層墊抽象）</td>
+<td>無3D需求評估Godot；目標主機且團隊有UE經驗評估Unreal</td>
+</tr>
+<tr>
+<td>網路權威</td>
+<td>Host權威 + owner-based物理所有權轉移</td>
+<td>有陌生人匹配/競技元素才考慮專用伺服器</td>
+</tr>
+<tr>
+<td>傳輸</td>
+<td>平臺Relay（SDR/EOS）或Photon雲</td>
+<td>實測弱網不達標之前，不碰KCP</td>
+</tr>
+<tr>
+<td>語音</td>
+<td>與網路棧繫結選型，空間衰減是剛需</td>
+<td>—</td>
+</tr>
+<tr>
+<td>角色管線</td>
+<td>Blender + 簡化骨骼 + 程式化/物理動畫</td>
+<td>—</td>
+</tr>
+<tr>
+<td>場景管線</td>
+<td>模組化套件 + 調色盤圖集 + 程式化拼裝</td>
+<td>手工地圖留給"招牌關卡"</td>
+</tr>
+<tr>
+<td>反作弊</td>
+<td>不做</td>
+<td>排行榜上線時加服務端校驗</td>
+</tr>
+</tbody>
+</table>
+<p>最後留個備忘性質的反面清單，每一條都是真實團隊踩過的坑：<strong>不要</strong>為3人合作遊戲部署分散式MMO框架；<strong>不要</strong>預防性自研KCP傳輸層；<strong>不要</strong>在Photon免費層上賭遊戲的命運；<strong>不要</strong>給物理沙盒做幀同步；<strong>不要</strong>讓Discord替代遊戲內語音；<strong>不要</strong>在沒有做過10萬CCU成本測算的情況下選擇按CCU計費的方案。</p>
+<p>友盡遊戲這個品類的迷人之處，在於它把"技術服務於歡樂"這句話變得極其具體：技術決策的每一條最終都能在玩家的笑聲裡被檢驗——聯機失敗的成本是朋友流失，同步災難的代價是名場面變成事故，伺服器賬單的重量直接壓在兩個人的小團隊身上。選型的目標從來不是技術的先進性，而是<strong>讓四個人能順利連進同一個房間，然後在語音訊道里同時尖叫或狂笑</strong>。所有不能服務於這個目標的技術，都是多餘的技術。</p>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

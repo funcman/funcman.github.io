@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="好玩不是編譯通過" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/fun_is_not_a_green_build.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/fun_is_not_a_green_build.html">
+					<link rel="alternate" hreflang="en" href="../en/fun_is_not_a_green_build.html">
+					<link rel="alternate" hreflang="zh-CN" href="../fun_is_not_a_green_build.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>好玩不是編譯通過 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../fun_is_not_a_green_build.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/fun_is_not_a_green_build.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/fun_is_not_a_green_build.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">好玩不是編譯通過</h1>
+	<time class="post-date" datetime="2026-12-01">2026年12月01日 星期二</time>
+	<p>遊戲編譯過了，CI 一片綠。發給同事玩十分鐘，他問你：“後面還有別的嗎？”</p>
+<p>你知道他說的已經不是 bug 了。</p>
+<p>最近馮驥寫了篇<a href="https://mp.weixin.qq.com/s/Cx4glqRTxpIbUv6MiAA-9w">《後 AI 時代最重要的問題》</a>，<a href="https://www.gamersky.com/news/202611/2255092.shtml">遊民星空也有全文轉載</a>。他把 AI 在絕大多數領域超過絕大多數人的智力水平當作討論的起點，進一步設想大部分生產環節不再需要人插手。既然模型受益於人類共同積累的知識，他主張保留按勞分配，再把 AI 替代勞動所創造的超額財富拿出一部分，按人頭平分。他還問了個我很喜歡的問題：到了那時候，一個人可不可以心安理得地做個不出什麼成績的普通人？</p>
+<p>我一天到晚用 AI，也自己掏錢買 token。我同意他擔心的幾件事，比如內容越來越容易做，靠做內容吃飯的人卻未必更容易賺錢。但看到從“模型在很多事上比人強”一路走到“大部分生產用不著人”，我還是犯了程式設計師的毛病：中間那幾步，能不能展開看看？</p>
+<h2>這段快了十倍，整幀快了多少？</h2>
+<p>做遊戲最佳化，碰到有人說一段程式碼快了十倍，我會先問它原來佔了幾毫秒。假設一幀的關鍵路徑要跑 20 毫秒，那段程式碼只佔 2 毫秒，其餘部分都沒變，最佳化之後整幀是 18.2 毫秒。加速是真的，60 FPS 還是沒到。</p>
+<p>AI 寫程式碼也一樣。一次批次遷移，原來大半天都在改檔案，現在模型幾分鐘就能改完。要是後面還得等漫長的打包、真機驗證和合入視窗，釋出未必能提前多少。要是 review 找出了以前不會有的錯誤，等待甚至可能變長。反過來，如果改檔案恰好卡著整條管線，而且出來的東西好驗收，省下來的時間就真能讓專案往前走。</p>
+<p><strong>一道工序快了多少，要量。整個專案快了多少，要再量一次。</strong>我想看的，是同類任務從領需求到合入花了多久，返工了幾輪，人在哪些地方要接手。模型換了，專案也在變，拿上次的結果拍這次的排期，照樣容易翻車。</p>
+<p>馮驥問的是更遠的事。即使我們量到某些專案已經能少用很多人，離“社會不再需要大多數人參與生產”也還有一段。每個專案的人少了，同時開工的專案可能多了，也可能沒人願意為更多專案付錢。製作成本、需求和分發都在裡面攪和。模型榜單上可沒有“最後僱了多少人”這一欄。</p>
+<h2>模型交的是候選，誰來點透過？</h2>
+<p>我經常跟 AI 玩海龜湯，琢磨劇情怎麼往前推。它很快就能編出一個像模像樣的故事。你追問兩句，發現上一段的兇手知道一件他根本沒機會知道的事。每句話單看都挺順，一串起來，案子破不了。</p>
+<p>我在<a href="./continuous_vectors_and_discrete_symbols.html">《連續的向量，離散的符號》</a>裡繞過這個問題。拿“預測下一個 token”一句話判定模型不會推理，省事。看見它做對一道題，就把正確性一股腦歸到模型頭上，一樣省事。</p>
+<p>比如做形式化證明，可以讓模型提候選，讓程式組織搜尋，再讓 Lean 檢查證明。生成、搜尋、驗證各幹各的活。按 <a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">Lean 官方驗證手冊</a>的說法，核心接受的是給定定義和公理下、寫在那裡的命題的證明。至於你寫進去的命題是不是原來想證的那個，得另看。寫錯斷言還滿屏綠色，寫過測試的人應該很熟。</p>
+<p>我對 AI 樂觀的地方就在這兒。能快速提一堆候選，配上靠得住的檢查，過去嫌麻煩的方案就有機會試一遍。模型強一點，可能少試幾回，也可能讓一堆繞路的程式碼直接退休。可 Harness 裡還有給上下文、管許可權、跑測試、出錯後恢復這些活。換了個好模型，上錯分支照樣上錯分支。</p>
+<p>我一般先拿便宜模型試，任務真卡住了再換。批次改資源引用，能全量掃描，能打包驗證，改壞了能回退，就不必每一輪都請最貴的來。換成一個很難復現的執行時問題，便宜模型來回改三次還得我收拾，我寧願一開始就上更合適的工具。好不好用，得等這活幹完才知道。</p>
+<h2>稽核的人能按停嗎？</h2>
+<p>有些任務，做起來費勁，檢查其中幾條要求卻很容易。資源路徑有沒有斷，編譯器和打包工具可以幫忙。角色在這一幕為什麼突然變卦，就得有人把前面的劇情也看進去。生成同一角色的十張圖很快，判斷剪進過場以後還是不是同一個人，又是另一項工作。</p>
+<p>這就是我願意做 Human-in-the-loop 的原因。生成和試錯可以放手，人還有得挑，也能改主意。但要是排期已經定死，一個人只有半天看完一百份產物，發現問題也不能退回，那個簽字頂多說明系統裡有個簽字框。</p>
+<p>還有些東西，驗收表寫完也管不住。程式碼能跑，所有資源都合規，劇情沒穿幫，遊戲依然可能很無聊。<strong>好玩不是編譯通過。</strong>有時候得把一段已經做完的引導砍掉，有時候就靠一個同事試玩時多嘴一句：“我想翻過那堵牆，為什麼非要跟著箭頭走？”這些事得有人玩、有人提，也得有人有權改。</p>
+<p>所以我更想聽製作人講，AI 接進真實管線以後，美術有多少張圖真進了包，程式在哪些環節少返了工，省出來的時間有沒有給團隊多做一輪試玩。這些問題跟遊戲科學內部究竟怎麼做是兩碼事，光看一篇公開文章我當然不知道。我好奇的是，任何一家公司如果一邊告訴創作者手藝越來越不值錢，一邊指望他為清單以外的細節多磨兩小時，它準備怎麼說服人家？</p>
+<p>工具便宜了，小團隊也許終於做得起以前做不起的東西。大團隊也能用同一套工具，手裡還握著品牌和渠道。要判斷哪一邊佔了便宜，得去看同類遊戲能不能被看見、賣得怎樣，以及入行的人還能從哪裡拿到第一份工作。我以前寫<a href="./is_making_a_game_doomed.html">《現在做遊戲，是不是必死無疑？》</a>時，最煩的就是拿全行業的熱鬧替自己的專案做分析。這次也一樣。</p>
+<h2>省下來的時間歸誰？</h2>
+<p>假設 AI 真讓一個團隊少幹了一天。製作人可以拿這一天多做一次試玩，可以讓大家早點回家，也可以往排期裡再塞一天的活。工具做的是同一件事，三種日子差得還挺遠。</p>
+<p>全民分紅把這個問題推到了公司之外。馮驥說，模型用上了幾代人留下的知識，所以普通人有理由分享由此產生的豐裕。這給出了為什麼該分的理由。我還想知道，分什麼，誰能決定怎麼分。</p>
+<p>同樣是生產成本下降，有的收益留在企業，有的會隨著競爭變成更便宜的商品，也可能變成原先做不起的服務。買東西少花錢當然是好事，但你不能拿省下來的價格去給全體居民發一遍現金。如果要發，就得說明錢從哪裡來。若只對 AI 帶來的超額利潤徵收，得先說清“沒有用 AI 本來能賺多少”用什麼來估。企業換工具的時候往往也換產品、改定價，幾件事一塊發生，那份增量可沒有單獨亮個燈。若從一般稅收裡出，問題就落在稅負由誰承擔、跟現有保障怎麼銜接，以及誰有資格領。</p>
+<p>這些問題沒有一個靠更強的模型就能拍板。我也給不出一套全民分紅方案。眼前倒有個用不著等的版本：既然公司希望員工拿 AI 改流程，工具預算誰出，學習和試錯算不算工時，省下來的時間能不能讓團隊自己留一點？真心想分享 AI 紅利，先給大家發點 token，也是可以的嘛。發完再看看，大家到底是能早點下班了，還是得多接兩張單。</p>
+<h2>人的價值，用不著等 AI 來證明</h2>
+<p>馮驥文裡我最贊同的一點，是人用不著拿生產成績給自己掙一個活得體面的資格。他也說這份尊嚴是天生的。順著這話想下去，就用不著等機器接手大部分勞動，才開始改那些逼人拿績效證明自己的規矩。</p>
+<p>嬰兒不會創造產值，病人有時得靠別人照顧，老人可能再也回不到工作崗位。難道他們的尊嚴要跟著工時一起往下掉？尊嚴歸尊嚴，能不能安心養病、能不能拒絕一份糟糕的工作，還得看手上有什麼資源、制度給不給人留餘地。光說人很高貴，房租不會替你少交一百塊。</p>
+<p>我還會繼續用 AI。能少改一百個檔案，我為什麼非要自己改？但我更在意的是，省下改這一百個檔案的時間以後，我能不能把手柄拿起來，把自己做的遊戲再玩一遍。或者，今天就到這兒，回家。</p>
+<p>順便說一句，這篇也是我讓 AI 幫忙整理的。Human-in-the-loop，身體力行。🤦</p>
+</div>
+		</div>
+	</body>
+</html>

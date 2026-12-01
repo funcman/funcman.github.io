@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="The PC 2D Blitter Engine: How Hardware Drove Color Compression and RLE" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/pc_2d_blitter_engine_color_compression_and_rle.html" />
+					<link rel="alternate" hreflang="en" href="../en/pc_2d_blitter_engine_color_compression_and_rle.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/pc_2d_blitter_engine_color_compression_and_rle.html">
+					<link rel="alternate" hreflang="zh-CN" href="../pc_2d_blitter_engine_color_compression_and_rle.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>The PC 2D Blitter Engine: How Hardware Drove Color Compression and RLE · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../pc_2d_blitter_engine_color_compression_and_rle.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/pc_2d_blitter_engine_color_compression_and_rle.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/pc_2d_blitter_engine_color_compression_and_rle.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">The PC 2D Blitter Engine: How Hardware Drove Color Compression and RLE</h1>
+	<time class="post-date" datetime="2026-09-05">2026-09-05</time>
+	<p>Recently reread a set of domestic 2D end-run engine source codes from the early 2000s (Blitter architecture, DirectDraw drawing) with two modules that I was impressed with: an Occtree colour numerator and an RLE code with Alpha tags. They're not all advanced algorithms, they're all found in textbooks, but... <strong>Why do these two algorithms come together in this way? </strong>It's only possible to figure out when the clock goes back to that time.</p>
+<p>The article begins with a reference to the hardware restrictions, and goes through the history of these two things. All the code in the text is a rewrite of my symmetrical pseudo-code, and it's a restatement of the expression structure.</p>
+<h2>0, turn first: two 2D drawing lines for the game and PC</h2>
+<p>Before it goes on, it's worth explaining the fundamental difference between the two-D drawings of the Game Machine and the PC -- the engine that we're talking about here, the latter way.</p>
+<p>Graphical chip (PPU / VDP) for games (red and white machine, overmanned, MD generation) <strong>There is no frame buffer.</strong>. The way it works is... <strong>Scanline synthesiser (scanline complexor) </strong>Chips are in real time synchronized with CRT electronic beams, and every single scanned moment, the hardware is on-site to synthesize the background, the elves, the window layer by priority, the top colour, the output -- the image is never landed into a frame, and the entire "side-scanning" is done. This structure is extremely friendly to the elves: the elves are essentially "a one-dimensional object belonging to a single scanning line" and the hardware only makes OAM search and superimposes on each line, with zero RAM copies; But the price is also hard -- the maximum of all the elf numbers per line, the co-screen numbers, the elf sizes are all welded to the chips, and there is no transparency, no scaling, no rotation of these freedoms. <strong>The game is for certainty with flexibility.</strong>: The rate of retrofitting is absolutely stable, and the image structure is broken by the hardware specification.<a href="../en/about_some_oldschool_gpus.html">An early image video chip count.</a>and <a href="../en/ways_to_build_retro_graphics.html">A graphic route selection for home-made retrobus mainframe</a>, not spread here)</p>
+<p>PC's going the other way. IBM PC has never given a decent 2D acceleration hardware, VGA just one piece. <strong>Writeable linear frame buffer </strong>From the 64KB of Mode 13h to the presence of DirectDraw Surface, it's basically the memory of "a piece of you to paint and finish my top screen." No one's going to synthesize your scans. Cover, cut, transparent, mixed. <strong>The software is self-counting.</strong>: Take the elves as a small rectangle and move them into the frame buffer -- this is the block transfer structure. The word "blitter" is derived from the Blitter chip of Amiga and the Blitterer of Atari ST, which have the two machines to make hardware; PC, it's more about a set of things. <strong>Software block load engine </strong>One of the main characters in this article is the elf grapher in this engine. The trade-off of the frame buffer route is the opposite: <strong>PC is using certainty for flexibility. </strong>Without every line of elves, the elves can change as much as they want, as they want to, at the cost of each pixel.</p>
+<p>This is about the complete answer of the PC route around 2000: when all pixels have CPU hands, color compression and RLE are the two unlearnable axes.</p>
+<h2>I. Quote: My game program started with 640 KB</h2>
+<p>I'm programmed under DOS. It's hard for young people to imagine the memory pattern: x86 in real mode, CPU is looking for a "part address x 16 + offset" address, one largest 64KB, with only 1MB in the whole address space, and this 1MB also has to scratch out the BIOS, the storage map and all the upper memory blocks. <strong>Regular Memory for Programs only 640KB</strong>- That's where the famous "640K should be enough for anyone" came from.</p>
+<p>The first thing to do is fight this 640KB. The material was too much to fit, so there were two options:</p>
+<ul>
+<li><strong>XMS / EMS</strong>: Extended memory norms. Load <code>HIMEM.SYS</code> and <code>EMM386.EXE</code> , you can replace the memory outside 1MB with a "page frame map". Read the cut-off, but at least use the remaining ten MBs in the machine;</li>
+<li><strong>DOS Extension (DOS Expresser)</strong>: More thorough programmes. After the application is started, cut to 32-bit protection mode, which is directly flat to the entire physical memory of the site. It's almost the industry label -- Doom uses DOS/4GW, and the little "DOS/4GW developed Mode Run-time" line in the live video is a common memory of a generation.</li>
+</ul>
+<p>It's just as tight here. The opening ceremony for graphic programming is to cut Mode 13h:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 切到 320x200、256 色的 VGA Mode 13h</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">set_mode_13h</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kr">__asm</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">mov</span><span class="w"> </span><span class="n">ax</span><span class="p">,</span><span class="w"> </span><span class="mh">0x13</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="mh">0x10</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="c1">// 然后直接往 0xA0000 写字节，一个字节就是一个像素</span>
+<span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">far</span><span class="w"> </span><span class="o">*</span><span class="n">vram</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">far</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="mh">0xA0000000L</span><span class="p">;</span>
+<span class="n">vram</span><span class="p">[</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">320</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">color_index</span><span class="p">;</span><span class="w">   </span><span class="c1">// 写的就是&quot;调色板索引&quot;</span>
+</code></pre></div>
+
+<p>Mode 13h's beauty is simple: 64KB linear display, one byte pixels, and it goes up on screen immediately after writing. And it's the curse: <strong>There are 256 colors on one screen.</strong>. All colours come from a hardware palette (VGA DAC, each RGB, each 6 bit) of 256 items, and each byte you write is only an index to this table. Want to change the color? Write table entries to port 0x3C8/0x3C9; You want to do the fade-out? The whole watch evolved -- the full-screen "respiration" effect, but no pixel was painted, all playing with the palette.</p>
+<p>Then Windows 95/98 became popular, and DirectDraw took over all of this, showing that the pattern also moved to the 16-bit colour of 640 x 480/ 800 x 600. The two skills of the Dos era - <strong>Palette Thinking </strong>and <strong>Obstinue to every byte</strong>– It's a new engine that's been put in place, and it's exactly the basis of the thinking of the two main players.</p>
+<p>The atmosphere of self-study of the 2D engine in the country was also worth mentioning. The 2D engine, the spirit, was developed and opened during the university since 1999, and used by many companies and groups — the bottom of the Web-Live-West Swimming was built on the spirit, and it was invited into the Net Eym (2001) itself, and it was only then that the greatness of the Big Word 2 and the Dream West Swimming became known.<a href="https://m.36kr.com/p/2765694681725698">Windy interviews.</a>）. Interestingly, the resource format of the Wind and Spirit is a perfect use of the two main players in this paper: "WAS Animation for Big Word 2 "The Dream West Travel" is "256 Colour palette + RLE Process Compression" with 256 palettes, each 16-bit 565 colours (see below). <a href="https://blog.csdn.net/u012354020/article/details/12378573">WAS File Format Analysis</a>and <a href="https://max.book118.com/html/2012/0725/2527377.shtml">Wastools Manual</a>) — Same as the "8-bit Index + 16-bit Objective" programme to be discussed in section VI of this paper.</p>
+<p>The resource packs of Daewoo's "Shin Swordsman's Legend (1995)" are the same: the objects chart (BALL.MKF) and the figure (RGM.MKF) are "The Palette Number + RLE Compression" and the battle animations are then compressed with one of their own YJ_1 (for details, see the format).<a href="https://chiuinan.github.io/game/game/intro/ch/c11/pal/pal/modify2.htm">Xianjian Data Station</a>Open Source Re-achievement <a href="https://github.com/sdlpal/sdlpal">SDLPAL</a> in which you can read the full code decode. The same applies to overseas: the SHP elf format used in Westwood's Commands and Conquests series (from 1995), with only 8-bit colour palette index in the file, all colours being external <code>.PAL</code> In the file, the pixel flow is done by the scan line RLE. <a href="https://moddingwiki.shikadi.net/wiki/Westwood_SHP_Format_(TD)">SHP Format Document for ModingWiki</a>Even the "Segregation of Charts and Tables" approach is the same as the GRP in the post-Stellar Contest. So this combination is not the only solution to the team, it's the common answer that the 2D engine has grown in the face of the same hardware constraints. This is the engine that's going to be talking about, and that's what's coming out of that circle.</p>
+<h2>II. First count: Why must we compress?</h2>
+<p>In June 2000, the Sword Man's Loves, located in Mount Kinsan, came on the market — a 45-degree angle, an ARPG for instant combat. One of the most technical words in the official campaign is: "Real-time mapping engines can process more than 1,000 games at the same time, and players can experience a hundred-person battle without a 3-D acceleration card." The back of this ad is the entire hardware constraint that the 2D engine has to face:</p>
+<p><img alt="Sword Man's Loves 2000: First Battle of the Tian Ninja Church: 45 degrees in the light of a dozen characters, the elves in the screen, seven-and-a-half-fold bodies after the war -- this is the &quot;100-man hybrid&quot; of the era of software replaying." src="../images/jx2-battle.png"></p>
+<ul>
+<li>Memory: Mainstream 32-64MB, operating systems and game logic first ate;</li>
+<li>Visibility: 2-8MB is normal, AGP 4x is just popular, and the primary bandwidth is valuable;</li>
+<li>CPU: Ben Ten II / Saiyan 300 ~ 500 MHz, using x86 generic commands when no SIMD is available;</li>
+<li>Storage: CD-ROM 650MB appears to be large, but players have small hard disk space and downloads are more luxurious.</li>
+</ul>
+<p>Look at the material on this side. In a game like "Swordman's Loves" the characters, enemies, and martial power are all 2D elves made in frame by frame: a 64x64 role frame, if 32-bit is true, 16KB; One character has eight directions x over a dozen actions x ten frames per action, a thousand frames easy, a dozen MBs -- <strong>A character.</strong>. It is not possible to have a single, single-screened collection of dozens of units, hundreds of monsters, plus maps, UIs, special effects.</p>
+<p>So compression is necessary. The point is: **What dimensions does compression occur at? ** 2D data redundancy of elves happens to have two cross-cutting dimensions:</p>
+<ol>
+<li><strong>Colour dimensions</strong>: A pixel with 24/32 bit is too luxurious. Pixie charts are hand-drawn-coloured styles, with a frame often actually using fewer than 256 colours;</li>
+<li><strong>Space dimension</strong>: Pixie maps have a large number of pixels in a transparent background, and the solid parts often have a smog of the same color.</li>
+</ol>
+<p>The standard answer to the two dimensions of that generation is: <strong>Colour dimension presses Quantification to 8-bit palette index, space dimension presses over and over again with RLE (Run-Length Encoding)</strong>. A pipe "How big is every pixel" and a pipe "How many pixels are worth saving." We'll take it apart.</p>
+<h2>iii. Colour compression: Plug in to 256 colour palettes</h2>
+<h3>3.1 Palettes are not restrictions, they are assets</h3>
+<p>Today's people can easily interpret "256 Colors" as a graphic compromise, but in the era of palettes, it's first of all one. <strong>Performance assets</strong>: 1 byte per pixel, memory, disk, bus bandwidth, all fractures; And the special effects of "fading off, day and night, poisoning to green" are from palettes.</p>
+<p>So the question is never "Do you want the palette" but: **The art brings in 24/32-bit real colours. How do you choose the 256 colors that make the image the least lost? ** That's the color quantification problem.</p>
+<h3>3.2 Octree: Tilt the RGB cube to the point of eight.</h3>
+<p>Around 2000, the most common quantitative algorithm in the offline tool chain was <strong>Quantification of Octree (eight fork tree)</strong>（Gervautz &amp; Purgathofer, 1988）. The idea is as beautiful as magic: the RGB three channels take 1 bit each, encoded as a 3-bit serial number (0-7) and as a sub-node of a layer of the fork tree; Step down (from the top to the bottom) and go 5-8 floors, each leaf represents a small piece of colour in the RGB cube.</p>
+<p><img alt="Quantification of the Octree colour: each layer takes RGB 1 bit into 3-bit serial number, which is down to 8 equal colour space" src="../images/fig-octree.png"></p>
+<p>Inserts only the pixels in the leaves and the sum of the RGBs. After plugging in the whole pixel, if the leaves exceed 256 slices, then... <strong>Repeatedly merge the smallest-weight leaves back to the father's node</strong>(Paternity inherits its pixels and colours, and turns into new leaves) until there are only 256 pieces left. Each leaf's "spectrums and pixels" is one of the palettes, and the leaf's number is the index. Symptom code:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">OctreeNode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">pixelCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">          </span><span class="c1">// 落入该色域的像素数</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">sumR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">sumG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">sumB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// 分量累加和（取均值用）</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">      </span><span class="n">paletteIndex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span><span class="w">       </span><span class="c1">// 量化完成后分配的调色板索引</span>
+<span class="w">    </span><span class="n">OctreeNode</span><span class="o">*</span><span class="w"> </span><span class="n">child</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span><span class="w">        </span><span class="c1">// 8 个子节点</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">Insert</span><span class="p">(</span><span class="n">OctreeNode</span><span class="o">*</span><span class="w"> </span><span class="n">node</span><span class="p">,</span><span class="w"> </span><span class="n">RGB</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">layer</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">layer</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MAX_LAYER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">         </span><span class="c1">// 到达叶子：统计即可</span>
+<span class="w">        </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">pixelCount</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">sumR</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">r</span><span class="p">;</span><span class="w"> </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">sumG</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">g</span><span class="p">;</span><span class="w"> </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">sumB</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">bit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">layer</span><span class="p">;</span><span class="w">              </span><span class="c1">// 本层取第几个 bit</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">c</span><span class="p">.</span><span class="n">r</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">bit</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">             </span><span class="o">|</span><span class="w"> </span><span class="p">((</span><span class="n">c</span><span class="p">.</span><span class="n">g</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">bit</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">             </span><span class="o">|</span><span class="w"> </span><span class="p">((</span><span class="n">c</span><span class="p">.</span><span class="n">b</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">bit</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">node</span><span class="o">-&gt;</span><span class="n">child</span><span class="p">[</span><span class="n">slot</span><span class="p">])</span><span class="w"> </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">child</span><span class="p">[</span><span class="n">slot</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">OctreeNode</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Insert</span><span class="p">(</span><span class="n">node</span><span class="o">-&gt;</span><span class="n">child</span><span class="p">[</span><span class="n">slot</span><span class="p">],</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">layer</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// 量化：不断合并&quot;最不重要&quot;的叶子，直到只剩 K 片</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Reduce</span><span class="p">(</span><span class="n">Octree</span><span class="o">*</span><span class="w"> </span><span class="n">tree</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">K</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">tree</span><span class="o">-&gt;</span><span class="n">leafCount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">K</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">OctreeNode</span><span class="o">*</span><span class="w"> </span><span class="n">victim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LeastSignificantLeaf</span><span class="p">(</span><span class="n">tree</span><span class="p">);</span><span class="w"> </span><span class="c1">// 像素少、层级浅者优先</span>
+<span class="w">        </span><span class="n">OctreeNode</span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">victim</span><span class="o">-&gt;</span><span class="n">parent</span><span class="p">;</span>
+<span class="w">        </span><span class="n">parent</span><span class="o">-&gt;</span><span class="n">pixelCount</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">victim</span><span class="o">-&gt;</span><span class="n">pixelCount</span><span class="p">;</span><span class="w">        </span><span class="c1">// 统计量上卷</span>
+<span class="w">        </span><span class="n">parent</span><span class="o">-&gt;</span><span class="n">sumR</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">victim</span><span class="o">-&gt;</span><span class="n">sumR</span><span class="p">;</span><span class="w"> </span><span class="cm">/* G、B 同理 */</span>
+<span class="w">        </span><span class="k">delete</span><span class="w"> </span><span class="n">victim</span><span class="p">;</span><span class="w">                                   </span><span class="c1">// 父节点变成叶子</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>"Weight = Pixels + Level Punishment" is the essence of the classic Octree: <strong>Colors that appear less often, and leaves that are located on the shallows (i.e. very different from other colours, but unsuspecting) are sacrificed first.</strong>. Intuitively, it's "no one's color is given to someone."</p>
+<p>The selection of Octree instead of the Median Cut, k-means and so on was a very reasonable engineering decision of the time: the insertion was O(N), each pixel had only a few bits to calculate, the memory was only a valid path, and hundreds of lines C++ could be completed -- the difference between minutes and hours was the speed and the slowness of packing thousands of elves.</p>
+<h3>3.3 This is decompression. Where is the loss?</h3>
+<p>It must be clear that:<strong>- Octree's quantification is damaging.</strong>. The 24-bit colour space has 1.67 million colours, pressing to 256 palettes, which are essentially multiple-to-one maps, and the original RGB will never be found. And it lost something and RLE exactly two dimensions:</p>
+<table>
+<thead>
+<tr>
+<th>Means</th>
+<th>Throw what?</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Octree / Median Cut / Wu</td>
+<td>Colour Precision</td>
+<td>It's damaged. Color space is down.</td>
+</tr>
+<tr>
+<td>JPEG</td>
+<td>Space HF detail</td>
+<td>Damaged, frequency quantification</td>
+</tr>
+<tr>
+<td>RLE / LZW</td>
+<td>Nothing.</td>
+<td>No damage, space redundancy.</td>
+</tr>
+<tr>
+<td>Dithering</td>
+<td>Almost.</td>
+<td>Noise for precision</td>
+</tr>
+</tbody>
+</table>
+<p>It is because of the positive trade that two layers can be linked: first quantifying into index maps, then making RLEs of index charts, without interference.</p>
+<p>Quantified losses will appear in two types of images. The first one is... <strong>Large-colour gradient</strong>— Sky, water, fog: 256 colours spread over smooth gradients, with visible faults (banding) between adjacent colour steps. The antidote is... <strong>Shake </strong>The classic is the Floyd-Steinberg error spread: when a pixel is quantified, the error spreads to the right, bottom left, bottom right and bottom four untreated neighbours, and the chromosomal fault becomes a finely pelvis sense.</p>
+<p><img alt="A comparison of the same gradients, with no Quantification, with Quantification plus Floyd-Steinberg Dithering" src="../images/fig-banding.png"></p>
+<p>But take note of a counterintuitive conclusion: <strong>Dithering is negative for elves.</strong>. The elf map is shaped by hard-side pieces, and the edges of the twitch are broken. So in the current of work that year, the shaking should have been applied only in a gradual context, and the elves remained on the hard side — the principle of “segregation by layer” — and today pixels play is still in place.</p>
+<p>Another type of victimization is the image of the extreme colour distribution (e.g., several high-light spots in a pure black background), which Occtree can easily merge, and the equations of the Median Cut or Wu are more stable. This is the boundary that you should know when you're choosing.</p>
+<h3>3.4 A palette with six faces.</h3>
+<p>The color palette also has a DOS-era proven dividend: <strong>Change the watch and not the chart.</strong>. The engine made this bonus extremely -- a one-time pregeneration of six palette variants when each elf was loaded:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+<th>Typical scene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original Colour</td>
+<td>Draw Normal</td>
+<td>Default</td>
+</tr>
+<tr>
+<td>Highlight</td>
+<td>Full highlight.</td>
+<td>He was treated, he picked the flash.</td>
+</tr>
+<tr>
+<td>Greyscale</td>
+<td>Color.</td>
+<td>Freeze, petrochemical, death.</td>
+</tr>
+<tr>
+<td>Red dye.</td>
+<td>Red</td>
+<td>Fireballs hit, violence.</td>
+</tr>
+<tr>
+<td>Green.</td>
+<td>Green.</td>
+<td>Poison</td>
+</tr>
+<tr>
+<td>Blue dye.</td>
+<td>Blue</td>
+<td>It's freezing. It's power-related.</td>
+</tr>
+</tbody>
+</table>
+<p>The active role is frozen without changing a pixel, and then the palette pointer is drawn inverted to the "grey" hologram. <strong>The marginal cost of dye effects is a pointer.</strong>. This is a very cost-effective time-for-space: 6 sets x 256 items x 2 bytes, each of which is no more than 3KB, in an age of several hundred elves in a frame.</p>
+<p>There's also an easy-to-penetrate engineering pit: <strong>A palette must be shared by all frames of animated</strong>. If each frame is quantified, "color" becomes index 23 at the 1st frame, and two colors close to the point when they are played, but once the difference between the two indices in the table of variations is magnified, the part is "blinking" on the body. So the pack has to be packed. <strong>All frames fed to the same Octree for joint quantification.</strong>, ensures that the same original colour is mapd to the same index in each frame. This constraint is not going to end up in the running period, but it's the tool chain's self-consciousness — it's the typical "agreements are greater than verification" in that generation of engines.</p>
+<h2>IV. RLE: A compression of "side-to-side" drawings</h2>
+<h3>4.1 Why not LZW?</h3>
+<p>If you want to compress, why don't you use a more "real" LZW? Because... <strong>The decompressive form is wrong.</strong>.</p>
+<p>The LZW decompression requires the maintenance of a growing dictionary, with the output of "presolation to complete bitmap, then whole." And the core claim of the 2D Blitter engine is that <strong>Fluid Drawing</strong>: Hundreds of elves on the screen, each of which could be cut half by the edge of the screen and covered by the building, you would never want to "press the whole picture to the temporary bits and then cut the blit" -- that's the same as paying the memory bandwidth for nothing.</p>
+<p>RLE The reverse: data are in the order of the scan, run stream, and the decoding device can only maintain the "current line to the canvas and the line to the x" point. <strong>Read the compression, write the pixels into the memory.</strong>, encounters a cutting area and goes straight ahead. Decoding and drawing is the same trip, with a zero-intermediate buffer. No dictionary, very small state, one-way -- that's all about the 2D elf scene.</p>
+<h3>4.2 Encoding Transparent Pixels as Run</h3>
+<p>The largest space redundancy of elf maps is in a transparent context. The engine was very well handled: instead of giving the elves a separate mask channel, it was the genie. <strong>Transparency is a byte in the run head</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">每个</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="n">长度 count</span><span class="o">][</span><span class="n">alpha</span><span class="o">][</span><span class="n">可选的 count 个调色板索引</span><span class="o">]</span>
+<span class="w">  </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">     </span><span class="err">→</span><span class="w"> </span><span class="n">透明</span><span class="w"> </span><span class="n">run</span><span class="err">：</span><span class="n">没有数据字节</span><span class="err">，</span><span class="n">共</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">字节</span>
+<span class="w">  </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">255</span><span class="w">   </span><span class="err">→</span><span class="w"> </span><span class="n">实色</span><span class="w"> </span><span class="n">run</span><span class="err">：</span><span class="n">头</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">count</span><span class="w"> </span><span class="n">个索引字节</span>
+<span class="w">  </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="o">~</span><span class="mi">254</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">半透明</span><span class="w"> </span><span class="n">run</span><span class="err">：</span><span class="n">整段共享一个透明度</span>
+</code></pre></div>
+
+<p><img alt="How a line of elf images is encoded as a byte-stream between transparent run and solid run" src="../images/fig-rle-row.png"></p>
+<p>Encoding end is a simple line-by-line scan:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 把一行 8-bit 索引图编码成 run 流；transparent 由 ColorKey 或 alpha 通道判定</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">EncodeLine</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">pixels</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">ByteStream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">width</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">transparent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CountRun</span><span class="p">(</span><span class="n">pixels</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">IsTransparent</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">opaque</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">CountRun</span><span class="p">(</span><span class="n">pixels</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">IsOpaque</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">transparent</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">min</span><span class="p">(</span><span class="n">transparent</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">));</span><span class="w">  </span><span class="c1">// 长度（单字节，上限 255）</span>
+<span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span><span class="w">                      </span><span class="c1">// alpha = 0：透明</span>
+<span class="w">            </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">transparent</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">min</span><span class="p">(</span><span class="n">opaque</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">));</span>
+<span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span><span class="w">                    </span><span class="c1">// alpha = 255：实色</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">min</span><span class="p">(</span><span class="n">opaque</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">                </span><span class="n">out</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">pixels</span><span class="p">[</span><span class="n">x</span><span class="o">++</span><span class="p">]);</span><span class="w">        </span><span class="c1">// 照搬 count 个调色板索引</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Two details are worth mentioning. One of them, <strong>Single run limit 255</strong>(One byte) The extra long break into multiple run-outs -- nothing to do with dozens of pixels wide elves, which is a trade-off between "simplistic decoders with a single byte." Second, we'll find non-transparent pixels in the frame before encoded. <strong>Minimal Envelope Box</strong>, only this section is coded, and the deviation of the original relative map is recorded on the frame - an irregular elf does not have to take the rectangular canvas and save another one.</p>
+<p>In experience, this format gets two-to-one to six-to-one compression ratios for elf maps, and the more transparent pixels they get.</p>
+<h3>4.3 Decoding means drawing</h3>
+<p>Real kung fu at the decoded end. It's not a depressive function, it's a... <strong>A graph that rubs the flow, shears, checks, and mixs the four things together.</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 流式绘制：src 指向 RLE 流，dst 指向 16-bit 显存当前行位置</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">DrawRLE</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="o">*</span><span class="w"> </span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">visibleWidth</span><span class="p">,</span>
+<span class="w">             </span><span class="k">const</span><span class="w"> </span><span class="kt">uint16_t</span><span class="o">*</span><span class="w"> </span><span class="n">palette16</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">clipLeft</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">clipRight</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">visibleWidth</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">src</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">src</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">dst</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w">               </span><span class="c1">// 透明：只推画布指针，零读写</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 裁剪：本 run 与 [clipLeft, clipRight] 求交，只画交集</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">,</span><span class="w"> </span><span class="n">src</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">px</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">px</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">clipLeft</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">px</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">clipRight</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">255</span><span class="p">)</span>
+<span class="w">                        </span><span class="o">*</span><span class="n">dst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">palette16</span><span class="p">[</span><span class="o">*</span><span class="n">src</span><span class="p">];</span><span class="w">            </span><span class="c1">// 查表，直写</span>
+<span class="w">                    </span><span class="k">else</span>
+<span class="w">                        </span><span class="o">*</span><span class="n">dst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Blend</span><span class="p">(</span><span class="o">*</span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="n">palette16</span><span class="p">[</span><span class="o">*</span><span class="n">src</span><span class="p">],</span><span class="w"> </span><span class="n">alpha</span><span class="p">);</span><span class="w"> </span><span class="c1">// 定点混合</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">dst</span><span class="o">++</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Note the lethality of the transparent run branch: <strong>Two of them jumped over a pixel.</strong>— Do not read data, do not check tables and do not write on the display. The 2D game is full of elves, and actually visible pixels are much less than total pixels, and the "jumping costs close to zero" feature is the frame rate itself. This type of grapher is usually written as a whole in x86 (later MMX), and four shearing limits (left/right) are extended into four specific paths, with the register assigned to a single digit cycle. Alpha Mixing is also a fixed number:<code>dst = (src * a + dst * (32 - a)) / 32</code>Two. <code>mul</code> Done, don't touch the floating point.</p>
+<h2>V. Sampling: Star Trek 1</h2>
+<p>This "8-bit palette + RLE elve" program is not a charade of an engine, but an industry consensus of the era. The most powerful evidence comes from the snow — Star Contest 1 (1998) is a 640x480, 8-bit palette rendering game, whose elf-format GRP (followed by Monster Contest II, which can even be traced back to the original Monster Contest) is almost all the living fossils discussed above us, and community reverse data (e.g., <a href="https://github.com/sjoblomj/irongrp">IronGRP</a> ) made it clear:</p>
+<ul>
+<li><strong>GRP Only Palette Index</strong>: One byte per pixel, real RGB outside <code>.pal</code> The colour palette file (256 items x 3 bytes) is separated from the table and is identical to what we call "index + palette";</li>
+<li><strong>Palette Index 0 is transparency</strong>: ColorKey programme, no need for independence;</li>
+<li><strong>RLE Compressed Direct Encoding in Pixels</strong>: Control byte distinguishes three commands - "Subject x pixels transparent"; "Subject x pixels homogeneity (one-time index)"; and "Preliminary copy next x pixels". Most units and architecture elves are in RLE compressed storage;</li>
+<li><strong>Color palettes to the extreme</strong>: Player colour not by redrawing material, but by using <code>tselect.pcx</code> This one. <strong>Remix</strong>— Pixels in specific index areas on the elves, map to another set of indexes by player number, and a gunman model becomes eight colors for eight players; Fires, explosions, and so on, they're translucent. <code>ofire.pcx</code> Something like that. <strong>A 2-D search table </strong>Achieved: Elf Index x Background Index ⁇ New Index, Pure Check Table for pseudo Alpha Mixed.</li>
+</ul>
+<p><img alt="The original version of the engine of Star Contest No. 1 (1.16.1) is a live video of 640 x 480, 8-bit colour palettes 2D RTS. Original 640 x 480, shown here by 2x integer scaling (pixels 1:1, no filter)" src="../images/sc-classic-gameplay.png"></p>
+<p>Put this set on the 1998 Run-II, and each decision points directly to the hardware throat: the 8-bit index halves the memory of the unit of the elves; RLE makes the transparency contours almost free of charge; The color palette remagnating allows for "8 Players x hundreds of units" to change the color zero cost; The matrix is semi-transparent so that the explosive effects are not multiplied. **It's not the snow that chose these technologies, it's the hardware that chose them. **</p>
+<h2>VI. A misunderstanding: Same screen 256 color?</h2>
+<p>The most common question to hear about the colour palette index is: "At least 256 colours, dozens of images on the same screen, is it not more than 256 colours? "</p>
+<p>This question is confused. <strong>Storage Format </strong>and <strong>Show Format</strong>. The PC 2D engine around 2000 shows that the end was cut to 16-bit high colours (RBB 565 / RGB 555, same-screen ceiling 65,536/32,768 colours). The 8-bit index exists only on disks and memory, and the drawings are lost in the instant:</p>
+<div class="highlight"><pre><span></span><code><span class="n">RLE</span><span class="w"> </span><span class="n">流里读出一个字节</span><span class="err">（</span><span class="n">调色板索引</span><span class="err">）</span>
+<span class="w">        </span><span class="err">│</span>
+<span class="w">        </span><span class="err">▼</span>
+<span class="n">在</span><span class="w"> </span><span class="mi">16</span><span class="o">-</span><span class="nc">bit</span><span class="w"> </span><span class="n">调色板里查表</span><span class="err">：</span><span class="n">color16</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">palette16</span><span class="o">[</span><span class="n">index</span><span class="o">]</span>
+<span class="w">        </span><span class="err">│</span>
+<span class="w">        </span><span class="err">▼</span>
+<span class="n">写进</span><span class="w"> </span><span class="mi">16</span><span class="o">-</span><span class="nc">bit</span><span class="w"> </span><span class="n">DirectDraw</span><span class="w"> </span><span class="n">Surface</span><span class="err">（</span><span class="n">RGB565</span><span class="o">/</span><span class="mi">555</span><span class="err">）</span>
+</code></pre></div>
+
+<p>Each pixel is a solid 2-byte color in the visible, and it has nothing to do with "share 256 colours on the full screen" -- that's the shackles of the DOS Mode 13h era, and the Direct Draw era has been broken.</p>
+<p><img alt="8-bit index + RLE complete pipe: quantitative compression of the packing period, run-life decoder table written to 16-bit display" src="../images/fig-pipeline.png"></p>
+<p>Then why do you insist on using the 8-bit index as an intermediate format? Three reasons, all money:</p>
+<ol>
+<li><strong>Halve memory and bandwidth</strong>: 1 byte vs 2 byte per pixel, with a direct doubling of the material cache to halve the volume of visible copies;</li>
+<li><strong>RLE Skipping Cheaper</strong>: Skip an 8-bit run byte long, transparent run by 2 byte;</li>
+<li><strong>Small pane of variants</strong>:6 sets x 256 Divisions x 2 bytes = 3KB/ Elf, dye special effects are available.</li>
+</ol>
+<p>This is the three-tiered structure of "Indicator for Disk/Memorial, Visible Color, Middle Checklist Connection", followed by the Standard Draw 2D engine model for the Universal Age of Win98. All the colour losses quantified by Octree occurred during the offline package period. <strong>The run-time is a check-up. No more loss of precision.</strong>.</p>
+<h2>VII. THE STUDENT: ARE THE TECHNOLOGIES DEAD?</h2>
+<p>After the GPU era, the software Blitter, the palette, the handwritten compilation plotters were all placed in the museum - today's texture compression was converted to BC/ETC/ATC (the same idea of "detriment, block-scale, random access optimization"), with a transparent mix handed over to the hardware Blend Unit, and no one was able to compile a pixelal drawing cycle.</p>
+<p>But a few things didn't actually die. RLE's "run flow + current consumption" idea lives in a variety of column-style storage and thin data structures; Colour Quantification Lives in every PNG Optimization Tool (pngquant Cut + Floyd-Steinberg's combined boxing to date); Space-for-time of "projected variants, run-off schedules", in line with today's LUT monetization, Shader scale; And the difference between "the type of content" -- the elves' hard side is not shaking, the background is twitching -- is the common sense that any compression line is indissociable.</p>
+<p>Back then, it wasn't a particular algorithm, it was a particular algorithm. <strong>In the stitches of the 64KB segment, 2MB display, 300MHz CPU, each byte and every visit is arranged in a clear and clear manner </strong>The engineering conscious. I don't think I'm the only one who's got a problem with this.</p>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Another Way to Run Jekyll on Windows 10" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/another_way_to_use_jekyll_on_windows_10.html" />
+					<link rel="alternate" hreflang="en" href="../en/another_way_to_use_jekyll_on_windows_10.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/another_way_to_use_jekyll_on_windows_10.html">
+					<link rel="alternate" hreflang="zh-CN" href="../another_way_to_use_jekyll_on_windows_10.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Another Way to Run Jekyll on Windows 10 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../another_way_to_use_jekyll_on_windows_10.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/another_way_to_use_jekyll_on_windows_10.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/another_way_to_use_jekyll_on_windows_10.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Another Way to Run Jekyll on Windows 10</h1>
+	<time class="post-date" datetime="2019-03-31">2019-03-31</time>
+	<p>Recently, preparations were made to continue writing blogs and the Jekyll environment needs to be installed.</p>
+<p>There are Mac and PCs on hand, and given that PCs are attached to work, it is important to have a Jekyll environment under Windows.</p>
+<p>According to the Jekyll network, it was to install Ruby Insteller. However, Ruby Installer was itself based on MSYS2, and my PC had installed MSYS2, and decided not to make another set, so it was decided to install Ruby and Jekyll on MSYS2.</p>
+<p>MSYS2 is similar to Cygwin (which is actually a Cygwin branch) and allows users to use UNIX packages under Windows. The concept is presented here:</p>
+<ul>
+<li>
+<p>Pacman is a package management software that is popular under Arch Linux.</p>
+</li>
+<li>
+<p>MinGW is a set of GNU tool chains used in Windows, MinGW-w64 is a new generation of MinGW, supporting 32 and 64 places.</p>
+</li>
+<li>
+<p>MSYS is a basic POSIX operating environment that helps MinGW use under Windows, along with MinGW. It is a branch created on the basis of the older Cygwin project. MSYS2 and MSYS are not different versions of the same project, but separate projects.</p>
+</li>
+</ul>
+<p>MSYS2 is a collection of Pacman and MinGW-w64.</p>
+<p>We use MSYS2 in China, and we better set up a mirror image of the country.<a href="https://lug.ustc.edu.cn/wiki/mirrors/help/msys2">Big mirror for middle school.</a>But at the moment, they have a problem with their stuff, so they have to change it.<a href="https://mirrors.tuna.tsinghua.edu.cn/help/msys2">Qinghua's mirror</a>. Unfortunately, I'm actually close to middle school.</p>
+<p>Sets the mirror image as described on the page and executes:</p>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-Syu
+</code></pre></div>
+
+<p>At the final hint to close MSYS2, the X of the dot window closes and then runs at the MMYS2 installation directory.bat. Then open MSYS2 and do an update:</p>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-Su
+</code></pre></div>
+
+<p>And then I installed a series of software, and here I am:</p>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-S<span class="w"> </span>vim<span class="w"> </span>git<span class="w"> </span>base-devel<span class="w"> </span>mingw-w64-x86_64-toolchain<span class="w"> </span>mingw-w64-x86_64-ruby<span class="w"> </span>mingw-w64-x86_64-ruby-native-package-installer
+</code></pre></div>
+
+<p>The reason for using mingw64-w64-x86_64-ruby instead of msys/ruby was because I tried it first, and there was always a library that couldn't be compiled when Jekyll was installed in Gem. I'm not going to do this. Let's do this. We'll find a solution later.</p>
+<p>After this version of Ruby is installed,<a href="https://github.com/msys2/msys2/wiki/MSYS2-introduction#subsystems">shell type</a>Setming as mingw64 to MMYS2 environment, i.e. from “MSYS2 MinGW 64-bit” instead of “MSYS2 MSYS”. The former would add/mingw64/bin to PATH, while the version of Ruby would be installed in/mingw64/bin.</p>
+<p>And then I'm gonna put Bundler and Jekyll in Gem:</p>
+<div class="highlight"><pre><span></span><code>gem<span class="w"> </span>install<span class="w"> </span>bundler<span class="w"> </span>jekyll
+</code></pre></div>
+
+<p>I have an old blog that I haven't written for a long time, and I need to upgrade it, so I'm in the blog's directory, and I'm doing it:</p>
+<div class="highlight"><pre><span></span><code>bundle<span class="w"> </span>update
+</code></pre></div>
+
+<p>The upgrade of Gem was said to be a very dramatic thing, and Ruby programmers were often able to upgrade individual Gems at a time, and to do so at a one-time round-the-book update, which could be problematic. And I've done this over and over again between the bookle install and the bookle update. I'll check it out.<a href="https://bing.com/search?q=bundle%20install%20bundle%20update%20%E5%8C%BA%E5%88%AB">The difference between a bunch of kids and a bunch of kids.</a>.</p>
+<p>Once the upgrade is complete, you can continue.<a href="https://jekyllrb.com/docs/step-by-step/01-setup">I'm writing a blog on Jekyll.</a>Got it.</p>
+<p>PS：</p>
+<p>I've been looking at Jekyll for a little study.<a href="https://jekyllrb.com/docs/step-by-step/01-setup">Jekyll Step by Step Tutorial</a>. And in the first step, it's using jekyll service to run Jekyll, which is a little different from the way we usually use the bundle exec jekyll service. In fact, there's an explanation for the tenth step.<a href="https://jekyllrb.com/docs/step-by-step/10-deployment/#gemfile">What's going on?</a>. I'm not very familiar with Ruby, and I'm sure a lot of people who use Jekyll. Anyway, Bundler's probably a tool to deal with different versions of the same Gem that were quoted at the same time, and we just remember to use it.</p>
+<p>Moreover, while the title of this article is Windows 10, it does not mean that it does not apply to the previous Windows version, which I have not tried.</p>
+</div>
+		</div>
+	</body>
+</html>

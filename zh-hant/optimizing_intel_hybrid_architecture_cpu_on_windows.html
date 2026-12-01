@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="Intel大小核CPU在Windows上的最佳化" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/optimizing_intel_hybrid_architecture_cpu_on_windows.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/optimizing_intel_hybrid_architecture_cpu_on_windows.html">
+					<link rel="alternate" hreflang="en" href="../en/optimizing_intel_hybrid_architecture_cpu_on_windows.html">
+					<link rel="alternate" hreflang="zh-CN" href="../optimizing_intel_hybrid_architecture_cpu_on_windows.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Intel大小核CPU在Windows上的最佳化 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../optimizing_intel_hybrid_architecture_cpu_on_windows.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/optimizing_intel_hybrid_architecture_cpu_on_windows.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/optimizing_intel_hybrid_architecture_cpu_on_windows.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Intel大小核CPU在Windows上的最佳化</h1>
+	<time class="post-date" datetime="2026-07-13">2026年07月13日 星期一</time>
+	<p>透過修改Windows隱藏的電源設定，強制系統優先使用大核心（P核、效能核）。</p>
+<h2>開啟隱藏的電源選項</h2>
+<p>以<strong>管理員身份</strong>執行命令提示符（CMD）或PowerShell，依次輸入以下命令並回車：</p>
+<div class="highlight"><pre><span></span><code>powercfg<span class="w"> </span>-attributes<span class="w"> </span>SUB_PROCESSOR<span class="w"> </span>7f2f5cfa-f10c-4823-b5e1-e93ae85f46b5<span class="w"> </span>-ATTRIB_HIDE
+powercfg<span class="w"> </span>-attributes<span class="w"> </span>SUB_PROCESSOR<span class="w"> </span>93b8b6dc-0698-4d1c-9ee4-0644e900c85d<span class="w"> </span>-ATTRIB_HIDE
+powercfg<span class="w"> </span>-attributes<span class="w"> </span>SUB_PROCESSOR<span class="w"> </span>bae08b81-2d5e-4688-ad6a-13243356654b<span class="w"> </span>-ATTRIB_HIDE
+</code></pre></div>
+
+<h2>修改電源計劃設定</h2>
+<p>開啟“控制面板”-“硬體和聲音”-“電源選項”，點選當前正在使用的電源計劃（如“平衡”）旁的“更改計劃設定”-“更改高階電源設定”。</p>
+<p>在列表中找到“處理器電源管理”並展開，你會看到新出現的三個選項：</p>
+<p>“生效的異類策略”：設定為“使用異類策略0”。</p>
+<p>“異類執行緒排程策略”：設定為“首選高效能處理器”。</p>
+<p>“異類短執行執行緒排程策略”：設定為“首選高效能處理器”。</p>
+<p><img alt="電源選項" src="../images/power-options.jpg"></p>
+</div>
+		</div>
+	</body>
+</html>

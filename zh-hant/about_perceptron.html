@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="聊聊感知機" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/about_perceptron.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_perceptron.html">
+					<link rel="alternate" hreflang="en" href="../en/about_perceptron.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_perceptron.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>聊聊感知機 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../about_perceptron.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_perceptron.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_perceptron.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">聊聊感知機</h1>
+	<time class="post-date" datetime="2026-09-02">2026年09月02日 星期三</time>
+	<p>最近在入門機器學習，從感知機學起。本來以為這個 1958 年的老模型結構那麼簡單，半小時就能翻篇，結果真看進去，卡住我的地方一個接一個：偏置到底為什麼必須存在、超平面在二維以外長什麼樣、"訓練就是找分割線"這個說法對不對、高維空間的資料憑什麼能畫在二維圖上。最後乾脆用 C++ 把它實現了一遍，還拿到真實資料上跑了跑。</p>
+<p>這篇就是這個學習過程的整理。昨天那篇<a href="./various_notations_for_weighted_sums.html">《加權求和式子的各種寫法》</a>其實也是這次研究過程中的一個小分支，單獨摘出去了。</p>
+<h2>先擺一條時間線</h2>
+<p>感知機在神經網路的歷史裡是什麼位置？列一下就清楚了：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">年份</th>
+<th style="text-align: left;">事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1958</td>
+<td style="text-align: left;">Frank Rosenblatt 提出<strong>感知機（Perceptron）</strong>，最簡單的單層全連線網路</td>
+</tr>
+<tr>
+<td style="text-align: left;">1986</td>
+<td style="text-align: left;">Rumelhart 等人推廣<strong>反向傳播</strong>，多層全連線網路（MLP）開始實用</td>
+</tr>
+<tr>
+<td style="text-align: left;">1989</td>
+<td style="text-align: left;">Yann LeCun 等人把<strong>卷積神經網路</strong>用於手寫數字識別（LeNet 雛形）</td>
+</tr>
+<tr>
+<td style="text-align: left;">1998</td>
+<td style="text-align: left;"><strong>LeNet-5</strong> 正式發表，第一個廣為人知的 CNN 架構</td>
+</tr>
+</tbody>
+</table>
+<p>全連線網路比 CNN 早了大約 30 年。CNN 的出現，是為了解決全連線網路處理影象時的兩個毛病：引數太多、忽略畫素之間的空間結構。而這個可以追溯到 1958 年的感知機，就是下面要聊的主角。</p>
+<h2>感知機是什麼</h2>
+<h3>結構：加權求和 + 階躍函式</h3>
+<p>感知機本質上是一個<strong>二元線性分類器</strong>，結構簡單到一句話能說完：輸入加權求和、加個偏置、過一遍階躍函式，輸出 0 或 1。</p>
+<p><img alt="感知機的結構和階躍啟用函式" src="../images/perceptron-structure.png"></p>
+<p>數學表示式：</p>
+<div class="math">$$\hat{y} = f\Big(\sum_{i=1}^{n} w_i x_i + b\Big), \qquad f(z) = \begin{cases} 1, &amp; z &gt; 0 \\ 0, &amp; z \le 0 \end{cases}$$</div>
+<h3>幾何意義：一條分割線</h3>
+<p>感知機的決策規則是 <span class="math">\(\sum_i w_i x_i + b &gt; 0\)</span>。在二維平面上，等號成立的所有點構成一條直線，把平面分成兩半：一側輸出 1，另一側輸出 0。</p>
+<p>用 AND 和 XOR 兩個經典問題對比最直觀：</p>
+<p><img alt="AND問題與XOR問題的線性可分性對比" src="../images/perceptron-and-xor.png"></p>
+<ul>
+<li><strong>AND 問題</strong>：四個點可以被一條直線完美分開，感知機學得會；</li>
+<li><strong>XOR 問題</strong>：無論怎麼畫直線都分不開。這就是感知機的致命侷限——<strong>它只能解決線性可分問題</strong>。</li>
+</ul>
+<h3>學習規則：錯誤驅動</h3>
+<p>感知機的學習方式也很樸素：<strong>預測錯了就調整權重，讓決策邊界往減少錯誤的方向移動</strong>。</p>
+<div class="math">$$w \leftarrow w + \eta (y - \hat{y}) x$$</div>
+<p>其中 <span class="math">\(\eta\)</span> 是學習率（比如 0.1），<span class="math">\(y\)</span> 是真實標籤，<span class="math">\(\hat{y}\)</span> 是預測值。直觀理解：</p>
+<ul>
+<li>真實是 1 卻預測成 0：誤差 <span class="math">\(y-\hat{y}=+1\)</span>，權重增大，讓 <span class="math">\(\sum w_i x_i\)</span> 變大；</li>
+<li>真實是 0 卻預測成 1：誤差為 <span class="math">\(-1\)</span>，權重減小；</li>
+<li>預測對了：不更新。</li>
+</ul>
+<p><img alt="感知機的學習過程" src="../images/perceptron-learning.png"></p>
+<p>上圖是一次真實的模擬：從隨機權重開始，每一輪把誤分的樣本挨個拿出來修，決策邊界一步步挪過去，第 4 輪全部分類正確，收斂。</p>
+<p>這背後有個著名的<strong>感知機收斂定理</strong>（Rosenblatt 自己證的）：只要資料線性可分，這個演算法保證在有限步內收斂。反過來，資料線性不可分時，它會永遠震盪下去——XOR 就是這種情況。這個"震盪"不是理論上的嚇唬人，本文最後的實測會親眼看到它。</p>
+<h2>偏置到底為什麼必須存在</h2>
+<p>這是我第一個真正卡住的地方。<span class="math">\(b\)</span> 看起來像個無關緊要的常數，但它的數學本質是：<strong>給決策邊界一個"平移自由度"</strong>。</p>
+<p><img alt="偏置的作用" src="../images/perceptron-bias.png"></p>
+<p>可以從三個層面理解：</p>
+<p><strong>幾何層面：沒有偏置，邊界必須過原點。</strong> 決策邊界是滿足 <span class="math">\(\sum_i w_i x_i + b = 0\)</span> 的所有點。如果強制 <span class="math">\(b=0\)</span>，方程變成 <span class="math">\(w \cdot x = 0\)</span>，原點 <span class="math">\(x=0\)</span> 天然滿足——邊界被釘死在原點上，只剩"旋轉"這一個自由度。上圖左半就是這種困境：那組資料明明一條斜線就能分開，但所有過原點的直線都做不到。</p>
+<p><strong>代數層面：<span class="math">\(b\)</span> 就是直線方程的常數項。</strong> 二維直線的標準寫法是 <span class="math">\(ax + by + c = 0\)</span>，<span class="math">\(c\)</span> 決定位置，<span class="math">\(a\)</span>、<span class="math">\(b\)</span> 決定方向。<span class="math">\(w\)</span> 管方向、<span class="math">\(b\)</span> 管位置，缺一不可。少了 <span class="math">\(b\)</span>，表達能力直接腰斬。</p>
+<p><strong>統一視角：<span class="math">\(b\)</span> 是對"恆為 1 的虛擬輸入"的權重。</strong> 這是個很優雅的理解：把輸入向量增廣一個維度，</p>
+<div class="math">$$\tilde{x} = (x_1, \dots, x_n, 1), \qquad \tilde{w} = (w_1, \dots, w_n, b)$$</div>
+<p>那麼 <span class="math">\(\tilde{w} \cdot \tilde{x} = \sum_i w_i x_i + b\)</span>，感知機又變回了"純加權求和"的形式，偏置不需要特殊處理。很多神經網路框架內部就是這麼實現的，文末的 C++ 程式碼裡也用了這個技巧。</p>
+<p>還可以打個直觀的比方：把感知機想象成錄取系統，沒有偏置相當於"加權總分必須大於 0 才錄取"——這個 0 的門檻寫死了。偏置讓你能獨立調整錄取線的高低，而不用動各科權重。</p>
+<p>一句話：<strong>偏置不是錦上添花，而是線性模型完整表達能力的必要元件</strong>。</p>
+<h2>超平面：不止二維</h2>
+<p>這裡有個概念值得澄清：直線是二維空間的超平面嗎？答案是：對，但只是特例。</p>
+<p>超平面的定義是：<strong><span class="math">\(n\)</span> 維空間中，維度為 <span class="math">\(n-1\)</span> 的線性子空間</strong>。"超"（hyper）不是說它比平面更高階，而是說它比所在空間恰好低一維。</p>
+<p><img alt="超平面在2維和3維空間中的形態" src="../images/perceptron-hyperplane.png"></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">空間維度</th>
+<th style="text-align: left;">超平面是什麼</th>
+<th style="text-align: left;">超平面維度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2 維</td>
+<td style="text-align: left;">直線</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">3 維</td>
+<td style="text-align: left;">平面</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">784 維（28×28 灰度圖的畫素）</td>
+<td style="text-align: left;">無法想象的"扁平"結構</td>
+<td style="text-align: left;">783</td>
+</tr>
+</tbody>
+</table>
+<p>不管多少維，超平面都有兩個不變的性質：維度比空間少一；把空間恰好切成兩個半空間。感知機的決策邊界在任何維度下都滿足這兩條，所以它永遠是一個超平面——二維時你看得見它是條線，784 維時它存在但畫不出來。</p>
+<h2>訓練就是找超平面，但找到的不一定是最好的</h2>
+<p>到這裡可以總結一句：感知機的訓練就是在找那個分割超平面。這話<strong>大方向對，但要加兩個限定</strong>。</p>
+<p>第一，感知機不是解析地"算出"超平面，而是迭代試錯逼近：每次更新 <span class="math">\(w \leftarrow w + \eta(y-\hat{y})x\)</span>，幾何上等價於旋轉和平移邊界，讓它朝減少錯誤的方向挪。</p>
+<p>第二，也是更關鍵的：<strong>收斂定理只保證找到"某一個"能完美分類的超平面，不保證是"最好的"</strong>。它可能剛好擦著樣本邊緣過去，對噪聲非常敏感。</p>
+<p><img alt="感知機與SVM找到的超平面對比" src="../images/perceptron-vs-svm.png"></p>
+<p>這正是感知機和 SVM 的分水嶺：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">感知機</th>
+<th style="text-align: left;">SVM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">目標</td>
+<td style="text-align: left;">找到<strong>一個</strong>能分開的就行</td>
+<td style="text-align: left;">找<strong>間隔最大</strong>的那個</td>
+</tr>
+<tr>
+<td style="text-align: left;">解的性質</td>
+<td style="text-align: left;">可行解，不唯一</td>
+<td style="text-align: left;">最優解，唯一</td>
+</tr>
+<tr>
+<td style="text-align: left;">對新樣本</td>
+<td style="text-align: left;">可能貼著舊樣本邊緣，容易翻車</td>
+<td style="text-align: left;">離兩類都儘量遠，更穩</td>
+</tr>
+</tbody>
+</table>
+<p>所以後來 SVM 解決"找最優超平面"的問題，多層神經網路解決"資料不是線性可分"的問題——感知機的兩個短板，各自催生了一條技術路線。</p>
+<h2>加權求和算出來的到底是什麼</h2>
+<p>這是我第二個真正卡住的地方：看感知機的示意圖時，總覺得是把高維的值"對映"到了二維平面上，但說不清其中的數學含義。拆開其實是兩個問題。</p>
+<p><strong>問題一：<span class="math">\(z = \sum_i w_i x_i + b\)</span> 的結果是什麼？</strong> 是一個標量，但這個標量的幾何意義很豐富——它是<strong>"有符號距離"的縮放版本</strong>：</p>
+<ul>
+<li><span class="math">\(z &gt; 0\)</span>：點在邊界的正側（<span class="math">\(w\)</span> 指向的一側），輸出 1；</li>
+<li><span class="math">\(z &lt; 0\)</span>：負側，輸出 0；</li>
+<li><span class="math">\(|z|\)</span> 的大小與點到邊界的垂直距離成正比（精確地說，距離 <span class="math">\(= |z| / \|w\|\)</span>）。</li>
+</ul>
+<p>換個等價的說法：<span class="math">\(z\)</span> 是向量 <span class="math">\(x\)</span> 在法向量 <span class="math">\(w\)</span> 方向上的<strong>投影長度</strong>（乘以 <span class="math">\(\|w\|\)</span> 再加 <span class="math">\(b\)</span>）。</p>
+<p><img alt="加權求和的幾何意義與高維切片" src="../images/perceptron-weighted-sum.png"></p>
+<p><strong>問題二：784 維的資料憑什麼畫在二維圖上？</strong> 答案是：我們並沒有"對映"，只是<strong>切片</strong>。</p>
+<p>打個比方：給一個立方體拍正面照，照片是二維的，但立方體還是三維的，你只是看不見深度軸。圖片資料同理——一張 28×28 的灰度圖，把畫素拉平了就是一個 784 維向量；二維散點圖只顯示其中 <span class="math">\(x_i\)</span>、<span class="math">\(x_j\)</span> 兩個座標，其餘 782 維仍然存在，只是沒畫。</p>
+<p>而且這種切片圖不是近似的比喻，是精確的數學事實：固定其他 782 個變數後，<span class="math">\(w_i x_i + w_j x_j + (\text{常数}) = 0\)</span> 在 <span class="math">\((x_i, x_j)\)</span> 平面上就是一條直線。<strong>783 維超平面與二維座標平面的交線，必然是直線</strong>。</p>
+<p>順帶一提，<span class="math">\(\sum_i w_i x_i\)</span> 這個式子本身還有很多等價寫法（點積、矩陣乘法、愛因斯坦求和約定……），我單獨整理在了<a href="./various_notations_for_weighted_sums.html">上一篇</a>裡，這裡不重複了。</p>
+<h2>能不能只用一維來觀察</h2>
+<p>順著切片的思路再進一步：既然 2D 只是切片，那能不能用 1D 來觀察分割？答案是可以，但 1D 觀察會丟資訊，甚至產生誤導。</p>
+<p>把邊界方程 <span class="math">\(w_1 x_1 + w_2 x_2 + b = 0\)</span> 裡的 <span class="math">\(x_2\)</span> 固定住，解出來就是一個 1D 閾值點：</p>
+<div class="math">$$x_1 = -\frac{w_2 x_2 + b}{w_1}$$</div>
+<p>問題在於：<strong>這個閾值依賴你藏起來的那個維度</strong>。</p>
+<p><img alt="1D切片與2D觀察的對比" src="../images/perceptron-slice-1d-2d.png"></p>
+<p>上圖左邊是完整的 2D 檢視，中間和右邊是沿 <span class="math">\(x_2 = 1.0\)</span> 和 <span class="math">\(x_2 = 3.2\)</span> 切出來的兩條 1D 數軸——同一個超平面，切出來的閾值一個在 3.1、一個在 1.0，完全不同。而且中間那張圖裡，兩個紅點和藍方塊的投影擠在閾值附近，在 1D 上你根本判斷不了它們的真實空間關係。</p>
+<p>打比方說：1D 觀察像透過門縫看房間，2D 觀察像透過窗戶看——窗戶仍是投影，但至少能看清兩個維度如何共同決定分類。</p>
+<p>當然 1D 也不是沒用：分析單個特徵的貢獻、理解決策樹（決策樹本質上就是一串 1D 閾值分割）、向非技術人員解釋"這個指標超過某值就判正類"，這些場景下 1D 閾值反而是最直觀的。只是要心裡清楚：<strong>那只是高維超平面在你選定的切片方向上的一個"影子"</strong>。</p>
+<h2>動手實現：C++ 寫一個感知機</h2>
+<p>理論說完了，不如動手寫一遍。感知機簡單到核心程式碼 30 行就夠了（C++17，零依賴）：</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 单层感知机：ŷ = step(w·x + b)</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Perceptron</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">w</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span><span class="w">                 </span><span class="c1">// 学习率 η</span>
+
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Perceptron</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">predict</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 错误驱动：预测错了才更新 w ← w + η(y-ŷ)x</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">update</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">predict</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="n">b</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p><code>predict</code> 就是前文的 <span class="math">\(\hat{y} = f(\sum_i w_i x_i + b)\)</span>，<code>update</code> 就是學習規則 <span class="math">\(w \leftarrow w + \eta(y-\hat{y})x\)</span>，逐行對應，沒有別的東西了。</p>
+<h3>先跑 AND：6 輪收斂</h3>
+<p>拿 AND 問題的 4 個樣本餵給它，輸出：</p>
+<div class="highlight"><pre><span></span><code>AND: epoch 6 收敛, w=(0.20, 0.10), b=-0.20
+  (0, 0) -&gt; 0 (期望 0)
+  (0, 1) -&gt; 0 (期望 0)
+  (1, 0) -&gt; 0 (期望 0)
+  (1, 1) -&gt; 1 (期望 1)
+</code></pre></div>
+
+<p>第 6 輪收斂，學到的邊界是 <span class="math">\(0.2x_1 + 0.1x_2 - 0.2 = 0\)</span>，即 <span class="math">\(2x_1 + x_2 = 2\)</span>——正好把 <span class="math">\((1,1)\)</span> 和其他三個點分開。和收斂定理說的一樣：線性可分，有限步內搞定。</p>
+<h3>再上真實資料：親眼看到"震盪"</h3>
+<p>再拿它跑一個真實任務：一個經典的手寫數字圖片資料集，60,000 張訓練圖 + 10,000 張測試圖，每張 28×28 灰度、共 10 類。檔案格式很簡單——4 位元組大端魔數 + 維度資訊 + 原始畫素位元組，十幾行程式碼就能解析。資料可以從官方映象下載：<a href="https://storage.googleapis.com/cvdf-datasets/mnist/">storage.googleapis.com/cvdf-datasets/mnist</a>。</p>
+<p>感知機是二分類器，做 10 分類的標準做法是<strong>one-vs-rest</strong>：訓練 10 個感知機，第 <span class="math">\(k\)</span> 個只負責回答"是不是數字 <span class="math">\(k\)</span>"；預測時取加權和 <span class="math">\(z\)</span> 最大的那個。畫素歸一化到 <span class="math">\([0,1]\)</span>，輸入末尾增廣一維常數 1，把偏置並進權重——就是偏置那節說的技巧。實測輸出（學習率 0.1，逐樣本更新，10 輪）：</p>
+<div class="highlight"><pre><span></span><code>epoch  1: 测试集准确率 85.95%
+epoch  2: 测试集准确率 85.88%
+epoch  3: 测试集准确率 86.05%
+epoch  4: 测试集准确率 87.42%
+epoch  5: 测试集准确率 84.95%
+epoch  6: 测试集准确率 85.07%
+epoch  7: 测试集准确率 89.03%
+epoch  8: 测试集准确率 87.95%
+epoch  9: 测试集准确率 88.52%
+epoch 10: 测试集准确率 87.52%
+</code></pre></div>
+
+<p>注意這個曲線的形狀：<strong>它不穩定上升，也不收斂，就在 85%~89% 之間來回晃</strong>——第 4 輪 87.42%，第 5 輪反而掉到 84.95%。這正是收斂定理的另一面：手寫數字的畫素空間不是線性可分的，不存在零誤分的超平面，感知機只能永遠修修補補。理論預言的震盪，實測真的看到了。</p>
+<h3>對照組：加兩層隱藏層值多少錢</h3>
+<p>我之前從零寫過一個三層全連線網路（784→256→128→10，ReLU + Softmax + 交叉熵 + 反向傳播）跑同一份資料，實測測試集準確率 <strong>97.35%</strong>，而且準確率隨訓練穩定上升。擺在一起看：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">單層感知機 ×10</th>
+<th style="text-align: left;">三層全連線網路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">結構</td>
+<td style="text-align: left;">784 → 10（純線性）</td>
+<td style="text-align: left;">784 → 256 → 128 → 10</td>
+</tr>
+<tr>
+<td style="text-align: left;">決策邊界</td>
+<td style="text-align: left;">10 個超平面</td>
+<td style="text-align: left;">分片線性的"折面"</td>
+</tr>
+<tr>
+<td style="text-align: left;">測試集準確率</td>
+<td style="text-align: left;">85%~89%，震盪不收斂</td>
+<td style="text-align: left;">97.35%，穩定收斂</td>
+</tr>
+<tr>
+<td style="text-align: left;">訓練方式</td>
+<td style="text-align: left;">錯誤驅動的更新規則</td>
+<td style="text-align: left;">反向傳播 + SGD</td>
+</tr>
+</tbody>
+</table>
+<p>這中間約 10 個點的差距，就是那兩層隱藏層買來的東西：把"只能畫直線"升級成"能折出曲面"。完整的 IDX 解析和資料載入程式碼就不貼了（讀魔數、讀維度、逐位元組歸一化，都是體力活），核心邏輯全在上面那 30 行裡。</p>
+<h2>最後</h2>
+<p>一圈研究下來，感知機這個 1958 年的老模型比我想象的耐嚼：</p>
+<ul>
+<li>結構極簡：加權求和 + 偏置 + 階躍函式，30 行 C++ 就能實現；</li>
+<li>幾何本質：線性分類器，決策邊界是超平面；</li>
+<li>學習方式：錯誤驅動的迭代，線性可分必收斂；</li>
+<li>兩個短板：只保證"可行"不保證"最優"，線性不可分直接無解——實測中準確率震盪不收斂，就是這個短板的實錘；</li>
+<li>歷史地位：它的失敗直接催生了多層神經網路和 SVM。</li>
+</ul>
+<p>沒有感知機的失敗，可能就沒有後來的深度學習——這話不算誇張。而我自己的收穫是，學這類模型時，<strong>把每個符號都追問到幾何意義上</strong>（偏置是什麼、標量 <span class="math">\(z\)</span> 是什麼、圖是怎麼畫出來的），再動手把程式碼寫出來跑一遍，比背公式有用得多。</p>
+<p>這篇是學習筆記性質的整理，我自己的理解未必都對，有說錯的地方歡迎指教。</p>
+<p><strong>參考資料</strong></p>
+<ul>
+<li>F. Rosenblatt, <em>The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</em>, 1958</li>
+<li>M. Minsky &amp; S. Papert, <em>Perceptrons: An Introduction to Computational Geometry</em>, 1969</li>
+<li>李航《統計學習方法》第 2 章：感知機</li>
+<li>周志華《機器學習》第 5 章：神經網路</li>
+<li>手寫數字資料集（IDX 格式）：<a href="https://storage.googleapis.com/cvdf-datasets/mnist/">storage.googleapis.com/cvdf-datasets/mnist</a></li>
+</ul>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

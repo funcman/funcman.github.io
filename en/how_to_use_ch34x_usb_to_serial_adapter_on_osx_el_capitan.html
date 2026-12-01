@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Using a CH34x USB-to-Serial Adapter on OS X El Capitan" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" />
+					<link rel="alternate" hreflang="en" href="../en/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html">
+					<link rel="alternate" hreflang="zh-CN" href="../how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Using a CH34x USB-to-Serial Adapter on OS X El Capitan · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Using a CH34x USB-to-Serial Adapter on OS X El Capitan</h1>
+	<time class="post-date" datetime="2015-12-10">2015-12-10</time>
+	<p>There are a lot of low-cost USB trans-shipment lines on the treasure, many of which use the CH34x chip of Nanjing's company.</p>
+<p>We can look at the VID (Producer ID) of the appropriate line in the "System Report" - "System Report" - "hardware" - "USB" to determine whether the suitable line is based on the CH34x chip. CH34x's VID is 0x1a86, my PID is 0x7523, your PID may be different, and 0x5523 is also a PID available.</p>
+<p>Once the chip is identified, you can find the driver. The address of Qin-sun is<a href="http://www.wch.cn">http://www.wch.cn</a>We can find the drive we need from above. <a href="http://www.wch.cn/download/CH341SER_MAC_ZIP.html">Mac's drive is there too.</a>But it's too old to get past the SIP that Apple joined on OSX 10.11 without a signature.<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>Protection techniques. It's not going to work if it's installed directly. Must block the SIP to kext<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>Protection.</p>
+<p>Set up the SIP, we need to use the csrutil, which is the SIP configuration change tool. Using csrutil, must enter recovery mode. The mode of entry for recovery is by pressing the CMD and R keys when the engine is on (restarted). After entering the recovery mode, find the Terminal in the Practical Tools, enter it in:</p>
+<div class="highlight"><pre><span></span><code>csrutil<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--without<span class="w"> </span>kext
+</code></pre></div>
+
+<p>Then restart. This is when you install the Mac drive downloaded from the website of Zhongsheng. Once installed, reset again, and once in the system, you'll be in<strong>/dev </strong>We found it down there. <strong>tty.wchusbserial14130 </strong>Got it. Note that because my PID is 0x7523, the number behind tty.wchusbserial is 14130 (i.e. 0x7523 decimals). You may see other similar device file names.</p>
+<p>This will allow normal use of the CH34x adaptor line. However, some SIP protection of the system has also been lost, reducing the security of the system. If the hand is large, it is recommended to purchase more expensive and to continue to support the suitable line for the Mac system. Before buying, make sure that the line to be bought is easily available on the latest Mac. Don't be like me. It took no time to put the bill down, and it took half a day to get it.</p>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:1">
+<p>System Integrity Protection&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>OSX的内核扩展，驱动一般是以这种形式存在的&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+</div>
+		</div>
+	</body>
+</html>

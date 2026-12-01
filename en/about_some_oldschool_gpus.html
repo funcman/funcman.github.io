@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Notes on Early Graphics and Video Chips" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/about_some_oldschool_gpus.html" />
+					<link rel="alternate" hreflang="en" href="../en/about_some_oldschool_gpus.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_some_oldschool_gpus.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_some_oldschool_gpus.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Notes on Early Graphics and Video Chips · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../about_some_oldschool_gpus.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_some_oldschool_gpus.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_some_oldschool_gpus.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Notes on Early Graphics and Video Chips</h1>
+	<time class="post-date" datetime="2023-01-16">2023-01-16</time>
+	<p>Modern computer systems, whether desktop computers, laptops, mobile phones, or game machines, basically have specialized graphic chips for the output of images. Today, we call this graphic chip GPU, the Graphic Processing Unit.</p>
+<p>With the exception of some CMU systems that are used as controllers, the general generic computer system includes CPUs. On the PC, GPU exists on the graphic card. GPU, on the other hand, is on the main chip as part of the SoC System on a Chip.</p>
+<p>In the early stages of computer development, there were no special chips for the output of images, and the early computer systems did not even have the output of images. Later, computers became more and more personal, and the output of images became important. So there's a special chip.</p>
+<p>This record and some of the information I have gathered about the pre-image video chips will be updated.</p>
+<p>The early image video chip does not have a single name, so it needs to be listed:</p>
+<table>
+<thead>
+<tr>
+<th>Abbreviations</th>
+<th>Full name</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRTC</td>
+<td>Cathode Ray Tube (CRT) Controller</td>
+<td></td>
+</tr>
+<tr>
+<td>GDC</td>
+<td>Graph Display Controller</td>
+<td></td>
+</tr>
+<tr>
+<td>GSP</td>
+<td>Graphics System Processor</td>
+<td>TMS34010</td>
+</tr>
+<tr>
+<td>GDP</td>
+<td>Graphics Display Processor</td>
+<td></td>
+</tr>
+<tr>
+<td>PPU</td>
+<td>Picture Processing Unit</td>
+<td>Nintendo.<a href="https://en.wikipedia.org/wiki/Nintendo_Entertainment_System" title="任天堂红白机">Red and white machine.</a>、<a href="https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System" title="超级任天堂">Superb.</a></td>
+</tr>
+<tr>
+<td>VDC</td>
+<td>Video Display Controller</td>
+<td></td>
+</tr>
+<tr>
+<td>VDG</td>
+<td>Video Display Generator</td>
+<td><code>Generator</code>The word and<code>Controller</code>It means something like that.</td>
+</tr>
+<tr>
+<td>VDP</td>
+<td>Video Display Processor</td>
+<td>Sega <a href="https://en.wikipedia.org/wiki/Master_System" title="世嘉Mark3">Mark III</a> and <a href="https://en.wikipedia.org/wiki/Sega_Genesis" title="世嘉MD">Mega Drive</a>, <a href="https://en.wikipedia.org/wiki/MSX" title="MSX电脑">MSX</a> computers</td>
+</tr>
+<tr>
+<td>VIA</td>
+<td>Television Interface Adaptor</td>
+<td>Adali 2600.</td>
+</tr>
+<tr>
+<td>VIC</td>
+<td>Video Interface Chip</td>
+<td>MOS</td>
+</tr>
+</tbody>
+</table>
+<p>The specific image video chip is a catalogue:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Vendor</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6560</td>
+<td>MOS</td>
+<td>The video interface chip for the same period is VIC, and 6561.</td>
+</tr>
+<tr>
+<td>6567</td>
+<td>MOS</td>
+<td>In fact, it is not possible to find out that the government is in a position to do so, and that it is in a position to do so.<a href="https://en.wikipedia.org/wiki/Commodore_64" title="Commdore 64">C64</a>Use</td>
+</tr>
+<tr>
+<td>CDP1861</td>
+<td>American Radio Corporation</td>
+<td>The mid-1970s product, often matched with the RCA 1802 microprocessor.</td>
+</tr>
+<tr>
+<td>EF9345</td>
+<td>Semiconductor in meaning</td>
+<td></td>
+</tr>
+<tr>
+<td>SN76489</td>
+<td>Texas instruments.</td>
+<td>Sega Mark3 uses the SN 76489, produced in Yamaha.</td>
+</tr>
+<tr>
+<td>TMS34010</td>
+<td>Texas instruments.</td>
+<td>There's a CPU on the chip, mainly for the street machine.</td>
+</tr>
+<tr>
+<td>TMS9918</td>
+<td>Texas instruments.</td>
+<td><a href="https://en.wikipedia.org/wiki/TI-99/4A" title="TI-99/4A">TI-99/4A</a>，<a href="https://en.wikipedia.org/wiki/MSX" title="MSX电脑">MSX</a>First generation</td>
+</tr>
+<tr>
+<td>MC6845</td>
+<td>Motorola.</td>
+<td>Always with Z80 and 6502.<a href="https://en.wikipedia.org/wiki/Home_computer" title="这里的“家用电脑”，英文是“Home Computer”.特指七十年代末期出现，八十年代大行其道的个人计算机.它们往往用八位微处理器，键盘和主机集成在一起，用电视作为显示器.中国与之对应的概念是“电脑学习机”.著名的有苹果2、C64、TRS-80等.">Home computers</a>A combination, for example.<a href="https://en.wikipedia.org/wiki/Apple_II" title="苹果2">Apple II</a>、<a href="https://en.wikipedia.org/wiki/BBC_Micro" title="BBC Micro">BBC Micro</a></td>
+</tr>
+<tr>
+<td>MC6847</td>
+<td>Motorola.</td>
+<td></td>
+</tr>
+<tr>
+<td>V9938</td>
+<td>Yamaha.</td>
+<td>For <a href="https://en.wikipedia.org/wiki/MSX" title="MSX电脑">MSX</a>2 computers</td>
+</tr>
+<tr>
+<td>V9958</td>
+<td>Yamaha.</td>
+<td>For <a href="https://en.wikipedia.org/wiki/MSX" title="MSX电脑">MSX</a>2+ Computer</td>
+</tr>
+<tr>
+<td>µPD7220</td>
+<td>NEC</td>
+<td>NEC's.<a href="https://en.wikipedia.org/wiki/PC-98" title="NEC PC-98">PC-98</a></td>
+</tr>
+</tbody>
+</table>
+<p>This information is collected mainly for the sake of the old-fashioned style.<a href="https://en.wikipedia.org/wiki/Home_computer" title="这里的“家用电脑”，英文是“Home Computer”.特指七十年代末期出现，八十年代大行其道的个人计算机.它们往往用八位微处理器，键盘和主机集成在一起，用电视作为显示器.中国与之对应的概念是“电脑学习机”.著名的有苹果2、C64、TRS-80等.">Home computers</a>Get ready.</p>
+</div>
+		</div>
+	</body>
+</html>

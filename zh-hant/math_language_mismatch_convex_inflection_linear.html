@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="數學語言的錯位：從凸函式、拐點到"線性"到底是什麼" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/math_language_mismatch_convex_inflection_linear.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/math_language_mismatch_convex_inflection_linear.html">
+					<link rel="alternate" hreflang="en" href="../en/math_language_mismatch_convex_inflection_linear.html">
+					<link rel="alternate" hreflang="zh-CN" href="../math_language_mismatch_convex_inflection_linear.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>數學語言的錯位：從凸函式、拐點到"線性"到底是什麼 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../math_language_mismatch_convex_inflection_linear.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/math_language_mismatch_convex_inflection_linear.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/math_language_mismatch_convex_inflection_linear.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">數學語言的錯位：從凸函式、拐點到"線性"到底是什麼</h1>
+	<time class="post-date" datetime="2026-09-05">2026年09月05日 星期六</time>
+	<p>學數學會遇到一類挺隱蔽的麻煩：<strong>數學和日常語言共用一批詞，意思卻經常對不上</strong>。</p>
+<p>"凸函式"的影象看著明明是凹的；"拐點"在新聞裡是一個意思，在數學裡是另一個意思；"線性"日常用得更多——"線性思維""線性敘事""線性增長"——但都是比喻義，和數學定義不是一回事。這些錯位不是學習者的問題，是命名史留下的坑：誰先發現誰起名，後人懶得改，翻譯看心情。</p>
+<p>昨天我跟"凸函式"較了一次勁，順藤摸瓜把這幾個詞挨個捋了一遍。這篇是捋的過程的記錄，也算給同樣被這些詞絆倒過的人一份備忘。</p>
+<h2>凸函式為什麼看起來是"凹"的</h2>
+<p>教材說 <span class="math">\(f(x)=x^2\)</span> 是凸函式（convex）。我盯著影象看，那明明是一個向下凹陷的碗，要起名也該叫"凹函式"吧。學微積分的人估計都被這個命名絆過一次。</p>
+<p>定義本身倒是沒有歧義：</p>
+<ul>
+<li><strong>凸函式</strong>：影象上任意兩點的連線（弦），整體在影象<strong>上方</strong>；</li>
+<li><strong>凹函式</strong>（concave）：影象上任意兩點的連線，整體在影象<strong>下方</strong>。</li>
+</ul>
+<p>困惑出在命名的視角上。日常說的"凹/凸"描述的是曲線本身的形狀：凸透鏡向外鼓，碗向內凹。但數學命名看的根本不是那條線，看的是曲線上方填充出來的整塊區域，術語叫上鏡圖（epigraph）：</p>
+<p><img alt="凸函式與它的上鏡圖" src="../images/convex_epigraph.png"></p>
+<p>把 <span class="math">\(f(x)=x^2\)</span> 影象上方的區域整個塗滿，會得到一個碗狀的實心區域。在這個區域裡任取兩點，連線仍然完全落在區域裡——這正是凸集的定義。曲線上方是凸集，所以叫凸函式。凹函式對稱地看下方：影象下方的區域（hypograph）是凸集，所以叫凹函式。</p>
+<p>所以其實兩邊都沒錯：直覺沒錯，曲線確實長得像"凹"；命名也沒錯，曲線上方那坨陰影確實是"凸"。只是看的不是同一個東西。記法也簡單：<strong>別盯著線看，盯著線上面那坨陰影看</strong>。或者背口訣：凸函式碗口向上，裝得住水。</p>
+<p>這場較勁還有個後續。有人拿著一張"山丘狀"的圖來問我：這圖明明向上凸出來，怎麼會是凹函式？答案還是同一條規則——山丘狀影象的連線在曲線下方，曲線下方的陰影區是凸集，所以它是凹函式。名字和長相相反，這不是錯覺，是命名本身就和第一眼的直覺擰著。</p>
+<h2>拐點：數學和經濟學各說各話</h2>
+<p>捋完凸凹，自然會問：既不凸也不凹的函式是什麼？答案是絕大多數"有點彎曲"的函式，比如 <span class="math">\(x^3\)</span>、<span class="math">\(\sin x\)</span>。它們的二階導數會變號，影象上存在拐點（inflection point），拐點兩側凹凸性相反。</p>
+<p>數學拐點有一個性質要特別記住，後面的混淆全出在這：<strong>拐點只翻轉彎曲方向，不翻轉趨勢</strong>。</p>
+<p><img alt="數學上的拐點：趨勢不變，只是彎曲方向翻轉" src="../images/inflection_point.png"></p>
+<p>圖裡是 <span class="math">\(f(x)=x^3+3x\)</span>。它在原點有個拐點，左側是凹的（增速放緩），右側是凸的（增速加快），但橙色切線的斜率始終為正，函式從頭到尾都在漲。拐點前在漲，拐點後還在漲，變的只是"漲得越來越慢"切換成"漲得越來越快"。用導數的語言說：拐點看的是 <span class="math">\(f''\)</span> 變號，和 <span class="math">\(f'\)</span> 的符號無關。</p>
+<p>然後換到經濟學語境，事情就亂了。</p>
+<p>微觀經濟學裡談具體函式時，"拐點"和數學定義是一致的：總成本函式的拐點對應邊際成本從遞減轉為遞增，生產函式的拐點對應"邊際報酬遞減"的起點。這種用法沒問題。</p>
+<p>但宏觀經濟和新聞報道里的"拐點"，基本是另一個東西。"房價出現拐點"是說房價從上漲轉為下跌；"經濟出現拐點"是說增速從下滑轉為回升。這是趨勢方向的反轉，數學上叫極值點或轉向點（turning point），跟拐點完全是兩回事：</p>
+<p><img alt="經濟學語境的&quot;拐點&quot;其實是轉向點" src="../images/turning_point.png"></p>
+<p>對比一下判定條件：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>數學拐點</th>
+<th>經濟/新聞"拐點"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看什麼變號</td>
+<td>二階導數 <span class="math">\(f''\)</span>（彎曲方向）</td>
+<td>一階導數 <span class="math">\(f'\)</span>（漲跌方向）</td>
+</tr>
+<tr>
+<td>趨勢本身</td>
+<td>不變，只是加速變減速（或反之）</td>
+<td>反轉，漲變跌或跌變漲</td>
+</tr>
+<tr>
+<td>英文</td>
+<td>inflection point</td>
+<td>turning point</td>
+</tr>
+</tbody>
+</table>
+<p>這個混淆很大程度是翻譯事故。英文裡 inflection point 和 turning point 分得很清楚，中文全譯成了"拐點"。字面意思"拐彎的點"，聽起來天然像"轉向"，於是媒體用法反而成了主流。</p>
+<p>這個錯位是有實際後果的。下次看到"某某指標出現拐點"的報道，可以多問一句：說的是增速的變化，還是方向的變化？"房價漲幅出現拐點"（漲得慢了，但還在漲）和"房價出現拐點"（開始跌了），對買房決策的含義天差地別，而很多報道故意或無意地模糊這個區別。大部分情況下，媒體說的是後者。</p>
+<h2>"線性"到底是什麼</h2>
+<p>前兩個錯位還算"命名視角"和"翻譯"的問題，而"線性"（linear）的錯位更嚴重：它大概是數學裡最重要的形容詞，同時也是日常用法稀釋得最厲害的一個。這個詞值得往深裡聊。</p>
+<h3>嚴格定義就兩條</h3>
+<p>數學上，一個對映 <span class="math">\(f\)</span> 是線性的，當且僅當滿足兩條性質：</p>
+<ul>
+<li><strong>齊次性</strong>（homogeneity）：<span class="math">\(f(\alpha x) = \alpha f(x)\)</span>，輸入縮放多少倍，輸出就縮放多少倍；</li>
+<li><strong>可加性</strong>（additivity）：<span class="math">\(f(x+y) = f(x) + f(y)\)</span>，輸入相加，等於輸出各自相加。</li>
+</ul>
+<p>就這兩條，沒有別的。但整個線性代數，本質上就是這兩條公理展開出來的。</p>
+<p>先看一個很多人踩過的坑：<span class="math">\(f(x)=2x+1.5\)</span> 是不是線性函式？</p>
+<p><img alt="線性 vs 仿射：過不過原點是本質區別" src="../images/linear_vs_affine.png"></p>
+<p>日常和工程裡說"線性"，多半指"影象是一條直線"的關係。媒體愛用的"線性增長"就是典型：它和"指數增長"對舉，意思是勻速增加，而勻速增加對應的正是 <span class="math">\(ax+b\)</span> 這種帶截距的直線。拿兩條公理一檢驗就出問題了：<span class="math">\(f(0)=1.5 \neq 0\)</span>，齊次性當場失效——輸入翻倍，輸出並不翻倍（<span class="math">\(f(2)=5.5\)</span>，<span class="math">\(2f(1)=7\)</span>）。這種函式有專門的名字，叫<strong>仿射</strong>（affine）函式：線性部分加一個平移。真正的線性函式必須過原點，<span class="math">\(f(0)=0\)</span> 是兩條公理的直接推論。</p>
+<p>日常裡另外兩個高頻用法離數學更遠："線性思維"是說人一根筋、只會單因果推導；"線性敘事""線性流程"是說遊戲或電影一條固定路線走到底（對應"開放世界"）。取的都是"像直線一樣單一、可預期"的比喻義，和兩條公理已經沒什麼關係了。</p>
+<p>這個區別不是摳字眼。下面會看到，線性系統那些好用的性質全建立在那兩條公理上，平移項會把它們破壞掉（準確點說，需要額外處理）。</p>
+<h3>幾何上看</h3>
+<p>線性物件是過原點的直線、平面、超平面，推廣開就是向量空間（的子空間）。非線性物件是各種彎曲的東西：拋物線、球面、馬鞍面、一般的流形。</p>
+<p>線性物件有個很特別的性質：<strong>在任何區域性放大看，結構都和整體一樣</strong>。直線截一段還是直線，平面切一塊還是平的。非線性物件在不同位置可以彎得不一樣，前面聊的凹凸性、拐點，都活在這個"彎得不一樣"的空間裡。可以說前面的"彎曲"全是非線性的具體表現，線性就是"處處不彎"的那個特例。</p>
+<h3>疊加原理</h3>
+<p>兩條公理合起來，直接推出線性系統最核心的性質——<strong>疊加原理</strong>：</p>
+<blockquote>
+<p>若 <span class="math">\(x_1\)</span>、<span class="math">\(x_2\)</span> 都是某個線性（齊次）方程的解，那麼任意組合 <span class="math">\(c_1 x_1 + c_2 x_2\)</span> 也是解。</p>
+</blockquote>
+<p>也就是說，複雜問題可以拆成簡單問題，分別求解，再加回去。部分之和等於整體，沒有交叉項，沒有意外。靠這一條吃飯的領域有一長串：</p>
+<ul>
+<li><strong>傅立葉分析</strong>：把訊號分解成正弦波的疊加，逐個處理再合成，合法性就來自疊加原理；</li>
+<li><strong>量子力學</strong>：薛定諤方程是線性的，態疊加原理是量子理論的基本假設，波函式可以線性組合；</li>
+<li><strong>電路分析</strong>：多個電源作用下的電路，等於各電源單獨作用的響應之和（疊加定理）；</li>
+<li><strong>結構力學、訊號處理、機器學習中的線性模型</strong>：同理。</li>
+</ul>
+<p>非線性系統就沒這種好事了：解不能疊加，區域性拼不出全域性，還可能出現混沌、分岔、湧現這些定性上全新的現象。非線性問題普遍沒有通用解析方法，根因也在這。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>線性</th>
+<th>非線性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>疊加原理</td>
+<td>成立</td>
+<td>一般不成立</td>
+</tr>
+<tr>
+<td>比例性</td>
+<td>輸入翻倍輸出翻倍</td>
+<td>不一定</td>
+</tr>
+<tr>
+<td>典型物件</td>
+<td>過原點的直線/平面/超平面</td>
+<td>曲線、曲面、流形</td>
+</tr>
+<tr>
+<td>可預測性</td>
+<td>高，整體由區域性決定</td>
+<td>低，可能有混沌與突變</td>
+</tr>
+<tr>
+<td>求解</td>
+<td>有系統方法（高斯消元、矩陣分解……）</td>
+<td>往往無通用解析解</td>
+</tr>
+</tbody>
+</table>
+<h3>線性化：對付非線性的基本戰略</h3>
+<p>線性重要，不是因為世界大體是線性的——恰恰相反，世界幾乎處處非線性——而是因為<strong>線性是我們手裡唯一被徹底馴服的工具</strong>。於是整個數學發展出一種基本戰略：面對一個非線性物件，先在區域性把它線性化，搞清楚，再想辦法拼回全域性。</p>
+<p>這條戰略貫穿了整個高等數學：</p>
+<ul>
+<li><strong>微分</strong>本身就是線性化：<span class="math">\(f(x+\Delta x) \approx f(x) + f'(x)\,\Delta x\)</span>，泰勒展開扔掉高階項，剩下的就是線性近似；</li>
+<li><strong>微分流形</strong>：彎曲的空間在每一點的切空間都是線性空間，微分幾何就是在切空間（線性）和流形（非線性）之間來回擺渡；</li>
+<li><strong>動力系統</strong>：研究平衡點附近的行為，第一步就是線性化，看雅可比矩陣的特徵值；</li>
+<li><strong>機器學習</strong>：神經網路靠啟用函式引入非線性，但每層內部仍是"線性變換 + 非線性啟用"的交替，梯度反傳全程是鏈式法則下的線性近似。</li>
+</ul>
+<p>回頭看第一節的凸函式，它和線性也有聯絡：線性函式是"最直的"，凸函式是"只朝一個方向彎的"，最佳化的版圖大致按"線性 → 凸 → 非凸"這條難度遞增的階梯來排。凸最佳化比較成熟，正因為凸性是離線性最近的一種彎曲。</p>
+<h2>這類詞還有一長串</h2>
+<p>把三處錯位擺在一起，模式是一樣的：</p>
+<table>
+<thead>
+<tr>
+<th>詞</th>
+<th>日常/媒體含義</th>
+<th>數學含義</th>
+<th>錯位根源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>凸函式</td>
+<td>向外鼓起的曲線</td>
+<td>曲線上方區域是凸集</td>
+<td>命名視角：看陰影而非看線</td>
+</tr>
+<tr>
+<td>拐點</td>
+<td>趨勢反轉（漲轉跌）</td>
+<td>二階導變號，彎曲方向翻轉</td>
+<td>翻譯事故：inflection/turning 混譯</td>
+</tr>
+<tr>
+<td>線性</td>
+<td>像直線一樣單一可預期（線性思維/敘事/增長）</td>
+<td>齊次性 + 可加性，必過原點</td>
+<td>術語下沉：嚴格定義被比喻化挪用</td>
+</tr>
+</tbody>
+</table>
+<p>數學裡這種詞還有一長串："單群"（simple group）名字像"簡單的群"，有限單群的分類定理寫了上萬頁；"虛數"一點都不虛幻，電路和量子力學裡比誰都"真實"；"無理數"的 irrational 原意是"不能寫成整數之比"，和"不理性"無關，翻譯背鍋；"幾乎處處"聽起來含糊，其實是測度論裡的精確術語，允許篩掉的例外點可以多達整個有理數集；"法向量"的 normal 來自拉丁語"垂直的"，和"正常"毫無關係……</p>
+<p>數學命名史就是一部"先隨便起個名，後人懶得改，翻譯看心情"的歷史。所以被這些詞絆倒不用懷疑自己的直覺——直覺往往是對的，只是詞義在幾百年間悄悄漂走了。應對方法也只有一條：<strong>不要從名字推測含義，回到定義</strong>。名字是歷史的包袱，定義才是真理。</p>
+<h2>順帶聊聊符號</h2>
+<p>名字之外，還有一層更深的東西：符號。這也是我學數學的另一個竅門——讀不懂式子的時候，去研究符號本身。</p>
+<p>名字是語言的包袱，符號則是設計的產物。同一個數學物件用哪套符號來寫，閱讀體驗天差地別。我之前那篇<a href="./various_notations_for_weighted_sums.html">《加權求和式子的各種寫法》</a>就是個小例子：同樣是"加權求和"，數學寫 <span class="math">\(\sum_i w_i x_i\)</span>，物理寫愛因斯坦求和約定 <span class="math">\(w_i x^i\)</span>，工程寫 <span class="math">\(\mathbf{w}^\top\mathbf{x}\)</span>，機器學習寫成一行 <code>np.dot(w, x)</code>——本質完全等價，但每種寫法都帶著本學科的語境和意圖。論文看不懂，很多時候不是概念不懂，是符號的"方言"沒對上。所以式子讀得卡殼時，可以多問一句：這個符號為什麼這麼設計？它想凸顯什麼、隱藏什麼？想通這個，式子往往自己就開始說話了。</p>
+<p>專門講數學符號的書不多，確實有幾本，順手推薦一下：</p>
+<table>
+<thead>
+<tr>
+<th>封面</th>
+<th>書</th>
+<th>一句話介紹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../images/book-shuxue-fuhao-shi.jpg" width="120" alt="数学符号史"></td>
+<td><strong>《數學符號史》</strong>，徐品方、張紅，科學出版社</td>
+<td>中文世界少有的專門著作，考證了 200 餘個符號的來龍去脈，從記數符號一路講到高等數學，吳文俊評價其"填補了空白"。</td>
+</tr>
+<tr>
+<td><img src="../images/book-cajori-notations.jpg" width="120" alt="A History of Mathematical Notations"></td>
+<td><strong>A History of Mathematical Notations</strong>, Florian Cajori</td>
+<td>這個領域的奠基之作（1928–29 兩卷，Dover 有合訂本）。查任何一個符號的源流，最後的參考文獻多半指向它。</td>
+</tr>
+<tr>
+<td><img src="../images/book-words-of-mathematics.jpg" width="120" alt="The Words of Mathematics"></td>
+<td><strong>The Words of Mathematics</strong>, Steven Schwartzman</td>
+<td>數學英語術語的詞源詞典——normal 為什麼是"垂直"、irrational 為什麼是"不成比"，正好回應本文的"名稱錯位"主題。</td>
+</tr>
+<tr>
+<td><img src="../images/book-fuhao-lijie.jpg" width="120" alt="数学符号理解手册"></td>
+<td><strong>《數學符號理解手冊》</strong>，黑木哲德，學林出版社</td>
+<td>輕鬆向的入門讀物，從小學算術的 <span class="math">\(+\)</span>、<span class="math">\(-\)</span> 一路講到微積分的 <span class="math">\(\int\)</span> 為什麼長成鉤子模樣，適合隨手翻。</td>
+</tr>
+</tbody>
+</table>
+<p>最後講個今天剛聽到的故事，和全文正好呼應。今天刷到一個講差分機的影片，裡面提到巴貝奇（Charles Babbage）——對，就是那位"計算機先驅"——年輕時最耿耿於懷的事之一，是<strong>英國人死守牛頓的微積分符號，不肯用萊布尼茨的</strong>。牛頓把導數記作 <span class="math">\(\dot{y}\)</span>（頭上一個點），萊布尼茨記作 <span class="math">\(dy/dx\)</span>。符號之爭背後是優先權之爭的意氣：英國數學界抱著牛頓的"點"不放，幾乎不讀用萊布尼茨符號寫的大陸文獻，結果在歐洲大陸分析學飛速發展的一百年裡，英國幾乎全程掉隊。</p>
+<p>1812 年，還在劍橋唸書的巴貝奇拉上赫歇爾（John Herschel）和皮科克（George Peacock）成立了"分析學會"（Analytical Society）。學會的宗旨用巴貝奇自己的著名雙關語說，是推行"純粹的 <strong>d</strong> 主義（<strong>d</strong>-ism），對抗大學的<strong>點</strong>代昏庸（<strong>dot</strong>-age）"：d-ism 諧音 deism（自然神論，當時的進步思潮），dot-age 諧音 dotage（老糊塗）。他們翻譯法國教材，皮科克後來當上劍橋 Tripos 考試的出題人，乾脆只用萊布尼茨符號命題——不會你就別想拿榮譽學位。沒幾年，<span class="math">\(dy/dx\)</span> 就贏下了這場百年符號戰爭，英國數學才重新接上歐洲大陸的軌道。</p>
+<p>你看，這和前面的"名稱錯位"是同一枚硬幣的兩面：名字起得再隨意，咬咬牙記住定義就行；符號是天天上手用的工具，它的好壞會被放大成一代人的效率。所以結論可以從一句擴成兩句：<strong>名字是歷史的包袱，定義才是真理；符號是定義的外衣，外衣裁得合體，一個時代的人都能走得更輕快</strong>。</p>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Orthodox C++" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/orthodox_cpp.html" />
+					<link rel="alternate" hreflang="en" href="../en/orthodox_cpp.html">
+					<link rel="alternate" hreflang="zh-CN" href="../orthodox_cpp.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/orthodox_cpp.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Orthodox C++ · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../orthodox_cpp.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/orthodox_cpp.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/orthodox_cpp.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Orthodox C++</h1>
+	<time class="post-date" datetime="2021-12-17">2021-12-17</time>
+	<p>This translation is from<a href="https://gist.github.com/bkaradzic/2e39896bc7d8c34e042b">https://gist.github.com/bkaradzic/2e39896bc7d8c34e042b</a>The original author is...<a href="https://twitter.com/bkaradzic">Бранимир Караџић</a>.</p>
+<h2>What's Orthodox C++?</h2>
+<p>Orthodox C++ (sometimes called <strong>C+ </strong>It is the most important set of C++s, which improves C, but avoids all the unnecessary in the so-called modern C++s. It's with <a href="https://stackoverflow.com/questions/3661237/what-is-modern-c">Modern C++</a>The preset is the opposite.</p>
+<h2>Why deny the modern C++?</h2>
+<p>In late 1990, we were also the modern C++ tide, and we used the latest functionality. We tell you that these are the characteristics that should be used. Over time, we have come to understand that the use of some of the language characteristics is not necessary, and it is clear that the characteristics we use have proven to be bad (like RTTI, anomalies and currents) and have been counterproductive by not having the necessary complexity of the code. If you think it's nonsense, wait a few more years.<a href="http://archive.md/2016.05.17-214038/https://www.linkedin.com/pulse/why-i-dont-spend-time-modern-c-anymore-henrique-bucher-phd">You'll hate the C++ of modern times, too.</a>"Why don't I take time to study modern C++" by LinkedIn.</p>
+<p><img alt="A comic book." src="../images/modern-cpp-caricature.png"></p>
+<h2>Why use Orthodox C++?</h2>
+<p>Codes based on the Orthodox C++ limit will be easier to understand, simpler and can be constructed from older compilers. Projects prepared with the Orthodox C++ subset will be more easily accepted by other C++ projects because the subset used by Orthodox C++ will not conflict with the user's C++ subset preferences.</p>
+<h2>Hello World by Orthodox C++</h2>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;hello, world</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>What should I use?</h2>
+<ul>
+<li>The C++ for category C is a good start and, if the code does not require more complexity, it does not add unnecessary C++ complexity. In general, codes should be readable for those who know the C language.</li>
+<li>Don't do it.<a href="http://archive.md/2014.04.28-125041/http://www.boost.org/doc/libs/1_55_0/libs/geometry/doc/html/geometry/design.html">This.</a>, Orthodox C++ "Design principles" should be closely followed by "simplified and available. <strong>EOF</strong>”.</li>
+<li>Do Not Use <a href="https://web.archive.org/web/20190116034706/http://www.lighterra.com/papers/exceptionsharmful/">Unusual</a>.</li>
+</ul>
+<blockquote>
+<p>The only C++ language feature that requires the support of a complex running-time system is the only C++ feature that even if you do not have to pay for running-time consumption - in many cases it adds additional hidden codes to the structure, resolution and entry/exit of the try block of each object, and always significantly limits the optimization that the compiler can do. However, the anomaly of C++ is that the compilation period is not enforced, so you don't even know if you've forgotten to deal with some mistakes! In style, error-processing anomalies do not match C's error-return code style, which leads to a real split in programming style, because the C++ code necessarily calls the bottom C library.</p>
+</blockquote>
+<ul>
+<li>Don't use RTTI.</li>
+<li>Do not use C running time packaged with C++, including ()<code>&lt;cstdio&gt;</code>、<code>&lt;cmath&gt;</code>Wait, use C-Run-time (<code>&lt;stdio.h&gt;</code>、<code>&lt;math.h&gt;</code>Wait.</li>
+<li>Do Not Use Streams<code>&lt;iostream&gt;</code>、<code>&lt;stringstream&gt;</code>) Replace with a printf-style function.</li>
+<li>Do not use any memory allocated by STL unless you do not care about memory management. For more details.<a href="https://www.youtube.com/watch?v=LIb3L4vKZ7U">CppCon 2015: std: allocator belongs to distribution and std: vector falls to fixation (Andrei Alexandreescu)</a>This is a lecture for more information.</li>
+<li>Don't overuse the meta-program for academic masturbation. To be proportionate, it is used only when necessary, when it is possible to reduce the complexity of the code.</li>
+<li>For the current standard C++&lt;年份&gt;Any features introduced therein should be vigilant, preferably until they are improved in the next iterative period of the standard. For example, “constexpr” in C++ 11 is to be used in C++14.<a href="http://archive.md/2018.02.01-171248/https://twitter.com/lefticus/status/958931109009440768">From Jason Turner.</a>, cppbestpractices.com stationmaster)</li>
+</ul>
+<h2>Use modern C++&lt;年份&gt;Are the functions still safe?</h2>
+<p>Delays in the application of the C++ standard due to the compiler, the distribution of the operating system, etc. Often, new and useful linguistic features cannot be immediately introduced. The general guidance is that if this is the year C++<em>year</em>+5, it can start safely. <strong>Selective. </strong>Use the C++-year _ characteristic. For example, if the standard is C++11, this year &gt; = 2016, it is basically safe. If the standard required to compile your code is C++17 and this year is 2016, it is clear that you are working on the CVD methodology. If you're doing open-source projects, then you're not building what people can use.</p>
+<p><strong>Update</strong> As of 14 January 2019, the Orthododox C++ Committee had approved the use of C++14.</p>
+<h2>And other similar ideas?</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Embedded_C%2B%2B">Embedded C++</a></li>
+<li><a href="http://archive.md/2016.08.07-162105/https://namandixit.github.io/blog/nominal-c++/">Nominal C++</a></li>
+<li><a href="http://archive.md/2016.08.07-162220/http://flohofwoe.blogspot.nl/2013/06/sane-c.html">Sane C++</a></li>
+<li><a href="http://archive.md/2017.03.19-055108/https://hacksoflife.blogspot.nl/2017/03/why-your-c-should-be-simple.html">Why should your C++ be simpler?</a></li>
+<li><a href="https://web.archive.org/web/20190227061553/https://c0de517e.blogspot.com/2019/02/c-its-not-you-its-me.html">C++, not you. It's me. </a></li>
+<li><a href="https://www.youtube.com/watch?v=lTXHOOwfTAo">Alexander Radchenko's C++ party in Sydney.</a></li>
+<li><a href="https://web.archive.org/web/20200521234043/https://satish.net.in/20180302/">A C++ dialect</a></li>
+</ul>
+<h2>Example code</h2>
+<ul>
+<li>Any C-source code passed by the C++ compiler</li>
+<li><a href="https://github.com/id-Software/DOOM-3-BFG">DOOM 3 BFG</a></li>
+<li><a href="https://github.com/qtproject">Qt</a> (Use no RTTI, no abnormal construction)</li>
+<li><a href="https://github.com/ocornut/imgui">dear imgui</a></li>
+<li><a href="https://github.com/bkaradzic/bgfx">bgfx</a></li>
+<li><a href="https://github.com/ConfettiFX/The-Forge">TheForge</a></li>
+<li><a href="https://github.com/floooh/oryol">Oryol</a></li>
+<li><a href="https://github.com/networknext/sdk">Network Next SDK</a></li>
+</ul>
+</div>
+		</div>
+	</body>
+</html>

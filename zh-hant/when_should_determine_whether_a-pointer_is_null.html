@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="應該在何時判斷一個指標是否為NULL" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/when_should_determine_whether_a-pointer_is_null.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/when_should_determine_whether_a-pointer_is_null.html">
+					<link rel="alternate" hreflang="zh-CN" href="../when_should_determine_whether_a-pointer_is_null.html">
+					<link rel="alternate" hreflang="en" href="../en/when_should_determine_whether_a-pointer_is_null.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>應該在何時判斷一個指標是否為NULL · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../when_should_determine_whether_a-pointer_is_null.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/when_should_determine_whether_a-pointer_is_null.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/when_should_determine_whether_a-pointer_is_null.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">應該在何時判斷一個指標是否為NULL</h1>
+	<time class="post-date" datetime="2007-10-12">2007年10月12日 星期五</time>
+	<p>今天看到一篇Blog：<a href="http://fsfoundry.org/codefreak/2007/09/16/a-couple-of-things-about-pointer-to-null/">《NULL指標兩三事》</a>，文中談的主題即是我這篇Blog的題目，我這裡也只是對原文的做些簡單的記錄。</p>
+<p>文中談到的問題，也是我們平常出現的問題，即在操作一個指標前，我們常常在不需要判斷指標是否為NULL時做了判斷，而在需要判斷時卻想當然地把它漏掉了。</p>
+<p>例如：delete時，完全可以對一個NULL指標進行操作，而我們卻要多餘地加上一個<code>if(ptr!=NULL)</code>判斷；
+又如：strlen時，如果引數給了一個NULL指標，就可能造成整個程式崩掉，我們卻以為strlen自己會做NULL指標判讀，並在獲得一個NULL引數時return。</p>
+<p>另外，在原文的評論欄中有一問一答，合理地解釋了為什麼strlen這樣的接受指標引數的函式，會不做<code>if(NULL==ptr)return;</code>這樣的操作。嗯，為了效率，這麼做充分體驗了C的精神。想像一下，對於一個錯誤的引數，檢測函式的返回難道比在呼叫前就檢測引數更省事麼；何況如果同一個引數穿過層層的函式呼叫，一個個檢測函式返回是多麼可怕的事，不如在呼叫函式事先來個引數檢測。實際上，像strlen這樣的函式，也不是沒有在函式內部做引數檢測，只不過它用的是非常合理的assert斷言機制，即滿足了功能，又滿足了效率。</p>
+<p>以後再操作指標時，要記得有這麼回事~</p>
+</div>
+		</div>
+	</body>
+</html>

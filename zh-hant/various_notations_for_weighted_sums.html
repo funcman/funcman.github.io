@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="加權求和式子的各種寫法" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/various_notations_for_weighted_sums.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/various_notations_for_weighted_sums.html">
+					<link rel="alternate" hreflang="zh-CN" href="../various_notations_for_weighted_sums.html">
+					<link rel="alternate" hreflang="en" href="../en/various_notations_for_weighted_sums.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>加權求和式子的各種寫法 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../various_notations_for_weighted_sums.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/various_notations_for_weighted_sums.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/various_notations_for_weighted_sums.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">加權求和式子的各種寫法</h1>
+	<time class="post-date" datetime="2026-09-01">2026年09月01日 星期二</time>
+	<p>同一個"加權求和"概念，在不同數學/物理/工程語境下有<strong>多種等價表示式</strong>。以下是常見的幾種：</p>
+<h2>1. 求和符號（Sigma Notation）</h2>
+<div class="math">$$\sum_{i=1}^{n} w_i x_i$$</div>
+<p>最基礎的形式，明確寫出下標從 1 到 <span class="math">\(n\)</span> 遍歷。</p>
+<h2>2. 點積/內積（Dot Product）</h2>
+<div class="math">$$\mathbf{w} \cdot \mathbf{x}$$</div>
+<p>這是向量語言，簡潔且強調幾何意義（兩個向量的夾角關係）。</p>
+<h2>3. 矩陣乘法（Matrix Multiplication）</h2>
+<div class="math">$$\mathbf{w}^\top \mathbf{x}$$</div>
+<p>把向量看作列向量時，<span class="math">\(\mathbf{w}^\top\)</span>（轉置）是 <span class="math">\(1 \times n\)</span> 行向量，<span class="math">\(\mathbf{x}\)</span> 是 <span class="math">\(n \times 1\)</span> 列向量，相乘得到 <span class="math">\(1 \times 1\)</span> 標量。</p>
+<h2>4. 愛因斯坦求和約定（Einstein Summation Convention）</h2>
+<div class="math">$$w_i x_i$$</div>
+<p>在物理學和微分幾何中廣泛使用。約定：<strong>重複的下標自動求和</strong>，不需要寫 <span class="math">\(\sum\)</span> 符號。</p>
+<h2>5. 分量展開（Component-wise）</h2>
+<div class="math">$$w_1 x_1 + w_2 x_2 + \cdots + w_n x_n$$</div>
+<p>最直觀，完全展開，適合初學者理解每一項的貢獻。</p>
+<h2>6. 指標/下標形式（Index Notation）</h2>
+<div class="math">$$[\mathbf{w}]_i [\mathbf{x}]_i$$</div>
+<p>強調這是向量的第 <span class="math">\(i\)</span> 個分量相乘後求和。方括號表示"取第 <span class="math">\(i\)</span> 個分量"。</p>
+<h2>7. 對偶配對（Dual Pairing）</h2>
+<div class="math">$$\langle \mathbf{w}, \mathbf{x} \rangle$$</div>
+<p>泛函分析中的寫法，強調這是一個線性泛函（<span class="math">\(\mathbf{w}\)</span>）作用在向量（<span class="math">\(\mathbf{x}\)</span>）上的結果。</p>
+<h2>8. 內積空間寫法（Inner Product Space）</h2>
+<div class="math">$$(\mathbf{w}, \mathbf{x})$$</div>
+<p>抽象向量空間中的標準內積記號，與點積在歐幾里得空間中等價。</p>
+<h2>對比總結</h2>
+<table>
+<thead>
+<tr>
+<th>表示式</th>
+<th>適用領域</th>
+<th>特點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math">\(\sum_{i=1}^{n} w_i x_i\)</span></td>
+<td>基礎數學、教學</td>
+<td>最顯式，不易歧義</td>
+</tr>
+<tr>
+<td><span class="math">\(\mathbf{w} \cdot \mathbf{x}\)</span></td>
+<td>幾何、物理</td>
+<td>強調向量角度</td>
+</tr>
+<tr>
+<td><span class="math">\(\mathbf{w}^\top \mathbf{x}\)</span></td>
+<td>機器學習、線性代數</td>
+<td>適合矩陣運算鏈</td>
+</tr>
+<tr>
+<td><span class="math">\(w_i x_i\)</span>（愛因斯坦）</td>
+<td>物理、張量分析</td>
+<td>最簡潔，但需熟悉約定</td>
+</tr>
+<tr>
+<td><span class="math">\(w_1x_1 + w_2x_2 + \cdots\)</span></td>
+<td>入門講解</td>
+<td>最直觀，無抽象</td>
+</tr>
+<tr>
+<td><span class="math">\(\langle \mathbf{w}, \mathbf{x} \rangle\)</span></td>
+<td>泛函分析</td>
+<td>最抽象，最一般化</td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心結論</strong>：這些寫法<strong>數學上完全等價</strong>，區別只在於<strong>語境和習慣</strong>。在機器學習中，最常見的是 <strong><span class="math">\(\sum\)</span> 求和式</strong>、<strong>點積</strong> 和 <strong>轉置矩陣乘法</strong> 這三種。</p>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

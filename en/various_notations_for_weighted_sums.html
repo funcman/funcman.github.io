@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Different Ways to Write Weighted Sums" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/various_notations_for_weighted_sums.html" />
+					<link rel="alternate" hreflang="en" href="../en/various_notations_for_weighted_sums.html">
+					<link rel="alternate" hreflang="zh-CN" href="../various_notations_for_weighted_sums.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/various_notations_for_weighted_sums.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Different Ways to Write Weighted Sums · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../various_notations_for_weighted_sums.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/various_notations_for_weighted_sums.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/various_notations_for_weighted_sums.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Different Ways to Write Weighted Sums</h1>
+	<time class="post-date" datetime="2026-09-01">2026-09-01</time>
+	<p>The same "weighted sum" concept, in different mathematical/physical/engineering contexts. <strong>Multiple Equivalent Expressions</strong>. The following are common:</p>
+<h2>1. Sigma Notation</h2>
+<div class="math">$$\sum_{i=1}^{n} w_i x_i$$</div>
+<p>The most basic form, with a clear sign from 1 to <span class="math">\(n\)</span> Walking through.</p>
+<h2>2. Dot Production</h2>
+<div class="math">$$\mathbf{w} \cdot \mathbf{x}$$</div>
+<p>This is vector language, concise and geometrically important (the horns of the two vectors).</p>
+<h2>3. Matrix Multiplication</h2>
+<div class="math">$$\mathbf{w}^\top \mathbf{x}$$</div>
+<p>When you see a vector as a column,<span class="math">\(\mathbf{w}^\top\)</span>(transverting) Yes <span class="math">\(1 \times n\)</span> Line vector,<span class="math">\(\mathbf{x}\)</span> Yes. <span class="math">\(n \times 1\)</span> column vector, multiply <span class="math">\(1 \times 1\)</span> Scale.</p>
+<h2>4. Einstein Settlement Agreement</h2>
+<div class="math">$$w_i x_i$$</div>
+<p>It is widely used in physics and geometry. Have agreed: <strong>Duplicate subscript automatic sum </strong>I don't need to write. <span class="math">\(\sum\)</span> Symbols.</p>
+<h2>5. Commonent-wise</h2>
+<div class="math">$$w_1 x_1 + w_2 x_2 + \cdots + w_n x_n$$</div>
+<p>The most intuitive, fully developed, is appropriate for beginners to understand each and every contribution.</p>
+<h2>6. Indicator/subscript (Index Notation)</h2>
+<div class="math">$$[\mathbf{w}]_i [\mathbf{x}]_i$$</div>
+<p>It's the first of the vectors. <span class="math">\(i\)</span> a fraction multiplied by the sum of the sum. The square brackets say "take the first." <span class="math">\(i\)</span> A piece of weight."</p>
+<h2>7. Dual Pairing</h2>
+<div class="math">$$\langle \mathbf{w}, \mathbf{x} \rangle$$</div>
+<p>The wording in the general letter analysis emphasizes that it is a linear general letter (see para.<span class="math">\(\mathbf{w}\)</span>) Act in vector ( )<span class="math">\(\mathbf{x}\)</span>The results above.</p>
+<h2>8. Inner Production Space</h2>
+<div class="math">$$(\mathbf{w}, \mathbf{x})$$</div>
+<p>Standard internal markers in abstract vector space, with points accumulated in Eucric Middle Space.</p>
+<h2>Comparative summary</h2>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Areas of application</th>
+<th>Characteristics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math">\(\sum_{i=1}^{n} w_i x_i\)</span></td>
+<td>Basic mathematics, teaching</td>
+<td>Most visible, non-mistakable.</td>
+</tr>
+<tr>
+<td><span class="math">\(\mathbf{w} \cdot \mathbf{x}\)</span></td>
+<td>Geometry, Physics</td>
+<td>Emphasis on vector angles</td>
+</tr>
+<tr>
+<td><span class="math">\(\mathbf{w}^\top \mathbf{x}\)</span></td>
+<td>Machine learning, linear algebra</td>
+<td>Fit to Matrix Operating Chain</td>
+</tr>
+<tr>
+<td><span class="math">\(w_i x_i\)</span>Einstein.</td>
+<td>Physical, spread analysis</td>
+<td>It's the simplest, but familiar with the deal.</td>
+</tr>
+<tr>
+<td><span class="math">\(w_1x_1 + w_2x_2 + \cdots\)</span></td>
+<td>Introductory remarks</td>
+<td>Intuitive, abstract.</td>
+</tr>
+<tr>
+<td><span class="math">\(\langle \mathbf{w}, \mathbf{x} \rangle\)</span></td>
+<td>Analysis of general communications</td>
+<td>It's abstract, it's general.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Core conclusions</strong>_Other Organiser <strong>It's completely mathematically equivalent. </strong>The difference is... <strong>Language and habits</strong>. The most common thing in machine learning is <strong><span class="math">\(\sum\)</span> Plot</strong>、 <strong>Point</strong> and <strong>Switch Matrix Multiplication</strong> These three.</p>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

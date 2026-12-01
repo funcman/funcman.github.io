@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Layered Simulation in Game Worlds" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/layered_world_simulation.html" />
+					<link rel="alternate" hreflang="en" href="../en/layered_world_simulation.html">
+					<link rel="alternate" hreflang="zh-CN" href="../layered_world_simulation.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/layered_world_simulation.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Layered Simulation in Game Worlds · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../layered_world_simulation.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/layered_world_simulation.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/layered_world_simulation.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Layered Simulation in Game Worlds</h1>
+	<time class="post-date" datetime="2026-09-29">2026-09-29</time>
+	<p>I've always wanted to play a role-playing game with a trinational background.</p>
+<p>Not the kind of person sitting outside the map, or the kind of person who mows in the field like the Three Nations. What I want is to be in the tri-country world: I could be a new little man, catch up with the yellow towels and know Liu Guan Zhang. They can also slowly have their own verse, and they can participate in ferries, red walls; In the future, we can be part of the world, giving orders from a personal perspective, and sending thousands of people to fight.</p>
+<p>At the beginning of this year, I also tried to make this game in MuleRun with one sentence, and I got a prototype game called "The Three Heroes." Liu Bei can walk on the map and speak to him near Zhuge Liang. But it's just the beginning of putting people on the three-country map.</p>
+<p><img alt="Liu Bei talks to Zhug-Lang in the prototype of the Triple Heroes game" src="../images/sanguo-hero-dialog.png"></p>
+<p>*This year, the prototype of the game, created in the MuleRun sentence at the beginning of the year, is taken as a practical video of the game. *</p>
+<p>The problem came with it.</p>
+<p>When a player is a small person, the game needs to know how much a pot of wine is, how much there is in the inn and if there is an empty room, and if the people on the street don't know you. When the player becomes a general, the game needs to know which of the 10,000 people who eats the grass for a few days, which army is on the way and which county is ready to turn to the enemy. Even more troublesome, these two scales are not two games. The county pawn who drank with you yesterday may be in your army today; And a piece of wheat that you burn shall become a grain in a town in six months' time.</p>
+<p>If everything is calculated precisely, it's like Dwarve Fortress. If only a few numbers were left far away, it would be easy to turn into a table of events.</p>
+<p>I'd like to discuss the middle way: <strong>Layer World Simulation</strong>.</p>
+<h2>What's the Dwarf Fortress?</h2>
+<p>The Dwarf Fortress is often called the representative of the “full world simulation”. This is an image, but not very strict. It's not recalculating the entire logic of every object in the world, in every tick. Different systems have their own frequency of updating, and historical activities outside the map will be treated in a more abstract manner.</p>
+<p><img alt="Big fort in Dwarves Fort." src="../images/dwarf-fortress-steam-gameplay.jpg"></p>
+<p>*Steam version of Fortress, screenshot from <a href="https://store.steampowered.com/app/975370/Dwarf_Fortress/">Official Shop Page</a>. The images also contain population, stocks, rooms, mechanical devices, water and a large number of topographical features. *</p>
+<p>Before the Steam edition, communities also made a number of third-party “shells” for the classic version. More precisely, they are visualizers for reading the game state, and the bottom is still the same Dwarf Fortress. The most representative of this is.. <strong>Stonesense</strong>: It opens a read-only window as a DFHack plugin, redraws a 2-dimensional grid of a layer to 3D equal range, and also shows multiple Z layers. [13]</p>
+<p><img alt="Roadtrust display by Stonenesse" src="../images/df-stonesense-roadtruss.jpg"></p>
+<p>*Stonenesse shows the Roadtruss on the ground fort. Screenshot from <a href="https://docs.dfhack.org/en/stable/docs/tools/stonesense.html">DFHack Official Document</a>. The same simulated state, with a different observation, can see the height and structure of the original interface, which is difficult to express. *</p>
+<p>Another project <strong>Armok Vision</strong> More radical. It's a stand-alone Unity application, with DFHack <code>remotefortressreader</code> The interface reads the map and produces 3D scenes that can be freely observed or even walked in the first person. [14]</p>
+<p><img alt="Lavous ponds and terrain faults in Armok Vision" src="../images/df-armok-vision.png"></p>
+<p>*The 3D perspective of the Armok Vision, reading the Dwarf Fortress map, shows the height of the map in lava pools, the terrain faults and the slopes of the outlook. *</p>
+<p>These tools have an interesting source of inspiration: **The resolution of the simulation and the resolution of the image are not the same thing. ** ASCII, pixels, pixels, equidistance 3D and the first person called 3D can be just a different projection of the state of the same world. In turn, a 3D image doesn't automatically increase the depth of the world. For the three-country game I want to do, this means that the role perspective, the battlefield perspective and the county map do not necessarily require three sets of worlds of fighting, but only three sets of observations and operations for different scales.</p>
+<p>It is truly powerful in that many of the systems where players are located are placed on interactive objects: the dwarfs have character, needs, skills, memories and body parts; (a) The goods are of material quality, quality and belonging; Liquids flow in order; The fighting will hit a specific organization; When the world is born, it also generates topography, climate, civilization, war and historical figures.</p>
+<p>These are not a stack of invisible values. They can connect.</p>
+<p>The most famous example is probably the cat alcohol poisoning event in 2015. The dwarfs in the tavern will spill the wine on the floor. The code used to spread the blood footprints put alcohol on the cat's claws that walk through the saliva; Cats also lick their hair clean, and when cleaning, they eat the contaminants on their bodies; The alcohol system eventually calculates the intoxication response by body type. Several sets of rules, which are considered to be reasonable in isolation, have been combined, resulting in cats getting drunk and vomiting and, in the early version, even dying of alcohol poisoning. The real bug is the whole glass of wine when it's cleaned up. It's too much for cat size. [11][12]</p>
+<p><img alt="A gameshot of the cat alcohol poisoning incident." src="../images/dwarf-fortress-drunk-cats.png"></p>
+<p>*A redrawn game cut-off based on the cat alcohol poisoning incident is not an official picture of Dwarves Fortress. At the bottom, it shows a chain of causes and consequences of the spilling of alcohol, of the cat's claws, of the licking of the claws, and of the drunk. *</p>
+<p>The best thing about this is that there's no one in the code that says, "A cat goes into a tavern and gets drunk randomly." The developers have only achieved liquid contamination, footprints, cleanness, ingestion, body size and alcohol reaction, with the absurd result being pushed out of the inter-system interface. Cats can still get drunk by licking alcohol after repairing the wrong dosages, but they simply don't die easily. **The good surge is not random, but the unexpected result can be pushed back down the rules layer. **</p>
+<p>The loss of loved ones, the deterioration of emotions, the loss of efficiency and conflict with others affect many more. An ordinary attack can pass through several systems of physical, material, psychological and social relationships, and end up being a story for many years to remember. Such stories are not drawn from the script library, but from the continuum of status and rules.</p>
+<p>Tarn Adams summed up four principles in " Simulation Principles from Dwarf Fortress " : to let the model run as soon as possible; Dismantling the system into basic elements and interactions; Do not create meaningless complexity; Try to refer to counterparts in reality. He also cautioned in particular that only simulations of levels that could be seen by players, or downwards. This is important because Dwarf Fortress, while complex, has not been taken as a virtue by developers to “more variables”. [1]</p>
+<p>In other words, the key to Dwarf Fortress is not “everything counts”, but: **What is counted has a unified state and different systems are willing to be accountable to each other. **</p>
+<h2>The problem with full simulation is not just slow.</h2>
+<p>Supposed to be. <span class="math">\(N\)</span> A character. Every character chooses behavior by checking on another. <span class="math">\(N-1\)</span> A character. A simple calculation is:</p>
+<div class="math">$$
+T(N) = O(N^2)
+$$</div>
+<p>A hundred people have a level of 10,000, and 10,000 have become 100 million. Road search, material search, social relations, and targeting choices can all grow on such a scale. Even if each actor were to be found nearby, the number would increase rapidly with density.</p>
+<p>More often, there's a lot of it that looks like there's only one. <span class="math">\(O(N)\)</span> The system folds together:</p>
+<div class="math">$$
+T_{tick} = \sum_{s=1}^{m} N_s c_s
+$$</div>
+<p><span class="math">\(N_s\)</span> It's part of the.. <span class="math">\(s\)</span> The number of objects in a system,<span class="math">\(c_s\)</span> It's a cost of an update. Population, goods, temperature cells, liquid cells, plants, missions and relationships are swept out, and individual cycles are not scary, and add up to them. The developers of Dwarf Forts also spoke openly about the performance pressures of articles, handling, road search, temperature and weather. [2]</p>
+<p>But the CPU is not the hardest problem.</p>
+<p>**The first issue is debugging. ** The more systems, the longer the causal chain. Players see a city suddenly starved to death, and developers have to judge whether this is a failure of transport, an error in inventory statistics, the occupation of roads or a county-ordered mission. The so-called emergence, sometimes a good story, sometimes a hard-to-repeat bug.</p>
+<p>**The second issue is participation. ** Fifty variables do not automatically produce 50 times the depth. They can also offset each other, create noise and deprive designers of control over the results.</p>
+<p>**The third issue was the utilization of content. ** Players can only be in one place at a time. You've given the villagers thousands of miles away an estimate of what to eat for breakfast today, and if this state does not reach the player's area or affect the world after that, it just burns a little bit of electricity.</p>
+<p>**The fourth problem is that certainty does not save the story. ** Full-scale simulations can guarantee cause-effects, but not cause-effects. The real world also has a lot of boring things going on every day. A fine simulation, which merely creates conditions for the emergence, does not amount to an automatic narrative.</p>
+<p>It's not just my worry. Michael Mateas and others, when they studied the narrative systems of Dwarves Fortress and Simulation Life, re-emerged an old question: bottom simulations are rich, but players do not necessarily see stories. They call it <strong>Tale-Spin effect</strong>. The simulator does not necessarily identify a story from a large number of ordinary events, nor does it necessarily know how to present it to a player. So they single out “story recognition” and “story support” as design challenges. [4]</p>
+<p>This view is a cold water bowl that is necessary for “full-scale worship”. 10,000 things happen in the backstage, and that doesn't mean that the player gets 10,000 stories. A truly useful system also requires the discovery of an abnormal causal chain, which combines the relevant person and the underlying cause with the result, and then sends it in the right form to the player.</p>
+<p>In an interview in 2026, Tarn Adams said that they would experience it in person when they judged that a simulation value was not worth joining; It is only when a good narrative is seen in the process and a good narrative beat is formed that it can be effective. [5] The standard is not mathematical, but practical: the unit of simulation is not a variable, but whether it can eventually be something the player wants to say.</p>
+<p>So I don't want to copy the size of Dwarf Fortress. I'd rather copy it for cause and effect.</p>
+<h2>What exactly is the stratification simulation like?</h2>
+<p>It's called "Stage Simulation" in English. <strong>Simulation LOD</strong>、 <strong>multiresolution simulation</strong> Or.. <strong>hierarchical simulation</strong>. It's like a replica of the LOD: a complete model in a close place, a simplified model in a distant place. But replay the Lod as long as it looks the same, simulation the Lod and make sure it's right.</p>
+<p>It's not a temporary equation in the game development. The analog field, called Multipliple Resolument Modeling, has long been used in large-scale systems such as military, transport, supply chains, etc. The overview defines resolution as the details and precisions used by models in describing realistic objects, and points out that battle-level models must run fast for several decades, and engineering-level models can calculate very small processes, which answer different questions. [6]</p>
+<p>Multi-layer Agent simulations also call micro- to macros aggregation, and macros back to the individual adisagregation. According to Mathieu and others, the multilayered model is not just an exercise in calculating amounts, but can also express a visible organizational level of interest to the field experts or allow models at different scales to be collusive. [7] This is a source of inspiration for the tri-national game: the county, the army, the family and the power that should not be temporarily drawn out for the sake of optimization, but are the real actors in the world of the game.</p>
+<p><img alt="3-Stand World Simulation" src="../images/layered-simulation-overview.svg"></p>
+<p>For the trinational game, I'll split it into three floors:</p>
+<ol>
+<li><strong>Role Layer</strong>: Streets, residences and battlefields around players. The person is a complete entity with location, equipment, injuries, relationship and current intent.</li>
+<li><strong>Group level</strong>: Districts, military and commercial teams that the player does not see for the time being. Only statistics on population distribution, food, wealth, morale, disease rates, factionalization, etc. are kept.</li>
+<li><strong>World Layer </strong>State and Power. Dealing with taxation, migration, war trends, diplomatic and charade events.</li>
+</ol>
+<p>Set full microstate as <span class="math">\(x\)</span>, coding state is <span class="math">\(z\)</span>, the operation of compressing a group of specific objects into statistical quantities is recorded <span class="math">\(A\)</span>：</p>
+<div class="math">$$
+z = A(x)
+$$</div>
+<p>The microimpressor is.. <span class="math">\(F\)</span>The coarse particle size simulator is <span class="math">\(G\)</span>. We cannot ask for the two systems to be the same for each individual action, but we can ask for the results to be close after the rough model is advanced and then the micromodel is pushed before the results are aggregated:</p>
+<div class="math">$$
+G(A(x)) \approx A(F(x))
+$$</div>
+<p>So this is a formula for stratification simulation at the core.</p>
+<p>On the left is "Close a county into statistics and simulate a day" On the right is "Let everyone in the county live a real day and count the results." If the probability of population, food, wealth, casualties and critical events is close on both sides, the player can walk to the left when he is not present.</p>
+<p>The word “close” here cannot be written in a single sense. An error can be defined:</p>
+<div class="math">$$
+E = \alpha_p |P_c-P_f| + \alpha_g |G_c-G_f| +
+    \alpha_e D_{JS}(q_c \parallel q_f)
+$$</div>
+<p><span class="math">\(P\)</span> It's the population.<span class="math">\(G\)</span> It's food.<span class="math">\(q\)</span> It's the distribution of events.<span class="math">\(D_{JS}\)</span> is the Jensen-Shannon dispersion that measures the difference in the two probability distributions. Subscript <span class="math">\(c\)</span> It's a rough simulation.<span class="math">\(f\)</span> represents a fine simulation. Different games can use weights <span class="math">\(\alpha\)</span> Decide what is more important.</p>
+<p>Players don’t care which road the 317th farmer took yesterday, but they don’t want 5,000 more stones of food in this town, and they say that no one dies in a war of three months.</p>
+<p>So the stratification simulations are not looking for <strong>The tracks are the same. </strong>But... <strong>The constant is the same, the distribution is the same, the key cause and effect is the same.</strong>.</p>
+<h2>The largest pit is sewn at the level.</h2>
+<p>It's easy to aggregate. Two hundred soldiers can be pressured as “200 troops, average training 0.63, morale 0.71 and bow 25 per cent”. The hard part is how to get the numbers back to 200 when the players get there on horseback.</p>
+<p>This process is usually called re-alization or insatiation, which is now available.</p>
+<p><img alt="Aggregation and availability" src="../images/layered-simulation-roundtrip.svg"></p>
+<p>The worst was the temporary and random generation of 200 soldiers. Because the players will find out that the centurion they met last time was gone, that the army was hungry and that all were healthy, that there were only 10 wounded on the books and that there were 20 on the scene.</p>
+<p>The simulation of the literature is more direct on this issue: a special resolution contract is required when a model is connected at different resolution levels; Otherwise, neither entity, attribute, spatial scale or time scale of the two models may be available. [6] The game of "player into the map" is a resolution conversion, but when the conversion fails, it does not receive a paper error report, but it becomes a penetrating gang.</p>
+<p>A more reliable approach would be to divide the state into three categories:</p>
+<ul>
+<li><strong>An anchor that never aggregates </strong>The following are some of the people that play the game: the people, the historical figures, the objects of the gods, the hatred, the vows, the serious injuries. They are small in number, but they must retain their status permanently.</li>
+<li><strong>The amount of constant that can be aggregated. </strong>Population, food, money, weapons, casualties. These must be strictly reconciled.</li>
+<li><strong>Distribution of sample re-species </strong>Age, proficiency, minor injuries, character of ordinary soldiers. Samples are taken from the stored distribution when available.</li>
+</ul>
+<p>If you have a current function <span class="math">\(R\)</span>, at a minimum, to provide for round-trip consistency:</p>
+<div class="math">$$
+A(R(z)) \approx z
+$$</div>
+<p>In other words, the statistical status of the population can be developed into an individual, and it can be consolidated back into another army.</p>
+<p>I'll also save a random seed for each region. This same aggregation can generate the same details in a stable manner when no new events occur, and avoids the “uploading” of different people on player-to-play maps. Important objects are fixed and are generated by tiered seeds for ordinary objects, which is a compromise between the volume of the archive and the continuity of the world.</p>
+<h2>An updated way to actually land.</h2>
+<p>The layer should not be limited to three fixed circles: close, medium and far. In the tri-country world, the far-off battle of the Red Wall may be more important than a chicken next to the player. The precision of the simulation should be determined by a combination of “distance” and “causal importance”.</p>
+<p>An important point can be defined for a region or entity:</p>
+<div class="math">$$
+I = w_d \frac{1}{1+d} + w_r r + w_e e + w_h h
+$$</div>
+<p><span class="math">\(d\)</span> It's the distance to the player.<span class="math">\(r\)</span> It's the intensity of the relationship with the player.<span class="math">\(e\)</span> I think it's important that we do not have the right to be involved in this event.<span class="math">\(h\)</span> It is the weight of historical anchors. Press <span class="math">\(I\)</span> Decides on the modalities for updating:</p>
+<ul>
+<li><span class="math">\(I \ge \tau_2\)</span>: Role layer, each tick or fixed frame update.</li>
+<li><span class="math">\(\tau_1 \le I &lt; \tau_2\)</span>: Group layer, updated every few seconds or every game time.</li>
+<li><span class="math">\(I &lt; \tau_1\)</span>: World layer, daily or event-triggered update.</li>
+</ul>
+<p>And then you add a budget controller. Each frame only gives the simulation a fixed time. <span class="math">\(B\)</span>, all tasks to be updated are queued in order of importance and duration:</p>
+<div class="math">$$
+priority_i = I_i + \beta \frac{t_i-t_i^{last}}{\Delta t_i}
+$$</div>
+<p>The second is to prevent low-profile objects from dying of hunger forever in the queue. (a) The close and in-person updates are performed and the distant objects are updated slowly; Wars, famines, player-relationship figures, etc. will escalate temporarily.</p>
+<p>Nor is there a need to rotate on a daily basis in the far and peaceful county cities. It calculates the time when something happens, and then sleeps. For example, the incidence of a certain event is.. <span class="math">\(\lambda\)</span>, the waiting time for the next event can be sampled from the index distribution:</p>
+<div class="math">$$
+\Delta t = -\frac{\ln U}{\lambda}, \quad U \sim Uniform(0,1)
+$$</div>
+<p>The more people there are, the worse the law and order, the more thieves. <span class="math">\(\lambda\)</span> Higher; The less food, the more we flee and mutineer. <span class="math">\(\lambda\)</span> The higher. The system wakes up this area only when an incident occurs, when an external input arrives or when the player approaches. It's much cleaner than every tick asking, "Is it a rebellion today?"</p>
+<p>In order of achievement, I will do this:</p>
+<ol>
+<li>First, there is a single world book, with only one authoritative source for the identity of the population, goods and figures.</li>
+<li>A precise simulation of the role layer, starting with a small county town.</li>
+<li>Define the aggregate and constant for each subsystem, rewritten <span class="math">\(A\)</span> and <span class="math">\(R\)</span>.</li>
+<li>Many offline runs with role layers have detected the distribution of output, casualties and incidents in different inputs from county towns.</li>
+<li>Writing group-level rules, continuous comparison <span class="math">\(G(A(x))\)</span> with <span class="math">\(A(F(x))\)</span>.</li>
+<li>This was followed by automatic upgrades and budget movement.</li>
+</ol>
+<p>This sequence and Tarn Adams are actually very close: let's not start with a big set of structures, let's start with small models, and find the real abstraction that is needed from the results of the operation. [1]</p>
+<h2>Use a fine simulation of the church rough model.</h2>
+<p>There is also a method of walking in step four above: since the fine simulation can already run in a small range, it runs out of line and over again, saving input and results into a training set. For example, it gives different populations, land, food reserves, taxes and security in a county or city, and imposes additional external inputs such as recruitment, drought or the arrival of merchants, recording food, population and flight figures after a month. Crude models are not necessarily handwritten, but also allow machines to learn to craft the relationship between this set of inputs and outputs. That's the idea of the proxy model: a cheap forecast instead of an expensive calculation. [15]</p>
+<p>If you write down the simulator, <span class="math">\(F\)</span>, the fusion is marked as <span class="math">\(A\)</span>External action is recorded as <span class="math">\(u\)</span>, training data can be written as:</p>
+<div class="math">$$
+\mathcal D=\{(A(x_t),u_t,A(F^{\Delta}(x_t,u_t)))\},\qquad G_\theta(A(x_t),u_t)\approx A(F^{\Delta}(x_t,u_t))
+$$</div>
+<p><span class="math">\(G_\theta\)</span> It is not “cooking stories for everyone”, but “what would it be like in a month under these conditions”. It would be preferable to predict a distribution rather than just an average, for a random outcome such as famine and war. The training samples could not have been all peaceful, otherwise the model would have learned that “the county is usually fine”, and the most important extreme would not have been counted.</p>
+<p>This is where the development period is counted separately from the game run period. The production of training data and adaptation models is slow, but these can be done off-line and do not recur in every frame of the player. Assuming the cost of a single simulation is <span class="math">\(C_{fine}\)</span>The cost of small model reasoning is.. <span class="math">\(C_{infer}\)</span>There's a lot of work to do in this far county. <span class="math">\(M\)</span> Once, only <span class="math">\(K\)</span> When the war or the player is close to a fine simulation, the cost of the running period is approximately:</p>
+<div class="math">$$
+T_{full}\approx M C_{fine},\qquad T_{layered}\approx M C_{infer}+K C_{fine}
+$$</div>
+<p>Just.. <span class="math">\(C_{infer}\ll C_{fine}\)</span>、<span class="math">\(K\ll M\)</span>, you can save a large number of calculations when running. There is hope for cities and towns that need to renew thousands of players. The cost of training is borne primarily by the developers; Players pay for agency models that may not be accurate, rather than waiting for on-site training. Of course, if it had been a simple rule of additions and subtractions, there would have been no need for another model.</p>
+<p>Even harder is the error will roll snowball. One step, one step in the way, predicts that a wealthy district may be counted as a disaster area after several years. So we're going to measure multi-step evolution, not just next month. The model is projected back to its legal status so that food and population can be reconciled; When confidence is low, war or the player himself intervenes, he cuts back to a fine simulation or a visible rule. It is suitable for calculating for distant world provinces and not for immediate cause-effect exemptions.</p>
+<h2>How do you put an event in a simulation world?</h2>
+<p>If it is triggered by force in full compliance with the historical timetable, the simulation is only used as a background for the script. If history is completely ignored, Liu Bei may have fallen before the yellow towels were in chaos, and the three countries will soon be out of context.</p>
+<p>My idea is to make it look like it was. <strong>We're not gonna make a video.</strong>.</p>
+<p>"Peach Garden" is not a mandatory one-day broadcast, but a set of conditions: three people are in the vicinity of the county; Reaching the threshold for mutual relations and political objectives; The threat of yellow towels exists; They also did not join forces. The system increases the probability of the event when the conditions are met. If the conditions are destroyed by the player, it is allowed to fail, to transform or to be filled by someone else.</p>
+<p>This allows for both familiar historical gravity and personal action to leave traces. The world is responsible for maintaining the great pressures of the times, and the role levels are responsible for determining how things actually happen.</p>
+<p>This also explains why the stratification simulations are suitable for the trinationals. It is an inherently multidimensional narrative: the last chapter has also persuaded a person in the accounts, and the next chapter has already been “bringing up half a million”. Novels do not tell half a million people what they eat every day, but the commitment, betrayal and death of key figures must continue. It's natural to know what to aggregate and what to lose.</p>
+<h2>LLM, which floor should I put it on?</h2>
+<p>And the rough model that's ahead is how the state changes. But the player enters the county and wonders why she won't open the door and can't answer it by a group of population, food and tax figures alone. The world needs people who speak, and someone who tells the same story, gossip or memory. It's just my turn.</p>
+<p>The temptation is also here: since it can tell the story so much, can it decide what's going on in the story? I think this step should be careful. LLM is good at "What's the next sentence like?" It's not "How much food is in the warehouse." It has no natural persistence and is not good at maintaining the same set of precision after many rounds of dialogue. If the state of the world was handed over directly to it, sooner or later there would be a resurrection of the dead, an increase in material availability, and a role that knew what was not to be known. This is not a problem that can be solved by a few more words.</p>
+<p>History Simulator: Zonta provides an interesting perspective. A little cloud is in there with Xue.<a href="https://www.xiaoyuzhoufm.com/episode/6aaecaf1ac389df827346b47">Podcast discussion</a>It was mentioned that the player would encounter the minister in the next round to forget the message and would try to build an atomic bomb at the end of the day. Some people think it tastes good when they interpret the word “forget the message” as the emperor's presence; A super-era invention can also become a game of history. [16] I understand both of these reactions. The question is not what kind of research, development, resources and time processes it has gone through. If the model goes down just because the player says "made" it's the language that is generated beyond the state of the world; If the game is clearly allowed to travel through technology and to incorporate costs and consequences into the rules, then it is the emergence of questions that can be asked. The same is true of the Minister's omission: the man can be a man of the sun, but he must leave a record of who has received the order, who has decided to disobey, and the context cannot be lost as the only mechanism.</p>
+<p><img alt="The Ministerial Dialogue Interface in History Simulator: Zhong Zhong" src="../images/chongzhen-gameplay.jpg"></p>
+<p>*The Ministerial Dialogue Interface for History Simulator: Zonta. Players ask questions in natural languages, and ministers respond. Screenshot from <a href="https://shouyou.3dmgame.com/news/75798.html">3DM game premiere</a>This figure is not a picture of an “nuclear bomb”. *</p>
+<p>So I don't want to make the cross-border game of Zonta a bug. Players experiment with the boundaries of the system, which is a game of pleasure; This is also emphasized by the cloud in the podcasts. [16] But if I am going to be a tri-world that can ask cause and effect from a personal perspective, it is necessary to determine which borders are allowed to be broken and which accounts must not be manipulated. I’m not sure what I’m going to do, but I’m going to make sure I’m going to be able to get the LLM to talk, play the character, write the script. Whether you really build something or give it to the rules of the world.</p>
+<p>LLM will be very useful if it's on top of an engine like this.</p>
+<p>A positive example is given by the Generative Ages experiment in Stanford: 25 Agents have formed social behaviour through observation, memory retrieval, reflection and planning in a small town like " Simulation of Life " , such as invitations to communicate, establish relationships, and travel together. The digestion experiment shows that memory, reflection and planning all contribute to “looks like a credible person”. [8] This suggests that LLM can indeed complement the traditional game AI's weakest social interpretation and natural linguistic layers, but the scale of this experiment also reminds us that it is far from a three-country world.</p>
+<p>On the other side, the researchers put white in the state of the Ultraredisco and the white structure generated by GPT-4 for evaluation by 28 real players. The artificial preference for white in terms of logical consistency was 61 per cent and GPT-4 was 28 per cent; There are 32% of the results that are judged by at least one player to be the next one that is not logical. While the model is very good at rewriting the same sentence, it is easy to add information that does not fit the current status. [9] For the KNUDGE data set built by The World Out of Heaven, the issue of “loyal to mission structure, character background and world setting” is considered more of a stand-alone issue than the default language model itself. [10]</p>
+<p>So when LLM gets into the game, it's not about giving it more adjectives, but about giving it narrower, more reliable privileges.</p>
+<p>**First, do a narrative translator. ** The engine gave a structured fact: “In August of the five years of construction, the convoy lost 320 stones near the white horse because the crossing was destroyed.” LLM can write the same fact in the military newspaper, in a barrage hearsay, in the soldier's home book and in the enemy's writings. It is not for it to decide the facts, but to express it.</p>
+<p>**Second, do cognitive filters. ** Each actor only gets what he knows. The county order saw civil status and tax food, the road and enemy, and the people heard rumours of noise. LLM organizes languages by role identity, but cannot read world values beyond the knowledge base.</p>
+<p>**Thirdly, do an abnormal explanation and test. ** The development phase allows LLM to read the event log, summing up “why the city starves to death”, or to automatically generate extreme test scenarios, specifically to try to deceive the rules and see if a “nuclear bomb” message is wrongly implemented. However, the final determination is still completed by code and assertion.</p>
+<p>The best division of labour can be summed up in one sentence:</p>
+<blockquote>
+<p>The code saves the facts, the probability model approximates evolution, and the LLM is responsible for telling the facts.</p>
+</blockquote>
+<h2>Finally.</h2>
+<p>The Dwarf Fortress proves one thing: many simple systems that share the same world can really grow stories that the developers have not written. Its costs are equally evident: performance, debugging, referencing and long development times.</p>
+<p>The three-country game I want to make, full-scale simulation is not an end in itself. Players believe in the world, not by the number of objects that have been secretly updated in the backstage, but by a few more specific things: goods will not appear in vain, people will not lose their memories for no reason, wars that take place far away will leave casualties and refugees, and those who met yesterday are still the same people today.</p>
+<p>The stratification simulates the invisible individual tracks of sacrifice and preserves the causes and consequences that can be asked for.</p>
+<p>One day, the player became a general from an unknown pawn and returned to the county that passed by years ago, and found that the young man who was rescued that year had become a county order; He was also able to speak of the famine, remembering the barn that the player had burned, and refused to provide military food. I think it's here that the world is alive.</p>
+<p>And what the other 3,000 people in that county ate yesterday morning really doesn't count.</p>
+<h2>References</h2>
+<ol>
+<li>Tarn Adams, <a href="https://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter41_Simulation_Principles_from_Dwarf_Fortress.pdf">Simulation Principles from Dwarf Fortress</a>, <em>Game AI Pro 2</em>, 2015.</li>
+<li>Bay 12 Games, <a href="https://www.bay12games.com/media/df_talk_combined_transcript.html">Dwarf Fortress Talk Collection</a>Among them, developers discussed road search, handling, articles, temperature and weather performance.</li>
+<li><a href="https://store.steampowered.com/app/975370/Dwarf_Fortress/">Dwarf Fortress Steam Shop Page</a>The game is an official description of the world, personality, combat, weather and geological simulations.</li>
+<li>James Ryan, Michael Mateas, Noah Wardrip-Fruin, <a href="https://eis.ucsc.edu/papers/ryanEtAl_OpenDesignChallengesForInteractiveEmergentNarrative.pdf">Open Design Challenges for Interactive Emergent Narrative</a>, 2015. The article discusses modular content, combination expression, story recognition and story support in the emerging narrative.</li>
+<li>PC Gamer, <a href="https://www.pcgamer.com/gaming-industry/game-development/dwarf-fortress-creator-says-we-have-a-natural-lean-towards-human-made-stories-but-but-were-all-going-to-be-very-sorely-tested-in-the-coming-years-by-ai/">Dwarf Fortress creator says we have a natural lean towards human-made stories</a>, 2026. Includes Tarn Adams' views on analogue systems, narrative beats and generated AI.</li>
+<li>Mario Marin, Gene Lee, Jaeho Kim, <a href="https://www.mdpi.com/2078-2489/11/10/469">Multiple Resolution Modeling: A Particular Case of Distributed Simulation</a>, <em>Information</em>, 2020.</li>
+<li>Philippe Mathieu, Gildas Morvan, Sébastien Picault, <a href="https://doi.org/10.1016/j.simpat.2017.12.015">Multi-level agent-based simulations: Four design patterns</a>, <em>Simulation Modelling Practice and Theory</em>, 2018.</li>
+<li>Joon Sung Park and others. <a href="https://arxiv.org/abs/2304.03442">Generative Agents: Interactive Simulacra of Human Behavior</a>, UIST 2023.</li>
+<li>Nader Akoury, Qian Yang, Mohit Iyyer, <a href="https://aclanthology.org/2023.findings-emnlp.151/">A Framework for Exploring Player Perceptions of LLM-Generated Dialogue in Commercial Video Games</a>, <em>Findings of EMNLP 2023</em>. Study the use of the Ultraredisco assessment of white and Lua game status to produce text.</li>
+<li>I'm sorry, I'm sorry. <a href="https://aclanthology.org/2024.emnlp-main.520/">Ontologically Faithful Generation of Non-Player Character Dialogues</a>, EMNLP 2024.</li>
+<li>PC Gamer, <a href="https://www.pcgamer.com/how-cats-get-drunk-in-dwarf-fortress-and-why-its-creators-havent-figured-out-time-travel-yet/">How cats get drunk in Dwarf Fortress, and why its creators haven't figured out time travel yet</a>, 2016. Tarn Adams explained the causal chain formed by liquor fluids, footprints, cleaning, ingestion doses and body-type calculations.</li>
+<li>Dwarf Fortress Bug Tracker, <a href="https://dwarffortressbugtracker.com/view.php?id=9270">0009270 Tavern Keepers Serve Drinks to Animals potentially causing inebriation and death</a>, 2015. The original problem log and a review of the cat's self-cleaning mechanism.</li>
+<li>DFHack Documentation, <a href="https://docs.dfhack.org/en/stable/docs/tools/stonesense.html">Stonesense</a>. This tool is a 3D equidistance visualizer with read-only access to the game.</li>
+<li>RosaryMala, <a href="https://github.com/RosaryMala/armok-vision">Armok Vision</a>. Real time 3D visualizer based on Unity, DFHack and protobuf remote interfaces.</li>
+<li>Michael Tynes, wait. <a href="https://www.sciencedirect.com/science/article/pii/S1877750326002036">Will it blend? Achieving rapid, realistic dynamics with on-the-fly control and learning of surrogate models</a>, <em>Journal of Computational Science</em>, 2026. Discussion of the replacement of expensive simulations with machine learning agent models, and the trade-off between reasoning, training and original model calls.</li>
+<li><a href="https://www.xiaoyuzhoufm.com/episode/6aaecaf1ac389df827346b47">Then talk about the production, experience and emergence of the AI game</a>Little cosmic podcast, 2026. The Chong Chong Chong case is retransmitted according to podcasts' discussions and notes.</li>
+</ol>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

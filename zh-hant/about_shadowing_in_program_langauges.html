@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="計算機語言中的變數遮蔽（Shadowing）" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/about_shadowing_in_program_langauges.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_shadowing_in_program_langauges.html">
+					<link rel="alternate" hreflang="en" href="../en/about_shadowing_in_program_langauges.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_shadowing_in_program_langauges.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>計算機語言中的變數遮蔽（Shadowing） · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../about_shadowing_in_program_langauges.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_shadowing_in_program_langauges.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_shadowing_in_program_langauges.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">計算機語言中的變數遮蔽（Shadowing）</h1>
+	<time class="post-date" datetime="2026-08-01">2026年08月01日 星期六</time>
+	<p>在程式語言裡，<strong>遮蔽</strong>（Shadowing）指的是這麼一種情況：在內層作用域中宣告瞭一個與外層作用域<strong>同名</strong>的識別符號（變數、函式、引數等），導致外層的那個識別符號在當前作用域內暫時“看不見”了。</p>
+<h2>核心機制</h2>
+<div class="highlight"><pre><span></span><code>外层作用域:  let x = 10
+                ↓
+内层作用域:  let x = 20  ← 外层的x被遮蔽了
+                ↓
+           在内层访问x，得到的是20，而非10
+</code></pre></div>
+
+<p>要注意的是，遮蔽<strong>不是覆蓋</strong>。外層的變數本身並沒有被修改，只是暫時“隱身”了。一旦離開內層作用域，外層變數又恢復可見。</p>
+<h2>典型示例</h2>
+<h3>JavaScript</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;全局&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">greet</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;局部&quot;</span><span class="p">;</span><span class="w">  </span><span class="c1">// 遮蔽了外层的name</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">name</span><span class="p">);</span><span class="w">   </span><span class="c1">// &quot;局部&quot;</span>
+<span class="p">}</span>
+
+<span class="nx">greet</span><span class="p">();</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">name</span><span class="p">);</span><span class="w">       </span><span class="c1">// &quot;全局&quot;，外层完好无损</span>
+</code></pre></div>
+
+<h3>Python</h3>
+<div class="highlight"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">foo</span><span class="p">():</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="mi">200</span>      <span class="c1"># 这里创建了一个新的局部变量x，遮蔽了全局的x</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>     <span class="c1"># 200</span>
+
+<span class="n">foo</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>         <span class="c1"># 100</span>
+</code></pre></div>
+
+<blockquote>
+<p>這裡要注意的是，Python中如果寫<code>x = 200</code>，會建立區域性變數。但如果<strong>只是讀取</strong>外層變數，Python是允許直接訪問的（LEGB規則）。如果既想修改又想引用外層變數，就需要用<code>global</code>或<code>nonlocal</code>。</p>
+</blockquote>
+<h3>Rust（對Shadowing特別友好）</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="c1">// 合法！这里不是修改变量，而是创建了一个同名的新绑定</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="c1">// 再次遮蔽</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;{x}&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// 12</span>
+</code></pre></div>
+
+<p>Rust甚至允許用不同型別的值來遮蔽：</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">spaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;   &quot;</span><span class="p">;</span><span class="w">      </span><span class="c1">// &amp;str</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">spaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spaces</span><span class="p">.</span><span class="n">len</span><span class="p">();</span><span class="w"> </span><span class="c1">// usize，同名但不同类型</span>
+</code></pre></div>
+
+<h3>Java</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span> <span class="nc">Example</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">  </span><span class="c1">// 字段</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">method</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 参数遮蔽了字段</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">value</span><span class="p">);</span><span class="w">      </span><span class="c1">// 传入的参数值</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="na">value</span><span class="p">);</span><span class="w"> </span><span class="c1">// 10，用this突破遮蔽</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>遮蔽、覆蓋和重定義</h2>
+<p>這幾個概念容易混淆，對比一下就清楚了：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">概念</th>
+<th style="text-align: left;">發生場景</th>
+<th style="text-align: left;">本質</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">遮蔽（Shadowing）</td>
+<td style="text-align: left;">不同作用域，同名變數/引數</td>
+<td style="text-align: left;">內層識別符號隱藏了外層識別符號</td>
+</tr>
+<tr>
+<td style="text-align: left;">覆蓋（Overriding）</td>
+<td style="text-align: left;">子類重寫父類方法</td>
+<td style="text-align: left;">執行時多型，替換父類行為</td>
+</tr>
+<tr>
+<td style="text-align: left;">重定義（Redefinition）</td>
+<td style="text-align: left;">同一作用域內重複宣告</td>
+<td style="text-align: left;">通常是語法錯誤（C/C++部分場景除外）</td>
+</tr>
+</tbody>
+</table>
+<h2>為什麼要允許遮蔽？</h2>
+<ol>
+<li>避免命名汙染。內層邏輯不需要關心外層用了什麼名字，可以安心使用簡潔的變數名，比如<code>i</code>、<code>x</code>、<code>tmp</code>。</li>
+<li>型別轉換的便利。比如Rust中<code>let s = "text"; let s = s.len();</code>，可以在不改變變數名的情況下轉換型別。</li>
+<li>函式引數的直觀性。方法引數與欄位同名（<code>this.name = name</code>）是常見且可讀性強的寫法。</li>
+</ol>
+<h2>潛在陷阱</h2>
+<h3>意外遮蔽導致Bug</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Alice&quot;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w">  </span><span class="c1">// 不小心遮蔽了，后续代码可能误以为外层的user变了</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3>閉包中的“經典陷阱”（不算嚴格的遮蔽，但相關）</h3>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">i</span><span class="p">),</span><span class="w"> </span><span class="mf">100</span><span class="p">);</span><span class="w">  </span><span class="c1">// 输出3, 3, 3</span>
+<span class="p">}</span>
+<span class="c1">// 用let替代var后，每次迭代有自己的块级作用域，避免了这个问题</span>
+</code></pre></div>
+
+<h3>遮蔽鏈過長導致困惑</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4</span><span class="p">;</span>
+<span class="w">            </span><span class="c1">// 此时到底是哪个a？需要向上追溯多层，可读性极差</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>不同語言的態度</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">語言</th>
+<th style="text-align: left;">對遮蔽的態度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Rust</td>
+<td style="text-align: left;">鼓勵，視為慣用法</td>
+</tr>
+<tr>
+<td style="text-align: left;">JavaScript/TypeScript</td>
+<td style="text-align: left;">支援，塊級作用域（<code>let</code>/<code>const</code>）引入後更常見</td>
+</tr>
+<tr>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;">支援函式級遮蔽，但沒有塊級作用域（<code>if</code>/<code>for</code>內部賦值不形成新作用域）</td>
+</tr>
+<tr>
+<td style="text-align: left;">C/C++</td>
+<td style="text-align: left;">支援，但容易出錯（比如<code>if (int x = ...) { int x = ...; }</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Go</td>
+<td style="text-align: left;">支援，但社群建議謹慎使用</td>
+</tr>
+<tr>
+<td style="text-align: left;">Java</td>
+<td style="text-align: left;">支援（欄位被引數遮蔽很常見），編譯器會警告未使用的遮蔽變數</td>
+</tr>
+</tbody>
+</table>
+<h2>總結</h2>
+<p>遮蔽是作用域系統的自然產物，它本身並不是壞事。好的遮蔽能簡化程式碼，壞的遮蔽能隱藏Bug。</p>
+<p>所以關鍵在於：遮蔽的時候保持作用域層級清晰，不要巢狀太深；需要同時訪問內外層同名變數時，用語言提供的機制去突破遮蔽，比如<code>this.x</code>、<code>nonlocal</code>、<code>global</code>這些。另外，團隊的程式碼規範裡也可以對“無意義的遮蔽”加以限制，比如ESLint的<code>no-shadow</code>規則。</p>
+</div>
+		</div>
+	</body>
+</html>

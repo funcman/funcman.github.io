@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="A Carefully Specified .gitattributes File" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/a_rigorous_dot_gitattributes_file.html" />
+					<link rel="alternate" hreflang="en" href="../en/a_rigorous_dot_gitattributes_file.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/a_rigorous_dot_gitattributes_file.html">
+					<link rel="alternate" hreflang="zh-CN" href="../a_rigorous_dot_gitattributes_file.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>A Carefully Specified .gitattributes File · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../a_rigorous_dot_gitattributes_file.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/a_rigorous_dot_gitattributes_file.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/a_rigorous_dot_gitattributes_file.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">A Carefully Specified .gitattributes File</h1>
+	<time class="post-date" datetime="2026-05-14">2026-05-14</time>
+	<p>A strict Git project library should have<code>.gitattributes</code>Documentation to allow Git to process documents according to the established rules in different operating systems and scene environments.</p>
+<p><code>.gitattributes</code>Common uses of documents are:</p>
+<ol>
+<li>
+<p><strong>Unified Line Ender (CRLF / LF)</strong>
+   Prevents a large number of false changes resulting from inconsistent line breaks when Windows and Mac/Linux collaborates.
+   For example:<code>* text=auto</code> Allow Git to process automatically, or <code>*.js text eol=lf</code> Force JS file to use LF.</p>
+</li>
+<li>
+<p><strong>Specify Binary File</strong>
+   Avoids Git trying to merge or output a random code diff for binary files such as pictures, compressed packages, etc.
+   For example:<code>*.png binary</code>.</p>
+</li>
+<li>
+<p><strong>Define diff policy</strong>
+   Some generated files (e.g. locked files, compressed codes) do not want to look at normal diff, which can be marked as <code>-diff</code> or specify a custom diff tool.
+   For example:<code>*.lock binary</code> or <code>*.ipynb diff=jupyternotebook</code>.</p>
+</li>
+<li>
+<p><strong>Control of merger behaviour</strong>
+   Specifies that a document always uses a version when it is merged (e. g. <code>ours</code> or <code>theirs</code>）.
+   For example:<code>config.xml merge=ours</code>.</p>
+</li>
+<li>
+<p><strong>Filter content (smudge / clean)</strong>
+   Automatically executes scripts when checking out/submission, for example, to automatically replace a variable for a template file, and simply decrypts a key file.
+   For example:<code>*.secret filter=crypt</code>.</p>
+</li>
+<li>
+<p><strong>Language statistics affecting GitHub</strong>
+   Keep GitHub from including certain files (e.g., generated code, test data) in the language ratio of the item.
+   For example:<code>generated.js linguist-generated=true</code>.</p>
+</li>
+</ol>
+<p>Take, for example, the project I've been working on.<code>.gitattributes</code>Here's the document:</p>
+<div class="highlight"><pre><span></span><code># 1. 设置默认安全策略（放在最前面）
+* text=auto
+
+# 2. 对所有文本文件强制执行LF标准（覆盖全局）
+#    这样能确保跨平台的基线统一
+* text eol=lf
+
+# 3. 为Windows专属文件，单独打破规则，强制使用CRLF（放在后面）
+#    这行规则的优先级高于上面的 &#39;* text eol=lf&#39;
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+*.ps1    text eol=crlf
+
+# 4. 明确标记所有二进制文件（放在最后，作为终极保障）
+#    这些规则会覆盖前面的所有文本处理规则，确保安全
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.pdf    binary
+*.zip    binary
+*.mp3    binary
+*.mp4    binary
+*.mov    binary
+*.webp   binary
+*.bytes  binary
+
+# 5. LFS文件，对于大尺寸文件，要纳入LFS管理
+#    “-text”表示这个文件非文本文件
+Assets/Resources/Data/Data.bytes filter=lfs diff=lfs merge=lfs -text
+</code></pre></div>
+
+<p>It's not good.<code>.gitattributes</code>There are potential problems.</p>
+<p>Today, for example, after I found out that web's rear station had been redeployed, Logo broke and didn't show up. After a closer examination, we found local png files, and in Git's library, on the file. <strong>Major differences</strong>：</p>
+<div class="highlight"><pre><span></span><code>本地版本
+89 50 4E 47 0D 0A 1A 0A
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>Git库内版本
+89 50 4E 47 0A 1A 0A
+</code></pre></div>
+
+<p><img alt="Good and Bad PNG" src="../images/good-and-bad-png.png"></p>
+<p>Apparently, Git was submitting it.<code>CRLF</code>It's changed.<code>LF</code>.</p>
+</div>
+		</div>
+	</body>
+</html>

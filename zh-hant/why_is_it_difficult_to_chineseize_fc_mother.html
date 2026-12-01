@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="這可能是FC遊戲《地球冒險》難以漢化的原因" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/why_is_it_difficult_to_chineseize_fc_mother.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/why_is_it_difficult_to_chineseize_fc_mother.html">
+					<link rel="alternate" hreflang="en" href="../en/why_is_it_difficult_to_chineseize_fc_mother.html">
+					<link rel="alternate" hreflang="zh-CN" href="../why_is_it_difficult_to_chineseize_fc_mother.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>這可能是FC遊戲《地球冒險》難以漢化的原因 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../why_is_it_difficult_to_chineseize_fc_mother.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/why_is_it_difficult_to_chineseize_fc_mother.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/why_is_it_difficult_to_chineseize_fc_mother.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">這可能是FC遊戲《地球冒險》難以漢化的原因</h1>
+	<time class="post-date" datetime="2023-01-13">2023年01月13日 星期五</time>
+	<p>FC遊戲《地球冒險》是紅白機上的知名作品。作為一個RPG，它有大量的文字。這樣的遊戲理應出現漢化版，畢竟中文遊戲圈已經做了這麼多年漢化了。但是事實上就是沒有弄出來。我作為一個紅白機開發技術上的萌新，嘗試一下從技術上分析，這個遊戲的漢化難度。</p>
+<p><img alt="《地球冒險》標題" src="../images/fc-mother-title.png"> <img alt="《地球冒險》對話" src="../images/fc-mother-talk.png"></p>
+<p>《地球冒險》的一些基本資訊：它是個日版遊戲，標題名稱為“Mother”。沒有出過官方英文版，但是有愛好者改制的英化版。從Mapper的角度看，它是一個Mapper4遊戲，使用了MMC3晶片。</p>
+<p><a href="./mmc3_irqs.html">MMC3支援IRQ中斷</a>，它可以對掃描線進行計數，可以在PPU繪製第N條掃描線時，觸發IRQ中斷。在IRQ中斷執行程式碼中，我們可以更改PPU繪製時依賴的各種資料。這意味著，我們可以實現螢幕分割槽域的繪製。比如在第N條掃描線時，改變圖樣表（Pattern Table）對CHR-ROM的對映。然後在第M條掃描線時，把圖樣表改回來。這樣就能跨段（Bank）繪製更多的CHR（在背景中）。</p>
+<p>下面我們來看《地球冒險》中戰鬥畫面的一幀：</p>
+<p><img alt="戰鬥中" src="../images/mother-fighting-screenshot.png"></p>
+<p>我們對畫面繪製過程進行分解，來看IRQ如何改變圖樣表實現螢幕分割槽域的繪製的：</p>
+<blockquote>
+<p>圖片太大，如果看不清，請在圖片上右鍵“在新標籤中開啟圖片”然後放大觀看。</p>
+</blockquote>
+<p><img alt="PPU在繪製《地球冒險》戰鬥中的一幀發生的變化" src="../images/ppu-changes-of-mother.png"></p>
+<p>用的是Mesen模擬器的PPU除錯功能，它的好處是不僅能定位掃描線（scanline），還可以定位PPU時鐘週期（cycle），這樣我們就可以瞭解到一段IRQ中斷程式碼在多少個PPU週期被執行完畢。</p>
+<p>一共擷取了10個片段，下面逐一解釋：</p>
+<blockquote>
+<p>這裡要注意的是Mesen的Nametable Viewer，並不是用來顯示掃描線在螢幕會繪畫素點的實時結果的。
+它給出的就是視覺化的PPU資料，大多數模擬器的除錯功能都會這麼做。</p>
+</blockquote>
+<ol>
+<li>一開始的情況，這和上一幀結束情況是一樣的。</li>
+<li>當繪製掃描線1和執行到第340個PPU時鐘迴圈時（下面用<code>S1C340</code>這樣的形式表示），PPU的第一個圖樣表被切到CHR-ROM中敵人的相關段。</li>
+<li>第3到第6個擷取時刻（從S2C40到S2C130），我們能看到圖樣表1已經被切得只剩敵人的相關段了。之所以全部切掉，我猜是因為後面有尺寸更大的敵人，比如BOSS。而程式都是一套。</li>
+<li>從第6個擷取時刻，也就是S78C323一直往後，我們能看到圖樣表1在逐步切迴文字介面的相關段。這樣PPU又能繪製文字介面了。</li>
+</ol>
+<p>於是，就實現了螢幕分割槽域的繪製。</p>
+<p>高階一點的，比如<a href="https://en.wikipedia.org/wiki/Kirakira_(video_game)">《閃閃亮亮星星之夜DX》</a>。這張動圖裡的天空和地面就是採用螢幕分割槽域繪製的視差捲動效果。</p>
+<p><img alt="閃閃亮亮星星之夜DX" src="../images/kira-kira-star-night-dx.gif"></p>
+<p>PPU在一般情況下，繪製一個畫素，計為一個PPU時鐘週期。在NTSC電視制式下，三次PPU時鐘週期的時間，對應一次CPU時鐘週期。</p>
+<p>雖然紅白機的螢幕畫素是256x240點陣的，但是並不是每一個畫素都計為一個PPU時鐘週期。電視機電子束在進入下一條掃描線前（水平過掃描），在256個畫素之外，還有84個額外的PPU時鐘週期（可能不止84個，我也不確定，萌新了喂）。</p>
+<p>詳細資料請參閱：<a href="https://www.nesdev.org/wiki/PPU_rendering">NESDev Wiki - PPU渲染</a></p>
+<blockquote>
+<p><strong>CPU時鐘週期又是什麼呢？</strong>
+簡單來說，比如<code>LDA #$01</code>的執行需要2個CPU時鐘週期。
+這和這段彙編的對應機器碼<code>0xA9 0x01</code>是2個位元組有關。
+詳細資料請參閱：<a href="https://www.nesdev.org/wiki/Cycle_reference_chart">NESDev Wiki - 時鐘週期參考小抄</a></p>
+</blockquote>
+<p>已經講了這麼多，那麼《地球冒險》的漢化難度到底在哪裡呢？</p>
+<p>我們來看一個遊戲前期戶外場景下，開啟選單介面的一幀：</p>
+<p><img alt="《地球冒險》選單" src="../images/fc-mother-menu.png"></p>
+<p>看那個<strong>PSI</strong>選項，它的字模所在的CHR-ROM段，與哪些日文字模不在一起。我們用Mesen模擬器的除錯功能檢視一下這個PSI繪製的前後過程：</p>
+<p><img alt="《地球冒險》在繪製選單項PSI時PPU前後變化" src="../images/ppu-changes-of-mother2.png"></p>
+<p>我們看到，在S64C8時，英文字模已經切到圖樣表1裡了。這時PSI已經可以正常被PPU繪製了。</p>
+<p>而到了S64C56，圖樣表1中英文字模的段又被切回了場景的圖樣。</p>
+<p>這特麼是在一條掃描線完成的！也就是說《地球冒險》不是以掃描線劃分螢幕去切換對CHR-ROM的對映的。</p>
+<p>不管原始開發者這樣做是不是很牛X，這給漢化《地球冒險》帶來了困難。</p>
+<p>相對於英文、日文假名來說，中文字模尺寸龐大，無法在很短的PPU週期中做到切換。例子中PSI後面只有24個畫素，也就是原始開發者在24個PPU時鐘週期（8個CPU時鐘週期）裡完成了場景圖樣的切回工作。這對於中文是不可能的任務。除非說是選單項這種，與大段文字不共用相同的圖樣地址空間，用非編碼的方式。一幀裡要顯示大段的中文，對於紅白機十分有限的圖樣表來說，僅透過切換CHR-ROM的段對映，是無法完成的。</p>
+<p>那麼有沒有辦法完成這個任務？還是有的。我們檢視那些中文RPG文字卡，就會發現它們實際上基本都帶有CHR-RAM。</p>
+<p><img alt="CHR-RAM" src="../images/chr-ram.png"></p>
+<p>有了CHR-RAM，我們可以將中文字模放在PRG-ROM中，並且壓縮起來（一個圖樣畫素可以有4個值，所以字模可以疊加）。然後在NMI中斷中，將下一幀需要的中文都騰挪到CHR-RAM上。最後PPU顯示畫面時，把圖樣表對CHR-RAM做對映切換即可。</p>
+<p><img alt="《重灌機兵》" src="../images/fc-metal-max-zh-title.png"></p>
+<p>比如《重灌機兵》的D商漢化版。它是<a href="https://www.nesdev.org/wiki/INES_Mapper_074">Mapper74</a>的，也算是MMC3的Mapper（仿製晶片），能發出IRQ。它還用了74LS138和74LS139晶片，將1KiB的CHR-ROM的段8和段9，重定向到2KiB的CHR-RAM上。</p>
+<blockquote>
+<p>是的，用74晶片也可以做出Mapper來。不知道能不能用通用邏輯晶片實現IRQ中斷。</p>
+</blockquote>
+<p><img alt="《重灌機兵》顯示中文" src="../images/fc-metal-max-zh.png"></p>
+<p>比如《重灌機兵》裡對話的這一幀畫面，我們能看到：</p>
+<p><img alt="《重灌機兵》顯示中文時PPU的前後變化" src="../images/ppu-changes-of-mother3.png"></p>
+<p>在S145C0時，PPU的圖樣表對映的內容，已經能夠滿足顯示中文的需要。並且，只根據需要用到的文字，組織了CHR-RAM裡的字模。</p>
+<blockquote>
+<p>處於共用的目的，ROM中（可能是PRG-ROM，也可能是CHR-ROM）裡的字模圖樣肯定不是按照對話文字這樣排列。
+這裡點選了“Display as 8x16 sprites”，這樣《重灌機兵》裡的字模才容易被看出來。</p>
+</blockquote>
+<p>當然，《重灌機兵》沒有像《地球冒險》一樣，定位到PPU時鐘迴圈去改變圖樣表對映。它的對話方塊直接完全覆蓋了下半部分的遊戲畫面。</p>
+<p><img alt="對話方塊覆蓋了場景" src="../images/fc-metal-max-zh2.png"> <img alt="場景全貌" src="../images/fc-metal-max-zh3.png"></p>
+<p>好了，說到這裡，大致已經講清了《地球冒險》的漢化難度。應該不是不可能，只是難度極高。遊戲擴容時要加入CHR-RAM的支援，要選擇合適的Mapper方案。模擬器也不一定能支援得好（看下圖）。如果我們想把漢化後的遊戲放進<a href="https://krikzz.com/our-products/cartridges/n8-pro-fami.html">N8燒錄卡</a>，或者做一張MMC3實體卡帶，達到執行無誤也是有難度的。</p>
+<p><img alt="Mesen並不能很好支援對帶CHR-RAM的遊戲的CHR的檢視" src="../images/mesen-donot-support-show-chr-with-ram.png"></p>
+<p>作為一個萌新，可能難免有所失誤，希望得到指教。</p>
+</div>
+		</div>
+	</body>
+</html>

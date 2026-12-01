@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="如何在OSX El Capitan下使用基於CH34x晶片的USB串列埠適配線" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html">
+					<link rel="alternate" hreflang="en" href="../en/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html">
+					<link rel="alternate" hreflang="zh-CN" href="../how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>如何在OSX El Capitan下使用基於CH34x晶片的USB串列埠適配線 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">如何在OSX El Capitan下使用基於CH34x晶片的USB串列埠適配線</h1>
+	<time class="post-date" datetime="2015-12-10">2015年12月10日 星期四</time>
+	<p>淘寶上有很多廉價的USB轉串列埠的適配線，這其中不少使用的是南京的沁恆公司的CH34x晶片。</p>
+<p>我們可以在“關於本機”-“系統報告”-“硬體”-“USB”裡檢視適配線的VID（廠商ID），來確定適配線是否基於CH34x晶片。CH34x的VID是0x1a86，我這根的PID（產品ID）是0x7523，你的PID可能不同，0x5523也是一個可用的PID。</p>
+<p>確定晶片後，就可以去找驅動程式了。沁恆的網址是<a href="http://www.wch.cn">http://www.wch.cn</a>，我們可以從上面找到我們需要的驅動。<a href="http://www.wch.cn/download/CH341SER_MAC_ZIP.html">Mac的驅動也是有的</a>，不過太老了，未經簽名，所以透過不了蘋果在OSX 10.11上加入的SIP<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>保護技術。如果直接安裝這個驅動，肯定是用不了的。必須遮蔽SIP對kext<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>的保護。</p>
+<p>設定SIP，我們需要用到csrutil，它就是SIP的配置修改工具。使用csrutil，必須進入恢復模式。恢復模式的進入方法是：開機（重啟）時，同時按CMD鍵和R鍵。進入恢復模式之後，在“實用工具”裡找到“終端”，在終端裡輸入：</p>
+<div class="highlight"><pre><span></span><code>csrutil<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--without<span class="w"> </span>kext
+</code></pre></div>
+
+<p>然後重啟。這時再去安裝從沁恆公司網站下載的那個Mac驅動。安裝完成後，再次重啟，進入系統之後就能在<strong>/dev</strong>下面找到<strong>tty.wchusbserial14130</strong>了。注意，因為我的PID是0x7523，所以tty.wchusbserial後面的數字是14130（即0x7523的十進位制數）。你也可能看到別的類似的裝置檔名。</p>
+<p>這樣操作之後，就能正常使用CH34x適配線了。但是也喪失了SIP對系統的某些保護，降低了系統的安全性。如果手頭寬裕，還是建議購買貴一些的，持續支援Mac系統的適配線。購買之前，先搞清楚要買的線能不能很方便的在最新的Mac上使用。不要像我，買的時候沒花時間直接下單，到貨了折騰半天才用起來。</p>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:1">
+<p>System Integrity Protection&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>OSX的内核扩展，驱动一般是以这种形式存在的&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+</div>
+		</div>
+	</body>
+</html>

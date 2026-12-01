@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="MMC3 IRQs" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/mmc3_irqs.html" />
+					<link rel="alternate" hreflang="en" href="../en/mmc3_irqs.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/mmc3_irqs.html">
+					<link rel="alternate" hreflang="zh-CN" href="../mmc3_irqs.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>MMC3 IRQs · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../mmc3_irqs.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/mmc3_irqs.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/mmc3_irqs.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">MMC3 IRQs</h1>
+	<time class="post-date" datetime="2023-01-11">2023-01-11</time>
+	<p><a href="http://bobrost.com/nes/files/mmc3irqs.txt">Original</a>By Allan Blomquist</p>
+<p>iNES Mapper #4 (MMC3) provides a convenient way to change the frame of the PPU to achieve the NES game <strong>Split Volumes </strong>and “special effects”. Instead of using<code>Sprite-0 Hits</code>I'd rather use IRQ than write PPU hardware. It'll get the CPU to do the job within a frame, not waste time talking.<code>Sprite-0 Hits</code>Marks. MMC3 has four repositories, which were set up by MMC3 for IRQ:</p>
+<p><code>$C000</code> - <strong>IRQ counter</strong> - Mapper used it to count down to trigger IRQ. (a) Each scanned line, the value of which is minus one; When it's 0, IRQ triggers.</p>
+<blockquote>
+<p><strong>Note:</strong> The background and the elves must be activated.<code>$2001</code>(<code>D3</code>、<code>D4</code>) This is how the countdown will take place.</p>
+</blockquote>
+<p><code>$C001</code> - <strong>IRQ Count Locker</strong> - Write the value you want, that is, the value used to count back; I'm not going straight.<code>IRQ计数寄存器</code>. Inline value.</p>
+<p><code>$E000</code> - <strong>IRQ disabled/confirmer</strong> - Write any value here, you can disable IRQ triggers, but you can also disable IRQ.<code>IRQ计数器锁存器</code>, and then the value is copied to the actual value<code>IRQ计数器</code>. Once IRQ has been confirmed once, the interruption is guaranteed.</p>
+<p><code>$E001</code> - <strong>IRQ Launcher</strong> - Write any value here, enable IRQ triggers.</p>
+<p>Thus, most business games use these repositories in this way:</p>
+<p>When you want to set up IRQ (in your NMI/vblank program)</p>
+<ol>
+<li>Write<code>$E000</code>To confirm any currently pending interruptions</li>
+<li>Align<code>$C000</code>and<code>$C001</code>Write the number of scans you have to wait for</li>
+<li>Write again.<code>$E000</code>Inverted by Lock</li>
+<li>Write<code>$E001</code>To Enable<code>IRQ计数器</code></li>
+</ol>
+<p>Once your IRQ happens: (in your IRQ program)</p>
+<ol>
+<li>Write<code>$E000</code>To confirm IRQ and disable<code>IRQ计数器</code></li>
+</ol>
+<p>Before you play MMC3's IRQ, there's a few things you have to set. <strong>First of all,</strong>, you set the IRQ vector in the ROM end-cut vector, pointing to the code you want to be called when IRQ happens. IRQ vector position<span class="math">\(FFFE，在NMI向量和RESET向量的右边。当一个IRQ中断触发时，CPU会跳到的16位地址\)</span>FFFE, and the CPU sign is automatically stored and automatically recovered upon return of the IRQ program. But CPU's depositors will not be saved, so you have to ensure that at the end of the IRQ program they will be restored to their original condition (it should start with the AXY register, end with the YXA, in order).</p>
+<p><strong>Second </strong>What you have to do, using the MC3 IRQ, is to stop the other IRQs that are created on the NES. NES has a frame counter, which by default produces an IRQ break at the end of each frame, very much like the NMI. If you don't disable this, your IRQ code will be more than you want, and you'll ruin your game. Disable IRQ interruption of frame counter, just at the start of your program.<code>$40</code>Write to<code>$4017</code>.</p>
+<p><strong>Finally. </strong>In order to be able to use IRQ, you have to tell the CPU of NES that you actually confirm them, rather than ignore them, because it's the IRQ that will be activated by default (and that's why you don't have to worry about the occurrence of IRQ in a simple game, which is actually ignored by CPU). You have to clear the CPU's stop sign with the "CLI" command. At some point, if you want to ban them again, use "SEI".</p>
+<p>The following is the smallest example of the use of MMC3 IRQ interruptions in nbasic. It uses an IRQ break to change half of the background color on the screen, without using it.<code>Sprite-0-Hits</code>Make sure you're in position.</p>
+<blockquote>
+<p><strong>Note:</strong> The timing of MMC3 IRQ is what most simulators do not really do (e.g., an inverse X may actually trigger an IRQ interruption on a scanner X-1 or X+1, depending on the simulator you use). If you use IRQ, please test your game several times in various simulators.</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="c1">;//nesasm文件头</span>
+<span class="nf">asm</span>
+<span class="w">    </span><span class="na">.inesprg</span><span class="w"> </span><span class="mi">1</span><span class="w">              </span><span class="c1">;//1个PRG段</span>
+<span class="w">    </span><span class="na">.ineschr</span><span class="w"> </span><span class="mi">0</span><span class="w">              </span><span class="c1">;//0个CHR段</span>
+<span class="w">    </span><span class="na">.inesmir</span><span class="w"> </span><span class="mi">0</span><span class="w">              </span><span class="c1">;//镜像类型0</span>
+<span class="w">    </span><span class="na">.inesmap</span><span class="w"> </span><span class="mi">4</span><span class="w">              </span><span class="c1">;//内存使用mapper 4 (MMC3)</span>
+<span class="w">    </span><span class="na">.org</span><span class="w"> </span><span class="no">$C000</span>
+<span class="w">    </span><span class="na">.bank</span><span class="w"> </span><span class="mi">0</span>
+<span class="nf">endasm</span>
+
+<span class="nl">start:</span>
+
+<span class="w">    </span><span class="nf">gosub</span><span class="w"> </span><span class="no">vwait</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2000</span><span class="w"> </span><span class="no">$80</span><span class="w">           </span><span class="c1">;// 打开NMI</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2001</span><span class="w"> </span><span class="no">$08</span><span class="w">           </span><span class="c1">;// 打开BG使MMC3能够计数</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$4017</span><span class="w"> </span><span class="no">$40</span><span class="w">           </span><span class="c1">;// 禁用帧计数器IRQ</span>
+<span class="nf">asm</span>
+<span class="w">    </span><span class="nf">cli</span><span class="w">                     </span><span class="c1">;// 启用IRQ处理过程</span>
+<span class="nf">endasm</span>
+
+<span class="nl">gameloop:</span>
+<span class="w">    </span><span class="nf">goto</span><span class="w"> </span><span class="no">gameloop</span>
+
+<span class="c1">;// NMI程序</span>
+<span class="nl">nmi:</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$3F</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$00</span><span class="w">           </span><span class="c1">;// 设置背景色为红色</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2007</span><span class="w"> </span><span class="no">$06</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$E000</span><span class="w"> </span><span class="no">$01</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$C000</span><span class="w"> </span><span class="no">$78</span><span class="w">           </span><span class="c1">;// 设置MMC3让IRQ中断发生在</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$C001</span><span class="w"> </span><span class="no">$78</span><span class="w">           </span><span class="c1">;// 120条扫描线之后</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$E000</span><span class="w"> </span><span class="no">$01</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$E001</span><span class="w"> </span><span class="no">$01</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$00</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$00</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2001</span><span class="w"> </span><span class="no">$08</span><span class="w">           </span><span class="c1">;// 打开BG使MMC3能够计数</span>
+
+<span class="w">    </span><span class="nf">resume</span>
+
+<span class="c1">;// IRQ程序</span>
+<span class="nl">irq:</span>
+
+<span class="nf">asm</span>
+<span class="w">    </span><span class="nf">pha</span>
+<span class="w">    </span><span class="nf">txa</span>
+<span class="w">    </span><span class="nf">pha</span><span class="w">                     </span><span class="c1">;// 保存寄存器A,X和Y。你必须这么做，因为</span>
+<span class="w">    </span><span class="nf">tya</span><span class="w">                     </span><span class="c1">;// IRQ中断了你的主线程代码。改变你的</span>
+<span class="w">    </span><span class="nf">pha</span><span class="w">                     </span><span class="c1">;// 寄存器值，对主线程来说，这是可是</span>
+<span class="w">                            </span><span class="c1">;// 不太好的...</span>
+<span class="nf">endasm</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2001</span><span class="w"> </span><span class="no">$00</span><span class="w">           </span><span class="c1">;// 强制关闭背景，迫使愚蠢的模拟器意识到我在改变背景色</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$3F</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$00</span><span class="w">           </span><span class="c1">;// 设置背景色为绿色</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2007</span><span class="w"> </span><span class="no">$0A</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$E000</span><span class="w"> </span><span class="no">$01</span><span class="w">           </span><span class="c1">;// 确认IRQ并禁止进一步产生IRQ</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$00</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$00</span>
+
+<span class="nf">asm</span>
+<span class="w">    </span><span class="nf">pla</span>
+<span class="w">    </span><span class="nf">tay</span><span class="w">                     </span><span class="c1">;// 取回你的寄存器值</span>
+<span class="w">    </span><span class="nf">pla</span>
+<span class="w">    </span><span class="nf">tax</span>
+<span class="w">    </span><span class="nf">pla</span>
+<span class="nf">endasm</span>
+
+<span class="w">    </span><span class="nf">resume</span>
+
+
+<span class="c1">;//等待屏幕刷新</span>
+<span class="nl">vwait:</span>
+<span class="w">    </span><span class="nf">asm</span>
+<span class="w">        </span><span class="nf">lda</span><span class="w"> </span><span class="no">$2002</span>
+<span class="w">        </span><span class="nf">bpl</span><span class="w"> </span><span class="no">vwait</span><span class="w">           </span><span class="c1">;//等待回溯开始</span>
+<span class="w">    </span><span class="nl">vwait_1:</span>
+<span class="w">        </span><span class="nf">lda</span><span class="w"> </span><span class="no">$2002</span>
+<span class="w">        </span><span class="nf">bmi</span><span class="w"> </span><span class="no">vwait_1</span><span class="w">         </span><span class="c1">;//等待回溯结束</span>
+<span class="w">    </span><span class="nf">endasm</span>
+<span class="w">    </span><span class="nf">return</span>
+
+<span class="c1">;//文件脚部</span>
+<span class="nf">asm</span>
+<span class="w">    </span><span class="c1">;//跳转表指向NMI，Reset和IRQ开始位置</span>
+<span class="w">    </span><span class="na">.bank</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="na">.org</span><span class="w"> </span><span class="no">$fffa</span>
+<span class="w">    </span><span class="na">.dw</span><span class="w"> </span><span class="no">nmi</span><span class="p">,</span><span class="w"> </span><span class="no">start</span><span class="p">,</span><span class="w"> </span><span class="no">irq</span>
+<span class="nf">endasm</span>
+</code></pre></div>
+
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Fun Is Not a Green Build" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/fun_is_not_a_green_build.html" />
+					<link rel="alternate" hreflang="en" href="../en/fun_is_not_a_green_build.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/fun_is_not_a_green_build.html">
+					<link rel="alternate" hreflang="zh-CN" href="../fun_is_not_a_green_build.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Fun Is Not a Green Build · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../fun_is_not_a_green_build.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/fun_is_not_a_green_build.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/fun_is_not_a_green_build.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Fun Is Not a Green Build</h1>
+	<time class="post-date" datetime="2026-12-01">2026-12-01</time>
+	<p>The game compiles. CI is all green. You send it to a colleague, and ten minutes later they ask, “Is there anything after this?”</p>
+<p>You know they're no longer talking about bugs.</p>
+<p>Feng Ji recently wrote <a href="https://mp.weixin.qq.com/s/Cx4glqRTxpIbUv6MiAA-9w">“The Most Important Question of the Post-AI Era”</a>, which <a href="https://www.gamersky.com/news/202611/2255092.shtml">Gamersky also republished in full</a>. He takes as his starting point a world where AI surpasses most people intellectually in most fields, then imagines that most production steps will no longer require human involvement. Since models benefit from the knowledge humanity has accumulated together, he argues that people should still be paid for their work, while a portion of the extra wealth created when AI replaces labor should be shared equally among everyone. He also asks a question I really like. When that day comes, can a person be content to live an ordinary life without accomplishing anything remarkable?</p>
+<p>I use AI all day and pay for tokens out of my own pocket. I share some of his concerns. For instance, content is getting easier to make, but making a living from it may not get any easier. Still, when the argument goes from “models outperform people at many things” to “most production won't need people,” my programmer instincts kick in. Can we go through the steps in between?</p>
+<h2>This part is ten times faster. How much faster is the frame?</h2>
+<p>When someone tells me a piece of code runs ten times faster after an optimization, my first question is how many milliseconds it used to take. Suppose a frame's critical path takes 20 milliseconds and that piece takes up only 2 of them. With everything else unchanged, the optimized frame takes 18.2 milliseconds. The speedup is real, and we're still short of 60 FPS.</p>
+<p>The same goes for AI-generated code. In a bulk migration, editing files used to take most of a day. A model can now finish those edits in minutes. If you still have to wait for a long build, test on actual hardware, and wait for a merge window, the release may barely move. If review turns up mistakes you didn't used to see, it can take even longer. But if editing those files was holding up the whole pipeline and the result is easy to verify, the time saved can move the project forward.</p>
+<p><strong>Measure how much faster the individual step is. Then measure how much faster the project is.</strong> I want to know how long comparable tasks take from assignment to merge, how many rounds of rework they need, and where someone has to step in. Models change, and so does the project. Using last time's results to set this time's schedule can still go badly.</p>
+<p>Feng Ji is looking further ahead. Even if we find that some projects can get by with far fewer people, that's still a long way from a society that no longer needs most people to participate in production. With fewer people on each project, there might be more projects running at once. Or there might be nobody willing to pay for more of them. Production costs, demand, and distribution all play a part. Model leaderboards don't have a column for how many people ended up getting hired.</p>
+<h2>The model proposes. Who approves?</h2>
+<p>I often play lateral-thinking puzzles with AI and see where it takes the plot. It can come up with a plausible story in no time. Ask a couple of questions and you discover that the murderer in the last scene knew something they had no way of knowing. Every sentence sounds fine by itself, but put them together and the case falls apart.</p>
+<p>I circled around this problem in <a href="../en/continuous_vectors_and_discrete_symbols.html">“Continuous Vectors, Discrete Symbols”</a>. It's easy to say “it predicts the next token” and conclude that a model can't reason. It's just as easy to see it get one problem right and give the model all the credit.</p>
+<p>In formal theorem proving, for example, a model can propose candidates, a program can organize the search, and Lean can check the proof. Generation, search, and verification each have their own job. As the <a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">Lean verification manual</a> explains, the kernel accepts a proof of the proposition actually written down, under the given definitions and axioms. Whether you wrote down the proposition you meant to prove is a separate question. Anyone who's written tests should recognize the sight of a screen full of green checks for the wrong assertion.</p>
+<p>That's where I'm optimistic about AI. If you can generate a lot of candidates quickly and check them reliably, you can try things that used to be too much trouble. A better model may get there in fewer attempts or let you retire a pile of workaround code. But the harness still supplies context, manages permissions, runs tests, and recovers from failures. A better model still ends up on the wrong branch if that's where you put it.</p>
+<p>I usually try a cheap model first and switch when I'm genuinely stuck. If I'm updating asset references in bulk and can scan them all, verify the build, and roll back a bad change, there's no need to pay for the most expensive model on every pass. For a runtime problem that's hard to reproduce, I'd rather start with a more suitable tool than clean up after three rounds of bad fixes. I only know how well it worked when the job is done.</p>
+<h2>Can the reviewer stop the work?</h2>
+<p>Some tasks are hard to do even though a few of their requirements are easy to check. The compiler and build tools can help find broken asset paths. To tell why a character suddenly changes their mind in a scene, someone needs to know what happened earlier in the story. Generating ten images of the same character is quick. Deciding whether they still look like the same person when cut into a cinematic is another job.</p>
+<p>That's why I like having a human in the loop. You can hand off generation and experimentation while people still get to choose and change their minds. But if the schedule is fixed, one reviewer has half a day to go through a hundred outputs, and they can't send anything back, the sign-off tells you little more than that there's a signature field.</p>
+<p>Some things also slip past any acceptance checklist. The code can run, every asset can meet the requirements, and the story can hold together, yet the game can still be boring. <strong>Fun is not a green build.</strong> Sometimes you have to cut a tutorial you've already finished. Sometimes it takes a colleague playtesting and asking, “I want to climb over that wall. Why do I have to follow the arrows?” Someone has to play, someone has to speak up, and someone needs the authority to change things.</p>
+<p>I'd rather hear producers talk about what happened when they put AI into a real pipeline. How many generated images actually shipped? Where did programmers spend less time on rework? Did the time saved buy the team one more round of playtesting? A public essay can't tell me how Game Science actually works internally. What I'm curious about applies to any company. If you tell creators their craft is worth less and less, how do you persuade them to spend two more hours polishing a detail that's missing from the checklist?</p>
+<p>Cheaper tools may finally let small teams make things they couldn't afford before. Large teams get the same tools and still have their brands and distribution channels. To find out who benefits, look at whether comparable games get noticed, how they sell, and where newcomers can still get a first job. When I wrote <a href="../en/is_making_a_game_doomed.html">“Is Making a Game Now a Lost Cause?”</a>, what bothered me most was treating the industry's general buzz as a substitute for analyzing your own project. The same goes here.</p>
+<h2>Who gets the time back?</h2>
+<p>Suppose AI really does save a team a day's work. The producer can use it for another playtest, let everyone go home early, or squeeze another day's work into the schedule. The tool does the same thing in each case, but those are three very different days.</p>
+<p>A universal dividend takes that question beyond the company. Feng Ji argues that models draw on generations of knowledge, so ordinary people have a claim to the abundance that follows. That gives a reason to share. I also want to know what's being shared and who gets to decide how.</p>
+<p>When production costs fall, some of the gains stay with the company, some become cheaper goods through competition, and some may turn into services that were previously too expensive to offer. Paying less for something is good, but the money saved through lower prices can't also be paid out in cash to every resident. If there's going to be a payout, where does the money come from? If the idea is to tax only the excess profits attributable to AI, you first need an estimate of how much the company would have made without AI. Businesses often change products and prices at the same time as they change tools. There's no indicator light showing which part of the gain came from AI. If the money comes from general taxation, the questions are who bears the tax, how the dividend fits into existing benefits, and who qualifies.</p>
+<p>A stronger model doesn't settle any of those questions, and I don't have a universal dividend plan either. There is a version we don't have to wait for. If companies want employees to change how they work with AI, who pays for the tools? Does learning and experimenting count as work time? Can teams keep any of the time they save? If you genuinely want to share the benefits of AI, giving everyone some tokens is a start. Then see whether they get to go home earlier or have to take on two more jobs.</p>
+<h2>Human worth doesn't need AI to prove it</h2>
+<p>The part of Feng Ji's essay I agree with most is that people shouldn't have to earn the right to a decent life through what they produce. He also says we have that dignity from birth. Follow that thought and there's no need to wait for machines to take over most work before changing rules that make people prove their worth through performance.</p>
+<p>Babies don't produce economic output. Sick people sometimes need someone to look after them. Older people may never return to the workforce. Should their dignity fall along with their hours worked? Dignity is one thing. Being able to recover without worrying or turn down a terrible job depends on what resources you have and how much room the system gives you. Saying people have inherent worth won't take a hundred yuan off the rent.</p>
+<p>I'll keep using AI. If I can avoid editing a hundred files by hand, why would I insist on doing it myself? What matters more to me is whether, once I've saved that time, I can pick up a controller and play the game I'm making one more time. Or call it a day and go home.</p>
+<p>By the way, I also had AI help me pull this essay together. Practicing what I preach about keeping a human in the loop. 🤦</p>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="A Basic Arch Linux Installation" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/basic_arch_linux_installation.html" />
+					<link rel="alternate" hreflang="en" href="../en/basic_arch_linux_installation.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/basic_arch_linux_installation.html">
+					<link rel="alternate" hreflang="zh-CN" href="../basic_arch_linux_installation.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>A Basic Arch Linux Installation · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../basic_arch_linux_installation.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/basic_arch_linux_installation.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/basic_arch_linux_installation.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">A Basic Arch Linux Installation</h1>
+	<time class="post-date" datetime="2026-04-18">2026-04-18</time>
+	<p>It's been a long time since I've been writing a blog, and I've been working so hard, I've been working so hard. So there's a lot of holes, like writing blogs.</p>
+<h2>Why Arch?</h2>
+<p>I've always been a Debian/Ubuntu user, and I used to be a Desktop. They've been used, and they're not intended for change, mainly as Server's OS for the years.</p>
+<p>And Arch, I'm mostly looking at its high-momentability. I hope that Arch will return to Linux as the main production force for Desktop.</p>
+<p>It should be good.</p>
+<p>The installation note is a basic installation record, not only to the extent that it does not work, but not even for the user. Don't worry, take your time. I'll update the article later.</p>
+<h2>Learning materials</h2>
+<ul>
+<li>
+<p><a href="https://github.com/nakanomikuorg/arch-guide">https://github.com/nakanomikuorg/arch-guide</a> I've done this mainly, and this note can even be said to have been copied.</p>
+</li>
+<li>
+<p><a href="https://github.com/ArchLinuxStudio/ArchLinuxTutorial">https://github.com/ArchLinuxStudio/ArchLinuxTutorial</a> Let's be more serious.</p>
+</li>
+</ul>
+<h2>Machine Environment</h2>
+<p>I used it. <strong>VirtualBox </strong>To install a machine, two nuclear 2G, 64G hard drive.</p>
+<p>And then I'm going to find a real machine to install, like a 2012 MBA.</p>
+<p>All right, we're going to put the soo file in the vbox and start the installation.</p>
+<h2>Confirm UEFI mode</h2>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>/sys/firmware/efi/efivars
+</code></pre></div>
+
+<h2>Confirm Network</h2>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>bilibili.com
+</code></pre></div>
+
+<h2>Set Clock</h2>
+<div class="highlight"><pre><span></span><code>timedetectl<span class="w"> </span>set-ntp<span class="w"> </span><span class="nb">true</span>
+timedatectl<span class="w"> </span>set-timezon<span class="w"> </span>Asia/Shanghai
+timedatectl<span class="w"> </span>status
+</code></pre></div>
+
+<h2>Set mirror</h2>
+<p>Edit Mirror List File</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/pacman.d/mirrorlist
+</code></pre></div>
+
+<p>Replace all mirrors with regular comments</p>
+<div class="highlight"><pre><span></span><code><span class="p">:</span><span class="k">v</span><span class="sr">/^\(#\|\s*$\)/</span> s<span class="sr">/^/</span>#/
+</code></pre></div>
+
+<p>Then put the big, middle-school mirror in the front.</p>
+<div class="highlight"><pre><span></span><code>Server = https://mirrors.ustc.edu.cn/archlinux/$repo/os/$arch
+
+## Arch Linux ...
+##
+## ...
+</code></pre></div>
+
+<h2>Partition and Formatting</h2>
+<h3>Division</h3>
+<p>Check current partition status</p>
+<div class="highlight"><pre><span></span><code>lsblk
+</code></pre></div>
+
+<p>Then we'll do a partitioning operation, a general SATA disk is sda, sdb, a NVME disk is nvme0n1, nvme1n2, and then I'll do it on my own.</p>
+<div class="highlight"><pre><span></span><code>cfdisk<span class="w"> </span>/dev/sda
+</code></pre></div>
+
+<p>You can use the original partition of Delete, then new partitions on Free Space, and you can set partition types through Type</p>
+<ol>
+<li>Build 256M in the first partition, and do not delete the use if it already exists, and use EFI System for the new recollection type</li>
+<li>The second partition is filled with almost all disks, with twice the memory capacity for the swap partition, the default Linux fieldstem</li>
+<li>The third partition swaps virtual memory, just run out of space, type Linux swap</li>
+</ol>
+<p>And Write writes, to knock on yes, then Quit cfdissk, and check the partition.</p>
+<div class="highlight"><pre><span></span><code>lsblk
+</code></pre></div>
+
+<h3>Formatting</h3>
+<p>Sda1 is an EFI partition, so if it exists, then do not delete or format it, or if it was new earlier.</p>
+<div class="highlight"><pre><span></span><code>mkfs.fat<span class="w"> </span>-F32<span class="w"> </span>/dev/sda1
+</code></pre></div>
+
+<p>Formats sda2, with Btrfs</p>
+<div class="highlight"><pre><span></span><code>mkfs.btrfs<span class="w"> </span>-L<span class="w"> </span>Arch<span class="w"> </span>/dev/sda2
+</code></pre></div>
+
+<p>Formatting sda3</p>
+<div class="highlight"><pre><span></span><code>mkswap<span class="w"> </span>/dev/sda3
+</code></pre></div>
+
+<p>Create subrolls, mount sda2 to/mnt</p>
+<div class="highlight"><pre><span></span><code>mount<span class="w"> </span>-t<span class="w"> </span>btrfs<span class="w"> </span>-o<span class="w"> </span><span class="nv">compress</span><span class="o">=</span>zstd<span class="w"> </span>/dev/sdxn<span class="w"> </span>/mnt
+</code></pre></div>
+
+<p>You can see the mounted.</p>
+<div class="highlight"><pre><span></span><code>df<span class="w"> </span>-h
+</code></pre></div>
+
+<p>Create two subrolls</p>
+<div class="highlight"><pre><span></span><code>btrfs<span class="w"> </span>subvolume<span class="w"> </span>create<span class="w"> </span>/mnt/@
+btrfs<span class="w"> </span>subvolume<span class="w"> </span>create<span class="w"> </span>/mnt/@home
+</code></pre></div>
+
+<p>And then look at the subroll.</p>
+<div class="highlight"><pre><span></span><code>btrfs<span class="w"> </span>subvolume<span class="w"> </span>list<span class="w"> </span>-p<span class="w"> </span>/mnt
+</code></pre></div>
+
+<p>Unmount/mnt</p>
+<div class="highlight"><pre><span></span><code>umount<span class="w"> </span>/mnt
+</code></pre></div>
+
+<p>Mount a partition directory, to press <strong>Order </strong>Come on.</p>
+<div class="highlight"><pre><span></span><code>mount<span class="w"> </span>-t<span class="w"> </span>btrfs<span class="w"> </span>-o<span class="w"> </span><span class="nv">subvol</span><span class="o">=</span>/@,compress<span class="o">=</span>zstd<span class="w"> </span>/dev/sda2<span class="w"> </span>/mnt
+mkdir<span class="w"> </span>/mnt/home
+mount<span class="w"> </span>-t<span class="w"> </span>btrfs<span class="w"> </span>-o<span class="w"> </span><span class="nv">subvol</span><span class="o">=</span>/@home,compress<span class="o">=</span>zstd<span class="w"> </span>/dev/sda2<span class="w"> </span>/mnt/home
+mkdir<span class="w"> </span>/mnt/boot
+mount<span class="w"> </span>/dev/sda1<span class="w"> </span>/mnt/boot
+swapon<span class="w"> </span>/dev/sda3
+</code></pre></div>
+
+<p>We can check it out when it's over.</p>
+<div class="highlight"><pre><span></span><code>df<span class="w"> </span>-h
+free<span class="w"> </span>-h
+</code></pre></div>
+
+<h2>Installation of the system</h2>
+<h3>Install Basic Packages</h3>
+<div class="highlight"><pre><span></span><code>pacstrap<span class="w"> </span>/mnt<span class="w"> </span>base<span class="w"> </span>base-devel<span class="w"> </span>linux<span class="w"> </span>linux-firmware<span class="w"> </span>btrfs-progs
+</code></pre></div>
+
+<h3>Deals with virtual console-related errors</h3>
+<p>If there's any in the installation,<code>ERROR: file not found: '/etc/vconsole.conf'</code>The mistake is that you have to create it yourself.<code>/etc/vconsole.conf</code></p>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;KEYMAP=us&#39;</span><span class="w"> </span>&gt;<span class="w"> </span>/mnt/etc/vconsole.conf
+</code></pre></div>
+
+<p>And regenerated. <strong>Initramfs Mirror </strong>That's how the system knows we added this file.</p>
+<div class="highlight"><pre><span></span><code>arch-chroot<span class="w"> </span>/mnt<span class="w"> </span>mkinitcpio<span class="w"> </span>-P
+</code></pre></div>
+
+<p>If you also suggest that the kernel module does not exist, run</p>
+<div class="highlight"><pre><span></span><code>arch-chroot<span class="w"> </span>/mnt<span class="w"> </span>pacman<span class="w"> </span>-Syu<span class="w"> </span>linux
+</code></pre></div>
+
+<p>Re-apply to kernel, re-enforce.</p>
+<div class="highlight"><pre><span></span><code>arch-chroot<span class="w"> </span>/mnt<span class="w"> </span>mkinitcpio<span class="w"> </span>-P
+</code></pre></div>
+
+<h3>Install the necessary functionality software</h3>
+<div class="highlight"><pre><span></span><code>pacstrap<span class="w"> </span>/mnt<span class="w"> </span>networkmanager<span class="w"> </span>vim<span class="w"> </span>sudo<span class="w"> </span>zsh<span class="w"> </span>zsh-completions
+</code></pre></div>
+
+<h3>Generate fstab</h3>
+<div class="highlight"><pre><span></span><code>genfstab<span class="w"> </span>-U<span class="w"> </span>/mnt<span class="w"> </span>&gt;<span class="w"> </span>/mnt/etc/fstab
+cat<span class="w"> </span>/mnt/etc/fstab
+</code></pre></div>
+
+<h3>Switch to New System</h3>
+<div class="highlight"><pre><span></span><code>arch-chroot<span class="w"> </span>/mnt
+</code></pre></div>
+
+<h2>Setup hostname and HOSTS</h2>
+<p>Edit hostname settings file</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/hostname
+</code></pre></div>
+
+<p>I set it up as <code>funcman-arch</code></p>
+<p>Note that host names can only contain letters, numbers, hyphens (-), dots (...) and underlineds</p>
+<p>Set hosts</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/hosts
+</code></pre></div>
+
+<p>My Settings</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1   localhost.localdomain localhost
+::1         localhost.localdomain localhost
+127.0.1.1   funcman-arch.localdomain funcman-arch
+</code></pre></div>
+
+<p>Added<code>127.0.1.1</code>It's not necessary. It's a way to avoid problems.</p>
+<h2>Set Time Zone &amp; &amp; &amp; Zone</h2>
+<p>Link to the Timezone file.</p>
+<div class="highlight"><pre><span></span><code>ln<span class="w"> </span>-sf<span class="w"> </span>/usr/share/zoneinfo/Asia/Shanghai<span class="w"> </span>/etc/localtime
+</code></pre></div>
+
+<p>Then we synchronize the time with the hardware.</p>
+<div class="highlight"><pre><span></span><code>hwclock<span class="w"> </span>--systohc
+</code></pre></div>
+
+<p>Set up Locale</p>
+<p>Open Settings File</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/locale.gen
+</code></pre></div>
+
+<p>I found it.<code>en_US.UTF-8 UTF-8</code>and<code>zh_CN.UTF-8 UTF-8</code>, will<code>#</code>Remove the note.</p>
+<p>And then I'll execute it.</p>
+<div class="highlight"><pre><span></span><code>locale-gen
+<span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;LANG=en_US.UTF-8&#39;</span><span class="w"> </span>&gt;<span class="w"> </span>/etc/locale.conf
+</code></pre></div>
+
+<h2>Set password for root users</h2>
+<div class="highlight"><pre><span></span><code>passwd<span class="w"> </span>root
+</code></pre></div>
+
+<p>Enter the same password twice</p>
+<h2>Installing Microcodes</h2>
+<p>According to your CPU manufacturer, install the corresponding microcode.</p>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-S<span class="w"> </span>intel-ucode<span class="w"> </span><span class="c1">#Intel</span>
+pacman<span class="w"> </span>-S<span class="w"> </span>amd-ucode<span class="w"> </span><span class="c1">#AMD</span>
+</code></pre></div>
+
+<p>I'm not going to need a virtual machine.</p>
+<h2>Install a Lead Program</h2>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-S<span class="w"> </span>grub<span class="w"> </span>efibootmgr<span class="w"> </span>os-prober
+grub-install<span class="w"> </span>--target<span class="o">=</span>x86_64-efi<span class="w"> </span>--efi-directory<span class="o">=</span>/boot<span class="w"> </span>--bootloader-id<span class="o">=</span>ARCHBOOT
+</code></pre></div>
+
+<p>Edit GRUB configuration. Customize it.</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/default/grub
+</code></pre></div>
+
+<p>I found it.<code>GRUB_CMDLINE_LINUX_DEFAULT</code>, with the following modifications:</p>
+<ul>
+<li>Get rid of it. <code>quiet</code></li>
+<li>Put! <code>loglevel</code> From <code>3</code> Replace with <code>5</code></li>
+<li>Add <code>nowatchdog</code> Parameters, which can significantly increase the switch speed</li>
+</ul>
+<p>Generate Profile</p>
+<div class="highlight"><pre><span></span><code>grub-mkconfig<span class="w"> </span>-o<span class="w"> </span>/boot/grub/grub.cfg
+</code></pre></div>
+
+<h2>End installation</h2>
+<p>Implementation</p>
+<div class="highlight"><pre><span></span><code><span class="nb">exit</span><span class="w">           </span><span class="c1">#退回安装环境</span>
+umount<span class="w"> </span>-R<span class="w"> </span>/mnt<span class="w"> </span><span class="c1">#卸载新分区</span>
+reboot<span class="w">         </span><span class="c1">#重启</span>
+</code></pre></div>
+
+<p>Remember to remove the installed medium when restarting.</p>
+<p>I'm done for now.</p>
+</div>
+		</div>
+	</body>
+</html>

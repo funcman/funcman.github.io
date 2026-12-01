@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Continuous Vectors, Discrete Symbols" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/continuous_vectors_and_discrete_symbols.html" />
+					<link rel="alternate" hreflang="en" href="../en/continuous_vectors_and_discrete_symbols.html">
+					<link rel="alternate" hreflang="zh-CN" href="../continuous_vectors_and_discrete_symbols.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/continuous_vectors_and_discrete_symbols.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Continuous Vectors, Discrete Symbols · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../continuous_vectors_and_discrete_symbols.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/continuous_vectors_and_discrete_symbols.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/continuous_vectors_and_discrete_symbols.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Continuous Vectors, Discrete Symbols</h1>
+	<time class="post-date" datetime="2026-09-06">2026-09-06</time>
+	<p>My first impression of the word “obfuscated logic” came from a documentary that I saw in primary school. What exactly is forgotten is the fact that on TV, the daily expression "slightly hot" is drawn into a curve between 0 and 1. It was amazing at the time: the machine did not have to be black or white, and it could deal with the vague parts of the language.</p>
+<p>Then I read the book of the first year of the game, and hit the nervous network and the sensor. At that point, the book of the game AI used to tell the neuronet and the limited-state machine, the behavioral tree, the sensor machine was like a fork in the book: instead of a writing rule, it used data to shift weights. I didn't dig deep until the other day.<a href="./about_perceptron.html">Sensor.</a>The geometry and the training process were re-examined.</p>
+<p>Knowledge maps are going to be in my view later. Last year, I looked at how to mitigate the illusion of a large model, which I saw as a set of external knowledge that can be looked back at: the model should not simply continue on the basis of unstable memories in the parameters, at least with a clear entity, relationship, source, and time. This year's study of Palantir's introspection has come to an even deeper level — it is concerned not only with what lies in the “banks” but also with how the organization can bring the objects, attributes and relationships in the data to the power, processes and actions of reality. Knowledge means that once close to decision-making, the question is not just whether or not to answer, but also who did what on the basis of what and how to trace what went wrong.</p>
+<p>And if we do, we'll find that sensors and knowledge maps correspond to two world views. When I wrote the sensor, I had a continuous amount in my hand: pixels are floats, weights are floats, weights are floats, gradients are downslides on successive error curves. Even if the last step-step function, output 0 or 1, the calculation in the sensory stomach is continuous from beginning to end.</p>
+<p>There's no such thing as knowledge. <span class="math">\(0.847\)</span> This thing, it's a triad like this:</p>
+<div class="math">$$\langle \text{姚明},\ \text{效力于},\ \text{火箭队}\rangle$$</div>
+<p>There's one side, there's one side, there's no one. The most striking difference between it and the sensor is not that it's called a “neuronet”, it's called a “graph”, but it's: **One operates mainly in a continuous space, the other is, first and foremost, a discrete symbol structure. **</p>
+<p>This is a simple statement, and it leads to a set of questions: Where does the blurry logic stand? The big-language model is separated token. How come it's full of vectors? Is the knowledge map embedded in the symbol "teached" or is the original structure of the symbol dissolved in the calculation? And, AI, to produce a very smooth word, to tell it the truth, what's the difference?</p>
+<h2>Sensor: Map the difference to a continuous direction</h2>
+<p>The core of the sensory machine is short:</p>
+<div class="math">$$z = \mathbf{w}^\top\mathbf{x}+b$$</div>
+<p>For a picture,<span class="math">\(\mathbf{x}\)</span> It's a long string of pixels.<span class="math">\(\mathbf{w}\)</span> A long set of weights,<span class="math">\(z\)</span> It's a real number. The training is constantly changing. <span class="math">\(\mathbf{w}\)</span> and <span class="math">\(b\)</span>, and bring different types of samples to both sides of the hyperplatform.</p>
+<p>The most interesting thing is not "Finally divided into two categories" but this one in the middle. <span class="math">\(z\)</span>. It does not have a readable semantic such as "is it a cat" but a sample projecting value in a given direction. The two samples can be very similar or only to some extent; The weight may be smoothly changed from 0.1 to 0.101; The error can drop a little. The system as a whole implicitly accepts that the differences in the world can be quantified, inserted, partially modified — that's where the nerve network works.</p>
+<p>A group of pixels, “sevens and threes and ones”, is a difference that makes it difficult for people to sum up into clear rules, but the network can find a direct direction from the data in high-dimensional space. The price is that when it says “This is 7”, there is no rule in the model that can be read directly “because of the top line and the right vertical line”. It has the right to weigh and to have activating value, but these are not reasons that people can understand in the usual sense.</p>
+<p>So it's not quite right to call the neural network a black box. It does not lack an internal structure, but the basic unit of the internal structure is not a proposition that one can explain directly, but a continuous numerical relationship.</p>
+<h2>Knowledge mapping: world by nodes, relationships and propositions</h2>
+<p>The knowledge map is going another way. It starts by assuming that the world can separate entities and relationships, and then puts facts on the side of the picture:</p>
+<div class="math">$$\langle \text{北京},\ \text{是首都},\ \text{中国}\rangle$$</div>
+<p>In this representation, the reasoning follows the structure. “A father is B and B is C” and a “father's father is Grandfather” rule can be added to the relationship between A and C. Each step was clear: what was the conclusion on which facts and rules were applied. This is why it can be involved in the mitigation of hallucinations: it cannot guarantee that the answer is true, but it can recast the words “models say so” into a searchable set of questions — which entity? Is it a relationship? Where did the evidence come from? Within what time frame?</p>
+<p>However, the mapping is not a way of moving reality into the database. The way in which entities are divided, the way relationships are named and the fact that the same person, device or order crosses the system is not the same object, is the choice that the design of the body has to make. I was impressed by Palantir's introspection, which further exposed this choice to business objects and implementable operations: an “object” is not just a line of data in the table, but can be used in the context of privileges, processes and actions. It is not necessarily the same as a philosophical introspective, but it reminds one thing: the way the world is organized into a schematic is never neutral, it shapes what the system can identify and who is allowed to do what.</p>
+<p>That's the strength of the symbol system: <strong>Disconnection does not mean simple, but it means that it can be accurately combined. </strong>The “father” “grandfather” “is the capital” is a reusable unit; As long as the grammar and the rules are still in place, the propositions that have not been seen can be combined. This type of capability is the basis for mathematical certificates, programme language, database queries.</p>
+<p>However, there is also a soft sign of separation: it is too sensitive to names and borders. It's called Beijing, the user enters "The Emperor" and they're two different strings when there's no extra knowledge; There is no "almost capital" position in the map. This expression is made difficult by aliases, mistakes and linguistic changes in reality.</p>
+<p>The soft side was actually scratched by Wittgenstein. In Philosophy, he had two famous expressions: “The meaning of a word lies in its use in the language” and “the emperor” was “Beijing” not by a string match, but by a language community that used the word; The other one was "family similarity" and he looked at the various "plays" and found that there was no common substance between them, only a similar overlap -- that is, that is, that there was no overlap between them. <strong>Many of the concepts of everyday life are not bounded by a sharp line.</strong>. It is inevitable that the mapping requires a clear name and definition of each concept, which is tantamount to forcing a world with blurred borders to wear separate coats.</p>
+<p>It's a common confusion: token is separated, not equal to being a "sign" in philosophical or logical sense. The large-language model of token is of course a discrete number, but the numbering itself does not guarantee that there is a stable allegation, that there is no reason to reason, much less that it corresponds to the object in reality. Token is the unit of computer splitting text; The symbol should be at least placed in an identifiable, combustible and testable structure. The two cannot be confused by “disconnection”.</p>
+<h2>Fuzzy logic is not a sign's compromise.</h2>
+<p>Fuzzy logic is between them and is particularly susceptible to misinterpretation.</p>
+<p>(a) In the logic of Boolean, "high temperature" is either real or false; Fuzzy logic allows it to have a degree of affiliation, for example, 30°C for "high temperature" is 0.5, 35°C is 0.8. Then you can write the rules:</p>
+<blockquote>
+<p>If the temperature is high and the humidity is high, the fan needs to turn fast.</p>
+</blockquote>
+<p>At first glance, the blurry logic seems to have kept the symbols in line. More precisely, however, it retains the readable concepts and rules of “high temperature” and “high humidity” and “fast fan”, but simply changes the boundaries of the concept from hard to soft transition. The function is defined, the rules are written, and they can be reviewed and modified.</p>
+<p>Take a single input fan controller to see more specific. The three combinations of "cool" and "comfort" and "heat" are, respectively, <span class="math">\(0\)</span>、<span class="math">\(0.75\)</span>、<span class="math">\(0\)</span>; The rule of "comfort" is: <span class="math">\(0.75\)</span> The strength of the activity. Mamdani does not say "a fan turns at 50%" directly, but it starts with a "medium speed" function. <span class="math">\(0.75\)</span> (b) Equalization of sentences; The output-by-point maximum of all activated rules is followed by a precise control by a weighting method. This example ends with 50 percent, but the key is not on this exact symmetrical number, and the middle process is not hidden.</p>
+<p><img alt="Enter the complete process of blurring, mamdani rule cropping, polymerization and weighting to blur at 23.5°C" src="../images/fuzzy-logic-demo.png"></p>
+<p>The following pseudo-code sums up the entire process: first, the extent of the temperature in the three “cold, comfortable, hot” clusters; Each <code>IF...THEN...</code> The extent to which the rules limit the latter; The output of the rules is then merged and the focus is finally taken from the synthetic curve. This results in a continuous rate of change rather than a few hard-coded slots.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">triangle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">peak</span><span class="p">,</span> <span class="n">right</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="n">left</span> <span class="ow">or</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="n">right</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">peak</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">1.0</span>
+    <span class="k">return</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">left</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">peak</span> <span class="o">-</span> <span class="n">left</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">peak</span> <span class="k">else</span> <span class="p">(</span><span class="n">right</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">right</span> <span class="o">-</span> <span class="n">peak</span><span class="p">))</span>
+
+<span class="n">RULES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;冷&quot;</span><span class="p">:</span> <span class="s2">&quot;慢&quot;</span><span class="p">,</span> <span class="s2">&quot;舒适&quot;</span><span class="p">:</span> <span class="s2">&quot;中&quot;</span><span class="p">,</span> <span class="s2">&quot;热&quot;</span><span class="p">:</span> <span class="s2">&quot;快&quot;</span><span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">infer_fan_speed</span><span class="p">(</span><span class="n">temperature</span><span class="p">):</span>
+    <span class="n">degree</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;冷&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="mf">18.0</span> <span class="o">-</span> <span class="n">temperature</span><span class="p">)</span> <span class="o">/</span> <span class="mf">18.0</span><span class="p">)),</span>
+        <span class="s2">&quot;舒适&quot;</span><span class="p">:</span> <span class="n">triangle</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">,</span> <span class="mf">22.0</span><span class="p">,</span> <span class="mf">28.0</span><span class="p">),</span>
+        <span class="s2">&quot;热&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">temperature</span> <span class="o">-</span> <span class="mf">25.0</span><span class="p">)</span> <span class="o">/</span> <span class="mf">15.0</span><span class="p">)),</span>
+    <span class="p">}</span>
+    <span class="n">speeds</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">/</span> <span class="mi">10</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1001</span><span class="p">)]</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">speed</span> <span class="ow">in</span> <span class="n">speeds</span><span class="p">:</span>
+        <span class="n">speed_set</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;慢&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="mf">40.0</span> <span class="o">-</span> <span class="n">speed</span><span class="p">)</span> <span class="o">/</span> <span class="mf">40.0</span><span class="p">)),</span>
+            <span class="s2">&quot;中&quot;</span><span class="p">:</span> <span class="n">triangle</span><span class="p">(</span><span class="n">speed</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">70.0</span><span class="p">),</span>
+            <span class="s2">&quot;快&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">speed</span> <span class="o">-</span> <span class="mf">60.0</span><span class="p">)</span> <span class="o">/</span> <span class="mf">40.0</span><span class="p">)),</span>
+        <span class="p">}</span>
+        <span class="n">output</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">degree</span><span class="p">[</span><span class="n">before</span><span class="p">],</span> <span class="n">speed_set</span><span class="p">[</span><span class="n">after</span><span class="p">])</span>
+                          <span class="k">for</span> <span class="n">before</span><span class="p">,</span> <span class="n">after</span> <span class="ow">in</span> <span class="n">RULES</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">speed</span> <span class="o">*</span> <span class="n">mu</span> <span class="k">for</span> <span class="n">speed</span><span class="p">,</span> <span class="n">mu</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">speeds</span><span class="p">,</span> <span class="n">output</span><span class="p">))</span> <span class="o">/</span> <span class="nb">sum</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">infer_fan_speed</span><span class="p">(</span><span class="mf">23.5</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>  <span class="c1"># 50.0%</span>
+</code></pre></div>
+
+<p>So it doesn't hide its knowledge in the weight of power, like a neural network, and it doesn't solve all the problems of the knowledge map. It deals with another uncertainty: <strong>It is not “not knowing whether the facts are established or not”, but that the concept of daily life does not have clear boundaries. </strong>30°C is not the same as “Beijing is not the capital of China”. The former need to be agreed upon, context and extent, while the latter need mainly a source of fact and a time frame.</p>
+<p>It's a fine distinction, but it's useful. We used to call all "uncertainty" all probabilistic, but we confused the problem. At the very least, it can be asked whether this is the blurry of conceptual boundaries, the statistical uncertainty caused by data noise, or whether the facts themselves have not yet been proven. They are not the same tools.</p>
+<p>This explains why very few people today have adopted vague logic as the central subject of AI. Visual, linguistic, and recommended tasks often have a large amount of data, and end-to-end neurological networks are more likely to learn from features and rules; Fuzzy systems are subordinate functions and rules that are designed and maintained by people. But where data are scarce, rules must be clear to the operator, and the controller needs a smooth transition, it is not outdated. It is not a way of taking control of universal intelligence from a large model, but rather a way to write field experience as a functional, detectable control logic.</p>
+<h2>Map the symbol to vector: bridge, or cost?</h2>
+<p>The most common compromise today is the mapping of discrete structures into a continuous vector.</p>
+<p>Knowledge mapping embedded to entities and relationships; Language models turn token into embedding; Retrieval Enhancement Generation (RAG) first retrieves external documents, then the production model organizes the language. This is practical: continuous space is good at finding similar, filling gaps and holding noise; Separated documents, databases and spectros can in turn provide source and constraint.</p>
+<p>But the word “integration” is too easy to say, covering the costs. When the “Beijing” capital “China” is converted into three floating-points, the machine is, indeed, much easier to calculate similarity, but it no longer naturally retains its original discrete relationship. Proximity may be semantics, or it may just be that they often appear together in the training linguistics — unlike the side of the spectra, where the facts can be verified.</p>
+<p>So I'd rather see it as a translation than as a uniform: from symbol to vector, in exchange for learning and error. Translation of readable text or rules from vector to interpretation and verification. Translations are unfaithful and cannot be judged by “models look smart” or go back to specific tasks.</p>
+<p>For example, search recommendations, "similar" is usually what they want; Medical diagnosis, legal provisions, and “almost” in financial figures can be significant. All problems cannot be pushed in because vector space is continuous.</p>
+<h2>The question of why is it not enough?</h2>
+<p>These are just the technical languages of AI. When I read the recent "Desperate Truth, Truth and Virtuality" of Kamsakutao, I had a more difficult question to avoid: **Why is a symbol string true, even if it is fully understandable? **</p>
+<p>I do not want to draw a complete conclusion here on behalf of the goldman's “realism philosophy” — the system needs to read the original book directly, and it is easy to oversimplify and even distort it by recapitulating it. But there's one clue and AI, and it's really enlightening to see that the symbol system, the experience and the subject is involved, and no one can be easily returned to anyone.</p>
+<p>Mathematical formulas can be tested in relatively closed rules; (a) The conclusion of the experiment requires repertoireable manipulation and observation; A word in a natural language also involves the voice, scene, commitment, action and responsibility. They all use symbols, but they are not the same “real”.</p>
+<p>This is just one of the core boundaries of the big language model. Models can continue the sentence “like true”, because it learns how humans connect words, concepts and arguments in the text. It does not have a natural experimental device, nor does it have to speak for itself, nor does it automatically get a realistic feedback correction because of a wrong word. It can cite an paper that does not exist, not because it wants to lie, but because “like a reasonable reference” is likely to be more likely to be generated in terms of probability than “stop and admit not to know”.</p>
+<p>This is not to say that the AI output is necessarily not true. The output can be viable after a combination of search, database, tool call and manual review. It's just that the truth comes not from the “language model”, but from the verification chain it built with the outside world: where the information came from, what the version was, who could review it, how the error could be corrected.</p>
+<p>If I had to use an image, I'd say: the model is not the bridge that connects the two sides of the bank itself, but at best a very brick-builder. Nice bricks. Doesn't mean the bridge is really open.</p>
+<h2>Back to the beginning.</h2>
+<p>The phrase “indicators are not continuous” could be more complete:</p>
+<ul>
+<li>(a) The fragmentation of the symbol, so that it can be accurately quoted, combined, reasoned and verified;</li>
+<li>The continuity of vectors, which allow them to express similar, gradient, noise and learn from data;</li>
+<li>Fuzzy logic reminds us that the boundaries of some concepts are not one size fits all;</li>
+<li>The real question is one layer higher than the first three: how these are ultimately bound by the actions, observations and responsibilities in reality.</li>
+</ul>
+<p>I think it makes more sense than the question of who will win the symbolism and the connectionism. The human brain and society have never chosen a single expression: we have to be clear about an address, a theorem and a contract, and we have to recognize a face, a tone and a tendency that is not right. AI, too. The real difficulty is not to replace the vector symbol, or to replace the data with the rule, but to know when it must be continuous, when it must be separated and when it must stop and go back to reality.</p>
+<p><strong>References</strong></p>
+<ul>
+<li>Frank Rosenblatt, <em>The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</em>, 1958</li>
+<li>Lotfi A. Zadeh, <em>Fuzzy Sets</em>, 1965</li>
+<li>Kim Otao, "The truth of the disappearance" Real and Virtual.</li>
+<li>Ludwig Wittgenstein, Philosophy Studies</li>
+<li>Stuart Russell, Peter Norvig, Artificial Intelligence: A Modern Method (Knowledge Expression, Logic Logic and Machine Learning Chapter)</li>
+<li>Palantir documents,<em>Ontology</em>(Property-based models on business objects, relationships and actions)</li>
+</ul>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

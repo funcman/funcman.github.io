@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Variable Shadowing in Programming Languages" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/about_shadowing_in_program_langauges.html" />
+					<link rel="alternate" hreflang="en" href="../en/about_shadowing_in_program_langauges.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_shadowing_in_program_langauges.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_shadowing_in_program_langauges.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Variable Shadowing in Programming Languages · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../about_shadowing_in_program_langauges.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_shadowing_in_program_langauges.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_shadowing_in_program_langauges.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Variable Shadowing in Programming Languages</h1>
+	<time class="post-date" datetime="2026-08-01">2026-08-01</time>
+	<p>In the programming language, <strong>Shade</strong>(Shadowing) means a situation in which an inner sphere is declared with an outer sphere. <strong>Same name</strong>. The identifier (variables, functions, parameters, etc.) leads to the outer layer where the identifier is temporarily " invisible " in the current field.</p>
+<h2>Core mechanisms</h2>
+<div class="highlight"><pre><span></span><code>外层作用域:  let x = 10
+                ↓
+内层作用域:  let x = 20  ← 外层的x被遮蔽了
+                ↓
+           在内层访问x，得到的是20，而非10
+</code></pre></div>
+
+<p>Watch out, cover it up. <strong>Not Overwrite</strong>. The outer layer variables themselves have not been modified, but are only temporarily “invisible”. Once out of the inner sphere, the outer variable returns to visible.</p>
+<h2>Typical examples</h2>
+<h3>JavaScript</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;全局&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">greet</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;局部&quot;</span><span class="p">;</span><span class="w">  </span><span class="c1">// 遮蔽了外层的name</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">name</span><span class="p">);</span><span class="w">   </span><span class="c1">// &quot;局部&quot;</span>
+<span class="p">}</span>
+
+<span class="nx">greet</span><span class="p">();</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">name</span><span class="p">);</span><span class="w">       </span><span class="c1">// &quot;全局&quot;，外层完好无损</span>
+</code></pre></div>
+
+<h3>Python</h3>
+<div class="highlight"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">foo</span><span class="p">():</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="mi">200</span>      <span class="c1"># 这里创建了一个新的局部变量x，遮蔽了全局的x</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>     <span class="c1"># 200</span>
+
+<span class="n">foo</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>         <span class="c1"># 100</span>
+</code></pre></div>
+
+<blockquote>
+<p>Here's the thing to be noted.<code>x = 200</code>, a local variable is created. But if... <strong>Just reading. </strong>For outer variables, Python is allowed direct access (LEGB rule). If you want both to modify and to quote the outer variable, you need it.<code>global</code>or<code>nonlocal</code>.</p>
+</blockquote>
+<h3>Rust.</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="c1">// 合法！这里不是修改变量，而是创建了一个同名的新绑定</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="c1">// 再次遮蔽</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;{x}&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// 12</span>
+</code></pre></div>
+
+<p>Rust even allows the use of different types of values to shield:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">spaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;   &quot;</span><span class="p">;</span><span class="w">      </span><span class="c1">// &amp;str</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">spaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spaces</span><span class="p">.</span><span class="n">len</span><span class="p">();</span><span class="w"> </span><span class="c1">// usize，同名但不同类型</span>
+</code></pre></div>
+
+<h3>Java</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span> <span class="nc">Example</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">  </span><span class="c1">// 字段</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">method</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 参数遮蔽了字段</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">value</span><span class="p">);</span><span class="w">      </span><span class="c1">// 传入的参数值</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="na">value</span><span class="p">);</span><span class="w"> </span><span class="c1">// 10，用this突破遮蔽</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Hide, overwhelm and redefinition</h2>
+<p>These concepts can be easily confused, and it is clear by comparison:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Concept</th>
+<th style="text-align: left;">The scene.</th>
+<th style="text-align: left;">Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Shading</td>
+<td style="text-align: left;">Different fields, same name variables/parameters</td>
+<td style="text-align: left;">Internal identifier hides the outer identifier</td>
+</tr>
+<tr>
+<td style="text-align: left;">Overriding</td>
+<td style="text-align: left;">Subclass rewrite parent method</td>
+<td style="text-align: left;">Run-time multiple, replace parent behaviour</td>
+</tr>
+<tr>
+<td style="text-align: left;">Redefine</td>
+<td style="text-align: left;">Repeat declaration within the same field</td>
+<td style="text-align: left;">Usually grammatical error (except for part of the C/C++ scene)</td>
+</tr>
+</tbody>
+</table>
+<h2>Why should we allow the cover?</h2>
+<ol>
+<li>Avoiding name-name pollution. The inner logic does not concern itself with the name of the outer layer.<code>i</code>、<code>x</code>、<code>tmp</code>.</li>
+<li>The ease of type conversion. Like Rust.<code>let s = "text"; let s = s.len();</code>, you can convert the type without changing the name of the variable.</li>
+<li>function parameters. Method parameter with field name (<code>this.name = name</code>It is common and readable.</li>
+</ol>
+<h2>Potential trap</h2>
+<h3>The accident led to Bug.</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Alice&quot;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w">  </span><span class="c1">// 不小心遮蔽了，后续代码可能误以为外层的user变了</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3>"classic trap" in a closed bag (not a strict shade, but relevant)</h3>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">i</span><span class="p">),</span><span class="w"> </span><span class="mf">100</span><span class="p">);</span><span class="w">  </span><span class="c1">// 输出3, 3, 3</span>
+<span class="p">}</span>
+<span class="c1">// 用let替代var后，每次迭代有自己的块级作用域，避免了这个问题</span>
+</code></pre></div>
+
+<h3>Too long a veil chain leads to confusion.</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4</span><span class="p">;</span>
+<span class="w">            </span><span class="c1">// 此时到底是哪个a？需要向上追溯多层，可读性极差</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>Different language attitudes</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Languages</th>
+<th style="text-align: left;">Attitude to covertness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Rust</td>
+<td style="text-align: left;">Encouraged, considered customary</td>
+</tr>
+<tr>
+<td style="text-align: left;">JavaScript/TypeScript</td>
+<td style="text-align: left;">Support, block level fields (<code>let</code>/<code>const</code>It's more common after introduction</td>
+</tr>
+<tr>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;">Supports a function-level mask, but no block-level fields (<code>if</code>/<code>for</code>IA does not create a new field)</td>
+</tr>
+<tr>
+<td style="text-align: left;">C/C++</td>
+<td style="text-align: left;">Supported, but prone to error (e.g.,<code>if (int x = ...) { int x = ...; }</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Go</td>
+<td style="text-align: left;">Supported, but recommended by the community to be used with caution</td>
+</tr>
+<tr>
+<td style="text-align: left;">Java</td>
+<td style="text-align: left;">Support (fields are often masked by parameters) and compilers will warn against unused masked variables</td>
+</tr>
+</tbody>
+</table>
+<h2>Summary</h2>
+<p>Shadeing is a natural product of the system of the operational domain, and it is not a bad thing in itself. Good shades can simplify the code, bad shades can hide Bugs.</p>
+<p>So the key is to keep the level of the action area clear when it's dark and not too deep; Need to access both internal and external common-name variables and use the mechanisms provided by the language to break through the shade, for example<code>this.x</code>、<code>nonlocal</code>、<code>global</code>These. Also, the code code of the team can limit "unuseful shades" like ESLint.<code>no-shadow</code>Rules.</p>
+</div>
+		</div>
+	</body>
+</html>

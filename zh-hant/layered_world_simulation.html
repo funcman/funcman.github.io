@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="遊戲世界的分層模擬" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/layered_world_simulation.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/layered_world_simulation.html">
+					<link rel="alternate" hreflang="en" href="../en/layered_world_simulation.html">
+					<link rel="alternate" hreflang="zh-CN" href="../layered_world_simulation.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>遊戲世界的分層模擬 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../layered_world_simulation.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/layered_world_simulation.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/layered_world_simulation.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">遊戲世界的分層模擬</h1>
+	<time class="post-date" datetime="2026-09-29">2026年09月29日 星期二</time>
+	<p>我一直想做一款三國背景的角色扮演遊戲。</p>
+<p>不是《三國志》那種坐在地圖外面點城市，也不是《真三國無雙》那種一個人在戰場裡割草。我想要的是人在三國世界裡面：可以是個剛出道的小人物，趕上黃巾之亂，認識劉關張；也可以慢慢有自己的部曲，參與官渡、赤壁；再往後還能做一方諸侯，從個人視角發號施令，讓幾千人去打仗。</p>
+<p>今年年初，我還試過在 MuleRun 裡用一句話做這個遊戲，得到一個叫《三國志·英雄傳》的遊戲原型。劉備能在地圖上走，靠近諸葛亮還能和他說話。但把人物放進三國地圖，只是個開始。</p>
+<p><img alt="《三國志·英雄傳》遊戲原型中劉備與諸葛亮對話" src="../images/sanguo-hero-dialog.png"></p>
+<p><em>今年年初用 MuleRun 一句話生成的遊戲原型，截圖為實際遊戲畫面。</em></p>
+<p>問題也就跟著來了。</p>
+<p>玩家還是小人物的時候，遊戲需要知道一壺酒多少錢、客棧還有沒有空房、街上的縣卒認不認識你。玩家成為將軍以後，遊戲又要知道一萬人的糧草還能吃幾天、哪支部隊正在繞路、哪個縣準備倒向敵人。更麻煩的是，這兩個尺度不是兩個遊戲。昨天和你喝酒的縣卒，今天可能就在你的軍陣裡；你燒掉的一片麥田，半年後應該變成某座城裡的糧荒。</p>
+<p>如果所有東西都精確計算，做出來的東西很像《矮人要塞》。如果遠處只留幾個數字，又很容易變成一張會刷事件的表格。</p>
+<p>我想討論的是中間那條路：<strong>分層世界模擬</strong>。</p>
+<h2>《矮人要塞》到底模擬了什麼</h2>
+<p>《矮人要塞》經常被叫作“全量世界模擬”的代表。這個說法很形象，但是不夠嚴謹。它並不是把全世界每個物件的全部邏輯，在每一個 tick 都重新算一遍。不同系統有自己的更新頻率，地圖之外的歷史活動也會採用更抽象的處理。</p>
+<p><img alt="《矮人要塞》中的大型要塞" src="../images/dwarf-fortress-steam-gameplay.jpg"></p>
+<p><em>《矮人要塞》Steam 版遊戲畫面，截圖來自<a href="https://store.steampowered.com/app/975370/Dwarf_Fortress/">官方商店頁</a>。畫面裡同時存在人口、庫存、房間、機械裝置、水域和大量地形格。</em></p>
+<p>在 Steam 版以前，社群還給經典版做過不少第三方“圖殼”。更準確地說，它們是讀取遊戲狀態的視覺化器，底層仍然是同一個《矮人要塞》。最有代表性的是 <strong>Stonesense</strong>：它作為 DFHack 外掛開啟一個只讀視窗，把一層層的二維格子重新畫成等距 3D，還可以同時顯示多個 Z 層。[13]</p>
+<p><img alt="Stonesense 顯示的 Roadtruss 要塞" src="../images/df-stonesense-roadtruss.jpg"></p>
+<p><em>Stonesense 顯示的 Roadtruss 地上要塞。截圖來自 <a href="https://docs.dfhack.org/en/stable/docs/tools/stonesense.html">DFHack 官方文件</a>。同一份模擬狀態，換一個觀察方式，就能看見原介面很難表達的高度和建築結構。</em></p>
+<p>另一個專案 <strong>Armok Vision</strong> 更激進。它是單獨執行的 Unity 程式，透過 DFHack 的 <code>remotefortressreader</code> 介面讀取地圖，再生成可以自由觀察甚至用第一人稱行走的 3D 場景。[14]</p>
+<p><img alt="Armok Vision 中的熔岩池和地形斷層" src="../images/df-armok-vision.png"></p>
+<p><em>Armok Vision 讀取《矮人要塞》地圖後的 3D 視角，熔岩池、地形斷層和前景斜坡呈現出地圖的高度。</em></p>
+<p>這些工具有個很有意思的啟發：<strong>模擬的解析度和畫面的解析度不是一回事。</strong> ASCII、畫素圖塊、等距 3D 和第一人稱 3D 可以只是同一世界狀態的不同投影。反過來，畫面做成 3D 也不會自動增加世界深度。對我想做的三國遊戲，這意味著角色視角、戰場視角和州郡地圖未必需要三套互相打架的世界，只需要三套針對不同尺度的觀察與操作方式。</p>
+<p>它真正厲害的地方，是把玩家所在地點的許多系統都落到了可互動的物件上：矮人有性格、需求、技能、記憶和身體部位；物品有材質、品質和歸屬；液體按格流動；戰鬥會打中具體組織；世界生成時還會生成地形、氣候、文明、戰爭和歷史人物。</p>
+<p>這些東西不是一疊互相看不見的數值。它們能接起來。</p>
+<p>最出名的例子大概是 2015 年的“貓酒精中毒事件”。酒館裡的矮人會把酒灑在地上；原本用來傳播血腳印的程式碼，讓走過酒液的貓爪沾上了酒；貓又有舔毛清潔的行為，清潔時會吃下身上的汙染物；酒精系統最後再按照體型計算醉酒反應。幾套單獨看都很合理的規則接在一起，結果就是貓喝醉、嘔吐，早期版本里甚至會因酒精中毒死亡。真正的 bug 是清潔時把沾到的酒算成了整整一杯，對貓的體型來說劑量太大。[11][12]</p>
+<p><img alt="貓酒精中毒事件擬遊戲截圖" src="../images/dwarf-fortress-drunk-cats.png"></p>
+<p><em>根據貓酒精中毒事件重新繪製的擬遊戲截圖，並非《矮人要塞》官方畫面。底部依次表現酒液灑落、貓爪沾酒、舔爪清潔和醉酒的因果鏈。</em></p>
+<p>這件事最妙的地方，是程式碼里根本沒有一條“貓走進酒館以後隨機喝醉”的劇情規則。開發者只實現了液體沾染、足跡、清潔、攝入、體型和酒精反應，荒唐的結果由系統之間的介面自己推了出來。修復劑量錯誤以後，貓仍然可以因為舔到酒而醉，只是不再輕易暴斃。<strong>好的湧現不是憑空隨機，而是意外結果能夠沿著規則一層層倒推回去。</strong></p>
+<p>一個矮人失去親人，情緒變壞，工作效率下降，和別人發生衝突，衝突又影響更多人。一次普通的襲擊可以經過身體、物品、心理和社會關係幾套系統，最後成為玩家記得很多年的故事。這類故事不是從劇本庫裡抽出來的，而是從狀態和規則的連續作用裡長出來的。</p>
+<p>Tarn Adams 在《Simulation Principles from Dwarf Fortress》裡總結過四條原則：儘早讓模型跑起來；把系統拆成基本元素和互動；不要製造沒有意義的複雜度；儘量參照現實中的對應物。他還特別提醒，只模擬玩家能看到的層級，或者再往下一層。這個說法很重要，因為《矮人要塞》雖然複雜，開發者也沒有把“變數越多”當成美德。[1]</p>
+<p>換句話說，《矮人要塞》的關鍵不是“每個東西都算”，而是：<strong>被算的東西有統一的狀態，並且不同系統願意互相負責。</strong></p>
+<h2>全量模擬的問題不只是慢</h2>
+<p>假設有 <span class="math">\(N\)</span> 個角色，每個角色選擇行為時都要檢查另外 <span class="math">\(N-1\)</span> 個角色，樸素計算量就是：</p>
+<div class="math">$$
+T(N) = O(N^2)
+$$</div>
+<p>一百個人只有一萬級別的關係檢查，一萬人就變成一億。尋路、物品搜尋、社會關係、戰鬥目標選擇，都可能偷偷長成這種規模。即便每個角色只在附近找人，附近人數隨著密度上升，成本還是會迅速增加。</p>
+<p>更常見的是大量看起來只有 <span class="math">\(O(N)\)</span> 的系統疊在一起：</p>
+<div class="math">$$
+T_{tick} = \sum_{s=1}^{m} N_s c_s
+$$</div>
+<p><span class="math">\(N_s\)</span> 是參與第 <span class="math">\(s\)</span> 個系統的物件數，<span class="math">\(c_s\)</span> 是一次更新的成本。人口、物品、溫度格、液體格、植物、任務和關係各掃一遍，單個迴圈都不嚇人，加起來就嚇人了。《矮人要塞》的開發者也公開談過物品、搬運、尋路、溫度和天氣帶來的效能壓力。[2]</p>
+<p>但 CPU 還不是最難的問題。</p>
+<p><strong>第一個問題是除錯。</strong> 系統越多，因果鏈越長。玩家看到一座城突然餓死，開發者得判斷這是運輸失敗、庫存統計錯誤、道路被佔用，還是某個縣令的任務卡住了。所謂湧現，有時是精彩故事，有時只是一個很難復現的 bug。</p>
+<p><strong>第二個問題是調參。</strong> 五十個變數並不會自動產生五十倍的深度。它們也可能互相抵消，製造噪聲，讓設計者失去對結果的控制。</p>
+<p><strong>第三個問題是內容利用率。</strong> 玩家一次只能在一個地方。你給千里之外的村民算出了今天早餐吃什麼，如果這個狀態既不會傳到玩家所在區域，也不會影響後來的世界，它就只是燒掉了一點電。</p>
+<p><strong>第四個問題是確定性也救不了故事。</strong> 全量模擬能夠保證因果成立，卻不能保證因果有趣。真實世界每天也發生大量無聊的事情。模擬得細，只是給湧現創造條件，並不等於自動擁有敘事。</p>
+<p>這不只是我的擔心。Michael Mateas 等人研究《矮人要塞》和《模擬人生》這類湧現敘事系統時，把一個老問題重新提了出來：底層模擬明明很豐富，玩家卻未必看得見其中的故事。他們把它叫作 <strong>Tale-Spin effect</strong>。模擬器既不一定能從大量普通事件裡識別出哪一段稱得上故事，也不一定知道怎樣把它呈現給玩家。因此他們把“故事識別”和“故事支援”單獨列為設計難題。[4]</p>
+<p>這個觀點對“全量模擬崇拜”是一盆很有必要的冷水。後臺發生一萬件事，不等於玩家獲得了一萬個故事。真正有用的系統還需要發現異常的因果鏈，把相關人物和前因後果串起來，再用合適的形式送到玩家面前。</p>
+<p>2026 年的一次採訪裡，Tarn Adams 說他們判斷一層模擬值不值得加入時，會親自反覆體驗；如果過程中能看到一個不錯的敘事節拍逐漸形成，才說明它可能有效。[5] 這個標準沒有數學味，卻很務實：模擬的單位不是變數，而是它最終能不能形成玩家願意講出來的事情。</p>
+<p>所以我不想複製《矮人要塞》的規模。我更想複製它的因果性。</p>
+<h2>分層模擬到底在近似什麼</h2>
+<p>“分層模擬”常見的英文叫 <strong>Simulation LOD</strong>、<strong>multiresolution simulation</strong> 或者 <strong>hierarchical simulation</strong>。它和渲染 LOD 很像：近處畫完整模型，遠處畫簡化模型。不過渲染 LOD 只要看起來差不多，模擬 LOD 還要保證賬能對上。</p>
+<p>這套思路並不是遊戲開發裡的臨時偏方。模擬領域把它叫作 Multiple Resolution Modeling，早就用於軍事、交通、供應鏈等大規模系統。相關綜述把 resolution 定義為模型描述現實物件時所使用的細節和精度，並指出戰役級模型必須快速跑過幾十天，工程級模型則可以把很短的過程算得很細，兩者本來就在回答不同的問題。[6]</p>
+<p>多層 Agent 模擬的研究也把微觀到宏觀叫作 aggregation，把宏觀重新落回個體叫作 disaggregation。Mathieu 等人認為，多層模型不只是為了省計算量，還可以把領域專家真正關心的組織層次顯式表示出來，或者讓不同尺度的模型互相耦合。[7] 這對三國遊戲很有啟發：縣、軍隊、家族和勢力不應該只是為了最佳化才臨時捏出的快取，它們本來就是遊戲世界裡的真實行動者。</p>
+<p><img alt="三層世界模擬" src="../images/layered-simulation-overview.svg"></p>
+<p>對三國遊戲，我會先分成三層：</p>
+<ol>
+<li><strong>角色層</strong>：玩家周圍的街道、府邸和戰場。人物是完整實體，有位置、裝備、傷勢、關係和當前意圖。</li>
+<li><strong>群體層</strong>：玩家暫時看不到的縣、軍隊和商隊。只儲存人口分佈、糧食、財富、士氣、疾病率、派系等統計量。</li>
+<li><strong>世界層</strong>：州郡和勢力。處理稅賦、遷徙、戰爭趨勢、外交和演義事件的約束。</li>
+</ol>
+<p>設完整微觀狀態為 <span class="math">\(x\)</span>，聚合狀態為 <span class="math">\(z\)</span>，把一群具體物件壓縮成統計量的操作記作 <span class="math">\(A\)</span>：</p>
+<div class="math">$$
+z = A(x)
+$$</div>
+<p>微觀模擬器是 <span class="math">\(F\)</span>，粗粒度模擬器是 <span class="math">\(G\)</span>。我們不可能要求兩個系統在每一個人的每一個動作上相同，但可以要求粗模型推進之後，和微觀模型推進之後再聚合的結果接近：</p>
+<div class="math">$$
+G(A(x)) \approx A(F(x))
+$$</div>
+<p>這就是分層模擬最核心的一條式子。</p>
+<p>左邊是“先把一座縣城壓成統計資料，再模擬一天”；右邊是“讓縣城裡所有人真的生活一天，再統計結果”。如果兩邊的人口、糧食、財富、傷亡和關鍵事件機率接近，那麼玩家不在場時就可以放心走左邊。</p>
+<p>這裡的“接近”也不能只寫成一句感覺。可以定義誤差：</p>
+<div class="math">$$
+E = \alpha_p |P_c-P_f| + \alpha_g |G_c-G_f| +
+    \alpha_e D_{JS}(q_c \parallel q_f)
+$$</div>
+<p><span class="math">\(P\)</span> 是人口，<span class="math">\(G\)</span> 是糧食，<span class="math">\(q\)</span> 是事件分佈，<span class="math">\(D_{JS}\)</span> 是衡量兩個機率分佈差異的 Jensen-Shannon 散度。下標 <span class="math">\(c\)</span> 表示粗模擬，<span class="math">\(f\)</span> 表示細模擬。不同遊戲可以用權重 <span class="math">\(\alpha\)</span> 決定什麼更重要。</p>
+<p>玩家不會在意遠處縣城第 317 個農民昨天走了哪條路，但會在意這座縣城不該憑空多出五千石糧食，也會在意號稱打了三個月的戰爭不能一個人都沒死。</p>
+<p>因此分層模擬追求的不是<strong>軌跡相同</strong>，而是<strong>守恆量相同、分佈相近、關鍵因果不丟</strong>。</p>
+<h2>最大的坑在層級接縫</h2>
+<p>聚合很容易。兩百個士兵可以壓成“兵力 200、平均訓練 0.63、士氣 0.71、弓手佔比 25%”。難的是玩家騎馬趕到以後，怎麼把這幾個數字重新變回兩百個人。</p>
+<p>這個過程通常叫 realization 或 instantiation，也就是具現化。</p>
+<p><img alt="聚合與具現化" src="../images/layered-simulation-roundtrip.svg"></p>
+<p>最差的做法是臨時隨機生成兩百個士兵。因為玩家會發現，上次見過的百夫長沒了，軍隊明明捱過餓，所有人卻都健康，賬面上只有十個傷員，現場躺著的卻是二十個。</p>
+<p>模擬文獻對這個問題的說法更直接：不同解析度的模型連線時，需要專門的 resolution converter；否則兩個模型交換的實體、屬性、空間尺度和時間尺度都可能對不上。[6] 遊戲裡的“玩家進入地圖”其實就是一次解析度轉換，只不過轉換失敗時不會收到論文裡的誤差報告，而是直接變成穿幫。</p>
+<p>更可靠的做法是把狀態分成三類：</p>
+<ul>
+<li><strong>永不聚合的錨點</strong>：玩家見過的人、歷史人物、神器、仇恨、誓約、重傷等。它們數量少，但必須永久保留身份。</li>
+<li><strong>可以聚合的守恆量</strong>：人口、糧食、錢、兵器、傷亡。這些必須嚴格對賬。</li>
+<li><strong>可以重取樣的分佈</strong>：普通士兵的年齡、熟練度、小傷、性格。具現化時從儲存的分佈中取樣。</li>
+</ul>
+<p>如果具現化函式記作 <span class="math">\(R\)</span>，至少應滿足往返一致性：</p>
+<div class="math">$$
+A(R(z)) \approx z
+$$</div>
+<p>也就是說，把統計狀態展開成個體，再聚合回去，不能變成另一支軍隊。</p>
+<p>我還會給每個區域儲存一個隨機種子。這樣相同的聚合狀態在沒有新事件時可以穩定地生成相同細節，避免玩家進出地圖就“重新整理”出不同的人。重要物件固定儲存，普通物件用分層種子生成，算是存檔容量和世界連續性之間的折中。</p>
+<h2>一個能實際落地的更新方法</h2>
+<p>分層不應該只有近、中、遠三個固定圓圈。三國世界裡，遠處的赤壁之戰可能比玩家身邊一隻雞重要。模擬精度應該由“距離”和“因果重要性”共同決定。</p>
+<p>可以給區域或實體定義一個重要度：</p>
+<div class="math">$$
+I = w_d \frac{1}{1+d} + w_r r + w_e e + w_h h
+$$</div>
+<p><span class="math">\(d\)</span> 是到玩家的距離，<span class="math">\(r\)</span> 是與玩家的關係強度，<span class="math">\(e\)</span> 是當前事件的重要程度，<span class="math">\(h\)</span> 是歷史錨點權重。按 <span class="math">\(I\)</span> 決定更新方式：</p>
+<ul>
+<li><span class="math">\(I \ge \tau_2\)</span>：角色層，每個 tick 或固定幀更新。</li>
+<li><span class="math">\(\tau_1 \le I &lt; \tau_2\)</span>：群體層，每幾秒或每個遊戲時辰更新。</li>
+<li><span class="math">\(I &lt; \tau_1\)</span>：世界層，每天或由事件觸發更新。</li>
+</ul>
+<p>然後再加一個預算排程器。每幀只給模擬固定的時間 <span class="math">\(B\)</span>，所有待更新任務按重要度與逾期時間排隊：</p>
+<div class="math">$$
+priority_i = I_i + \beta \frac{t_i-t_i^{last}}{\Delta t_i}
+$$</div>
+<p>第二項可以防止低重要度物件永遠餓死在佇列裡。近處物件更新得勤，遠處物件更新得慢；戰爭、饑荒、玩家關係人物等會臨時升級。</p>
+<p>遠處平靜的縣城也不需要每隔一天輪詢一次。它可以計算下一件事情發生的時間，然後睡眠。比如某種事件的發生率是 <span class="math">\(\lambda\)</span>，下一次事件的等待時間可以從指數分佈取樣：</p>
+<div class="math">$$
+\Delta t = -\frac{\ln U}{\lambda}, \quad U \sim Uniform(0,1)
+$$</div>
+<p>人口越多、治安越差，盜匪事件的 <span class="math">\(\lambda\)</span> 越高；糧食越少，逃亡和譁變的 <span class="math">\(\lambda\)</span> 越高。系統只在事件發生、外部輸入到達或者玩家接近時喚醒這個區域。這比每 tick 問一遍“今天造反了嗎”乾淨得多。</p>
+<p>實現順序上，我會這樣做：</p>
+<ol>
+<li>先做一套唯一的世界賬本，人口、物資和人物身份只有一個權威來源。</li>
+<li>做角色層的精確模擬，先把一座小縣城跑起來。</li>
+<li>為每個子系統定義聚合量和守恆量，再寫 <span class="math">\(A\)</span> 和 <span class="math">\(R\)</span>。</li>
+<li>用角色層離線跑很多次，測出縣城在不同輸入下的產出、傷亡和事件分佈。</li>
+<li>寫群體層規則，持續比較 <span class="math">\(G(A(x))\)</span> 與 <span class="math">\(A(F(x))\)</span>。</li>
+<li>最後才做自動升降級和預算排程。</li>
+</ol>
+<p>這條順序和 Tarn Adams 的思路其實很接近：不要先畫一套巨大架構，先讓小模型工作，再從執行結果裡發現真正需要的抽象。[1]</p>
+<h2>用細模擬教會粗模型</h2>
+<p>上面第四步還有一種走法：既然細模擬已經能在小範圍裡跑，就讓它離線反覆執行，把輸入和結果攢成訓練集。比如給一座縣城不同的人口、土地、存糧、稅率和治安，再施加徵兵、旱災或商隊到來等外部輸入，記錄一個月後的糧食、人口和逃亡人數。粗模型不一定全靠手寫，也可以讓機器學習去擬合這組輸入和輸出之間的關係。這就是代理模型（surrogate model）的思路：用一次便宜的預測，替代一次昂貴的細計算。[15]</p>
+<p>如果把細模擬記為 <span class="math">\(F\)</span>，聚合記為 <span class="math">\(A\)</span>，外部行動記為 <span class="math">\(u\)</span>，訓練資料可以寫成：</p>
+<div class="math">$$
+\mathcal D=\{(A(x_t),u_t,A(F^{\Delta}(x_t,u_t)))\},\qquad G_\theta(A(x_t),u_t)\approx A(F^{\Delta}(x_t,u_t))
+$$</div>
+<p><span class="math">\(G_\theta\)</span> 學的不是“替所有人編故事”，而是“這組條件下，一個月後大概會怎樣”。碰上饑荒、戰亂這類隨機性大的結果，最好預測一個分佈，而不是隻報一個平均數。訓練樣本也不能全是太平年月，否則模型只會學到“縣城通常沒事”，最重要的極端情況反而不會算。</p>
+<p>這裡要把開發期和遊戲執行期分開算。生成訓練資料、調整模型確實慢，但這些工作可以離線完成，不會在玩家的每一幀裡重來。假設單次細模擬的成本是 <span class="math">\(C_{fine}\)</span>，小模型推理的成本是 <span class="math">\(C_{infer}\)</span>，遠處縣城一共需要推進 <span class="math">\(M\)</span> 次，其中只有 <span class="math">\(K\)</span> 次因戰爭或玩家接近而回退到細模擬，那麼執行期的成本大致是：</p>
+<div class="math">$$
+T_{full}\approx M C_{fine},\qquad T_{layered}\approx M C_{infer}+K C_{fine}
+$$</div>
+<p>只要 <span class="math">\(C_{infer}\ll C_{fine}\)</span>、<span class="math">\(K\ll M\)</span>，執行時就能省下大量計算。對需要更新成千上萬個角色的縣城，這是有希望做到的。訓練的代價主要由開發者承擔；玩家付出的則是代理模型可能不夠準，而不是等它現場訓練。當然，如果原本只是一條簡單的加減法規則，就沒有必要再套一個模型。</p>
+<p>更難的是誤差會滾雪球。單步偏一點，連續預測幾年以後可能把一個富縣算成災區。所以要測多步演化，不只測下個月；要把模型輸出投影回合法狀態，讓糧食和人口能對賬；置信度低、碰到戰爭或玩家親自介入時，就切回細模擬或顯式規則。它適合替遠處的世界省計算，不適合替眼前的因果免檢。</p>
+<h2>演義事件怎麼放進模擬世界</h2>
+<p>如果完全按歷史時間表硬觸發，模擬只是給劇本當背景。如果完全不管歷史，劉備可能在黃巾之亂前就摔死，所謂三國背景很快就沒了。</p>
+<p>我的想法是把演義事件做成<strong>約束，不做成錄影</strong>。</p>
+<p>“桃園結義”不是公元某日強制播放一段過場，而是一組條件：三個人在涿郡附近；彼此關係和政治目標達到閾值；黃巾威脅存在；他們還沒有加入互斥勢力。滿足條件以後，系統提高這個事件的發生機率。如果條件被玩家破壞，就允許它失敗、變體或者由別的人補上位置。</p>
+<p>這樣既能保留熟悉的歷史引力，也允許個人行動留下痕跡。世界層負責維持大的時代壓力，角色層負責決定事情具體怎樣發生。</p>
+<p>這也解釋了為什麼分層模擬適合三國題材。演義本來就是多尺度敘事：上一章還在帳中勸降一個人，下一章已經是“起兵五十萬”。小說不會交代五十萬人每天吃了什麼，但關鍵人物的承諾、背叛和死亡必須連續。它天然知道哪些東西該聚合，哪些東西不能丟。</p>
+<h2>LLM 應該放在哪一層</h2>
+<p>前面那個粗模型學的是狀態怎樣變化。可玩家進入縣城，想問小吏為什麼不肯開倉，單靠一組人口、糧食和稅率數字還是回答不了。世界需要會說話的人，也需要有人把同一件事講成奏報、流言或回憶。這裡才輪到 LLM。</p>
+<p>誘惑也在這裡：既然它能把故事講得這麼像，能不能順手讓它決定故事裡到底發生了什麼？我覺得這一步要小心。LLM 擅長的是“下一段話像什麼”，不是“倉庫裡到底還有多少糧”。它沒有天然的守恆約束，也不擅長在許多輪對話後維持同一套精確狀態。如果把世界狀態直接交給它，遲早會出現死人復活、物資憑空增加、角色知道了不該知道的情報。這不是多寫幾句提示詞就能徹底解決的問題。</p>
+<p>《歷史模擬器：崇禎》提供了一個很有意思的觀察角度。少雲在與老許的<a href="https://www.xiaoyuzhoufm.com/episode/6aaecaf1ac389df827346b47">播客討論</a>裡提到，玩家會遇到大臣下一回合忘記聖旨，也會嘗試在明末造原子彈。有人把“忘記聖旨”解讀成皇帝被架空，反而覺得很有味道；超時代的發明也可以成為架空歷史的玩法。[16] 這兩種反應我都能理解。問題不是遊戲裡絕對不能有原子彈，而是它究竟經過了怎樣的研發、資源和時間過程。如果只因為玩家說了一句“造出來了”，模型就順著往下寫，那是語言生成越過了世界狀態；如果遊戲明確允許穿越科技，並且把代價和後果納入規則，那才是可追問的湧現。大臣忘記命令也一樣：可以有陽奉陰違，但得留下誰收到了命令、誰決定抗命的記錄，不能把上下文丟失當成唯一機制。</p>
+<p><img alt="《歷史模擬器：崇禎》中的大臣對話介面" src="../images/chongzhen-gameplay.jpg"></p>
+<p><em>《歷史模擬器：崇禎》的大臣對話介面。玩家用自然語言發問，大臣以奏對回應。截圖來自 <a href="https://shouyou.3dmgame.com/news/75798.html">3DM 的遊戲首測報道</a>，此圖並非“造原子彈”的畫面。</em></p>
+<p>所以我並不想把《崇禎》的越界玩法一概判成 bug。玩家拿系統的邊界做實驗，本來就是遊戲的樂趣；少雲在播客裡也強調了這一點。[16] 但如果我要做的是一個能從個人視角追問因果的三國世界，就得先決定哪些邊界允許被突破，哪些賬絕不能糊弄。讓 LLM 提方案、演人物、寫奏報都可以；要不要真的造出東西，還是交給世界規則裁決。</p>
+<p>LLM 放在這樣的引擎上面，才會非常有用。</p>
+<p>斯坦福的 Generative Agents 實驗給了一個正面的例子：25 個 Agent 透過觀察、記憶檢索、反思和計劃，在一個類似《模擬人生》的小鎮裡形成了傳播邀請、建立關係、共同赴約等社會行為。消融實驗表明，記憶、反思和計劃都對“看起來像一個可信的人”有貢獻。[8] 這說明 LLM 確實可以補足傳統遊戲 AI 最弱的社會解釋和自然語言層，但這個實驗的規模也提醒我們，它離一整個三國世界還有很遠。</p>
+<p>另一邊，研究者把 GPT-4 生成的對白放進《極樂迪斯科》的狀態和對白結構裡，請 28 名真正的玩家評價。人工對白在邏輯一致性上的偏好比例是 61%，GPT-4 是 28%；有 32% 的生成結果至少被一名玩家判斷為接上下一句後不合邏輯。模型雖然很會改寫同一句話，也容易順手新增不符合當前狀態的資訊。[9] 針對《天外世界》構建的 KNUDGE 資料集，更把“忠實於任務結構、人物背景和世界設定”當成獨立問題，而不是預設語言模型自己會做到。[10]</p>
+<p>所以 LLM 接進遊戲以後，最重要的不是給它更多形容詞，而是給它更窄、更可靠的許可權。</p>
+<p><strong>第一，做敘事翻譯器。</strong> 引擎給出結構化事實：“建安五年八月，運輸隊在白馬附近損失糧食 320 石，原因是渡口被毀。”LLM 可以把同一事實分別寫成軍報、酒館傳聞、士兵家書和敵軍檄文。事實不由它決定，表達由它完成。</p>
+<p><strong>第二，做認知過濾。</strong> 每個角色只拿到自己知道的事實。縣令看到的是戶籍和稅糧，斥候看到的是道路和敵軍，百姓聽到的是帶噪聲的傳聞。LLM 根據角色身份組織語言，但不能越過知識庫讀取世界真值。</p>
+<p><strong>第三，做異常解釋和測試。</strong> 開發階段可以讓 LLM 閱讀事件日誌，歸納“這座城為什麼餓死”，或者自動生成極端測試情景，專門嘗試騙過規則，看看一條“造原子彈”的聖旨會不會被錯誤執行。但最終判定仍然由程式碼和斷言完成。</p>
+<p>最穩妥的分工可以概括為一句話：</p>
+<blockquote>
+<p>程式碼儲存事實，機率模型近似演化，LLM 負責把事實講給人聽。</p>
+</blockquote>
+<h2>最後</h2>
+<p>《矮人要塞》證明了一件事：許多簡單系統只要共享同一個世界，確實能長出開發者沒有寫過的故事。它的代價也同樣明顯：效能、除錯、調參和漫長的開發時間。</p>
+<p>對我想做的三國遊戲，全量模擬不是目的。玩家相信這個世界，靠的也不是後臺悄悄更新了多少物件，而是幾件更具體的事：物資不會憑空出現，人物不會無緣無故失憶，遠處發生的戰爭會留下傷亡和難民，昨天結識的人今天仍然是同一個人。</p>
+<p>分層模擬犧牲的是不可見的個體軌跡，保住的是可以被追問的因果。</p>
+<p>有一天，玩家從一個無名小卒成為統兵將軍，回到多年前路過的縣城，發現當年救過的小吏已經成了縣令；他還能說出那場饑荒，記得玩家燒掉的糧倉，並且因此拒絕提供軍糧。我覺得做到這裡，這個世界就已經活了。</p>
+<p>至於那個縣城裡其他三千人昨天早上吃了什麼，真的可以不算。</p>
+<h2>參考資料</h2>
+<ol>
+<li>Tarn Adams, <a href="https://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter41_Simulation_Principles_from_Dwarf_Fortress.pdf">Simulation Principles from Dwarf Fortress</a>, <em>Game AI Pro 2</em>, 2015.</li>
+<li>Bay 12 Games, <a href="https://www.bay12games.com/media/df_talk_combined_transcript.html">Dwarf Fortress Talk 合集</a>，其中開發者討論了尋路、搬運、物品、溫度和天氣的效能問題。</li>
+<li><a href="https://store.steampowered.com/app/975370/Dwarf_Fortress/">Dwarf Fortress Steam 商店頁</a>，遊戲對世界、人格、戰鬥、天氣與地質模擬的官方說明。</li>
+<li>James Ryan, Michael Mateas, Noah Wardrip-Fruin, <a href="https://eis.ucsc.edu/papers/ryanEtAl_OpenDesignChallengesForInteractiveEmergentNarrative.pdf">Open Design Challenges for Interactive Emergent Narrative</a>, 2015。文章討論了湧現敘事中的模組化內容、組合表達、故事識別和故事支援。</li>
+<li>PC Gamer, <a href="https://www.pcgamer.com/gaming-industry/game-development/dwarf-fortress-creator-says-we-have-a-natural-lean-towards-human-made-stories-but-but-were-all-going-to-be-very-sorely-tested-in-the-coming-years-by-ai/">Dwarf Fortress creator says we have a natural lean towards human-made stories</a>, 2026。包含 Tarn Adams 對模擬系統、敘事節拍和生成式 AI 的看法。</li>
+<li>Mario Marin, Gene Lee, Jaeho Kim, <a href="https://www.mdpi.com/2078-2489/11/10/469">Multiple Resolution Modeling: A Particular Case of Distributed Simulation</a>, <em>Information</em>, 2020。</li>
+<li>Philippe Mathieu, Gildas Morvan, Sébastien Picault, <a href="https://doi.org/10.1016/j.simpat.2017.12.015">Multi-level agent-based simulations: Four design patterns</a>, <em>Simulation Modelling Practice and Theory</em>, 2018。</li>
+<li>Joon Sung Park 等, <a href="https://arxiv.org/abs/2304.03442">Generative Agents: Interactive Simulacra of Human Behavior</a>, UIST 2023。</li>
+<li>Nader Akoury, Qian Yang, Mohit Iyyer, <a href="https://aclanthology.org/2023.findings-emnlp.151/">A Framework for Exploring Player Perceptions of LLM-Generated Dialogue in Commercial Video Games</a>, <em>Findings of EMNLP 2023</em>。研究使用《極樂迪斯科》對白和 Lua 遊戲狀態評估生成文字。</li>
+<li>Nathaniel Weir 等, <a href="https://aclanthology.org/2024.emnlp-main.520/">Ontologically Faithful Generation of Non-Player Character Dialogues</a>, EMNLP 2024。</li>
+<li>PC Gamer, <a href="https://www.pcgamer.com/how-cats-get-drunk-in-dwarf-fortress-and-why-its-creators-havent-figured-out-time-travel-yet/">How cats get drunk in Dwarf Fortress, and why its creators haven't figured out time travel yet</a>, 2016。Tarn Adams 解釋了酒液、足跡、清潔、攝入劑量和體型計算形成的因果鏈。</li>
+<li>Dwarf Fortress Bug Tracker, <a href="https://dwarffortressbugtracker.com/view.php?id=9270">0009270 Tavern Keepers Serve Drinks to Animals potentially causing inebriation and death</a>, 2015。原始問題記錄及對貓自我清潔機制的排查。</li>
+<li>DFHack Documentation, <a href="https://docs.dfhack.org/en/stable/docs/tools/stonesense.html">Stonesense</a>。該工具是具有遊戲狀態只讀訪問權的等距 3D 視覺化器。</li>
+<li>RosaryMala, <a href="https://github.com/RosaryMala/armok-vision">Armok Vision</a>。基於 Unity、DFHack 與 protobuf 遠端介面的實時 3D 視覺化器。</li>
+<li>Michael Tynes 等, <a href="https://www.sciencedirect.com/science/article/pii/S1877750326002036">Will it blend? Achieving rapid, realistic dynamics with on-the-fly control and learning of surrogate models</a>, <em>Journal of Computational Science</em>, 2026。討論用機器學習代理模型替代昂貴的模擬子過程，以及推理、訓練和原模型呼叫之間的成本權衡。</li>
+<li><a href="https://www.xiaoyuzhoufm.com/episode/6aaecaf1ac389df827346b47">再聊 AI 遊戲的生產、體驗與湧現</a>，小宇宙播客，2026。文中崇禎案例據播客討論與聽後筆記轉述。</li>
+</ol>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

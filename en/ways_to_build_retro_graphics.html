@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Graphics Options for a Homebrew Retro Console" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/ways_to_build_retro_graphics.html" />
+					<link rel="alternate" hreflang="en" href="../en/ways_to_build_retro_graphics.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/ways_to_build_retro_graphics.html">
+					<link rel="alternate" hreflang="zh-CN" href="../ways_to_build_retro_graphics.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Graphics Options for a Homebrew Retro Console · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../ways_to_build_retro_graphics.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/ways_to_build_retro_graphics.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/ways_to_build_retro_graphics.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Graphics Options for a Homebrew Retro Console</h1>
+	<time class="post-date" datetime="2026-09-03">2026-09-03</time>
+	<p><a href="../en/about_some_oldschool_gpus.html" title="收集了一些前期的图像视频芯片的信息">Previous</a>Collected and collated video chips from early home computers and games, which were designed to create a nostalgic style for home-made.<a href="https://en.wikipedia.org/wiki/Home_computer" title="这里的“家用电脑”，英文是“Home Computer”.特指七十年代末期出现，八十年代大行其道的个人计算机.">Home computers</a>Get ready. Over the years, some information has continued to be collected, and the focus has shifted from "What's the Chip in History" to "What's the practical route of doing it today and what's the graphic part?" This is a follow-up to document these programmes.</p>
+<h2>First, think first: what the PPU is doing.</h2>
+<p>Here.<a href="https://en.wikipedia.org/wiki/Nintendo_Entertainment_System" title="任天堂红白机">Red and white machine.</a>The PPU (2C02), for example, can be broken down into several pieces:</p>
+<table>
+<thead>
+<tr>
+<th>Modules</th>
+<th>Duties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time-Sequence Generator</td>
+<td>341 o'clock x 262 scanned lines (NTSC), 21.477 MHz clocks, producing HBlank/VBlank</td>
+</tr>
+<tr>
+<td>Background Renderer</td>
+<td>Take a name table property table pattern table every 8 cycles, move the register to line out of pixels</td>
+</tr>
+<tr>
+<td>Pixie Renderer</td>
+<td>64 OAM entries per scanner pre-scan, up to 8 items, each maintaining a place transfer register</td>
+</tr>
+<tr>
+<td>Pixels Synth</td>
+<td>Background / Pixie Priority Arbitration, Check 32-byte palette RAM</td>
+</tr>
+<tr>
+<td>CPU Interface</td>
+<td>8 senders (%)<span class="math">\(2000-\)</span>2007), double byte locking, OAM DMA</td>
+</tr>
+</tbody>
+</table>
+<p>Understanding this division of responsibilities, each of the next routes can be seen as "the means by which these pieces can be re-established".</p>
+<p><img alt="A Famiclane masterboard: the two UMC chips in the middle are imitated CPU (UA6527P) and PPU (UA6538)" src="../images/umc-famiclone-chipset.jpg"></p>
+<p>The functions of the PPU were so simple that they could be imitated as a whole: UA6527P (similar to 2A03 CPU) and UA6538 (similar to 2C02 PPU) were the standard chip group of the Big Red and White Compatible for the year, with a master plate of the Compatible, two UMC chips in the middle and two Hyundai RAMs on the side. The imitations were later further condensed into a single cow-on-a-Chip. This is a side-scenario that it is entirely realistic to use today's FPGA to re-examine PPU. (Figure: Wikimedia Commons, Socram88888, CC BY 3.0)</p>
+<h2>II. Route I: FPGA Recapturing PPU</h2>
+<p>This is currently the most mainstream route. <a href="https://github.com/MiSTer-devel/Main_MiSTer" title="MiSTer FPGA复古计算项目">MiSTer</a>The NES, SNES, Genesis cores on the project are essentially rewrited with Verilog/VHDL.</p>
+<p>FPGA is used to achieve the key elements of the NES PPU:</p>
+<ul>
+<li>The clock uses 21.477272 MHz (6 times the NTSC)</li>
+<li>Background rendering is a classic 4-step stream: byte byte byte byte pattern low byte, one Tile every 8 cycles</li>
+<li>Roll-in Loopy repository (15 VRAM addresses) with a fine x-rolling of 3 places</li>
+<li>The Elves are in two stages: the OAM assessment in the scanning line gap (64 selected 8), and the visible areas are moving by genie.</li>
+<li>The color palette is then then forwarded directly to the RGB for VGA/HDMI, without the need to simulate NTSC composite video</li>
+</ul>
+<p>Common pits: periodic timing of elves in their lives, chromosomal mirrors (in the form of occult images)<span class="math">\(3F10镜像到\)</span>3F00, read $2007 back buffer during non-VBlank. The NES game is very sensitive to PPU's cyclical behaviour, and rough realization can brighten the screen but run the wrong game.</p>
+<p>The ceiling of the FPGA route is much more than a recultivated chip, followed by section IX, which is devoted to a project to modernize the FPGA GPU.</p>
+<h2>iii. Route II: The answer to the dispersed logic + Blitter — GameTank</h2>
+<p><a href="https://gametank.zone/" title="GameTank：用74系列逻辑芯片搭建的开源8位游戏机">GameTank</a>It offers a completely different perspective: <strong>No PPU, no frame buffer and Blitter.</strong>.</p>
+<p><img alt="GameTank's mainframe is strapped to the tape, and it's on the CRT through RCA." src="../images/gametank-with-crt.jpg"></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Configure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>W65C02S @ 3.5MHz</td>
+</tr>
+<tr>
+<td>Frame Buffer</td>
+<td>128 x 128, 1 byte per pixel, double buffer, one 32KB double-crossing SRAM</td>
+</tr>
+<tr>
+<td>Graphical acceleration</td>
+<td>Blitter Hardware Copy Engine 3.5MB/s, Support for Transparent Color and Flip</td>
+</tr>
+<tr>
+<td>Graphical Source</td>
+<td>512 KB RAM Storage of Sprite/Tile Data</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>NTSC Composite Video, Hard Encoding 200 Colour Palette</td>
+</tr>
+<tr>
+<td>Audio</td>
+<td>Second W65C02S@14MHz + 4KB RAM + DAC</td>
+</tr>
+<tr>
+<td>Logical realization</td>
+<td>All 74 series of penetrating chips, no FPGA, no MMU</td>
+</tr>
+</tbody>
+</table>
+<p>Its design philosophy is that a resolution is sufficient hours (128 x 128 only 16KB), and that the cost of completely redrawing the background per frame is low, and that a high-speed Blitter can replace the traditional PPU's background Tile decodor and elf assessor. Hardware has been significantly simplified at the cost of CPU actively organizing the re-draw, and it is not the case that the repository is not configured as NES.</p>
+<p>This structure is closer to Atari Lynx than to NES. The advantage is that all the chips can be bought in a new tonware at Digi-Key and Mouser, and the whole machine can be sold out by hand.</p>
+<h2>Route III: Modern "PPU-Free" - Bridgetek EVE</h2>
+<p>The only trade chip currently available at the interface is the EVE series (Embeded Vidio Engineering) of Bridgetek (FTDI) if it is to be "sold with a much better PPU-like" option.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Intergenerational</th>
+<th>Resolution</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FT810-FT813</td>
+<td>EVE2</td>
+<td>800×600</td>
+<td>It's for sale.</td>
+</tr>
+<tr>
+<td>BT815/BT816</td>
+<td>EVE3</td>
+<td>800×600</td>
+<td>Add the ATTC texture compression, external NOR Flash</td>
+</tr>
+<tr>
+<td>BT817/BT818</td>
+<td>EVE4</td>
+<td>1280×800</td>
+<td>There's an AEC-Q100 class.</td>
+</tr>
+</tbody>
+</table>
+<p>EVE is... <strong>Show list (Display List) structure</strong>: MPU sends an advanced command through SPI ( "Pixel 3 in X, Y"), which automatically completes the rendering, synthesis, time sequence generation and output within the chip, with no pixels at all. It is conceptually similar to the "CPU write OAM, PPU automatically render" height, but it is several dozen times larger, with audio PWM output and touch screen control. Note some practical constraints: The list has an upper limit of 2048 items (FT81x), the nudity table is a poor manual welding for the QFP, the general buys screen-based modules (Riverdi, New Haven, etc., $30-80) and the EVE is a 3.3V device, and the 6502 system for 5V requires a flat conversion.</p>
+<p>This model of "weak master + SPI + Special Graphics Engine" is not a paper-based idea. It has a quantitative precedent: James Bowman.<a href="https://excamera.com/sphinx/gameduino2/" title="Gameduino 2：FT800图形扩展板，James Bowman">Gameduino 2/3</a>It's FT800/FT810 with Arduino (ATmega 328@16MHz), Kickstarter with three generations of production, with the same weight as W65C02S. Bowman wrote a book.<a href="http://excamera.com/files/gd2book_v0.pdf" title="The Gameduino 2: Tutorial, Reference and Cookbook，作者官网免费PDF">《The Gameduino 2: Tutorial, Reference and Cookbook》</a>, the system talks about the display list programming of the EVE, and the author network has a free PDF.</p>
+<p><img alt="Gameduino 2: FT800 displays an extension stacked on Arduino, running example program" src="../images/gameduino2-shield.jpg"></p>
+<p><img alt="The Gameduino 2: Textual, Reference and Cookbook cover. Four Gamedino screens spell book names." src="../images/gameduino2-book-cover.jpg"></p>
+<p>To be fair, the circles of 6502 and EVE are not currently at cross point: the ecology of EVE is almost entirely on the modern MMUs, the Arduino/ESP32/STM32, and I have not found a public completion of the project of 6502+EVE. However, the simulation of the SPI with 65C22 VIA software on this side of 6502 is a standard operation for homemade communities, with the two half being mature and no theoretical barriers.</p>
+<p>The only threshold for using it as a game machine with W65C02S is that 6502 has no SPI controller and three solutions:</p>
+<ol>
+<li>65C22 VIA software simulating SPI: about 50-200 Kbps, prototype available, list of displays of just a few hundred bytes barely enough 30fps</li>
+<li>A cheap CPCLD is a SPI bridge map to I/O space of 652:1-4 Mbps, CPU is almost zero. <strong>Recommendations</strong></li>
+<li>W65C816S or FPGA bus bridge QSPI: Over-design</li>
+</ol>
+<p>A typical retrospective game scene (background + 20 elves + UI text) shows a list of about 500 bytes per frame, with no pressure on the SPI to 1 mbps or more. This route is much less difficult to develop than the FPGA and the discrete logic — although 652+EVE is not far from being stepped on, there is a structure model for the base of the Gameduino three-generation product, which I think is the most worthwhile combination of new humans.</p>
+<h2>VDP for Dismantling</h2>
+<p>If you insist on using "Jan VDP", you can only remove the machine. Comprehensive capabilities, documentation and accessibility, in order of order:</p>
+<table>
+<thead>
+<tr>
+<th>Chip.</th>
+<th>For</th>
+<th>Evaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yamaha V9958</td>
+<td><a href="https://en.wikipedia.org/wiki/MSX" title="MSX电脑">MSX</a>2+/Turbo R</td>
+<td><strong>Preferred</strong>. One of the strongest VDPs in the 8-bit era, 512 x 424, hardware rolling, 19268 colour YJK mode, and no-lined elf scintillation limit; Official data manual available</td>
+</tr>
+<tr>
+<td>Yamaha V9938</td>
+<td>MSX2</td>
+<td>The old generation of V9958, more and cheaper, with no YJK and no horizontal rolling</td>
+</tr>
+<tr>
+<td>TI TMS9918A</td>
+<td>TI-99/4A、ColecoVision、MSX1</td>
+<td>VDP Nasal Grandfather, but almost all indicators are weaker than NES PPU (16 colours, 4 elves per line) and are only suitable for teaching</td>
+</tr>
+<tr>
+<td>Sega 315-5313</td>
+<td><a href="https://en.wikipedia.org/wiki/Sega_Genesis" title="世嘉MD">MD</a></td>
+<td>The performance is high, but without official documents, QFP is hard to weld, expect 68,000 class bus time series, and DIY is high risk</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Yamaha V9938 chip ( ⁇ 1984, ASCII/MSX silk prints)" src="../images/yamaha-v9938.png"></p>
+<p><img alt="Yamaha V9958 chip ( ⁇ 1988)" src="../images/yamaha-v9958.png"></p>
+<p>V9958/V9938 is a standard parallel bus outside, with a direct reading and writing repository of 6502, which does not require a SPI bridge. Note that they do not form a visible presence and require external access to DRAM, such as 44256/41464. It was recommended that the demolitions still welded on the subboards be better disposed of than the nudity. There's also a physical precedent for the feasibility of this route: someone gave C64 a complete picture.<a href="https://github.com/vossi1/c64-v9958-card" title="c64-v9958-card：给C64做的Yamaha V9958开源显卡">V9958 card</a>(Open source hardware, plug-in chutes directly) The RC 2014 community also has a V99x8 video module package available.</p>
+<h2>Why don't you touch the street chip?</h2>
+<p>The street is going another way: <strong>No generic VDP, all customized ASC</strong>.</p>
+<ul>
+<li>Ricoh CPS-A-01: No files, high failure rate, community re-establishment with FPGA to date</li>
+<li>YM7101 of Sega Systems 16: The MD VDP is essentially an enhanced street machine, but it's almost extinct.</li>
+<li>SNK Neo Geo's LSPC2-A2+PRO-B0 chip group: The most radical design - <strong>There's no hardware background. All the images, including background, are spelled out in vertical elf stripes.</strong>, with 4 line buffers to achieve a nonscintillation high density output of 380 elves and 4096 colours. The idea is amazing, but the entire chip set is dependent on a unique VRAM/ROM system that cannot be removed from the singles.</li>
+</ul>
+<p>Customization of ASIC does not have a data manual, complex time series, and a lot of tips, and it has not yet been bought in replacements, and the individual DDY does not touch them.</p>
+<h2>VII. Fork in the way: the 2D elves in a four-sided shape - 3D of Sacra Saturn.</h2>
+<p>"With 2-D hardware, 3-D."<a href="https://en.wikipedia.org/wiki/Sega_Saturn" title="世嘉土星">Saturn.</a>It is the most deserving case. It's VDP1 <strong>No triangle at all. </strong>It's called "Distorted Sprite" -- it turns a 2D genie from a texture map into a quadrilateral of any four-point frame. All the polygons in Saturn's game are these four-sided elves. The geometry component (change, light, sorting) is entirely based on the dual SH-2 software, and the VDP1 fills only.</p>
+<p><img alt="A line frame model for the role of VR Warrior Remix, which clearly shows that the model is made from a quadrilateral." src="../images/saturn-vf-quads.png"></p>
+<p><img alt="The final retrospect of the same scene: a normal 3D image with a texture on the quadrilateral." src="../images/saturn-vf-final.png"></p>
+<p>The above two maps are the same example (VR fighter Remix, 1995): after removing the texture, the role model is fully spelled out by a quadrilateral; The textures of the VDP1 are distorted into each quadrilateral, together with the 2D background layer drawn by VDP2, which is the final image below. (Screenshots from <a href="https://www.copetti.org/writings/consoles/sega-saturn/" title="Sega Saturn Architecture - A Practical Analysis，Rodrigo Copetti">Saturn structure analysis at copetti.org</a>）</p>
+<p>This structure brings a chain reaction:</p>
+<ul>
+<li><strong>No Z buffer.</strong>, blocking relationships is sorted by CPU, and complex scenes are prone to error</li>
+<li><strong>It's a twist if you don't have a quadrilateral. </strong>That's why the modelers had to break the model down.</li>
+<li><strong>No Hardware Crop </strong>The elves will be wrongly stretched to the top of the screen. They need software pre-cuts.</li>
+<li><strong>Translucency is not good. </strong>A lot of games pretend to be translucent with a board of chess.</li>
+</ul>
+<p>Ironically, the Model 1-2 machine used real polygonal hardware, and when it arrived, it returned to the elves — one of the structural reasons why Saturn's 3D performance was lost to PS1.</p>
+<p>And these are the same "2D hardware and 3D" lines:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Methodologies</th>
+<th>Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3DO</td>
+<td>The CEL engine draws a quadrilateral Cel, which also has no triangle, no Z buffer.</td>
+<td>The closest to Saturn.</td>
+</tr>
+<tr>
+<td>Sega 32X</td>
+<td>Frame Buffer + Double SH-2 Rendering</td>
+<td>Hardware only shows up. 3D is on CPU.</td>
+</tr>
+<tr>
+<td>Super Scaler.</td>
+<td>Hardware scaling/rotating large numbers of elf simulation depths</td>
+<td>Harry Space, Out Run, false 3D.</td>
+</tr>
+<tr>
+<td>SNES Mode 7</td>
+<td>Single-layer background imitation transformation (rotation zoom)</td>
+<td>"F-Zero" "Marrio Racer" ground</td>
+</tr>
+<tr>
+<td>GBA emulation layer</td>
+<td>The orthodox of Mode 7 with a matrix for each scanner</td>
+<td>See sect. X below. ]</td>
+</tr>
+<tr>
+<td>Neo Geo</td>
+<td>The whole elves have a background.</td>
+<td>See previous section, 3D, but same philosophy.</td>
+</tr>
+</tbody>
+</table>
+<p>Their common denominator is that: <strong>Hardware provides only 2D original language (genie, background level) and 3D is supported by software or player brain</strong>. The fork was terminated after the "GTE geometry+GPU painting triangle" combination of PS1 -- once the genuine polygonal optic optic rims were cheap enough to access the home machine, the deforming elves lost their raison d'être.</p>
+<h2>VIII. CPU COMPONENT: 6502, 68,000 and SuperH</h2>
+<p>The graphics are set, and there are some interesting clues to the choice of CPU.</p>
+<p>**652 and 68,000 are two extremes of the same division. ** Chuck Peddle, the father of 6502, was the core member of the Motoola 6800 project, which ran away from MOS, claiming that the low price route had failed, and made a cheap order of 6502 with fewer transistors. Motoola's response to the high-end market: 16 32-bit repositories, a set of active commands, called the charade "CISC most like RISC" - it is indeed CISC (long command, microcode, memory-RAM operation). They rarely competed, but often partnered in the same machine: Comodore 64 used 6510 and Amiga used 68,000 with the 652 series for keyboard control.</p>
+<p><strong>SuperH is of pure Japanese origin. ** The largest feature of the 32 RISSC self-study in Japan in 1992 was the high code density of 16 fixed-duration instructions. SH-2（<a href="https://en.wikipedia.org/wiki/Sega_Saturn" title="世嘉土星">Saturn.</a>Double core 28.6 MHz, SH-4()<a href="https://en.wikipedia.org/wiki/Dreamcast" title="世嘉Dreamcast">Dreamcast</a> 200 MHz, 128 FPU 1.4 GFLOPS, two degrees to the top of the game; Following the failure of the 64 attempts of the SH-5, Risa was the main vehicle, the MMU, and has been reborn in recent years in the form of an open source soft core, J-Core. So SEGA let CPU do T&amp;L and PowerVR2 do Tile-Rabling -- this confirms that: </strong>Geometry (T&amp;L) can be handed over to CPU, but pixel filling must have a special hardware**. So did Saturn and DC, and so did Vodoo, and so did the GBA imitation.</p>
+<p>**68k is alive today, but is a legacy. ** Desktop line 68020/68060 was lost to PowerPC in the mid-1990s; The embedded line survived: Dragon Ball in Palm Pilot and ColdFire (new customers are largely unrecommended) who are still supplying NXP. More active are the "modern 68k" on the FPGA soft core (TG68, FX68K, Amiga/Genesis at Mister) and the "Vampire accelerator card" at Apollo Team - the "modern 68k" with AMX SIMD extension, which is the parallel world answer if Motorola does not give up."</p>
+<h2>ix. Modern FPGA GPU logo: FuryGpu</h2>
+<p>The case of the ceiling on the FPGA route is <a href="https://furygpu.com/" title="FuryGpu：个人开发的FPGA PCIe独立显卡">FuryGpu</a>One person made an independent PCI card from Zilinx Zynq UltraScale+ (Kria SoM) to run Quake for nearly four years.</p>
+<p><img alt="FuryGpu entity graphic card, center of Kria Som with fan, gold finger interface PCIe, with HDMI and DP out of the block." src="../images/furygpu-card.jpg"></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Specifications</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structure</td>
+<td>Fixed function Tile-Based grid, no programmable colour handler</td>
+</tr>
+<tr>
+<td>Clock</td>
+<td>480MHz</td>
+</tr>
+<tr>
+<td>Raster</td>
+<td>4 parallel Rasterizer, 2x2 Quad</td>
+</tr>
+<tr>
+<td>Texture</td>
+<td>One texture unit per Rasterizer, dual linear, Mipmap; 4x4 connects 512KB texture cache</td>
+</tr>
+<tr>
+<td>Host interface</td>
+<td>PCIe + CustomWindows WDDM kernel driver</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Private FuryGL, visible command buffer/queue submission, Vulkan shell + stationary core</td>
+</tr>
+</tbody>
+</table>
+<p>A few points worth recording:</p>
+<p><img alt="Diamond Monster 3D, or 3dfx Vodoo Graphics (Voodoo 1) accelerator, with a sign VGA line above the left" src="../images/voodoo1-diamond-monster3d.jpg"></p>
+<ul>
+<li>**It's "Super Vodoo 1" spiritual continuation. ** This is the division of labour between fixed functions without Shader, CPU soft T&amp;L+GPU, and hard rasters. FuryGpu compensates the FPGA efficiency disadvantage with the front end of fp32, the Tile-Based architecture and modern cache design, with Quake frames at the same order of magnitude as Vodoo 1.</li>
+<li>**It has a WDDM-driven but does not show Windows desktops. ** DWM desktop synthesis relies on Direct3D programmable pipe, which cannot be satisfied with fixed GPU; WDDM drives just give the hardware a "legal identity". Interestingly, under Linux, it's easy to write a minimum DRM/KMS driver-exposed dumbbumper, GNOME will automatically reverse llvmpipe's soft-painted desktop, FuryGpu is only used as a scanned output.</li>
+<li>**It's hard and unnecessary to add hardware to T&amp;L. ** Hardware T&amp;L did not appear until 1999 until GeForce 256 (by the way, neither the 3dfx complete system nor Glide had hardware T&L; OpenGL norms also do not force hardware T&amp;L, soft and hard to be transparent about applications). FuryGpu's DSP resources are already stretched, and the target game is another CPU-soft T&amp;L-time piece, which is a waste.</li>
+<li>**It's not too bad to make chips with modern technology. ** Vodoo 1 is 500 nm/approximately 1 million transistor tubes, with the SkyWater 130nm open source PDK walking MPW in an area of less than 2 mm2, and the cost of cash under the sponsorship channel can be as low as several hundred United States dollars - the real threshold is RTL design and validation, not the flow fee. I personally asked for the price of MPW in my country out of curiosity: the MPW service offer attached to the IC teaching channel is in the order of 100,000 or 200,000 yuan yuan, and other floating film offers that are on the verge of being phased out are in the range of 80,000 to 100,000, which is much more expensive than SkyWater's sponsorship, but is still a small amount compared to the millions of mark-up fees for advanced production. This is also one of the most interesting community directions for FuryGpu after its future opening.</li>
+</ul>
+<p><img alt="Image of FuryGpu running Quake with frame time 16.54 ms (approximately 60fps) in the lower left corner and debug counter in the upper right corner of the hardware" src="../images/furygpu-quake.jpg"></p>
+<h2>X. Another reference system: integration</h2>
+<p>The handheld gave an example of "no independent VDP but more functional". <a href="https://en.wikipedia.org/wiki/Game_Boy_Advance" title="Game Boy Advance">GBA</a>Directly into SOC, sharing memory bus with ARM7: six display modes (Mode 0-2 is Tile mode, up to 4 layers of background and 2 layers of replicating transformation); Mode 3-5 is a frame-buffering bitmap model, 128 hardware elves, Alpha mix/light increase/window cut-off effects, plus HBlank DMA scan-line reposer, which makes a Mode 7-style pseudo-3D. Pixel synthesis remains a pure hardware circuit, and DMA is responsible only for handling and upgrading the repository.</p>
+<p>The PC side is "2D acceleration without stop, but it's swallowed up": DirectDraw hardware Blitter (BitBLT, colour key control, page flip) was absorbed after 2000 by the Unified Colour Transceiver (UCC) structure -- today's 2D interface is all "two triangles" to be completed with 3D line zero-cost, folded on DWM desktop synthesis, independent video decoding engine, and far-flung Copy Engineering. The 2D hardware capacity that was independent in that year was not lost, but was hidden in invisible places.</p>
+<h2>XI. Summary: How to choose</h2>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Hardware Complexity</th>
+<th>Development difficulty</th>
+<th>Love and love.</th>
+<th>Who's it for?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FPGA Recapturing PPU</td>
+<td>Medium</td>
+<td>High (cycle order)</td>
+<td>★★★★★</td>
+<td>Trying to recreate an old machine.</td>
+</tr>
+<tr>
+<td>Separate Logic + Blitter (GameTank)</td>
+<td>High (tens of 74 chips)</td>
+<td>Medium</td>
+<td>★★★★★</td>
+<td>I want to weld it out.</td>
+</tr>
+<tr>
+<td>W65C02S + Bridgetek EVE</td>
+<td>Low</td>
+<td>Low</td>
+<td>★★★</td>
+<td>I want to make a playable machine quickly.</td>
+</tr>
+<tr>
+<td>6502 + Dismantling V9958</td>
+<td>Medium</td>
+<td>Medium height (DRAM time series)</td>
+<td>★★★★</td>
+<td>Wants real VDP.</td>
+</tr>
+<tr>
+<td>FPGA Self-Study GPU (FuryGpu)</td>
+<td>Low (Kria)</td>
+<td>Extreme (years)</td>
+<td>★★★★★</td>
+<td>Trying to challenge the personal project ceiling.</td>
+</tr>
+</tbody>
+</table>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="一個嚴謹的.gitattributes檔案" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/a_rigorous_dot_gitattributes_file.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/a_rigorous_dot_gitattributes_file.html">
+					<link rel="alternate" hreflang="zh-CN" href="../a_rigorous_dot_gitattributes_file.html">
+					<link rel="alternate" hreflang="en" href="../en/a_rigorous_dot_gitattributes_file.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>一個嚴謹的.gitattributes檔案 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../a_rigorous_dot_gitattributes_file.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/a_rigorous_dot_gitattributes_file.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/a_rigorous_dot_gitattributes_file.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">一個嚴謹的.gitattributes檔案</h1>
+	<time class="post-date" datetime="2026-05-14">2026年05月14日 星期四</time>
+	<p>一個嚴謹的Git專案庫應該有<code>.gitattributes</code>檔案，來讓Git在不同作業系統和場景環境下，根據設定的規則處理檔案。</p>
+<p><code>.gitattributes</code>檔案的常見用途有：</p>
+<ol>
+<li>
+<p><strong>統一行尾符（CRLF / LF）</strong>
+   防止 Windows 和 Mac/Linux 協作時因換行符不一致產生大量假改動。
+   例如：<code>* text=auto</code> 讓 Git 自動處理，或 <code>*.js text eol=lf</code> 強制 JS 檔案用 LF。</p>
+</li>
+<li>
+<p><strong>指定二進位制檔案</strong>
+   避免 Git 對圖片、壓縮包等二進位制檔案嘗試合併或輸出亂碼 diff。
+   例如：<code>*.png binary</code>。</p>
+</li>
+<li>
+<p><strong>定義 diff 策略</strong>
+   某些生成檔案（如鎖檔案、壓縮後的程式碼）不想看普通 diff，可以標記為 <code>-diff</code> 或指定自定義 diff 工具。
+   例如：<code>*.lock binary</code> 或 <code>*.ipynb diff=jupyternotebook</code>。</p>
+</li>
+<li>
+<p><strong>控制合併行為</strong>
+   指定某個檔案在合併時始終使用某一版本（如 <code>ours</code> 或 <code>theirs</code>）。
+   例如：<code>config.xml merge=ours</code>。</p>
+</li>
+<li>
+<p><strong>過濾內容（配合 smudge / clean）</strong>
+   在檢出/提交時自動執行指令碼，比如對模板檔案自動替換變數、對金鑰檔案做簡單加解密。
+   例如：<code>*.secret filter=crypt</code>。</p>
+</li>
+<li>
+<p><strong>影響 GitHub 的語言統計</strong>
+   讓 GitHub 不把某些檔案（如生成的程式碼、測試資料）算入專案的語言比例。
+   例如：<code>generated.js linguist-generated=true</code>。</p>
+</li>
+</ol>
+<p>以我做的專案為例，一個嚴謹的<code>.gitattributes</code>檔案是這樣的：</p>
+<div class="highlight"><pre><span></span><code># 1. 设置默认安全策略（放在最前面）
+* text=auto
+
+# 2. 对所有文本文件强制执行LF标准（覆盖全局）
+#    这样能确保跨平台的基线统一
+* text eol=lf
+
+# 3. 为Windows专属文件，单独打破规则，强制使用CRLF（放在后面）
+#    这行规则的优先级高于上面的 &#39;* text eol=lf&#39;
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+*.ps1    text eol=crlf
+
+# 4. 明确标记所有二进制文件（放在最后，作为终极保障）
+#    这些规则会覆盖前面的所有文本处理规则，确保安全
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.pdf    binary
+*.zip    binary
+*.mp3    binary
+*.mp4    binary
+*.mov    binary
+*.webp   binary
+*.bytes  binary
+
+# 5. LFS文件，对于大尺寸文件，要纳入LFS管理
+#    “-text”表示这个文件非文本文件
+Assets/Resources/Data/Data.bytes filter=lfs diff=lfs merge=lfs -text
+</code></pre></div>
+
+<p>不寫好<code>.gitattributes</code>會出現潛在的問題。</p>
+<p>比如今天，我發現我司的Web後臺重新部署之後，LOGO居然裂了，顯示不出來。仔細一番研究比較之後，發現本地的png檔案，和Git庫中的，在檔案頭上有<strong>大差異</strong>：</p>
+<div class="highlight"><pre><span></span><code>本地版本
+89 50 4E 47 0D 0A 1A 0A
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>Git库内版本
+89 50 4E 47 0A 1A 0A
+</code></pre></div>
+
+<p><img alt="Good and Bad PNG" src="../images/good-and-bad-png.png"></p>
+<p>顯然是Git在提交時，把<code>CRLF</code>改成了<code>LF</code>。</p>
+</div>
+		</div>
+	</body>
+</html>

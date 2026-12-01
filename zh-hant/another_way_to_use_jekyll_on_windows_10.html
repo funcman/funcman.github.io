@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="另一種在Windows10下使用Jekyll的方法" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/another_way_to_use_jekyll_on_windows_10.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/another_way_to_use_jekyll_on_windows_10.html">
+					<link rel="alternate" hreflang="en" href="../en/another_way_to_use_jekyll_on_windows_10.html">
+					<link rel="alternate" hreflang="zh-CN" href="../another_way_to_use_jekyll_on_windows_10.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>另一種在Windows10下使用Jekyll的方法 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../another_way_to_use_jekyll_on_windows_10.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/another_way_to_use_jekyll_on_windows_10.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/another_way_to_use_jekyll_on_windows_10.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">另一種在Windows10下使用Jekyll的方法</h1>
+	<time class="post-date" datetime="2019-03-31">2019年03月31日 星期日</time>
+	<p>最近準備繼續記部落格，需要安裝Jekyll環境。</p>
+<p>手頭既有Mac也有PC，考慮到上班期間帶的是PC，所以還是要在Windows下配置一個Jekyll環境。</p>
+<p>按照Jekyll官網的方法，是去安裝RubyInstaller。但是，RubyInstaller本身是基於MSYS2的，我的PC已經裝了MSYS2，不想再多搞一套，於是決定基於MSYS2安裝Ruby和Jekyll。</p>
+<p>MSYS2類似Cygwin（其實就是一個Cygwin分支），可以讓使用者在Windows下使用UNIX環境的套件。這裡先介紹一下相關概念：</p>
+<ul>
+<li>
+<p>Pacman是一套流行於Arch Linux下的軟體包管理軟體。</p>
+</li>
+<li>
+<p>MinGW是一套在Windows使用的GNU工具鏈，MinGW-w64是新一代MinGW，同時支援32位和64位。</p>
+</li>
+<li>
+<p>MSYS是為幫助MinGW在Windows下使用，隨MinGW提供的一套基本的POSIX操作環境。它是基於較舊的Cygwin專案建立的一個分支。MSYS2和MSYS並不是同一個專案的不同版本，它們各為獨立專案。</p>
+</li>
+</ul>
+<p>MSYS2整合了Pacman和MinGW-w64。</p>
+<p>我們在中國使用MSYS2，最好設定一下國內的映象，網上的文章基本都是讓用<a href="https://lug.ustc.edu.cn/wiki/mirrors/help/msys2">中科大的映象</a>，但目前他們的東西有點問題，只好改用<a href="https://mirrors.tuna.tsinghua.edu.cn/help/msys2">清華的映象</a>。可惜了，實際上中科大離我很近。</p>
+<p>按照頁面上的說明設定好映象，並執行：</p>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-Syu
+</code></pre></div>
+
+<p>在最後提示關閉MSYS2時，點視窗的X進行關閉，再去MSYS2安裝目錄裡執行一下autorebase.bat。然後開啟MSYS2，執行一下更新：</p>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-Su
+</code></pre></div>
+
+<p>之後就安裝一系列軟體，我這裡是：</p>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-S<span class="w"> </span>vim<span class="w"> </span>git<span class="w"> </span>base-devel<span class="w"> </span>mingw-w64-x86_64-toolchain<span class="w"> </span>mingw-w64-x86_64-ruby<span class="w"> </span>mingw-w64-x86_64-ruby-native-package-installer
+</code></pre></div>
+
+<p>之所以是使用mingw64/mingw-w64-x86_64-ruby，而不是msys/ruby，是因為我先用它試了一番，在Gem安裝Jekyll時總是有個庫編不過去。我沒有深究下去，先這麼著吧，以後有空再找找解決方法。</p>
+<p>安裝了這個版本的Ruby之後，需要將<a href="https://github.com/msys2/msys2/wiki/MSYS2-introduction#subsystems">shell type</a>設為mingw64進入MSYS2環境，也就是從“MSYS2 MinGW 64-bit”而不是“MSYS2 MSYS”進。前者會把/mingw64/bin加入到PATH裡，而此版本Ruby安裝在/mingw64/bin中。</p>
+<p>然後，我用Gem安裝Bundler和Jekyll：</p>
+<div class="highlight"><pre><span></span><code>gem<span class="w"> </span>install<span class="w"> </span>bundler<span class="w"> </span>jekyll
+</code></pre></div>
+
+<p>我已經有個很久沒寫過的舊部落格，需要升級一下，所以進入部落格的目錄，執行了一下：</p>
+<div class="highlight"><pre><span></span><code>bundle<span class="w"> </span>update
+</code></pre></div>
+
+<p>據說升級Gem是一件很折騰人的事情，Ruby程式設計師往往一次升級單個Gem，一次性bundle update，容易出問題。我也是反覆在bundle install和bundle update之間折騰，才搞定了這件事。具體可以查一下<a href="https://bing.com/search?q=bundle%20install%20bundle%20update%20%E5%8C%BA%E5%88%AB">bundle install和bundle update之間的區別</a>。</p>
+<p>升級完成之後，就可以繼續<a href="https://jekyllrb.com/docs/step-by-step/01-setup">用Jekyll寫部落格</a>了。</p>
+<p>PS：</p>
+<p>我為了複習怎麼用Jekyll，粗略的看了一下<a href="https://jekyllrb.com/docs/step-by-step/01-setup">Jekyll Step by Step Tutorial</a>。它在第一步裡講使用jekyll serve來執行Jekyll，這和我們平常使用bundle exec jekyll serve的方式有點不一樣。實際上在第十步裡有解釋<a href="https://jekyllrb.com/docs/step-by-step/10-deployment/#gemfile">怎麼一回事</a>。我也不是很熟悉Ruby，使用Jekyll的很多人估計也是這樣。反正Bundler大概是一個處理相同Gem的不同版本被同時引用的工具，我們記得用它就行了。</p>
+<p>另外，這一篇雖然標題是Windows10，並不是說不適用於之前的Windows版本，我只是沒有試過。</p>
+</div>
+		</div>
+	</body>
+</html>

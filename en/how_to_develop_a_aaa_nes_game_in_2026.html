@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="How to Make a AAA NES Game in 2026" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/how_to_develop_a_aaa_nes_game_in_2026.html" />
+					<link rel="alternate" hreflang="en" href="../en/how_to_develop_a_aaa_nes_game_in_2026.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/how_to_develop_a_aaa_nes_game_in_2026.html">
+					<link rel="alternate" hreflang="zh-CN" href="../how_to_develop_a_aaa_nes_game_in_2026.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>How to Make a AAA NES Game in 2026 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../how_to_develop_a_aaa_nes_game_in_2026.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/how_to_develop_a_aaa_nes_game_in_2026.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/how_to_develop_a_aaa_nes_game_in_2026.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">How to Make a AAA NES Game in 2026</h1>
+	<time class="post-date" datetime="2026-09-02">2026-09-02</time>
+	<p>Recently, attention has been paid to the development of this circle by red and white machines. I've written it before.<a href="./mmc3_irqs.html">MMC3's IRQ's interrupted.</a>I've analyzed it.<a href="./why_is_it_difficult_to_chineseize_fc_mother.html">Why can't Earth Adventure be a natural?</a>It's kind of interesting about this one, but it's never really played.</p>
+<p>And then I thought about the question: 2026, what kind of game is this if I want to play a "3A" FC game?</p>
+<p>The "3A" here is of course a quote. The PS5 Pro is popular, Fantasia 5 is approaching the movie, talking about 3A on eight planes 40 years ago, sounds like a joke. But the game "Former Dawn" really made it -- something Nedy Studios developed the NES platform JRPG, called "nearable NES RPG": background to 960 blocks/screens, a list of properties of 8 x 1 degree, 64 elf co-screens that do not blink and are close to the SFC level. And its carrier, it's a general 72-pin NES tape.</p>
+<p>Let's see a picture of it in battle. "This is really FC? "Feeling:</p>
+<p><img alt="Former Dawn's BOSS War" src="../images/former-dawn-crab-boss.png"></p>
+<p><img alt="Red and white machine development in 2026" src="../images/nes-aaa-2026-hero.png"></p>
+<p>It's a sort of sort of thing I've been working on: from writing code to making a real tape, how it was probably taken in 2026.</p>
+<h2>Development of a tool chain</h2>
+<h3>Write it in "C" and don't do it.</h3>
+<p>Now the FC game doesn't need a handwritten compilation of 6502. Mainstream program is <strong>cc65 </strong>An open source tool chain that translates C into 6502 machine code, in conjunction with Shiru. <strong>neslib </strong>The library. Neslib sealed everything he used to do:</p>
+<ul>
+<li>Elf Management (OAM Update, 8x8 and 8x16)</li>
+<li>Scroll background (Nametable switch, split IRQ)</li>
+<li>Handheld Input</li>
+<li>Music engine (FamiTone2, composer for FamiStudio)</li>
+</ul>
+<p><code>main.c</code>It's about the long way:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;neslib.h&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ppu_off</span><span class="p">();</span>
+<span class="w">    </span><span class="n">pal_bg</span><span class="p">(</span><span class="n">palette</span><span class="p">);</span>
+<span class="w">    </span><span class="n">vram_adr</span><span class="p">(</span><span class="n">NTADR_A</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">));</span>
+<span class="w">    </span><span class="n">vram_write</span><span class="p">(</span><span class="s">&quot;HELLO 2026&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ppu_on_all</span><span class="p">();</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Compile, link, out<code>.nes</code>The file, the whole order line, it's very comfortable.</p>
+<h3>Debugger with Mesen</h3>
+<p>The debugger's got no suspense, that's it. <strong>Mesen</strong>. The PPU time series I used to analyze Earth Adventure was based on it, and it was felt that the debugging function of the simulator was so powerful:</p>
+<ul>
+<li>Frame-by-frame, CPU, PPU, APU.</li>
+<li>View any memory address in real time</li>
+<li>Conditional break points, for example.<span class="math">\(8000写入且值为\)</span>"Interrupted at 05."</li>
+<li>PPU viewer, Pattern Table, Nametable, Palette visible in real time</li>
+<li>We can also replay the video, and we can re-record Bug's scene.</li>
+</ul>
+<p>The daily cycle of development is: writing the code. <code>make</code> ⁇ Mesen runs ⁇ debug ⁇ change the code. Most of the time in the simulator.</p>
+<h3>It's totally fine under Linux.</h3>
+<p>The tool chain is supported by the originals under Linux: cc65 packages are installed directly, Mesen has a community-maintained version, and FamiStudio cross-platform. A VS Code + Terminal can work without the Windows Virtual Machine.</p>
+<h2>Mapper's Choice</h2>
+<p>Mapper is one of the most critical technical decisions in the FC development, which directly determines what your game can do and how much it costs to be physical.</p>
+<h3>Don't start with the MMC5 at once.</h3>
+<p>A lot of people hear that MMC5 is the "Mopper of Nintendo" official, and they want to go straight to it. But MMC5 has a few hard wounds:</p>
+<ol>
+<li>Physicalization is very difficult, no compatible chip, and must be done with the FPGA, with a single tape cost of 100+.</li>
+<li>There's a conflict between 8x8 properties and hardware rolling, as in the case of Just Breed rolling glitch.</li>
+<li>The PCM channel requires CPU bytes to feed data. It's a disaster for the game engine.</li>
+</ol>
+<p>So here's the advice: the first one is a nice one. <strong>UNROM（Mapper 2） </strong>Or... <strong>MMC3（Mapper 4） </strong>Do it.</p>
+<h3>UNROM: The cheapest physicalization programme</h3>
+<p>If the goal is just "to make a real card for a friend," the UNROM is the most cost-effective:</p>
+<ul>
+<li>PRG: 256KB (16 Bank Switches)</li>
+<li>CHR: 8KB fixed</li>
+<li>One 74HC161 for the Mapper chip, it's a general logic chip for the Bank.</li>
+<li>The total cost is about 25 to 35 pieces.</li>
+</ul>
+<p>The BOM list is about: SST39SF040 (PRG and CHR, which can burn repeatedly), 74HC161, blank card shell with custom labels, and four floors of PCB (1.6 mm down, 30° upside) of Carlyrene. Burning of the CH341A programr ( ⁇ 15) with the Flash chip burn is sufficient.</p>
+<p>Yes, it's true to do the Mapper with a 74 chip, as I mentioned in "Earth Adventures."</p>
+<h3>MMC3: Speculation of RPG</h3>
+<p>If IRQ scan lines are interrupted, archived, CHR dynamically switched, go to MMC3. I've written it before.<a href="./mmc3_irqs.html">Its IRQ mechanism.</a>It doesn't work out here. Elements of substantiveization:</p>
+<ul>
+<li>Taiwan's a good MMC3 chip. Five to ten.</li>
+<li>No more 6264 SRAM batteries in the archive. <strong>FM18W08（FRAM）</strong>: power outages are permanently maintained without batteries, diodes, batteries, welded for life without maintenance</li>
+<li>The total cost is about 50 to 70 pieces.</li>
+</ul>
+<h3>Custom Mapper: Former Dawn's Way</h3>
+<p>If the target is the level of Former Dawn — 960 blocks/screen, 8x1 properties, 8-way roll without glitch, extended audio — the current Mapper is not enough and can only do it on its own.</p>
+<p>The MXM-0 development process for Former Dawn is worth copying, in three stages:</p>
+<div class="highlight"><pre><span></span><code>第1阶段：C++原型（Mesen fork）
+  └─ 在Mesen源码里新建MXM0.cpp，用C++把Mapper逻辑全验证一遍
+  └─ 好处是编译只要5秒，能打断点，能逐周期调试
+
+第2阶段：Verilog实现（FPGA）
+  └─ 把C++逻辑翻译成Verilog
+  └─ 用testbench验证输出和C++原型一致
+
+第3阶段：硬件验证
+  └─ 在EverDrive N8 Pro上加载自定义Mapper的bitstream
+  └─ 或者拿逻辑分析仪抓真机时序
+</code></pre></div>
+
+<p>The core lines of the process are: <strong>The simulator is the main battlefield, and the FPGA is the final deployment.</strong>. The C++ logic of alignment is translated into Verilog to make sense, and the direct upward revision of the FPGA is to die.</p>
+<h2>FPGA National Production Substitution</h2>
+<p>Make a custom Mapper needs the FPGA. It used to be expensive. Altera's original chip wasn't cheap. In 2026, the national production of FPGA was fully sufficient.</p>
+<h3>Anlotech (most recommended)</h3>
+<ul>
+<li>Linux is progeny, official GUI and command line.</li>
+<li>Synthesis, layout, time-series analysis, bit flow generation, tool chain set</li>
+<li>Recommended EF2L45LEG, performance better than Cyclone IV EP4CE6, close to Cyclone V</li>
+<li>20-40.</li>
+</ul>
+<p>Linux has ordered that the line be compiled:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/path/to/td/lib
+td<span class="w"> </span>-mode<span class="w"> </span>batch<span class="w"> </span>-script<span class="w"> </span>build.tcl
+</code></pre></div>
+
+<h3>AGM</h3>
+<ul>
+<li>Pin-to-Pin compatible Altera, which used to switch chips directly with EP4CE6</li>
+<li>Can directly import Quartus Project Compiler</li>
+<li>It's a very good order line, it's a good batch.</li>
+<li>~15-30, a lot cheaper.</li>
+</ul>
+<p>It's for people who already have Quartus projects and want to cut the national chip seamlessly.</p>
+<h3>Cloud Gowin</h3>
+<ul>
+<li>Education is free, logical resources cover EP4CE6 level</li>
+<li>We can burn it. <strong>openFPGALoader </strong>Open source cross-platform under Linux<code>apt install</code>Just finish it, and completely bypass the official Windows-only Programmer.</li>
+<li>Note that official IDE is more dependent on Debian/Ubuntu, and needs to be manual.</li>
+</ul>
+<h3>How?</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">scene</th>
+<th style="text-align: left;">Recommendations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">From scratch, Linux was born.</td>
+<td style="text-align: left;">EF2L45LG + TangDynasty</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quartus Project already wants to be replaced directly</td>
+<td style="text-align: left;">AGM Compatible Series</td>
+</tr>
+<tr>
+<td style="text-align: left;">I'm looking for a very low price, and I'm willing to make a difference.</td>
+<td style="text-align: left;">High Cloud + openFPGLoader</td>
+</tr>
+</tbody>
+</table>
+<h2>Make a real tape.</h2>
+<p>From the prototype to the plate-capable tape, in three steps:</p>
+<p>**Step 1: Simulator validation (0 costs). ** cc65 + neslib development, Mesen li to perfect run, output is one<code>.nes</code>Documentation.</p>
+<p>**Step 2: EverDrive N8 Pro Validation (approx. 400). ** N8 Pro is the best validation platform for a self-defined Mapper: its FPGA (Cyclone IV) supports the loading of a custom Mapper's bitstream, and Krikzz has opened up all Mapper's SystemVerilog codes (github.com/krikzz/EDN8-PRO) and can be compared directly.</p>
+<p>**Step three: Homemade tape. ** By programme complexity and cost:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Programme</th>
+<th style="text-align: left;">Cost</th>
+<th style="text-align: left;">Complexity</th>
+<th style="text-align: left;">Fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">UNROM Tape</td>
+<td style="text-align: left;">¥25~35</td>
+<td style="text-align: left;">Just have your hands.</td>
+<td style="text-align: left;">Simple game. Send your friends.</td>
+</tr>
+<tr>
+<td style="text-align: left;">MMC3+FRAM Cassette</td>
+<td style="text-align: left;">¥50~70</td>
+<td style="text-align: left;">Medium</td>
+<td style="text-align: left;">RPG, file.</td>
+</tr>
+<tr>
+<td style="text-align: left;">FPGA custom Mapper tape</td>
+<td style="text-align: left;">¥150~300</td>
+<td style="text-align: left;">Complex</td>
+<td style="text-align: left;">Former Dawn level</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Homemade FC card with PCB" src="../images/nes-aaa-2026-cartridge-pcb.png"></p>
+<p>The PCB took the initiative of Carretwright, with a 30-degree reverse of the 4-story 1.6-mm sediment and 5 Z5 (free of charge per month). Burning is what we're talking about, CH341A.</p>
+<h2>Former Dawn's revelation and the boundaries of reality</h2>
+<p>Something Nedy Studios spent it.<strong>6 years </strong>We've got a team.<strong>$216,679 </strong>That's how you push the NES to that level. They're very sober:</p>
+<blockquote>
+<p>There is no available NES Mapper that can provide enough space to support a broad game of high-level level design, rich musical sound, high-spectrum elf animation, complex background animation, and SNES/PS1 level dialogue.</p>
+</blockquote>
+<p>Look at the scene, and you know it's not modest -- this background is never accurate on the FC:</p>
+<p><img alt="&quot;Former Dawn&quot; snow marsh scene" src="../images/former-dawn-snowy-swamp.png"></p>
+<p><img alt="Former Dawn Forest scene" src="../images/former-dawn-durple-forest.png"> <img alt="Former Dawn, Lava Lake." src="../images/former-dawn-lava-lake.png"></p>
+<p>So they finally designed their own MXM-0/MXM-1 FPGA Mapper. And this Mapper is unique, no open source.</p>
+<p>So don't try to make MXM-0 in one step. The more realistic route is:</p>
+<div class="highlight"><pre><span></span><code>第1步：用NROM/MMC3做一个完整游戏（3~6个月）
+       └─ 能在Mesen里完美运行，做出UNROM实体卡带
+
+第2步：在Mesen里fork并扩展Mapper（2~3个月）
+       └─ 实现4屏Nametable、更精确的IRQ
+
+第3步：上FPGA验证（2~3个月）
+       └─ 在安路/AGM开发板上跑通自定义逻辑
+
+第4步：设计实体卡带（1~2个月）
+       └─ 5张带精美标签的成品卡带
+</code></pre></div>
+
+<p>Cost overview:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Development of a tool chain</td>
+<td style="text-align: left;">⁇ 0 (All Open Source)</td>
+</tr>
+<tr>
+<td style="text-align: left;">CH341A burner</td>
+<td style="text-align: left;">¥15</td>
+</tr>
+<tr>
+<td style="text-align: left;">5 UNROM tapes (PCB+shell+chip)</td>
+<td style="text-align: left;">¥125~175</td>
+</tr>
+<tr>
+<td style="text-align: left;">FPGA board, Anlu</td>
+<td style="text-align: left;">¥80~150</td>
+</tr>
+<tr>
+<td style="text-align: left;">EverDrive N8 Pro (optional)</td>
+<td style="text-align: left;">¥400~500</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>From zero to five physical tapes.</strong></td>
+<td style="text-align: left;"><strong>About 200 ~ 350</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Finally.</h2>
+<p>In 2026, the biggest mistake was to feel "hardware as strong as possible". But Micro Mages played business-quality games with Mapper 0 (NROM), and Former Dawn pushed the self-defined FPGA to the limit of hardware — where they were really powerful, and the game design itself.</p>
+<p>The resolution of 256 x 240, 64 elves and 25 colour palettes are not faults, but frameworks. Within this framework, cc65, Mesen, the national production FPGA, Carly created the PCB, which forms a well-developed set of eight-bit machines in 2026.</p>
+<p>Your game doesn't need to be a SFC game, it just needs to be the best FC game.</p>
+<p>This one is mainly research, and I haven't actually made a tape myself, and I'm welcome to the wrong place.</p>
+<blockquote>
+<p>This is from Former Dawn.<a href="https://somethingnerdy.com/former-dawn-press-kit/">Official Press Kit</a>The media is explicitly authorized to use it. Two other illustrations of the scene are the illustrations of AI, not of the real game.</p>
+</blockquote>
+<p><strong>References</strong></p>
+<ul>
+<li>NESdev Wiki:nesdev.org/wiki (hard Bible)</li>
+<li>Mesen Source: Github.com/SourMesen/Mesen</li>
+<li>EDN8-PRO Mapper Code: Github.com/krikzz/EDN8-PRO</li>
+<li>Former Dawn Development Blog: Somethingnerdy.com/unlocking-the-nes-for-former-dawn</li>
+<li>Former Dawn Official Press Kit: Something to talk about.com/former-dawn-press-kit</li>
+<li>Anlotech: anlogic.com</li>
+<li>AGM (chip):agm-micro.com</li>
+</ul>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

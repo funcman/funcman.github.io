@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="My Unity ShaderLab Study Notes" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/unity_shader_lab_note.html" />
+					<link rel="alternate" hreflang="en" href="../en/unity_shader_lab_note.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/unity_shader_lab_note.html">
+					<link rel="alternate" hreflang="zh-CN" href="../unity_shader_lab_note.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>My Unity ShaderLab Study Notes · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../unity_shader_lab_note.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/unity_shader_lab_note.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/unity_shader_lab_note.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">My Unity ShaderLab Study Notes</h1>
+	<time class="post-date" datetime="2021-12-21">2021-12-21</time>
+	<p>Recently reviewing Unity's colored knowledge.</p>
+<p>Here, the main record is some of the highlights that individuals encountered in Shaderlab.</p>
+<p>This will be recorded on an ongoing basis until this review is completed.</p>
+<h2>Basic structure of Shaderlab</h2>
+<p>Shaderlab was based on Cg (HLSL), but not equivalent to Cg. On that basis, it added a new set of things, higher than Shader.</p>
+<p>The ShaderLab code can be equated to Unity material to some extent. It contains a whole set of things, conceptually like a D3D Effects based on HLSL.</p>
+<div class="highlight"><pre><span></span><code><span class="n">Shader</span><span class="w"> </span><span class="s">&quot;ShaderName&quot;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Properties</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 属性</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">SubShader</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Pass</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 具体的Shader程序</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Pass</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 有时会用到多个Pass</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">SubShader</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 因为硬件的差异，有的旧硬件不支持某些Shader</span>
+<span class="w">        </span><span class="c1">// 可能需要提供多个子Shader供Unity选择</span>
+<span class="w">        </span><span class="c1">// Unity会选择第一个能运行的子Shader</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// 当所有子Shader都不能运行时</span>
+<span class="w">    </span><span class="c1">// 提供一个应急方案，双引号里是Shader名称</span>
+<span class="w">    </span><span class="c1">// 或者关掉这个功能</span>
+<span class="w">    </span><span class="c1">// 代码是：Fallback off</span>
+<span class="w">    </span><span class="n">Fallback</span><span class="w"> </span><span class="s">&quot;Diffuse&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Note that Fallback has a hidden effect here, and that when Unity expects shadows to be counted, it will look for the associated Pass in SubShader, which will be provided by Fallback.</p>
+<h2>Propertiers Properties Settings</h2>
+<p>If Shader is seen as a set of functions, or as a function in a broad sense, Propertiers is the parameter that Shader was submitted to GPU for execution.</p>
+<div class="highlight"><pre><span></span><code><span class="p">...</span>
+
+<span class="n">Properies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 形式：</span>
+<span class="w">    </span><span class="c1">// Name(&quot;DisplayName&quot;, PropertyType) = DefaultValue</span>
+<span class="w">    </span><span class="c1">// 例如：</span>
+<span class="w">    </span><span class="n">_pos</span><span class="p">(</span><span class="s">&quot;Position&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Vector</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="p">...</span>
+</code></pre></div>
+
+<p>Here.<code>_pos</code>You can use it as a variable name in the Shader code in the back.</p>
+<p>PropertyType Support<code>Int</code>、<code>Float</code>、<code>Range(min,max)</code>、<code>Color</code>、<code>Vector</code>、<code>2D</code>、<code>Cube</code>、<code>3D</code>These types, the last three of which are texture types.</p>
+<p>The type of stickers can be like this:<code>_tex("Texture", 2D) = "white"{}</code>, specify the default texture. <code>"white"</code>is the default texture name.</p>
+<p>The attribute of the code type should be in the Unity material property setting panel.</p>
+<h2>General structure of the SubShader</h2>
+<div class="highlight"><pre><span></span><code><span class="p">...</span>
+
+<span class="n">SubShader</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// 不一定要有</span>
+<span class="w">    </span><span class="n">Tags</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 标签块</span>
+<span class="w">        </span><span class="c1">// 键值对形式</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 不一定要有</span>
+<span class="w">    </span><span class="n">RenderSetup</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 状态设置块</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Pass</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">        </span><span class="c1">// Pass的名字，不一定要给</span>
+<span class="w">        </span><span class="n">Name</span><span class="w"> </span><span class="s">&quot;Pass1&quot;</span>
+
+<span class="w">        </span><span class="c1">// Pass的Tags</span>
+<span class="w">        </span><span class="c1">// 注意和和SubRender的不一样</span>
+
+<span class="w">        </span><span class="c1">// 也可以有Pass自己的RenderSetup</span>
+
+<span class="w">        </span><span class="c1">// CGPROGAM/ENDCG 表示该块是Cg代码</span>
+<span class="w">        </span><span class="c1">// GLSLPROGAM/ENDGLSL 表示该块是glsl代码</span>
+<span class="w">        </span><span class="c1">// 但是不推荐使用glsl，因为Unity能够将Cg交叉编译给glsl，反之不能</span>
+<span class="w">        </span><span class="n">CGPROGRAM</span>
+
+<span class="w">        </span><span class="c1">// 指定具体的功能函数入口</span>
+<span class="w">        </span><span class="cp">#pragma vertex      vert</span>
+<span class="w">        </span><span class="cp">#pragma fragment    frag</span>
+
+<span class="w">        </span><span class="n">float4</span><span class="w"> </span><span class="n">vert</span><span class="p">(</span><span class="n">float4</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">POSITION</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">SV_POSITION</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">mul</span><span class="p">(</span><span class="n">UNITY_MATRIX_MVP</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">fixed4</span><span class="w"> </span><span class="n">frag</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">SV_Target</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">fixed4</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">ENDCG</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="p">...</span>
+</code></pre></div>
+
+<p>Tags and RederSetup were placed behind the record.</p>
+<p>In fact, ShaderLab supports fixed rendering lines, but, after all, there is almost no hardware for non-programmable pipes, and no record is made.</p>
+<h2>RenderSetup RenderSetup RenderSite Status Settings</h2>
+<p>Common status tables:</p>
+<table>
+<thead>
+<tr>
+<th>Status Name</th>
+<th>Set Items</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cull</td>
+<td>Back, Front, Off</td>
+<td>Excerpt mode: back, front, off</td>
+</tr>
+<tr>
+<td>ZTest</td>
+<td>Less, Greater, LEqual, GEqual, Equal, NotEqual, Always</td>
+<td>Depth test: &lt;、&gt;、&lt;=、&gt;♪ ♪ I'll always ♪</td>
+</tr>
+<tr>
+<td>ZWrit</td>
+<td>On, Off</td>
+<td>Depth Writing Switches</td>
+</tr>
+<tr>
+<td>Blend</td>
+<td>Original mode, destination mode</td>
+<td>Open and set hybrid mode</td>
+</tr>
+</tbody>
+</table>
+</div>
+		</div>
+	</body>
+</html>

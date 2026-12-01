@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Design and Technology Choices for Friendslop Games" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/friendslop_game_tech_selection.html" />
+					<link rel="alternate" hreflang="en" href="../en/friendslop_game_tech_selection.html">
+					<link rel="alternate" hreflang="zh-CN" href="../friendslop_game_tech_selection.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/friendslop_game_tech_selection.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Design and Technology Choices for Friendslop Games · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../friendslop_game_tech_selection.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/friendslop_game_tech_selection.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/friendslop_game_tech_selection.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Design and Technology Choices for Friendslop Games</h1>
+	<time class="post-date" datetime="2026-09-04">2026-09-04</time>
+	<p>In the second half of 2025, indie developers started using a half-joking term: <strong>friendslop</strong>. These are games built for groups of two to twelve friends, with physics-driven comedy, inexpensive and deliberately absurd visuals, and built-in proximity voice chat. The term has a Wikipedia entry, while industry analysts use the more polite “weirdo indie co-op.” Strange mechanics, physical interactions, and proximity voice create moments worth sharing, which spread on social media and reduce the need for paid acquisition <a href="https://vibecode.game/blog/aaa-is-not-dead-its-irrelevant/" title="AAA Is Not Dead, It's Irrelevant — 关于Friendslop趋势、Yapyap首周50万、Evil Landfall发行品牌与PEAK联合创作者喊话的分析">1</a>.</p>
+<p>The numbers are striking. The solo-developed Lethal Company peaked at over 239,000 concurrent Steam players in December 2023 <a href="https://www.pingaim.net/games/lethal-company/" title="Lethal Company Network Guide — NGO + Facepunch.Steamworks + Dissonance VOIP技术栈与23.9万峰值在线记录">2</a>. R.E.P.O. stayed high on the charts following its February 2025 launch. Aggro Crab and Landfall made PEAK together, and it was one of 2025’s biggest surprise hits <a href="https://aggrocrab.com/" title="Aggro Crab官网 — PEAK为Aggro Crab与Landfall合作开发">3</a>. Yapyap, described as “reverse R.E.P.O.,” sold half a million copies in its first week in February 2026 <a href="https://vibecode.game/blog/aaa-is-not-dead-its-irrelevant/" title="AAA Is Not Dead, It's Irrelevant — 关于Friendslop趋势、Yapyap首周50万、Evil Landfall发行品牌与PEAK联合创作者喊话的分析">1</a>. Landfall set up a publishing label, Evil Landfall, to invest in friendslop games, and its CEO was fielding daily pitches from teams making something like PEAK <a href="https://vibecode.game/blog/aaa-is-not-dead-its-irrelevant/" title="AAA Is Not Dead, It's Irrelevant — 关于Friendslop趋势、Yapyap首周50万、Evil Landfall发行品牌与PEAK联合创作者喊话的分析">1</a>. In March 2026, PEAK’s co-creators urged indie developers to make these games while the trend was still alive <a href="https://vibecode.game/blog/aaa-is-not-dead-its-irrelevant/" title="AAA Is Not Dead, It's Irrelevant — 关于Friendslop趋势、Yapyap首周50万、Evil Landfall发行品牌与PEAK联合创作者喊话的分析">1</a>.</p>
+<p>Suppose you’ve already decided to make a friendslop game. How should you choose the technology? I’ll focus on networking. The genre is unusually forgiving about network technology and unusually sensitive to network costs. I’ll also cover the client engine and art pipeline, since both decisions are closely tied to how networking is set up.</p>
+<p>The examples are Lethal Company, R.E.P.O. by Swedish studio semiwork, Dazed Games’ fishing game, Bun Muen’s midnight-shift game, Landfall’s Content Warning and PEAK, and Big Walk. That last game, from the four-person House House team behind Untitled Goose Game, came out in August 2026 after six years of work.</p>
+<h2>I. How the genre’s design shapes its technical requirements</h2>
+<p>The first step in technology selection is never technology, but design. The game of friendship has a design formula that is highly converged, and each design feature is accurately projected into a technical constraint:</p>
+<table>
+<thead>
+<tr>
+<th>Design features</th>
+<th>Technical consequences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>It's a room for 2-8 people, and it's best for friends, no strangers.</td>
+<td>There is no need for a matching system, and the halls can be very simple; "Put your friend in the pit" means <strong>Online success rate is the first indicator.</strong></td>
+</tr>
+<tr>
+<td>20-60 minutes single, clear start and end</td>
+<td>There's no need to last the world. The room is everything.</td>
+</tr>
+<tr>
+<td>The physical engine drives the "Founding Comedy."</td>
+<td>Physical synchronization is the biggest technical difficulty, and certainty is not feasible.</td>
+</tr>
+<tr>
+<td>Close voice is the ruler.</td>
+<td>Voice is not an ancillary function, it is a core system that has to be built or integrated itself.</td>
+</tr>
+<tr>
+<td>Design for live/short video, by disseminating the audience</td>
+<td>The image is also clearly read in the slices of 240p. The game has to be sustainable. <strong>Mass explosion.</strong></td>
+</tr>
+<tr>
+<td>Very small team (1-4 people), priced coffee money</td>
+<td><strong>Transport costs have to be close to zero.</strong>; All the "need a server team" programs go straight out.</td>
+</tr>
+<tr>
+<td>Slow pace, non-competition, pure PVE cooperation</td>
+<td>(b) The high level of delay tolerance; It's hardly important to fight cheating. No rollback/ frame sync required</td>
+</tr>
+</tbody>
+</table>
+<p>Compress this watch into a sentence: <strong>The network structure of a game of friends is essentially an optimisation of "the least expensive server money in exchange for the highest on-line success rate and an acceptable minimum of experience". </strong>Note that there is no "lowest delay" here -- the delay is not in the top three in this class.</p>
+<p>This explains why the technology stacks of these games look "unpretty": there are no dedicated server clusters, no self-study network protocols, no ECS. Because the right choice happens to be dirt. It's going down to the next level.</p>
+<h2>II. What a friendslop game can leave out</h2>
+<p>Before we talk about what to do, we'll get rid of the customary over-designs in a few industries. Each one of them has a team that has stepped on the pit.</p>
+<p><strong>No rollbacks and frame synchronisation are required. </strong>Rolling back the network code is the solution for the fight game and the FPS at the cost of having the game logic fully certain and fast-forward replay. At the heart of the game of friendship is physical chaos — and a floating-point-based physical engine does not guarantee certainty at all, across machines and frames. More importantly, it's not necessary: your player's not spelled two frames in a combat game, but is trying to move a refrigerator down the stairs. The state of synchronization is completely adequate.</p>
+<p><strong>There is no need for anti-fraud at the level of an authoritative server. </strong>In PVE of Friends, it's the cheater's own experience that undermines it. There are a large number of retrofitters on the market for such games as " All fishing power " , but this does not hurt its sales. Anti-frauding only escalates to demand when there is a ranking, a deal, a match for strangers — and precisely there is no such thing.</p>
+<p><strong>No MMO level server framework is required. </strong>This is the one I want to emphasize most because it is a real selection trap. And one would think, "Well, if you want to write the service, you should have a mature frame, like KBEngine Nex -- it's got physical sync, AOI, hot updates, and the community version is built into the KCP. "This idea is right for MMO, and the game of friendship is a disaster. The KBEngine system is designed for a seamless world: LoginApp, BaseApp, CellApp, and DbMgr, which, when deployed, will find most of the process emptying for a three-person room. The midnight shift with KBEngine is like the deployment of personal blogs with Kubernetes — run, but you're paying for a lot of skills you can't use to learn, deploy and transport. The real use of such a framework is discussed at the end of chapter III.</p>
+<p><strong>There is no need for a self-built voice server cluster. </strong>Voice has a mature third-party programme, see chapter VII.</p>
+<p>After the exclusion, the remaining questions are very focused: how to connect players, how to synchronize their state, how to speak. This is the main line of the network architecture.</p>
+<h2>III. Three approaches to network architecture</h2>
+<p>Over the last few years, the network structure has been reduced to three lines by all its best friends. There is no article IV — any independent team that tries to invent a fourth route will eventually come around.</p>
+<p><img alt="Play/ Platform services are mixed and compared with self-established authoritative service providers" src="../images/friendslop-network-topology.png"></p>
+<h3>3.1 Peer hosting with a free platform relay</h3>
+<p>This is... <strong>Most friends make the real choice of the game </strong>And it's the path that new things should be chosen.</p>
+<p>Structures: A player as Host (owner), Host's machine is both a client and an authoritative server, and other players have a direct connection to Host. All game logic (AI, physical arbitration, stage propulsion) runs at the host end, Clint sends input, collects, inserts.</p>
+<p>Fish for All is a standard sample of this route: the game does not deploy any central game servers, it relies entirely on the invitation of Steam's friends online, with the owner creating a room with a design ceiling of four. This option allows the server bill for the two-person studio in Dazed James to... <strong>Zero dollars.</strong>. But the cost is also written in the player's evaluation: the owner's NAT type is too tight for teammates to come in, the whole room of the mainframe's offline has been dissolved, the unbundling of the package across the operator has resulted in "carton, sniveling has a drag" and black screens in different web settings. The standard solver for domestic players is the accelerator, using a virtual local area network to bypass the public network NAT problem - the risk of network stability is completely passed on to the player.</p>
+<p>Latheal Company is the ceiling of this route: Unity engine, network layer is synchronized upper layer with Netcode for GameObjects (NGO), transmission layer is connected to Steam's P2P network with Facepunch.Steamworks, voice is lost distance with Dissonance VOIP<a href="https://www.pingaim.net/games/lethal-company/" title="Lethal Company Network Guide — NGO + Facepunch.Steamworks + Dissonance VOIP技术栈与23.9万峰值在线记录">2</a>. Single-person developer Zeekers had a combined peak of 239,000 on-line — while his own server costs remained zero.</p>
+<p><img alt="Lethal Company — Cooperative search in industrial facilities" src="../images/friendslop-lethal-company.jpg"></p>
+<p>The key technical components of this route are: <strong>Steamworks Networking</strong>. There's been a lot of misunderstandings about "Steam P2P" and thought that there was a straight line between players. In fact, Valve offers a whole set of hosting infrastructure: developers need to know each other's SteamID, call it.<code>ConnectP2P</code>The connection can be activated without any need to process the IP address; Steam's bottom self-drive NAT through. <strong>Auto-back to Steam Datagram Relay (SDR) relay network when penetrating failed</strong>– The flow runs through Valve's own global backbone. Player IP won't be exposed to each other.<a href="https://partner.steamgames.com/doc/features/multiplayer/networking" title="Steamworks官方文档：Steam Networking — 基于SteamID寻址、自动NAT穿透与SDR中继回退">4</a>. All this is completely free for developers (restricted at a speed, but more than enough for the bandwidth of the game for friends).</p>
+<p>Here is a clarification of a concept that has been repeatedly debated in the community of developers: <strong>The P2P after the relay is not a real P2P.</strong>. The real pedal is a peer-relay-peer, plus a two-way hop with a higher delay than a straight line; And from the point of view of the game structure, it is still the host-Clint star structure, and the so-called P2P means "no dedicated server". This distinction is important because it determines your delayed budget and failure model -- it's the unified truth behind all "P2P" propaganda by Steam/PlayFab/EOS.</p>
+<p><strong>Conditions applicable to route A</strong>: Steam monopolized or launched; Number of players 8; Accepting the reality of "Housing Owner Network = Room-wide Experience" I don't want to pay for any servers.</p>
+<p><strong>Risk inherent in route A</strong>(Book in design document, do not pretend not to exist):</p>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host Advantage (zero delay for owner)</td>
+<td>PVE games have little impact; Uniform determination (cut, grab) by Host arbitration</td>
+</tr>
+<tr>
+<td>The owner's offline. Dismissed.</td>
+<td>Auto-archiving within the Bureau + allowing the original owner to reopen the room; Host migration costs a lot, usually not.</td>
+</tr>
+<tr>
+<td>NAT penetration failure rate (when no relay bottom)</td>
+<td>You must use the SDR, don't write a UDP hole.</td>
+</tr>
+<tr>
+<td>The owner's uplink bandwidth follows the linear increase in the number of people</td>
+<td>The maximum number of people is designed to be conservative (4-6 persons) and synchronized to reduce</td>
+</tr>
+<tr>
+<td>Poor environment of national cross-operator/campus network</td>
+<td>It's unsolvable. The accelerator is a standard player configuration. Just write it in the official document.</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Managed cloud relay: the Photon model</h3>
+<p>The second line is to outsource the "relay" to commercial cloud services, represented by Photon.</p>
+<p>R.E.P.O.'s technology warehouse is: Unity + Photon Unity Networking (PUN) on-line + Photon Voice for close voice<a href="https://blog.photonengine.com/tag/pun/" title="Photon官方博客：R.E.P.O.案例 — PUN + Photon Voice + 全球云托管">5</a>. Grant Warning also uses Photon as the main web program.<a href="https://github.com/RugbugRedfern/Mycelium-Networking-For-Content-Warning" title="Mycelium Networking — Landfall要求模组作者不要经Photon发送大量数据（带宽费用由官方承担），社区因此改走Steam通道">6</a>. In this route, all clients are connected to the cloud-end server in Photon, with cloud-based messages transmitted, and in the room the logical authority is usually assumed by Master Clinet. The essence is "to replace the SDR with a data centre in Photon" in exchange for cross-platform capacity and more economical room management of the API.</p>
+<p><img alt="R.E.P.O. — Physically driven cooperative terror scene" src="../images/friendslop-repo.jpg"></p>
+<p>The advantage of this route is that it is fast-growing — PUN can run an online prototype in a few hours, and the list of rooms created/added/players is all available API. But the cost is a serious business risk: <strong>It's the CPU, and it's the best kind of thing to blow up.</strong>.</p>
+<p>There is a very telling case here. An official attitude is being circulated in the community of Content Warning: Landfall specifically requested the team author. <strong>Do not send large amounts of custom data through Photon because this part of the bandwidth is being paid by Landfall. </strong>So the community built a library called Mycelim Networking, and the RPC of the model team moved to Steam's free P2P channel, bypassing the Photon bill.<a href="https://github.com/RugbugRedfern/Mycelium-Networking-For-Content-Warning" title="Mycelium Networking — Landfall要求模组作者不要经Photon发送大量数据（带宽费用由官方承担），社区因此改走Steam通道">6</a>. The fact that the developers of the blast game are paying for the traffic of the model authors is in itself indicative of the structural friction between the hosting cloud billing model and the viral dissemination class.</p>
+<p>PlayFab’s policy change is another warning. Microsoft cut PlayFab from 100,000 to 1,000 for life in March 2026 — a math exercise that would have meant 1,000 to 3,000 accounts within a week for 200 people in Discord's closed test, and a first week of steam's new trial. Which means... <strong>Any game with a little bouquet of water will hit the wall and enter the billing area immediately. </strong>And PlayFab's billing model is so complicated that "a spreadsheet is needed to figure it out." Azure doesn't collapse at the infrastructure level, it's your bill.</p>
+<p><strong>Conditions applicable to route B</strong>_: Need for cross-platforms (no free lunch such as SDR in the ecology outside Steam); The team doesn't want to touch any server traffic. And we've done a cost estimate of the explosion scenario -- using the official billing calculator for the pessimism of 100,000 CPUs, which you can't accept.</p>
+<h3>3.3 Combining platform services: the Big Walk model</h3>
+<p>Big Walk, who was sold on August 4, 2026, shows the third course and is the best current cross-platform player game: <strong>Host-based Logic + Epic Online Services (EOS) for cross-platform interface layer</strong>.</p>
+<p>The official FAQ can restore the whole structure.<a href="https://bigwalk.game/faq/" title="Big Walk官方FAQ — Host保存进度、Join Code、无匹配、跨平台联机、近距离语音设计">7</a>• No dedicated server, host player locally saves archive, world state and game progress; After the host starts the session, other players join through the platform's list of best friends (with platform) or Join Code (cross platform); When the host shuts down the session, the entire staff is disconnected and there is no migration of the host - if the original owner does not get on the line, the journey of this progress will have to wait. EOS is responsible for: cross-platform identification (Uniform Steam/PS5/Switch 2/Mac player), NAT penetrating and relaying, friend and invite system. The game supports 2-12 people and selects the world version of 2/3 of 4+ people at the start of the host to fit the puzzle.</p>
+<p>This structure is a smart division of labour for four people like House House: <strong>EOS is free. </strong>They were helped to solve the most dirty part of the cross-platform online (penetrating, relay, identity), while the game status was hosted on the player's mainframe, and House House still had no server on its own.</p>
+<p><img alt="Big Walk — Cross-platform collaborative adventure and communication to solve puzzles" src="../images/friendslop-big-walk.jpg"></p>
+<p>But route C introduced a friend to the game developer to know in advance. <strong>Player Side Cost: Host Member Wall</strong>. The rules are platform-level, not your network structure -- even if you pay for your own server to get a free online player:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Player online threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steam（PC/Mac）</td>
+<td>Free, no membership concept</td>
+</tr>
+<tr>
+<td>Xbox Host</td>
+<td>Pay-for-play games require Game Pass Core (approximately $74.99 years), F2P exemption</td>
+</tr>
+<tr>
+<td>PlayStation</td>
+<td>Paying games require PS Plus, F2P waiver</td>
+</tr>
+<tr>
+<td>Switch / Switch 2</td>
+<td>Paying games require Nintendo Switch Online (approximately $19.99 years), F2P exemption</td>
+</tr>
+</tbody>
+</table>
+<p>Big Walk's practical implementation is the rule: PS5 players want PS Plus, Switch 2 players want NSOs, Steam players are free.<a href="https://www.g2a.com/news/features/big-walk-platforms-and-crossplay-explained/" title="Big Walk平台与跨平台联机说明 — 2~12人、PS Plus/NSO会员要求、$19.99定价">8</a>. The mainframe platform is for "on-line access fees" instead of server rents -- you fix roads, they charge high-speed tolls. This directly affects your platform strategy: <strong>There's no reason why you're putting Steam in the first place. </strong>A memberless wall means the shortest transformation link to "pull a friend into a pit." The mainframe version either accepts that users are filtered through the membership wall or changes the game to a F2P bypass (but that requires a business re-engineering).</p>
+<p>The current P2P capability on the side of the platform is also worth noting: Steamworks is completely free of charge and with the SDR; Xbox Live Native P2P needs ID@Xbox audit and ecology is being absorbed by PlayFab Party; PSN has a primary NAT penetrator/relay infrastructure but SDK is protected by NDA; Switch is the Pia Treasury (P2P/LN/LAN III mode) + NPLN backend (built on Google Cloud), registered free of charge but also closed, and, because of the new demand for documents across the platform, Switch has the highest proportion of self-builders/third-party networks in the four platforms — Nintendo itself has brought Nakama, Edgegap, Phorton into the official developers portal.</p>
+<h3>3.4 When to run your own server</h3>
+<p>A fourth option does exist outside the three routes: the self-built back end (Nakama, Colyseus, KBEngine Nex, etc.). But for a friend, the trigger is very clear and meets any one of these conditions:</p>
+<ol>
+<li><strong>Listing/economic systems that require server authority</strong>. Attention is drawn to the "check and check" rather than the "check and check" - Colyseus and Nakama are all on the list, but the client's direct score is no. At least one service provider, RPC, is required to perform a reasonableness test.</li>
+<li><strong>Need to cross-platform and not rely on a single platform ecology</strong>. For example, you want to do hand-swam + PC + host, and EOS doesn't cover your target platform combination.</li>
+<li><strong>Long-line operations </strong>The account system, friends, unions, cloud archives, seasons — these are Nakama's things, they're for months.</li>
+<li><strong>The number of rooms and the conflating of them to P2P/Turn clouds is not cost-effective</strong>. Photon charges it to the CPU, Nakama owns it by machine, and there is a cross-section -- but the play-by-play room system means that this intersection is far more distant than you think.</li>
+</ol>
+<p>If it triggers, the gradient of the selected type is: <strong>Colyseus</strong>(Node.js room frame, pure real-time sync, account no social)&lt; <strong>Nakama</strong>(Go, account number/chat/friend/lister/ wallet matching, 2 million CPU cluster endorsements, 64 nuclear 128G single machine running real MMO logic approximately 133,000 online)&lt; <strong>KBEngine Nex</strong>(MMO-class distribution, built KCP, Python hotter -- chicken-killing oxen knife, unless you have an MMO in your friend's game plan).</p>
+<p>Two common miscalculations against Nakama are to be amended. One is "Can Nakama do P2P" -- no, the official position is clear, it's a server structure; Its Relayed Multiplayer itself is a service-end relay, all traffic through the server, so there is no NAT penetration problem at the cost of an additional hop delay. And the second is, "Doesn't Nakama have to do with KCP?" The concern about the game is superfluous, as will be seen in the next chapter.</p>
+<h2>IV. Transport: do you need KCP, and what does a relay do?</h2>
+<p>The transmission layer is the most easily over-designed link for independent developers. First, to conclude: **The TCP/WebSocket is enough for the game, and KCP (and all reliable UDP programs) is a pseudo-demand in this category. **</p>
+<p>The reason is two layers. The first level is the rhythm of play: KCP's core revenue scene is a high-frequency, unpredictable input of high-frequency, fast-paced confrontation of the FPS/MOBA -- the TCP blockage when left out would re-transmit subsequent data, for example, as "a little bit of a jump." A game of friends has an operational density of more than one order of magnitude lower than that of MOBA, and 10 Hzs can be synchronised with a customer-end plug-in to level out most of the network shaking. There is no reason why your four-person partnership game is more ferocious, since 30 people who ran over Zynga in Nakama and at Zynga eat chickens.</p>
+<p>The second level is the cost of the works. A lot of people think it's not hard to add KCP -- it's really easy to make a run-off demo, it's available in Go's ecology, and Nakama's client, SDK, even left a transmission layer interface. The difficulty is that the production is available and the back of the fork in the following years: the service end socket layer is the core code and not the plugin; KCP itself is a reliable and orderly flow, and you want to lose what you want, and you have to fold up a naked UDP double. You're going to have to combine the conflict with each release upstream (fork for three weeks and fork for three years); The UDP load balance, DDoS protection, and operators' ban downgrade are all new pits. The right order of strategy is to use a ready-to-made approach to the game to measure the weakness of the web, and KCP is an optimisation "after the TCP has been measured to be inadequate" and not to over-design in a preventive manner.</p>
+<p>The idea of crucifying the concept, because too much of the debate in the community is the result of confusion: <strong>The web-breathing P2P and the game architecture P2P are different things. </strong>The former refers to the form of connection (direct connection or continuity), while the latter refers to the distribution of authority (mocks by each client or a single arbitration by Host). The reality in 2026 is that almost all the commercial programmes that call themselves "P2P" (SDR, PlayFab Party, EOS Relay) are by default peer ⁇ relayspeer, and are structured with star-based Host-Clinent. The real complete P2P grid structure died 20 years ago because of cheating, delaying decision-making by the worst players, the destruction of the entire desync, and the inability to join the four major incurables. When you write "P2P architecture" in your design document, you better know which floor you're talking about.</p>
+<p>There is also the truth about the domestic network environment: the three debuff supersings of trans-operators, multi-layer NATs, and campus networks make any penetrating programme in the country significantly more unsuccessful than in Europe and the United States. It's not a problem with your technology -- it's an industry practice for the domestic distribution of "recommended accelerators" in FAQ, and it's a long-standing consensus among all the players in "Fishful."</p>
+<h2>V. Networking libraries used by successful games</h2>
+<p>Once the structure has been established, the choice for the web bank is actually very small. The main candidates for the battleground of the Uniity Ecology (why is Unity see Chapter VIII) are as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Programme</th>
+<th>Structure support</th>
+<th>Cost</th>
+<th>Characteristics</th>
+<th>Battery is used.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netcode for GameObjects (NGO)</td>
+<td>Host/Dedicated</td>
+<td>Free (transfer alternative)</td>
+<td>Official Unity, the ecological answer.</td>
+<td>Lethal Company</td>
+</tr>
+<tr>
+<td>Photon PUN</td>
+<td>Client-hosted (Master Authority)</td>
+<td>Based on CSU</td>
+<td>The fastest, the best in the room.</td>
+<td>R.E.P.O.、Content Warning</td>
+</tr>
+<tr>
+<td>Fish-Net</td>
+<td>Host/Dedicated</td>
+<td>Free Open Source (MIT)</td>
+<td>Maximum performance, bandwidth 90% below Mirror + with LTS commitment</td>
+<td>The community's new.</td>
+</tr>
+<tr>
+<td>Mirror</td>
+<td>Host/Dedicated</td>
+<td>Free Open Source (MIT)</td>
+<td>The largest, most documented, no LTS in the community</td>
+<td>A large number of small and medium-sized projects</td>
+</tr>
+<tr>
+<td>Photon Fusion</td>
+<td>Server Authority/tick-based</td>
+<td>Based on CSU</td>
+<td>Strong performance, steep learning curves.</td>
+<td>Optimal.</td>
+</tr>
+<tr>
+<td>Steamworks (naked)</td>
+<td>P2P Transfer Layer</td>
+<td>Free.</td>
+<td>It's just a transfer layer.</td>
+<td>Usually with the upper frame</td>
+</tr>
+</tbody>
+</table>
+<p>A few of the judgements that deserve to be developed:</p>
+<p><strong>NGO + Facepunch.Steamworks is the default answer to Steam's monopolization of the new product. </strong>Lethal Company proves that the ceiling of this combination is high enough. The NGO provides a webwork Behaviour, RPC, NetworkVariable, an engine that is embedded in the abstract of sync. Facepunch.Steamworks replaces the transmission layer with a free P2P+SDR for Steam. The shortcomings are also evident: the long-term slowness of the NGO community's illness, the number of pits (the question of how to cut off the wire in official forums is often asked) and the growing tendency of the official curriculum to direct developers to a fee-paying Uniity Relay service — the ability of NAT to penetrate this open-up capacity in the NGO, which is still not open in the NGO, is a projection of Unity's business strategy at the network level.</p>
+<p><strong>Fish-Net is the best open-source option for the current technical reputation. </strong>Its component systems are the most needed in this group: NetworkObject pipe life cycle and ownership, NetworkTransform/NetworkAnimator doing state sync, NetworkObserver doing visible tailoring (AOI), PlayerSpawner house generation, and a full range of client prediction support (OfflineRigidbody preventing physical simulations of predictions of re-laying, NetworkTrigger/Collision said to be the only framework that can correctly simulate the Enter/Exit event). SyncVar/SyncList completes the synchronised set of data. Third-party measurements showed that Fish-Net server performance decreased by only 7.4 per cent at 200 CSU and Mirror cosmogeneity by 83 per cent<a href="https://oceanviewgames.co.uk/blog/posts/cross-platform-multiplayer-networking-unity" title="FishNet、Mirror、Photon跨平台联机实测对比 — 200 CCU性能数据">9</a>. The only shortboard is that the community is smaller than Mirror, and that high-level functionality occasionally reads the source code.</p>
+<p><strong>The correct way for the Photon PUN to open is to "pay for the cross-platform and save the heart." </strong>Its hidden costs have already been mentioned (Content Warning Model Events), but it remains the shortest path to compress the "online prototype" to hourly.</p>
+<p><strong>Self-study engine's out of the way. </strong>If your client is a self-study engine (in-house engine), the whole of the whole of the Unity scheme - the Fish-Net deep binding of the Unity component system - cannot be compiled at all. (c) Layer selection at this time: the transfer layer is based on the GameNetworkSockets (C/C++, portable to the host) with the ENet or Valve open source; The back-end capability is required to use Nakama's official C++ SDK (note that it is a back-drive + manual tick model, which must be regularly aligned in the main engine cycle)<code>tick()</code>, call back on the thread to execute the JSON library itself); The entity synchronizes with the ready-to-be-to-go-whole, KBEngine Nex supports the generation of the C++ client SDK - but again reminds me that it is the MMO framework and that it is clear that it will touch it again.</p>
+<p><strong>Validate the theory of "What kind of a game uses a web library." </strong>It's worth saying: "Look at the DLL list under the game installation directory."<em>.dll、Mirror.</em>The .dll, the .dll, the .dll, the .dl, the .dl, the .dl, the .g., the .dl, the .dl, the .m., the .d., the .dl, the .dl, the .d., the .d., the .d., the .d., the .d., the .d., the .d., the .d., the .d., the ., the .d., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the ., the . ., the ., the ., the ., Independent manufacturers mostly do not publish technical blogs and reverse leads are more reliable than official statements.</p>
+<h2>VI. The challenge of physics synchronization</h2>
+<p>The soul of a game of friends is an accident made by a physical engine -- half the fish start chasing after you, the movers slip down the stairs, and the teammates are taken by sea. These "nominal scenes" are all coming up, not in scripts. But... <strong>Physical + Online is an inherent contradiction </strong>If not handled well, the scene becomes a non-synchronous disaster site.</p>
+<p>(a) The nature of the contradiction: physical simulation is a mixed system, and small differences in the initial conditions can be magnified by an index; And there is a difference in precision between the float-point calculations and the frame rate is not consistent. So... <strong>Uncertainty physical synchronization (sync input only, simulations at each end) is not feasible on a cross-platform online basis</strong>– This is the mathematical nature of the physical engine, not the engineering capacity. The synchronised "lock + certainty" route directly seals the physical sandbox.</p>
+<p>The viable solution for the industry to settle down is <strong>Physical sync based on ownership (owner-based physics) </strong>The rule system is broadly:</p>
+<ol>
+<li><strong>Each physical object has and has only one analogue authority</strong>. Non-interactive objects are simulated by Host; An object captured by a player transfers ownership to the player's client for simulation - because the holder is the most sensitive to "hand" and the local simulation is zero delay.</li>
+<li><strong>Authority Sync Results, other end only to render and follow</strong>. Synchronizes position/rotation/velocity snapshots, receiving end plug-in smooth, non-authority end physical body set to kinematic (do not participate in local collision resolution).</li>
+<li><strong>The transfer of ownership requires a handshake agreement.</strong>. "Requesting for ownership" at the time of seizure, Host arbitration (prevents both men from seizing a box at the same time) and confirmation of transfer. This is a problem that PUN’s Ownership Transfer, and Fish-Net’s NetworkObject ownership is all over, and not for its own invention.</li>
+<li><strong>Critical event arbitration by Host</strong>. Death, fall, settlement of amounts, phase-to-stage — these irreconcilable states can only be decided by one, or host. The local client can predict performance (sound, animation first), but the results are based on the Host broadcast.</li>
+</ol>
+<p>In this framework, <strong>Interpolation and Forecasting </strong>It's clear: the game of friends is dominated by plug-in values and projections. Full plug-in value for remote players and world objects (buffer delays of around 100 ms are not felt in slow-paced cooperation); Only the local player's role controller is worth predicting + Host correction — and if not, the pure Host authority moves well in many blasts, at the price of host Advantage, PVE. Fish-Net makes client predictions into first-class citizens (at the cost of dealing with physical isolation during the projection of re-play, which is what components like Offline Rigidbody do), and the NGO/Mirror is basically a plug-in — a difference that you know, but it is rarely a determining factor for a friend to play.</p>
+<p>Last practical advice: <strong>The synchronous scale of the physical object is reduced.</strong>. Not every rolling apple is worth 10 Hz sync. Sets a "sleep threshold" for objects (lower than a certain value to stop synchronizing), a "sleep threshold" for scene objects (high frequency synchronisation for key interactives, low frequency or non-sync for background impurities), and a "nomination limit " for the number of objects. That's how the bandwidth budget is saved by the kind of game R.E.P.O. of a room of interactive items.</p>
+<h2>VII. Proximity voice as a game mechanic</h2>
+<p>In the traditional online game, voice is a subdivision; I'm sorry, I'm sorry. <strong>Voice is part of the core.</strong>. Big Walk official FAQ directly advised the player not to use Discord -- because its voice system has distance decay, corridor echoes, wall barriers, walkie-transformation, using external voice is half-turned game design.<a href="https://bigwalk.game/faq/" title="Big Walk官方FAQ — Host保存进度、Join Code、无匹配、跨平台联机、近距离语音设计">7</a>. R.E.P.O.'s monster is attracted to the player's voice, and the screams of panic are both emotional expressions and game mechanisms.</p>
+<p><img alt="Content Warning – Close Voice and Terror Filming" src="../images/friendslop-content-warning.jpg"></p>
+<p>Technical options readily available:</p>
+<table>
+<thead>
+<tr>
+<th>Programme</th>
+<th>Mode</th>
+<th>Cost</th>
+<th>Fit scenes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dissonance VOIP</td>
+<td>Bottom-up netting (NGO/Mirror/Fish-Net integrated)</td>
+<td>One-time buyout (Asset Store Pay Plugin)</td>
+<td>Unity + Self-Construction Level, Light Company<a href="https://www.pingaim.net/games/lethal-company/" title="Lethal Company Network Guide — NGO + Facepunch.Steamworks + Dissonance VOIP技术栈与23.9万峰值在线记录">2</a></td>
+</tr>
+<tr>
+<td>Photon Voice</td>
+<td>Let's go to Photon.</td>
+<td>Based on CPU (separate from PUN)</td>
+<td>PUN project, R.E.P.O.<a href="https://blog.photonengine.com/tag/pun/" title="Photon官方博客：R.E.P.O.案例 — PUN + Photon Voice + 全球云托管">5</a></td>
+</tr>
+<tr>
+<td>Vivox (Unity Official Voice)</td>
+<td>Cloud Relay</td>
+<td>Free + by volume</td>
+<td>Items that require text filtering, cross-platform</td>
+</tr>
+<tr>
+<td>EOS Voice</td>
+<td>Epic Cloud</td>
+<td>Free.</td>
+<td>Cross-platform project with EOS (Big Walk route)</td>
+</tr>
+<tr>
+<td>WebRTC built itself</td>
+<td>P2P Straight Company</td>
+<td>Free but self-study.</td>
+<td>A very small room.</td>
+</tr>
+<tr>
+<td>Steam voice.</td>
+<td>Steam Ecology</td>
+<td>Free.</td>
+<td>Coarse particle size, no space decay, usually not enough.</td>
+</tr>
+</tbody>
+</table>
+<p>Three design elements dictate that the voice system cannot be used as a plug-in: <strong>Spatialization</strong>(Reduce of distance is only the bottom line, and shielding, mixing, media conversion is the source of the atmosphere); <strong>Connect to game mechanisms</strong>(Voice ecstasy, walkie-talkie, death-related ghost channels); <strong>Volume and panic dynamic range</strong>(Silent snorting in whispers, and the whole crew screams in chaos — the test is mixer and compressor strategy, not the network).</p>
+<p>Costed voice is the largest part of the game bandwidth of a friend: the number of voice flow is much higher than the sum of all games. This is why the voice option is chosen in conjunction with the network structure — the PUN is chosen to pack the bill from Phhoton Voice, the EOS is chosen to use its free voice, and the NGO is chosen to use Dissonance to walk the Steam free. The most stupid combination of voice-selections and all the money paid for each.</p>
+<h2>VIII. Client engines: why Unity, and what are the risks?</h2>
+<p>This chapter begins with the facts and then with the risks.</p>
+<p><strong>Factual aspects </strong>This category is almost monopolized by Unity: Lethal Company, R.E.P.O., Content Warning, PEAK, Unity 60004.4f1, midnight shifts are all Unity. The reasons are structural:</p>
+<ol>
+<li><strong>PhysX + mature rigids/dolls sealed</strong>. The development costs of the physical sandbox are the lowest in Unity -- not the strongest in Unity, but the most complete in the closed circle of "Physico+Animation+Web+ Editor."</li>
+<li><strong>Network library ecology</strong>. The fifth table is the answer: the NGO/Fish-Net/Mirror/PUN is all in Unity ecology and is now in a Steamworks cover.</li>
+<li><strong>Asset Store</strong>. Voice (dissonance), animation, special effects, temporary possession of assets, and single-person team money can be exchanged directly for development time.</li>
+<li><strong>Maintenance of single person</strong>. The editor is productivity, and a person can do the program, the level, the TA at the same time in Unity.</li>
+</ol>
+<p>But to speak of facts without risk is to dig holes for the reader. **The business behaviour of Unity over the past three years required each of the selected actors to include "engine supplier risk" in the decision-making table. **</p>
+<p>The complete time line deserves every developer to remember.<a href="https://www.cgchannel.com/2024/09/unity-scraps-controversial-runtime-fee-but-raises-prices/" title="Unity取消Runtime Fee但涨价 — 千人联名抗议、Riccitiello去职、Pro涨8%/Enterprise涨25%">10</a><a href="https://unity.com/blog/unity-is-canceling-the-runtime-fee" title="Unity官方公告：取消Runtime Fee，恢复按席位订阅制（2024-09-12）">12</a>：</p>
+<ul>
+<li><strong>12 September 2023</strong>, Unity suddenly announced Runtme Fee: As of January 2024, the game above the income/installation threshold is to be pressed <strong>Every installation </strong>Payment (Personal)<span class="math">\(0.20/次，Pro档\)</span>0.15 by 0.02 per cent The worst is that it was originally intended to be applied retroactively to the game that was sold, and that the data "installation" was counted by Unity itself — the developers immediately pointed out that it was install bombing (the malicious brushing that made you bankrupt), the charity bag, the XGP library, and the pirated version of the set-up were all costing these absurd scenes. More than 1,000 developers protested, and several studios publicly threatened to move engines.</li>
+<li>The Uniity Water Reduction Programme was implemented within 10 days, but the costs themselves remained unchanged, with a further delay of one year. CEO John Riccitiello "Retired" and Marc Whitten, Head of the Create Department, was separated.</li>
+<li><strong>12 September 2024 </strong>The new CEO Matt Bromberg announced the total cancellation of Runtme Fee, admitting "can't be hostile to the client". The fee was never actually charged -- it proved that. <strong>This company has the ability and the will to unilaterally rewrite the commercial terms of the sold game.</strong>.</li>
+<li>The cost of cancellation is immediately transferred: Pro's price increase of 8 per cent as of January 2025 (in thousands of United States dollars)<span class="math">\(2,040→\)</span>2,200/seat/year) and 25 per cent increase in Enterprise; <strong>5 per cent increase from January 2026 (Pro $2,310/seat/year) </strong>The official word is "foreseeable annual offer."<a href="https://80.lv/articles/unity-announces-its-upcoming-2026-price-changes" title="Unity 2026年调价公告 — Pro涨至$2,310/席/年，6.3起Havok物理不再随附">13</a>. Meanwhile, Unity 6.3 Havok physics was no longer donated to Pro, and the Personal version was made available on the Internet (up to 3 days off).</li>
+<li>The larger context was the 2022 merger with the advertising technology company, ironsource, and the January 2024 reduction of 1,800 people (25 per cent of employees)-Unity's pressure was structural, and the annual increase in subscription fees was a direct expression of this structure.</li>
+</ul>
+<p>Translation of these into selected languages: <strong>The technological ecology of Unity is still the best solution to this category, but you rent a land that the landlord may increase at any moment. </strong>A pragmatic counter-attack:</p>
+<ul>
+<li><strong>Put an abstraction between the logic of the game and the engine API.</strong>. Not to ask you to actually move the engine within a week, but to downgrade the "drive" from "rewrite" to "rewrite adaptation". Physical parameters, network protocols, archiving formats are not designed to be engines.</li>
+<li><strong>Focus on the maturity curve of alternatives</strong>. Godot 4.x's 3D capability and C# support are climbing the slopes every year, and the MIT protocol means that it will never have problems like Runtime Fee; Unreal’s 5% royalties model (after the $1 million threshold) is not cost-effective for high-priced games, but for a $10 friend-to-friend game it is worth a clean run – Unreal’s Reproduction System is an engine-based primary web layer, not an outside library like Unity.</li>
+<li><strong>The version's nailed.</strong>. When a LTS version is selected, the engine will not be upgraded for the entire project cycle unless there is a security patch. The terms can be changed, but the Editor clause that you have accepted continues to apply to your nailed version -- the official self-confirmation in the October 2024 update.<a href="https://unity.com/blog/unity-is-canceling-the-runtime-fee" title="Unity官方公告：取消Runtime Fee，恢复按席位订阅制（2024-09-12）">12</a>.</li>
+</ul>
+<p>If you start from zero and have low demand for 3D, the point of time for careful evaluation of Godot has arrived; If the target is the mainframe platform or the thickest intermediate ecology required, Unity is still right, except to read the previous section of the contract before signing it.</p>
+<h2>IX. An art pipeline for a very small team</h2>
+<p>The art of the game of friendship is often summed up by outsiders as "image." It's a complete misinterpretation. Low-poly+ doll physics is not an art-style choice. <strong>Very small team capacity-constrained decision-making on production lines</strong>— It addresses the four issues of asset capacity, animation costs, performance budgets and dissemination readability. Open it up one by one.</p>
+<h3>9.1 Characters built for strong silhouettes and physical comedy</h3>
+<p>The role-design spectrum of this class reveals an amazing consistency: the Semibot of R.E.P.O. is a unicycled small robot whose expression is based only on the eye crystal screen and head convulsion; The role of Content Warning is that of a mollusk with an ASCII face. Peak's Boy Scouts are round bean-shaped people. Lethal Company simply wears full uniform, and individual differences are only in size. These designs share a set of engineering logic:</p>
+<ul>
+<li><strong>No mouth, no fingers, no real bones.</strong>. Face binding and mouth synchronization are the most expensive parts of the role line, all of which are cut off. The expression is replaced by a graph (LCD face) or a squeezing of two or three bones.</li>
+<li><strong>Film Readability Priority</strong>. The live slices are often 240p paste, and the audience has to recognize in one second what game this is and who's in trouble. Exaggerated clippings (unicycles, bean-shapeds, submersibles) are still visible at thumbnail sizes — designed for dissemination, not for fine arts set-ups.</li>
+</ul>
+<p><img alt="PEAK – The bean-shaped man in the future is still visible." src="../images/friendslop-peak.jpg"></p>
+<ul>
+<li><strong>Physical replacement for animation</strong>. This is the sign of Landfall, which is a part of the Totally Accurate series: the role is driven by active ragdol/programmed animation, and walking is itself a laughing point. The key gain is-- <strong>You don't have to do an animated set of "sucking fish" and "rolling down the stairs" and "tucked by the team." The physics engine produces its own endless performance.</strong>. Animators' budget went from "hundreds of action clips" to "a few basic states plus a bunch of physical parameters."</li>
+</ul>
+<p>For teams of 1 to 2 people, the role pipe is recommended for: Blinger modelling (free of charge, and the complexity of this type of model is fully in the Blender comfort zone); Simplified skeletal binding (a dozen bones, without face) and action library solution to basic shift (Mixamo free library or simply programmation); Special state to physics. <strong>Don't do the expression system, don't do the hair, don't do the fabric simulation.</strong>- Everything's a black hole.</p>
+<h3>9.2 Modular environments and props with a single texture atlas</h3>
+<p>There are two hard demands for a game of friends: <strong>There's a lot of physical interaction.</strong>(The house is full of things that can be caught and thrown) <strong>We need more things on the same screen, but we can't break the frame.</strong>(Physics + Voice + Networks are eating CPU). The art strategy is:</p>
+<ul>
+<li><strong>Modular Kit</strong>. The scene was not "a map" but a set of composing blocks: walls, doors, floors, corners, dozens of modules in infinite combinations. This is also the direct service programmation - the satellite surfaces of Lethal Company are made manually, but the interior facilities are assembled in a program; The map of R.E.P.O. is also a program. Modular interfaces must be tightly gridd (2m/4m) and the art code must be written to death, otherwise the program is sutured out.</li>
+<li><strong>Palette Atlas instead of an item-by-case poster</strong>. The Low-poly style standard operation: All props share a collection of 256 x 256 colours, with UVs directly pointed to pure colours, without drawing drawings, without complex UVs, without following the PBR process (metal scale/grainity stickers for the province). A prop's time for art work has dropped from "the sky" to "hours". The light atmosphere is pulled together by reprocessing (AO, Bloom, fog effects) rather than by the precision of a single asset.</li>
+<li><strong>vertex color changes</strong>. Naturals such as vegetation, rocks and vertex + a gradient is used to make changes, with zero additional sticker memory.</li>
+<li><strong>Interactive visual rating</strong>. The three types of objects that can be caught, broken, and in a pure background have to be in a stable visual language (striped, coloured, volume-indicated) so that the player can read "What can play in this room?" This is not just an experience problem — it's also a synchronised budget labelling system: background things are not on the network sync list from the very beginning.</li>
+</ul>
+<h3>9.3 Using the Asset Store</h3>
+<p>Independent circles are ashamed of "asset flip," but successful people in this category use it quite frankly — Lethal Company uses the Asset Store material in large quantities, and players don't care, because the final experience is unique. The correct position is: <strong>Use it boldly, before it's sold.</strong>. All the outgoings went through a single palette and reprocessing, and washed "synthesis" into "symmetry". Roles and core interactive tools — both of which are at the point of identification and must be created — cannot be saved.</p>
+<h3>9.4 Building atmosphere with audio</h3>
+<p>The horror/comedy atmosphere of this class is half audio. The good news is that the audio input is very high: the dead radio, the low-sampling monster bark, the low-sampling noise of the lo-fi environment -- <strong>It's a style, not a flaw.</strong>, and perfect match with the mobile microphone + free audio library + base mixer configuration. The only hard input is the spatialization of the voice system, as described earlier. The music can be very simple or even absent (Lethal Company has almost no fun, silence is itself a play).</p>
+<h3>9.5 Where AI tools fit</h3>
+<p>This problem is not going to get away with in 2026. The actual location of AI's support in the Playbook line is: <strong>Preliminary draft of concept maps (pre-semblish style exploration) and stickers/ icons </strong>Available, end assets of roles and core props are not directly used for AI products — copyright risk (Steam has requested disclosure of AI-generated content) and style consistency issues are all back-end problems. Programmatic generation (gaps, trophies) is another track, unrelated to AI, which is used as usual.</p>
+<h3>9.6 Other engineering considerations</h3>
+<ul>
+<li><strong>Version Control</strong>: Git LFS or Unity Version Control (the latter cloud seat has been de-charging head start since 2026). Warehouse specifications are more important than tool selection: model source files (.blend) and export files (.fbx) subdirectories, naming codes are written in CONTRIBUTTING — and two people's teams need them, because in six months' time you're the other person.</li>
+<li><strong>Performance budget table first </strong>The ceiling on the number of triangles, the ceiling on the physical body, the ceiling on objects synchronized with the screen, and the free exercise of fine arts in the budget, is set before it is opened. The artistic freedom of this type comes from the early drawing of the budget table.</li>
+</ul>
+<h2>X. A decision tree</h2>
+<p>Seeing here, all the conclusions can be reduced to a decision tree:</p>
+<div class="highlight"><pre><span></span><code>Q1: 首发平台只有Steam吗？
+ ├─ 是 → 网络: NGO或Fish-Net + Facepunch.Steamworks（SDR免费兜底）
+ │       语音: Dissonance走Steam通道
+ │       后端: 无。排行榜等爆火之后再说
+ │       → 服务器月成本: ¥0
+ │
+ └─ 否（跨平台）
+    Q2: 能接EOS吗？（PC+主机，且接受绑定Epic生态）
+     ├─ 能 → Big Walk模式: Host-based + EOS（穿透/中继/语音全免费）
+     │       → 服务器月成本: ¥0，代价是跨平台工作量
+     │
+     └─ 不能 → Photon PUN + Photon Voice（按CCU计费）
+              先用官方计算器按10万CCU的悲观情形算一遍账单
+              爆火前写好限流和降级预案
+
+Q3: （任意路线）出现以下任一信号时，引入自建后端:
+    - 排行榜被刷分到不能看 → 加Nakama做成绩校验RPC
+    - 需要账号/好友/云存档长线运营 → Nakama全家桶
+    - 规划里出现持久化大世界/百人同服 → 这才轮到KBEngine Nex
+    （信号没出现时，一行业务后端代码都不要写）
+</code></pre></div>
+
+<p>The engine and the art conclusions were brought together:</p>
+<table>
+<thead>
+<tr>
+<th>Decision items</th>
+<th>Default answer</th>
+<th>Exceptions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engine</td>
+<td>Unity.</td>
+<td>No 3D needs assessment Godot; Target host and team with UE experience to assess Unreal</td>
+</tr>
+<tr>
+<td>Network authority</td>
+<td>Host Authority + own-based transfer of physical ownership</td>
+<td>Only when there are strangers matching/competition elements do you consider a dedicated server.</td>
+</tr>
+<tr>
+<td>Transfer</td>
+<td>Platform Relay (SDR/EOS) or Photon Cloud</td>
+<td>Don't touch KCP until we've got a weak net.</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td>We'll tie it to a network vault. Space decay is just needed.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Role Pipeline</td>
+<td>Blender + Simplified Bones + Programmatic/Physical Animation</td>
+<td>—</td>
+</tr>
+<tr>
+<td>scene line</td>
+<td>Modularized Package + Palette Atlas + Program Collapse</td>
+<td>Handmade maps are left at the sign level.</td>
+</tr>
+<tr>
+<td>Cheating back.</td>
+<td>Do not do</td>
+<td>Add Service Validation on top of the top</td>
+</tr>
+</tbody>
+</table>
+<p>Finally, a negative list of memos, each of which is the pits that the real team stepped on: <strong>Don't. </strong>Deployment of a distributed MMO framework for 3-person collaboration games; <strong>Don't. </strong>Preventive self-study of KCP transmission layers; <strong>Don't. </strong>The fate of the game at the Photon Free Level; <strong>Don't. </strong>Synchronization of the physical sandbox; <strong>Don't. </strong>Let Discord replace the voice in the game; <strong>Don't. </strong>The option to charge the CSU was selected without having been measured at a cost of 100,000 CSU.</p>
+<p>The beauty of the game is that it makes the phrase "technologies for joy" very specific: every one of these things can eventually be tested in a player's laughter -- the cost of online failure is loss of friends, the cost of a synchronized disaster is that a reputation becomes an accident, and the weight of the server bill is placed directly on the small team of two. The target is never advanced technology, but... <strong>Lets four people in the same room and then scream or laugh at the same time on the voice channel.</strong>. All technologies that do not serve this objective are redundant.</p>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

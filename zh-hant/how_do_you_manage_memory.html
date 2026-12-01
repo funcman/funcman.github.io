@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="“你是如果管理記憶體的？”" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/how_do_you_manage_memory.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/how_do_you_manage_memory.html">
+					<link rel="alternate" hreflang="zh-CN" href="../how_do_you_manage_memory.html">
+					<link rel="alternate" hreflang="en" href="../en/how_do_you_manage_memory.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>“你是如果管理記憶體的？” · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../how_do_you_manage_memory.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/how_do_you_manage_memory.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/how_do_you_manage_memory.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">“你是如果管理記憶體的？”</h1>
+	<time class="post-date" datetime="2016-07-22">2016年07月22日 星期五</time>
+	<p>還沒找到工作，面了幾家，都沒下文。我臉皮厚，寫點總結髮部落格。</p>
+<p>像標題這樣的面試問題，這些天遇到不止一兩次。第一次我略懵，畢竟好久沒被面了，沒什麼準備，所以沒做出全面的回答。不過，就算到現在，我也沒能在面試時把這個問題回答得很到位。可能這個問題對我來說已經不是什麼困擾，平時想得也不多，遇到了我也能解決。這裡做一下筆記，這樣再遇到這個問題，我可以表現得好一些。</p>
+<p>首先破題，為什麼需要考慮管理記憶體的事，因為C/C++主要提供的是一種很原始的手工釋放記憶體的方式。人難免出錯，如果申請了記憶體，最後忘記釋放，就會造成記憶體洩漏。此外，對於那些在好幾個模組之間共享的記憶體，怎樣才能做到正確且合理地釋放，也是個問題。如果其中某個模組做了解引用（dereference）操作，還要專門去通知別的模組，再根據情況的不同決定是否需要真的釋放記憶體，那模組之間必然是緊耦合的。所以，並不是小心謹慎就能解決好記憶體管理問題，好的記憶體管理一定要藉助合適的方法和工具。</p>
+<p>我這裡第一個要談的工具，是記憶體池。記憶體池實際上是在一開始申請一大塊記憶體，再將這大塊的記憶體按照一定規則劃分成幾個尺寸的小塊記憶體集合。同一尺寸的小塊記憶體用一個叫FreeList的東西串起來，有幾種尺寸就搞幾條FreeList。當我們需要記憶體時，根據需要的尺寸，就近找到一條合適的FreeList（比如系統內有8 Bytes和16 Bytes等尺寸的FreeList，我們需要9 Bytes的記憶體，那麼就挑16 Bytes的FreeList），從中拿一個小塊即可。當這個記憶體不再使用時，被釋放的過程，就是將它還回FreeList的過程。當然，記憶體池有其它的實現方式，但也是差不多的東西，大同小異。</p>
+<p>記憶體池技術並沒有減免程式設計師的記憶體釋放工作，那它帶來了什麼好處呢。由於它要考慮的系統的分配器少一點，所以一般效率會高那麼一點。同時保證了一定的記憶體對齊，這裡的對齊並不是為了CPU更高效的定址，而是一定程度上可以避免記憶體碎片。如果分配記憶體時沒有對齊，最終記憶體中的連續空閒塊會越來越小，分配大塊記憶體時會因為找不到尺寸足夠的連續空閒記憶體，而失敗。記憶體對齊分配的記憶體池技術，很大程度能夠緩解這個問題。</p>
+<p>實際上，記憶體池技術在很多開源記憶體分配器就帶了，甚至作業系統核心裡就有。除非是在極端應用場景，否則沒有必要自己自制記憶體池。我覺得如果真遇到這樣的場景，恐怕就不是記憶體池技術能解決的了，更靜態一些、固定一些的分配方案，會更好一點。</p>
+<p>如果自制記憶體池，可以同時整合一個記憶體跟蹤器。記憶體跟蹤器可以幫助程式設計師找到記憶體洩漏。前面已經說到了，記憶體洩漏是由於沒有及時釋放記憶體所致。跟蹤器Hook在分配器上，登記每一次記憶體的分配操作。同時Hook在釋放操作上，每次釋放時登出之前的登記。當程序或模組退出時，可以檢視跟蹤器中還有沒有登記專案，如果有，說明有記憶體存在洩漏的情況。根據登記資訊，我們可以知道哪裡申請的記憶體最後沒有被釋放，進而我們可以找到放置釋放程式碼的地方。記憶體跟蹤器是和記憶體池互為獨立的工具，並不依賴記憶體池存在。</p>
+<p>對於很多應用場景來說，我們可以藉助其資料的關聯結構，來減輕手工記憶體釋放的痛苦程度。這些系統中，資料往往成父子關聯關係：比如GUI系統中，按鈕是窗體的子物件（不是說子類）；再如遊戲場景樹中，物件實體作為子物件掛在場景根節點上，物件實體又可以掛子物件。對於這樣的結構，可以將子物件的釋放操作交給父物件來完成。這樣，只要樹狀結構中一個節點不再使用（即需要被移除並釋放），那麼這個節點連同其後代，就可以以一種遍歷子樹的方式，全部被釋放掉。</p>
+<p>很多時候，物件之間的關係，並沒有呈現出一種像樹狀的規則的結構。這些物件被不同模組所持有，模組之間關係往往是平行的。那麼如何在不製造耦合的情況下，減輕記憶體釋放的難度？這就可以使用引用計數技術了：每次申請一塊記憶體，將這塊記憶體的計數器標為1；每次對這塊記憶體做引用傳遞時，將這塊記憶體的計數器加1；每次對這塊記憶體做解引用時，將計數器減1；當計數器減到0時，就可以真正釋放這塊記憶體了。這樣，是否需要釋放，是在引用計數器內部實現的，和具體的引用物件的模組無關，是正交的，不存在增加模組間耦合的問題。</p>
+<p>對於最簡單的引用計數器實現來說，加一、減一操作，往往要我們手工進行。即使將加一、減一隱藏在構造、析構、賦值運算子中，依然需要我們手工寫釋放操作來進一步觸發減一機制。要解決這一問題，我們可以引入智慧指標技術：棧物件在出作用域時會自動觸發析構，智慧指標物件其實就是一種棧物件，它能自動觸發減一操作。實際上，新的C++1x的std::shared_ptr，就是一種結合了引用計數的高階智慧指標。</p>
+<p>引用計數技術有個問題，就是一旦物件之間出現迴圈引用的關係時，就會出問題，無法正常的釋放。因為物件的引用計數，由於迴圈引用的存在，無法降為0。這時需要手工將迴圈引用關係打斷，才能正常的釋放。而在真實的編碼中，我們會極力避免迴圈引用的出現，所依賴的手段是好的程式結構。</p>
+<p>對於C/C++的記憶體管理，一般不談論GC垃圾回收。我不把引用計數歸為GC，這裡說的GC是指使用標記法之類的那種GC。它們普遍比引用計數低效一些，C/C++這種比較偏向執行效率的語言，人們不太將它與GC一起談。雖然C/C++也是有GC庫可用的，但是一旦使用GC庫，GC庫分配的記憶體，就必須由GC庫管理，且缺乏語言的語法支援。至於細節，不同的GC庫使用不同的演算法，和那麼支援GC的語言並沒有太多本質上的區別，其特點可以參考其它語言。GC對比引用計數機制，有一個好處，就是不擔心迴圈引用。</p>
+<p>對於使用什麼手段來解決記憶體管理問題，不能一概而論，沒有方法是最優的。最佳化程式結構，可以在大的結構節點，使用手工申請、釋放的方式控制記憶體；可以在系統邏輯主幹部分，設計結構性強的物件關係，系統地進行物件的釋放。不過度設計，減少不必要的機制，比如不濫用Lazy初始化，固化物件生命週期的次序，減少發生迴圈引用的可能。需要我們編寫複雜程式碼的地方，應該是對效能有嚴格要求的地方。但即使是遊戲程式設計，也不是所有地方都對效能有強烈的需求。對於那些真正有需求的地方，我們則採取一些特別的手段來管理記憶體，且要付出的代價不僅僅在編碼實現上，還需要有足量的測試，一切根據實際出發。而多數地方，我們要採用現成的、價效比好的方法。</p>
+</div>
+		</div>
+	</body>
+</html>

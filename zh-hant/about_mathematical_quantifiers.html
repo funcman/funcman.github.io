@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="從數學量詞說起" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/about_mathematical_quantifiers.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_mathematical_quantifiers.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_mathematical_quantifiers.html">
+					<link rel="alternate" hreflang="en" href="../en/about_mathematical_quantifiers.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>從數學量詞說起 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../about_mathematical_quantifiers.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_mathematical_quantifiers.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_mathematical_quantifiers.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">從數學量詞說起</h1>
+	<time class="post-date" datetime="2026-10-06">2026年10月06日 星期二</time>
+	<p>本學渣最近在補數學。之前已經發現，看懂符號對數學學習有多重要，現在又意識到，<strong>理解數學語言</strong>這件事也繞不過去。</p>
+<p>比如，一個式子裡的符號都認識，未必就知道整個式子在說什麼。這有點像背單詞，單詞挨個查過了，句子還是讀不通。數學也有這樣的情況，只不過它的句子可能長得不像句子。</p>
+<p>這次讓我注意到這個問題的，是微積分裡的定義。定義到底要不要背，我覺得是要的，但是背之前，<strong>至少得弄清楚它說了什麼</strong>。否則把“對任意……存在……”背得滾瓜爛熟，換個地方再看到，還是不知道該怎麼辦。</p>
+<h2>任意和存在</h2>
+<p>學極限時，會遇到所謂的 <span class="math">\(\varepsilon\)</span>-<span class="math">\(\delta\)</span> 語言。比如，函式在 <span class="math">\(x\)</span> 趨近於 <span class="math">\(x_0\)</span> 時，以 <span class="math">\(A\)</span> 為極限，定義裡會說：</p>
+<blockquote>
+<p>對任意 <span class="math">\(\varepsilon&gt;0\)</span>，存在 <span class="math">\(\delta&gt;0\)</span>，使得對定義域內的所有 <span class="math">\(x\)</span>，只要 <span class="math">\(0&lt;|x-x_0|&lt;\delta\)</span>，就有 <span class="math">\(|f(x)-A|&lt;\varepsilon\)</span>。</p>
+</blockquote>
+<p>這句話有點長，可以先讀成：你提出一個誤差要求，我給出一個距離限制，保證自變數足夠接近時，函式值滿足你的誤差要求。這裡的 <span class="math">\(\varepsilon\)</span> 表示誤差要求，<span class="math">\(\delta\)</span> 表示距離限制。</p>
+<p><em>寫程式判斷浮點數是否相等時，常用 <code>epsilon</code> 表示允許的誤差（浮點數有舍入誤差，直接判等容易出問題），和這裡的 <span class="math">\(\varepsilon\)</span> 意思相近。<code>delta</code> 則常表示差值或變化量，比如 <code>deltaTime</code>；這裡的 <span class="math">\(\delta\)</span> 具體表示距離限制。</em></p>
+<p>但只說“一個”還不夠。是挑一個容易滿足的誤差要求就行，還是要求無論誤差多小，都能給出這樣的保證？定義說的是後者。所以開頭才要寫“對任意 <span class="math">\(\varepsilon&gt;0\)</span>，存在 <span class="math">\(\delta&gt;0\)</span>”：<strong>無論提出怎樣的正誤差要求，都能找到相應的距離限制</strong>。</p>
+<p>這樣看，定義裡的不等式說明誤差和距離怎麼算，“任意”和“存在”則說明這個保證要做到什麼程度。它們也有專門的符號，分別是 <span class="math">\(\forall\)</span> 和 <span class="math">\(\exists\)</span>，於是定義的開頭可以寫成 <span class="math">\(\forall\varepsilon&gt;0\,\exists\delta&gt;0\)</span>。這兩個詞平時也用，似乎沒什麼特別，但在數學裡，它們有明確的名字，叫量詞。</p>
+<p>這裡的量詞，和語文課上“一本書”“三隻貓”裡的“本”“只”不是一回事。數學量詞更接近日常說的“所有”“至少有一個”。</p>
+<ul>
+<li>
+<p><span class="math">\(\forall\)</span> 是<strong>全稱量詞</strong>，讀作“對任意”或“對所有”。</p>
+<p><em>它是倒過來的大寫字母 A，由邏輯學家<a href="https://zh.wikipedia.org/wiki/格哈德·根岑">格哈德·根岑</a>引入，可以聯絡英文 all（所有）來記。</em></p>
+</li>
+<li>
+<p><span class="math">\(\exists\)</span> 是<strong>存在量詞</strong>，讀作“存在至少一個”。</p>
+<p><em>它是反寫的大寫字母 E，源於<a href="https://zh.wikipedia.org/wiki/朱塞佩·皮亞諾">朱塞佩·皮亞諾</a>表示存在的記號，可以聯絡英文 exists（存在）來記。</em></p>
+</li>
+</ul>
+<p>“任意”要求討論範圍裡的<strong>每個物件都滿足條件</strong>，不能遺漏。“存在”則只要求<strong>至少有一個</strong>，也沒有說只能有一個。</p>
+<p>這樣看，兩個符號本身倒是不難。難的是，它們放在一起之後，順序也有意義。</p>
+<h2>每個人喜歡的書</h2>
+<p>“每個人都有一本喜歡的書”和“有一本書，所有人都喜歡”，顯然是兩回事。</p>
+<p>前一句裡，你可以喜歡小說，我可以喜歡數學書，大家各有各的。後一句就麻煩了，要找到一本大家都喜歡的書。</p>
+<p>為了把這件事寫成數學表示式，先約定 <span class="math">\(x\)</span> 表示我們討論的人，<span class="math">\(y\)</span> 表示我們討論的書，再用 <span class="math">\(P(x,y)\)</span> 表示“人 <span class="math">\(x\)</span> 喜歡書 <span class="math">\(y\)</span>”。</p>
+<p>第一句話就可以寫成：</p>
+<div class="math">$$
+\forall x\,\exists y\,P(x,y)
+$$</div>
+<p>第二句話則是：</p>
+<div class="math">$$
+\exists y\,\forall x\,P(x,y)
+$$</div>
+<p>看起來只是換了兩個符號的位置，要求卻變了。</p>
+<p>第一種寫法，先任意選一個人，再為這個人找一本喜歡的書。選出來的書，可以隨著人的不同而變化。</p>
+<p>第二種寫法，先找一本書，再檢查是不是所有人都喜歡它。書已經選定了，不能看到有人不喜歡，就臨時換成另一本。</p>
+<p>所以，量詞順序還規定了一件事：<strong>後面的選擇，取決於前面給定的哪些物件</strong>。這個區別，在日常說話時可能靠語境就過去了，數學裡卻需要寫清楚。</p>
+<h2>這個 P 是函式麼</h2>
+<p>看到 <span class="math">\(P(x,y)\)</span>，我又有一個疑問：它長得和函式差不多，是函式麼？</p>
+<p>這裡一般把它叫作“<strong>謂詞</strong>”。這個名字有點陌生，但放到剛才的例子裡，就是一個真假取決於 <span class="math">\(x\)</span> 和 <span class="math">\(y\)</span> 的判斷。</p>
+<p>“人 <span class="math">\(x\)</span> 喜歡書 <span class="math">\(y\)</span>”，在人和書還沒有指定的時候，我們不知道它是真是假。換成具體的人和書，就成了一個可以判斷真假的命題。</p>
+<p>也可以把謂詞理解成<strong>返回真假的函式</strong>：</p>
+<div class="math">$$
+P:\text{人集合}\times\text{书集合}\to\{\text{真},\text{假}\}
+$$</div>
+<p>這裡的 <span class="math">\(\times\)</span> 表示<strong>笛卡爾積</strong>，也就是把一個人和一本書配成一對；箭頭表示把這對物件對映到真或假。這樣一說，對程式設計師而言就容易理解了，有點像一個返回布林值的函式。</p>
+<p>當然，數學裡把它寫出來，並不意味著我們就有一個程式，能自動判斷所有人到底喜歡哪本書。它首先是在表達一個條件。</p>
+<p>謂詞負責說“<strong>滿足什麼條件</strong>”，量詞負責說“<strong>哪些物件要滿足這個條件</strong>”。兩者組合起來，就能把前面那兩句話的區別寫清楚。</p>
+<h2>回頭再看極限</h2>
+<p>有了這個例子，再看“對任意 <span class="math">\(\varepsilon&gt;0\)</span>，存在 <span class="math">\(\delta&gt;0\)</span>”，就好理解一些。</p>
+<p><span class="math">\(\varepsilon\)</span> 是對函式值<strong>誤差的要求</strong>，<span class="math">\(\delta\)</span> 是對自變數<strong>距離的限制</strong>。先提出誤差要求，再根據這個要求，找到合適的距離限制。</p>
+<p>以 <span class="math">\(f(x)=2x\)</span> 為例，當 <span class="math">\(x\)</span> 趨近於 <span class="math">\(1\)</span> 時，函式值趨近於 <span class="math">\(2\)</span>。因為：</p>
+<div class="math">$$
+|2x-2|=2|x-1|
+$$</div>
+<p>所以，無論給出多小的 <span class="math">\(\varepsilon&gt;0\)</span>，取 <span class="math">\(\delta=\varepsilon/2\)</span> 就行。只要 <span class="math">\(0&lt;|x-1|&lt;\delta\)</span>，就能保證 <span class="math">\(|2x-2|&lt;\varepsilon\)</span>。</p>
+<p>這裡的 <span class="math">\(\delta\)</span> 可以隨著 <span class="math">\(\varepsilon\)</span> 變化。誤差要求越嚴格，距離限制也可以越嚴格。但 <span class="math">\(\delta\)</span> 選定之後，<strong>範圍內的所有 <span class="math">\(x\)</span> 都必須滿足要求</strong>，不能只挑一個表現不錯的 <span class="math">\(x\)</span> 交差。</p>
+<p>原來，“無限接近”可以這樣表達：無論你把誤差標準定得多嚴格，我都能給出一個範圍，保證範圍內的函式值滿足要求。</p>
+<p>連續和一致連續，也有類似的區別。函式在一個集合上連續，允許針對不同的點，分別找合適的 <span class="math">\(\delta\)</span>；一致連續則要求，給定 <span class="math">\(\varepsilon\)</span> 之後，能找到一個 <span class="math">\(\delta\)</span>，對集合內的任意兩點都管用。</p>
+<p>一個允許<strong>距離限制隨位置變化</strong>，一個要求<strong>整個集合共用同一個距離限制</strong>。看名字只多了“一致”兩個字，實際要求卻強了不少。</p>
+<h2>這樣的語言有什麼用</h2>
+<p>到這裡，我多少理解了，為什麼數學要把普通的話寫得這麼嚴格。</p>
+<p>首先，它能<strong>把直覺變成可以檢驗的定義</strong>。“越來越接近”容易產生印象，但印象不夠明確。寫成量詞和條件之後，才知道到底要滿足什麼。</p>
+<p>然後，它還<strong>告訴我們證明該怎麼做</strong>。要證明所有物件都滿足一個條件，就不能只檢查幾個例子；要證明至少存在一個，就可以找一個滿足條件的物件，或者證明它必然存在。</p>
+<p>反過來，要推翻“所有物件都滿足”，<strong>找到一個反例就夠了</strong>。比如“所有素數都是奇數”，一個 <span class="math">\(2\)</span> 就能把它推翻，不需要把其他素數都查一遍。</p>
+<p>連<strong>否定一句話，也得看量詞</strong>。“並非所有人都喜歡這本書”，只說明至少有一個人不喜歡；“沒有人喜歡這本書”，才說明所有人都不喜歡。這兩句話不能混用。</p>
+<p>這樣的區分，也不只用於數學。比如，“每個使用者都有許可權訪問至少一臺伺服器”，並不要求所有使用者都有許可權訪問同一臺。如果要說這個要求沒有滿足，那就是“存在一個使用者，他沒有許可權訪問任何伺服器”。描述程式的條件、檢查需求的時候，也會遇到這些問題。</p>
+<p>我以前看定義，容易把注意力全放在運算子和不等式上。現在發現，還得留意誰先給定、誰後選擇，以及一個條件到底要對多少物件成立。不然計算部分看懂了，整句話還是可能讀錯意思。</p>
+<h2>還有哪些數學語言</h2>
+<p>量詞和謂詞屬於<strong>邏輯語言</strong>。再往外看，還有<strong>集合語言</strong>，用 <span class="math">\(x\in A\)</span> 表達歸屬，用 <span class="math">\(A\subseteq B\)</span> 表達包含；<strong>函式語言</strong>，用 <span class="math">\(f:X\to Y\)</span> 表達對應關係；以及代數、幾何、機率等領域常見的表達方式。</p>
+<p>還有<strong>遞迴</strong>這樣的定義方式，用已經定義的物件繼續定義後面的物件。比如 <span class="math">\(a_0=1\)</span>，<span class="math">\(a_{n+1}=2a_n\)</span>，就是從 <span class="math">\(1\)</span> 開始，每次翻倍。</p>
+<p>這些說法也不是互相隔開的。一句 <span class="math">\(\forall x\in\mathbb R,\ f(x)\geq0\)</span>，就同時用到了量詞、集合、函式和不等式。</p>
+<p>這些東西，後面學到哪裡就繼續研究到哪裡。接下來再遇到定義，可以先問一句：<strong>這句話到底在要求什麼？</strong> 至於背下來，等讀通了再背，應該會容易一點。</p>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

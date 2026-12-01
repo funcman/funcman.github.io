@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Why the Famicom Game Mother Is Hard to Localize into Chinese" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/why_is_it_difficult_to_chineseize_fc_mother.html" />
+					<link rel="alternate" hreflang="en" href="../en/why_is_it_difficult_to_chineseize_fc_mother.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/why_is_it_difficult_to_chineseize_fc_mother.html">
+					<link rel="alternate" hreflang="zh-CN" href="../why_is_it_difficult_to_chineseize_fc_mother.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Why the Famicom Game Mother Is Hard to Localize into Chinese · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../why_is_it_difficult_to_chineseize_fc_mother.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/why_is_it_difficult_to_chineseize_fc_mother.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/why_is_it_difficult_to_chineseize_fc_mother.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Why the Famicom Game Mother Is Hard to Localize into Chinese</h1>
+	<time class="post-date" datetime="2023-01-13">2023-01-13</time>
+	<p>The FC game Earth Adventure is a famous work on the Red and White machine. As an RPG, it has a lot of text. Such a game should have had a Hanish version, after all these years of Chinese games. But in fact it just didn't. I'm developing a new technology as a red and white machine, and I'm trying to do a technical analysis of how difficult this game is.</p>
+<p><img alt="Headline of Earth Adventures" src="../images/fc-mother-title.png"> <img alt="Earth Adventure Dialogue" src="../images/fc-mother-talk.png"></p>
+<p>Some of the basic messages of Earth Adventure: it's a daily game entitled “Mother”. There are no official English versions, but there are enthusiasts who change the English version. From Mapper's point of view, it's a Mapper4 game, using MMC3 chips.</p>
+<p><a href="./mmc3_irqs.html">MMC3 supports IRQ interruptions</a>, it can count the scanners and trigger IRQ interruptions when PPU draws the N scans. In IRQ interrupts the execution code, we can change the data on which the PPU draws. This means that we can get a screen-spectrum mapping. For example, during the N scan, the map of the CHR-ROM was changed by the Pattern Table. Then, during the M scan, the drawing sheet is changed back. This allows more CHRs (in the background) to be drawn across the section (Bank).</p>
+<p>Let's see here what we're looking at in the battle scene of Earth Adventure:</p>
+<p><img alt="In battle." src="../images/mother-fighting-screenshot.png"></p>
+<p>We're decomposed from the graphics process to see how IRQ has changed the map to achieve the mapping of the screen:</p>
+<blockquote>
+<p>The picture is too big, if you can't see it, please leave the right button on the picture " Open the picture in the new tab " and zoom in on the view.</p>
+</blockquote>
+<p><img alt="The change in the PPU's mapping of Earth Adventures" src="../images/ppu-changes-of-mother.png"></p>
+<p>The PPU debugging function of the Mesen emulator, which has the advantage of locating not only the scanner but also the PPU clock cycle (cycle), allows us to know how many IRQ break codes have been executed in the PPU cycle.</p>
+<p>A total of 10 clips were intercepted, which is explained below:</p>
+<blockquote>
+<p>Note here is Mesen's nametable Viewer, which is not used to show real-time results of scans that draw pixel points on the screen.
+It gives visual PPU data, which most simulators debug.</p>
+</blockquote>
+<ol>
+<li>At the outset, this is the same as the end of the previous frame.</li>
+<li>When drawing scan line 1 and running to 340 PPU clock loops (under<code>S1C340</code>In this form, the first PPU sample sheet was cut to the relevant section of the enemy in the CHR-ROM.</li>
+<li>At the third to sixth cut-off points (from S2C40 to S2C130), we can see that Table 1 has been cut only to the relevant part of the enemy. I guess it's because there's a bigger enemy in the back, like BOSS. And the procedure is a set one.</li>
+<li>From the sixth cut-off point, S78C323, we can see that table 1 is gradually retrieving the relevant sections of the text interface. So that PPU can draw the text interface again.</li>
+</ol>
+<p>This led to the mapping of screen subregions.</p>
+<p>Something a little more advanced, for example.<a href="https://en.wikipedia.org/wiki/Kirakira_(video_game)">"DX Night of Bright Stars"</a>. The sky and the ground in this motion picture are the impact of the visual scrolls drawn from screens.</p>
+<p><img alt="DX starlight night" src="../images/kira-kira-star-night-dx.gif"></p>
+<p>In general, PPU draws a pixel, measured as a PPU clock cycle. Under NTSC television, three PPU clock cycles correspond to one CPU clock cycle.</p>
+<p>Although the red and white machine's screen pixels are 256 x 240 points, not every pixel is counted as a PPU clock cycle. The electron beams of the television set are before entering the next scanner (horizontally scanned) and, in addition to 256 pixels, there are 84 additional PPU clock cycles (perhaps more than 84, I'm not sure, I'm new).</p>
+<p>For more information, see:<a href="https://www.nesdev.org/wiki/PPU_rendering">NESDev Wiki - PPU Render</a></p>
+<blockquote>
+<p>**What's the CPU clock cycle? **
+In short, for example,<code>LDA #$01</code>Two CPU clock cycles are required for implementation.
+This is the corresponding machine code for this compilation.<code>0xA9 0x01</code>It's about two bytes.
+For more information, see:<a href="https://www.nesdev.org/wiki/Cycle_reference_chart">NESDev Wiki - Clock Cycle Reference Script</a></p>
+</blockquote>
+<p>So much has been said. So what's the difficulty of the Hanking of Earth Adventure?</p>
+<p>We're looking at a pre-game outdoor scene, opening the frame of the menu interface:</p>
+<p><img alt="Earth Adventures menu." src="../images/fc-mother-menu.png"></p>
+<p>Look at that. <strong>PSI </strong>option, where the word model is in the CHR-ROM section, and which Japanese text is not. We'll look at the PSI's pre- and post-profiling process using the Mesen Simulator debugging:</p>
+<p><img alt="&quot;Earth Adventure&quot; changes around PPU when drawing menu PSI." src="../images/ppu-changes-of-mother2.png"></p>
+<p>As we can see, at S64C8, the English symmetry had already been cut to scale 1. PSI was now normally drawn by PPU.</p>
+<p>By S64C56, the English-synthesis section in Table 1 was cut back to the scene.</p>
+<p>This is a fucking scan! So Earth Adventures is not scrutinizing the screens to switch to a CHR-ROM.</p>
+<p>Whether or not the original developers did so, this made Han's Earth Adventure difficult.</p>
+<p>In contrast to the English and Japanese pseudonyms, the Chinese text is large in size and cannot be replaced in a very short PPU cycle. In the case of PSI, only 24 pixels, the original developer completed the retrieving of the scene in 24 PPU clock cycles (8 CPU clock cycles). This is an impossible task for Chinese. Unless it is a menu item, the same pattern address space is not shared with the large text, and is non-encoded. For the very limited image of the red and white machines, a large part of the Chinese text is shown in a frame, which cannot be completed by simply switching the CHR-ROM segment map.</p>
+<p>So, is there any way to do this? Still there. When we look at those Chinese RPG cards, we find that they are actually basically CHR-RAM.</p>
+<p><img alt="CHR-RAM" src="../images/chr-ram.png"></p>
+<p>With CHR-RAM, we can place the Chinese word model in the PRG-ROM and compress it (one pixel can have four values, so the symmetry can be stacked). In the NMI interruption, all the Chinese required for the next frame was then moved to the CHR-RAM. Finally, when PPU shows the picture, the map sheet is mapped to the CHR-RAM.</p>
+<p><img alt="&quot;The Heavy Armor.&quot;" src="../images/fc-metal-max-zh-title.png"></p>
+<p>For example, the "D" version of "Reloading Armored" is a Hanish version. It's...<a href="https://www.nesdev.org/wiki/INES_Mapper_074">Mapper74</a>It's also an MMC3 Mapper, capable of sending IRQ. It also used 74LS138 and 74LS139 chips, redirecting paragraphs 8 and 9 of the CHR-ROM of 1 KiB to CHR-RAM of 2 KiB.</p>
+<blockquote>
+<p>Yeah, with a 74 chip you can make a Mapper. I wonder if IRQ disruptions can be achieved with a generic logical chip.</p>
+</blockquote>
+<p><img alt="&quot;Soldier heavy&quot; shows Chinese." src="../images/fc-metal-max-zh.png"></p>
+<p>For example, in this frame of dialogue in Heavy Armour, we can see:</p>
+<p><img alt="&quot;Reloading Armours&quot; shows changes in PPUs in Chinese." src="../images/ppu-changes-of-mother3.png"></p>
+<p>At S145C0, the PPU sample map of content already met the need to display Chinese. Moreover, only the words used in the CHR-RAM were used as a basis for the organization of the symphonies.</p>
+<blockquote>
+<p>For the common purpose, it is certain that the schematics in the ROM (possibly PRG-ROM, or CHR-ROM) are not organized in this way.
+The words "Display as 8x16 sprites" are selected here, so that the stylists in "Reloader" are easily visible.</p>
+</blockquote>
+<p>Of course, the Reloader did not locate the PPU clock cycle to change the map map, as Earth Adventures did. It has a dialogue box that directly and completely covers the bottom half of the game.</p>
+<p><img alt="Dialog covers scenes" src="../images/fc-metal-max-zh2.png"> <img alt="Panorama of the scene" src="../images/fc-metal-max-zh3.png"></p>
+<p>Well, by this point, the difficulties of the Hanking of Earth Adventure have been largely explained. It shouldn't be impossible, it's just extremely difficult. The game is expanded with the support of the CHR-RAM and the choice of a suitable Mapper program. The simulator may not support it well (see figure below). If we want to put the game in Han's game,<a href="https://krikzz.com/our-products/cartridges/n8-pro-fami.html">N8 Burn Card</a>Or make an MMC3 physical tape, it is difficult to make it operational.</p>
+<p><img alt="Mesen doesn't really support the viewing of the CHR with the CHR-RAM game." src="../images/mesen-donot-support-show-chr-with-ram.png"></p>
+<p>As a freshman, there may be mistakes and a desire for instruction.</p>
+</div>
+		</div>
+	</body>
+</html>

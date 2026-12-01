@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="Arch Linux 的基本安裝" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../zh-hant/basic_arch_linux_installation.html" />
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/basic_arch_linux_installation.html">
+					<link rel="alternate" hreflang="zh-CN" href="../basic_arch_linux_installation.html">
+					<link rel="alternate" hreflang="en" href="../en/basic_arch_linux_installation.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Arch Linux 的基本安裝 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../zh-hant/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="../basic_arch_linux_installation.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/basic_arch_linux_installation.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/basic_arch_linux_installation.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Arch Linux 的基本安裝</h1>
+	<time class="post-date" datetime="2026-04-18">2026年04月18日 星期六</time>
+	<p>好久沒寫部落格，最近AI浪潮，忙瘋了，反而做事的效率上來了。於是開了一堆坑，比如繼續寫部落格。</p>
+<h2>為什麼是Arch？</h2>
+<p>我一直是Debian/Ubuntu的使用者，以前還作為Desktop來用。這幾年它們主要作為Server的OS，很好用，也不打算換。</p>
+<p>而Arch，我主要是看中它的高度可折騰性。我希望藉由Arch能夠回到將Linux作為Desktop方面的生產主力的狀態。</p>
+<p>應該有好處。</p>
+<p>這個安裝筆記只是一個基本安裝的記錄，不僅沒做到Desktop的程度，連使用者都沒設定。不著急，慢慢來。後面有進展我還會更新本篇。</p>
+<h2>學習資料</h2>
+<ul>
+<li>
+<p><a href="https://github.com/nakanomikuorg/arch-guide">https://github.com/nakanomikuorg/arch-guide</a> 我主要是照這套來安裝的，這篇筆記甚至可以可以說照搬了這套資料。</p>
+</li>
+<li>
+<p><a href="https://github.com/ArchLinuxStudio/ArchLinuxTutorial">https://github.com/ArchLinuxStudio/ArchLinuxTutorial</a> 👆上面那套提及的資料，偏嚴肅一點。</p>
+</li>
+</ul>
+<h2>機器環境</h2>
+<p>我使用了<strong>VirtualBox</strong>來作為安裝機器，給了2核2G，64G硬碟。</p>
+<p>後面我再找實體機器來安裝，比如一臺2012年的MBA。</p>
+<p>好了，接下來把iso檔案塞進vbox，開始安裝～</p>
+<h2>確認UEFI模式</h2>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>/sys/firmware/efi/efivars
+</code></pre></div>
+
+<h2>確認網路</h2>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>bilibili.com
+</code></pre></div>
+
+<h2>設定時鐘</h2>
+<div class="highlight"><pre><span></span><code>timedetectl<span class="w"> </span>set-ntp<span class="w"> </span><span class="nb">true</span>
+timedatectl<span class="w"> </span>set-timezon<span class="w"> </span>Asia/Shanghai
+timedatectl<span class="w"> </span>status
+</code></pre></div>
+
+<h2>設定映象</h2>
+<p>編輯映象列表檔案</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/pacman.d/mirrorlist
+</code></pre></div>
+
+<p>透過正則替換註釋掉所有映象</p>
+<div class="highlight"><pre><span></span><code><span class="p">:</span><span class="k">v</span><span class="sr">/^\(#\|\s*$\)/</span> s<span class="sr">/^/</span>#/
+</code></pre></div>
+
+<p>然後把中科大的映象放在最前面</p>
+<div class="highlight"><pre><span></span><code>Server = https://mirrors.ustc.edu.cn/archlinux/$repo/os/$arch
+
+## Arch Linux ...
+##
+## ...
+</code></pre></div>
+
+<h2>分割槽與格式化</h2>
+<h3>分割槽</h3>
+<p>檢查當前分割槽狀況</p>
+<div class="highlight"><pre><span></span><code>lsblk
+</code></pre></div>
+
+<p>然後進行分割槽操作，一般SATA盤是sda、sdb之類，NVME盤是nvme0n1、nvme1n2之類，後面根據我的實際情況來</p>
+<div class="highlight"><pre><span></span><code>cfdisk<span class="w"> </span>/dev/sda
+</code></pre></div>
+
+<p>可以Delete原本的分割槽，然後在Free space上New新的分割槽，可以透過Type設定分割槽型別</p>
+<ol>
+<li>第一個分割槽建256M，如果已經存在就別刪除繼續用，新建記得型別用EFI System</li>
+<li>第二個分割槽用滿幾乎全部磁碟，留兩倍記憶體容量給交換分割槽就行，型別就是預設的Linux filesystem</li>
+<li>第三個分割槽給虛擬記憶體交換，用盡剩餘的空間即可，型別選Linux swap</li>
+</ol>
+<p>然後Write寫入，要敲yes確認，然後Quit退出cfdisk，然後檢視一下分割槽情況</p>
+<div class="highlight"><pre><span></span><code>lsblk
+</code></pre></div>
+
+<h3>格式化</h3>
+<p>sda1是EFI分割槽，如果分割槽時就存在，那麼不要刪除也不要格式化，如果是之前新建的則要格式化</p>
+<div class="highlight"><pre><span></span><code>mkfs.fat<span class="w"> </span>-F32<span class="w"> </span>/dev/sda1
+</code></pre></div>
+
+<p>格式化sda2，用Btrfs</p>
+<div class="highlight"><pre><span></span><code>mkfs.btrfs<span class="w"> </span>-L<span class="w"> </span>Arch<span class="w"> </span>/dev/sda2
+</code></pre></div>
+
+<p>格式化sda3</p>
+<div class="highlight"><pre><span></span><code>mkswap<span class="w"> </span>/dev/sda3
+</code></pre></div>
+
+<p>建立子卷，先掛載sda2到/mnt</p>
+<div class="highlight"><pre><span></span><code>mount<span class="w"> </span>-t<span class="w"> </span>btrfs<span class="w"> </span>-o<span class="w"> </span><span class="nv">compress</span><span class="o">=</span>zstd<span class="w"> </span>/dev/sdxn<span class="w"> </span>/mnt
+</code></pre></div>
+
+<p>可以看一下掛載情況</p>
+<div class="highlight"><pre><span></span><code>df<span class="w"> </span>-h
+</code></pre></div>
+
+<p>建立兩個子卷</p>
+<div class="highlight"><pre><span></span><code>btrfs<span class="w"> </span>subvolume<span class="w"> </span>create<span class="w"> </span>/mnt/@
+btrfs<span class="w"> </span>subvolume<span class="w"> </span>create<span class="w"> </span>/mnt/@home
+</code></pre></div>
+
+<p>然後看一下子卷情況</p>
+<div class="highlight"><pre><span></span><code>btrfs<span class="w"> </span>subvolume<span class="w"> </span>list<span class="w"> </span>-p<span class="w"> </span>/mnt
+</code></pre></div>
+
+<p>解除安裝/mnt</p>
+<div class="highlight"><pre><span></span><code>umount<span class="w"> </span>/mnt
+</code></pre></div>
+
+<p>掛載分割槽目錄，要按<strong>順序</strong>來</p>
+<div class="highlight"><pre><span></span><code>mount<span class="w"> </span>-t<span class="w"> </span>btrfs<span class="w"> </span>-o<span class="w"> </span><span class="nv">subvol</span><span class="o">=</span>/@,compress<span class="o">=</span>zstd<span class="w"> </span>/dev/sda2<span class="w"> </span>/mnt
+mkdir<span class="w"> </span>/mnt/home
+mount<span class="w"> </span>-t<span class="w"> </span>btrfs<span class="w"> </span>-o<span class="w"> </span><span class="nv">subvol</span><span class="o">=</span>/@home,compress<span class="o">=</span>zstd<span class="w"> </span>/dev/sda2<span class="w"> </span>/mnt/home
+mkdir<span class="w"> </span>/mnt/boot
+mount<span class="w"> </span>/dev/sda1<span class="w"> </span>/mnt/boot
+swapon<span class="w"> </span>/dev/sda3
+</code></pre></div>
+
+<p>完了可以用檢查下</p>
+<div class="highlight"><pre><span></span><code>df<span class="w"> </span>-h
+free<span class="w"> </span>-h
+</code></pre></div>
+
+<h2>安裝系統</h2>
+<h3>安裝基礎包</h3>
+<div class="highlight"><pre><span></span><code>pacstrap<span class="w"> </span>/mnt<span class="w"> </span>base<span class="w"> </span>base-devel<span class="w"> </span>linux<span class="w"> </span>linux-firmware<span class="w"> </span>btrfs-progs
+</code></pre></div>
+
+<h3>處理虛擬控制檯相關報錯</h3>
+<p>如果上面的安裝過程中有<code>ERROR: file not found: '/etc/vconsole.conf'</code>的錯誤，就需要自己建立一個<code>/etc/vconsole.conf</code></p>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;KEYMAP=us&#39;</span><span class="w"> </span>&gt;<span class="w"> </span>/mnt/etc/vconsole.conf
+</code></pre></div>
+
+<p>然後重新生成<strong>initramfs 映象</strong>，這樣系統才知道我們加了這個檔案</p>
+<div class="highlight"><pre><span></span><code>arch-chroot<span class="w"> </span>/mnt<span class="w"> </span>mkinitcpio<span class="w"> </span>-P
+</code></pre></div>
+
+<p>如果還提示核心模組不存在，就執行</p>
+<div class="highlight"><pre><span></span><code>arch-chroot<span class="w"> </span>/mnt<span class="w"> </span>pacman<span class="w"> </span>-Syu<span class="w"> </span>linux
+</code></pre></div>
+
+<p>重新按照核心，再次執行</p>
+<div class="highlight"><pre><span></span><code>arch-chroot<span class="w"> </span>/mnt<span class="w"> </span>mkinitcpio<span class="w"> </span>-P
+</code></pre></div>
+
+<h3>安裝必要功能軟體</h3>
+<div class="highlight"><pre><span></span><code>pacstrap<span class="w"> </span>/mnt<span class="w"> </span>networkmanager<span class="w"> </span>vim<span class="w"> </span>sudo<span class="w"> </span>zsh<span class="w"> </span>zsh-completions
+</code></pre></div>
+
+<h3>生成fstab</h3>
+<div class="highlight"><pre><span></span><code>genfstab<span class="w"> </span>-U<span class="w"> </span>/mnt<span class="w"> </span>&gt;<span class="w"> </span>/mnt/etc/fstab
+cat<span class="w"> </span>/mnt/etc/fstab
+</code></pre></div>
+
+<h3>切換到新系統</h3>
+<div class="highlight"><pre><span></span><code>arch-chroot<span class="w"> </span>/mnt
+</code></pre></div>
+
+<h2>設定主機名和HOSTS</h2>
+<p>編輯主機名設定檔案</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/hostname
+</code></pre></div>
+
+<p>我設定成 <code>funcman-arch</code></p>
+<p>注意主機名只能包含字母、數字、連字元(-)、點(.)和下劃線(_)</p>
+<p>設定hosts</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/hosts
+</code></pre></div>
+
+<p>我的設定</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1   localhost.localdomain localhost
+::1         localhost.localdomain localhost
+127.0.1.1   funcman-arch.localdomain funcman-arch
+</code></pre></div>
+
+<p>加上的<code>127.0.1.1</code>雖然不是必須的，設定了可以避免一些問題</p>
+<h2>設定時區和地域</h2>
+<p>連結上時區檔案即可</p>
+<div class="highlight"><pre><span></span><code>ln<span class="w"> </span>-sf<span class="w"> </span>/usr/share/zoneinfo/Asia/Shanghai<span class="w"> </span>/etc/localtime
+</code></pre></div>
+
+<p>再把時間同步到硬體</p>
+<div class="highlight"><pre><span></span><code>hwclock<span class="w"> </span>--systohc
+</code></pre></div>
+
+<p>設定Locale</p>
+<p>開啟設定檔案</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/locale.gen
+</code></pre></div>
+
+<p>找到<code>en_US.UTF-8 UTF-8</code>和<code>zh_CN.UTF-8 UTF-8</code>，將<code>#</code>註釋去掉</p>
+<p>然後執行</p>
+<div class="highlight"><pre><span></span><code>locale-gen
+<span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;LANG=en_US.UTF-8&#39;</span><span class="w"> </span>&gt;<span class="w"> </span>/etc/locale.conf
+</code></pre></div>
+
+<h2>為 root 使用者設定密碼</h2>
+<div class="highlight"><pre><span></span><code>passwd<span class="w"> </span>root
+</code></pre></div>
+
+<p>輸入兩遍相同的密碼</p>
+<h2>安裝微碼</h2>
+<p>根據你用的CPU製造商安裝對應的微碼</p>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-S<span class="w"> </span>intel-ucode<span class="w"> </span><span class="c1">#Intel</span>
+pacman<span class="w"> </span>-S<span class="w"> </span>amd-ucode<span class="w"> </span><span class="c1">#AMD</span>
+</code></pre></div>
+
+<p>虛擬機器就不用裝了</p>
+<h2>安裝載入程式</h2>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-S<span class="w"> </span>grub<span class="w"> </span>efibootmgr<span class="w"> </span>os-prober
+grub-install<span class="w"> </span>--target<span class="o">=</span>x86_64-efi<span class="w"> </span>--efi-directory<span class="o">=</span>/boot<span class="w"> </span>--bootloader-id<span class="o">=</span>ARCHBOOT
+</code></pre></div>
+
+<p>編輯GRUB配置，定製一下</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/default/grub
+</code></pre></div>
+
+<p>找到<code>GRUB_CMDLINE_LINUX_DEFAULT</code>，做以下修改：</p>
+<ul>
+<li>去掉 <code>quiet</code></li>
+<li>把 <code>loglevel</code> 從 <code>3</code> 改成 <code>5</code></li>
+<li>加入 <code>nowatchdog</code> 引數，這可以顯著提高開關機速度</li>
+</ul>
+<p>生成配置</p>
+<div class="highlight"><pre><span></span><code>grub-mkconfig<span class="w"> </span>-o<span class="w"> </span>/boot/grub/grub.cfg
+</code></pre></div>
+
+<h2>結束安裝</h2>
+<p>執行</p>
+<div class="highlight"><pre><span></span><code><span class="nb">exit</span><span class="w">           </span><span class="c1">#退回安装环境</span>
+umount<span class="w"> </span>-R<span class="w"> </span>/mnt<span class="w"> </span><span class="c1">#卸载新分区</span>
+reboot<span class="w">         </span><span class="c1">#重启</span>
+</code></pre></div>
+
+<p>重啟時記得移除安裝介質。</p>
+<p>暫時完事～</p>
+</div>
+		</div>
+	</body>
+</html>

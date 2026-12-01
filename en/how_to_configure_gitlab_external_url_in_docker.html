@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Configuring the External URL for GitLab in Docker" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/how_to_configure_gitlab_external_url_in_docker.html" />
+					<link rel="alternate" hreflang="en" href="../en/how_to_configure_gitlab_external_url_in_docker.html">
+					<link rel="alternate" hreflang="zh-CN" href="../how_to_configure_gitlab_external_url_in_docker.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/how_to_configure_gitlab_external_url_in_docker.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Configuring the External URL for GitLab in Docker · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../how_to_configure_gitlab_external_url_in_docker.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/how_to_configure_gitlab_external_url_in_docker.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/how_to_configure_gitlab_external_url_in_docker.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Configuring the External URL for GitLab in Docker</h1>
+	<time class="post-date" datetime="2022-06-09">2022-06-09</time>
+	<p>A NAS server was installed at home, and a Docker was installed on NAS, so a lot of in-house services were made to run on Docker.</p>
+<p>But there was a problem in setting GitLab, and after a few changes, this was a very simple approach.</p>
+<p>Let's get to the point. Most services are Web-based and require exposure to 80 ports. There are many services on Docker, and the IP shared mainframe is fine, but the port must be specified and then map to the 80 ports in the container.</p>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># docker run --detach                       \</span>
+<span class="w">    </span>-p<span class="w"> </span><span class="m">11443</span>:443<span class="w"> </span>-p<span class="w"> </span><span class="m">11480</span>:80<span class="w"> </span>-p<span class="w"> </span><span class="m">11422</span>:22<span class="w">    </span><span class="se">\</span>
+<span class="w">    </span>--name<span class="w"> </span>gitlab<span class="w">                           </span><span class="se">\</span>
+<span class="w">    </span>--restart<span class="w"> </span>always<span class="w">                        </span><span class="se">\</span>
+<span class="w">    </span>-v<span class="w"> </span>/gitlab/config:/etc/gitlab<span class="w">           </span><span class="se">\</span>
+<span class="w">    </span>-v<span class="w"> </span>/gitlab/logs:/var/log/gitlab<span class="w">         </span><span class="se">\</span>
+<span class="w">    </span>-v<span class="w"> </span>/gitlab/data:/var/opt/gitlab<span class="w">         </span><span class="se">\</span>
+<span class="w">    </span>gitlab/gitlab-ce
+</code></pre></div>
+
+<p>However, in GitLab, once the project has been established, the “cloning” of the project does not automatically provide a suitable address, but only gives it:</p>
+<div class="highlight"><pre><span></span><code>http://b483cf8abf26/some_projects/project.git
+</code></pre></div>
+
+<p>It's disgusting. It's not working!</p>
+<p>According to a number of online articles, it was said to have been modified<code>/etc/gitlab/gitlab.rb</code>Medium<code>external_url</code>That line, on it. For example:</p>
+<div class="highlight"><pre><span></span><code><span class="n">external_url</span><span class="w"> </span><span class="s2">&quot;http://192.168.1.114:11480&quot;</span>
+</code></pre></div>
+
+<p>But once the changes are applied:</p>
+<div class="highlight"><pre><span></span><code>gitlab-ctl<span class="w"> </span>reconfigure
+</code></pre></div>
+
+<p>The service can't get through.</p>
+<p>What happened? Actually, this..<code>external_url</code>Once you have a port, the 80-port service will be changed to the set port. So, as set when the container was created,<code>-p 11480:80</code>It's definitely not working.</p>
+<p>Change the port map of the container, direct.<code>-p 11480:11480</code>Okay. Also, this GitLab mirror still has an 8080 port inside, so it's best not to use it, or to configure it.<code>/etc/gitlab/gitlab.rb</code>Documents:</p>
+<div class="highlight"><pre><span></span><code><span class="n">unicorn</span><span class="o">[</span><span class="s1">&#39;port&#39;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8800</span>
+</code></pre></div>
+
+<p>This unicorn port configuration was not tested, but was taken as an extract from the notes.</p>
+<p>It's a good setup.<code>external_url</code>It's just the first step, the project.<code>克隆</code>Medium<code>使用HTTP克隆</code>The address in it.<code>使用SSH克隆</code>It's not normal. It's wrong. How? Continue Configure<code>/etc/gitlab/gitlab.rb</code>Documents:</p>
+<div class="highlight"><pre><span></span><code><span class="n">gitlab_rails</span><span class="o">[</span><span class="s1">&#39;gitlab_shell_ssh_port&#39;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11422</span>
+</code></pre></div>
+
+<p>All right, reset, reset Gitlab:</p>
+<div class="highlight"><pre><span></span><code>gitlab-ctl<span class="w"> </span>reconfigure
+gitlab-ctl<span class="w"> </span>restart
+</code></pre></div>
+
+<p>There's no need to restart here. There's no need to do more. After that, the addresses in the clones should be normally available.</p>
+<p>Hey, B., we can check the port information:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># netstat -l</span>
+Active<span class="w"> </span>Internet<span class="w"> </span>connections<span class="w"> </span><span class="o">(</span>only<span class="w"> </span>servers<span class="o">)</span>
+Proto<span class="w"> </span>Recv-Q<span class="w"> </span>Send-Q<span class="w"> </span>Local<span class="w"> </span>Address<span class="w">           </span>Foreign<span class="w"> </span>Address<span class="w">         </span>State
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>.0.0.0:22<span class="w">              </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9229<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9236<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>.0.0.0:8060<span class="w">            </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9168<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9187<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9090<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9093<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9121<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8154<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8155<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8153<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8150<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8151<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8092<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8082<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8080<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>.0.0.0:11480<span class="w">           </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:3000<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>:::22<span class="w">                   </span>:::*<span class="w">                    </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>:::9094<span class="w">                 </span>:::*<span class="w">                    </span>LISTEN
+udp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>:::9094<span class="w">                 </span>:::*
+Active<span class="w"> </span>UNIX<span class="w"> </span>domain<span class="w"> </span>sockets<span class="w"> </span><span class="o">(</span>only<span class="w"> </span>servers<span class="o">)</span>
+Proto<span class="w"> </span>RefCnt<span class="w"> </span>Flags<span class="w">       </span>Type<span class="w">       </span>State<span class="w">         </span>I-Node<span class="w"> </span>Path
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5584197</span><span class="w"> </span>/var/opt/gitlab/gitaly/gitaly.socket
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5588069</span><span class="w"> </span>/var/opt/gitlab/gitaly/run/gitaly-306/sock.d/ruby.1
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5584198</span><span class="w"> </span>/var/opt/gitlab/gitaly/run/gitaly-306/sock.d/intern
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5573442</span><span class="w"> </span>/var/opt/gitlab/gitaly/run/gitaly-306/sock.d/ruby.0
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5591350</span><span class="w"> </span>/var/opt/gitlab/postgresql/.s.PGSQL.5432
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5609652</span><span class="w"> </span>/var/opt/gitlab/gitlab-rails/sockets/gitlab.socket
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5591983</span><span class="w"> </span>/var/opt/gitlab/gitlab-workhorse/sockets/socket
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5589222</span><span class="w"> </span>/var/opt/gitlab/redis/redis.socket
+</code></pre></div>
+
+<p>Because..<code>external_url</code>GitLab is completely useless.<code>80</code>Port, yes.<code>11480</code>.</p>
+<p>GitLab would actually specify an internal port according to the port of the external address.</p>
+</div>
+		</div>
+	</body>
+</html>

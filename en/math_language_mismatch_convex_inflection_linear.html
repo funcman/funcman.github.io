@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="When Mathematical Language Misleads: Convexity, Inflection Points, and Linearity" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/math_language_mismatch_convex_inflection_linear.html" />
+					<link rel="alternate" hreflang="en" href="../en/math_language_mismatch_convex_inflection_linear.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/math_language_mismatch_convex_inflection_linear.html">
+					<link rel="alternate" hreflang="zh-CN" href="../math_language_mismatch_convex_inflection_linear.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>When Mathematical Language Misleads: Convexity, Inflection Points, and Linearity · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../math_language_mismatch_convex_inflection_linear.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/math_language_mismatch_convex_inflection_linear.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/math_language_mismatch_convex_inflection_linear.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">When Mathematical Language Misleads: Convexity, Inflection Points, and Linearity</h1>
+	<time class="post-date" datetime="2026-09-05">2026-09-05</time>
+	<p>The School of Studies has a kind of hidden problem: <strong>Mathematics and everyday languages share a set of words, but often they don't match.</strong>.</p>
+<p>The "comb" image looks denty; The "touch point" is one thing in the news, another in mathematics; Linear is much more used daily -- Linear Thinking, Linear Narrative, Linear Growth -- but it's all metaphorically, not the same as mathematical definitions. These errors are not the problem of learners, but the pits left by name history: who first discovers who's famous, then who is lazy and who is in the mood for an interpreter.</p>
+<p>Yesterday I had a fight with Cam, and I went through these words one by one. This is a record of the process and a memo for those who have been tripped by the same words.</p>
+<h2>Why does a cone look like a dent?</h2>
+<p>The textbook says, <span class="math">\(f(x)=x^2\)</span> is convex. I look at the image, and it's a bowl that's dented down. It's called "deep function." People who learn calculus are probably tripped by the name once.</p>
+<p>The definition itself is clear:</p>
+<ul>
+<li><strong>Combles</strong>: any two-point connection (string) on the image, in the image as a whole <strong>Top</strong>;</li>
+<li><strong>Dives</strong>(concave): Any two-point connection on the image, in the image as a whole <strong>Bottom</strong>.</li>
+</ul>
+<p>I'm confused by the idea of naming. The day-to-day "dock/crum" describes the shape of the curve itself: the convection lens towards the outside drum and the bowl towards the inner dent. But it's not that line that's actually named by mathematical name, it's the whole area filled up above the curve, and the term is "opigraph":</p>
+<p><img alt="The convection function and its upper image" src="../images/convex_epigraph.png"></p>
+<p>Put! <span class="math">\(f(x)=x^2\)</span> The entire area above the image is covered, and a bowl of solid areas is given. Two points are left in the region, and the connection remains completely in the region — that is the definition of the truncheon. The cone is above the convection, so it's called the concubine function. The dent is symmetrically below: the area below the image (hypograph) is a condensed condensation, and is called a dent.</p>
+<p>So it's true on both sides: the instinct is right, and the curve looks like a dent; It's a name, too. The shadow above the curve is a "crumb." Just looking at not the same thing. It's easy to remember: <strong>Don't look at the line. Look at the shadow on the line.</strong>. Or a back-coop: a cone can go up and hold the water.</p>
+<p>There's a follow-up to this. Someone came to me with a map of the hills: "How can it be a dent when it's up there?" The answer is also the same rule - the line of hill-like images is below the curve, and the shadow area below the curve is condensed, so it is a dent function. It is not an illusion that a name is the opposite of a face. It is the intuitive intuitive in itself.</p>
+<h2>Turnover: Mathematics and economics talk.</h2>
+<p>And when you're done with the condensed, you'll ask, "What are the functions that are neither condensed nor condensed?" The answer is most of the "a bit crooked" functions, for example. <span class="math">\(x^3\)</span>、<span class="math">\(\sin x\)</span>. Their second-stage guide numbers vary, and there is an inverse point on the image, with the opposite cavity on both sides.</p>
+<p>There's one thing to remember at the mathematical point, and the confusion behind it is all here: <strong>The turn points are only turning the curves, not turning the trend.</strong>.</p>
+<p><img alt="The mathematical turning point: the trend is the same. It's just a curved turn." src="../images/inflection_point.png"></p>
+<p>Yes, it is. <span class="math">\(f(x)=x^3+3x\)</span>. It has a turning point at its origin, a dimpled left (slower growth) and a condensed (accelerated increase) right, but the slope of the orange cutter remains positive and the function is rising from beginning to end. It's going up before the turn, it's going up after the turn, it's going to go up slowly, it's going to go up faster. In the language of the guide: <span class="math">\(f''\)</span> mutations, and <span class="math">\(f'\)</span> The symbol has nothing to do with.</p>
+<p>And then in the economics context, things go wrong.</p>
+<p>In microeconomics, when it comes to specific functions, the definition of the "tangular" is consistent with that of mathematics: the turning point of the total cost function corresponds to the marginal cost, which is decreasing to increasing, and the turning point of the production function corresponds to the starting point of the "minority pay decline". That's not a problem.</p>
+<p>But the "cracker" in macroeconomics and journalism is basically another thing. The "closure of the house price" means that the house price has changed from an increase to a decline; The economic turning point means that the rate of growth has shifted from a downward to a rebound. It's a reverse of the trend, mathematically called the extreme point or point of turn, and it's completely different from the point of turn:</p>
+<p><img alt="The &quot;turn&quot; in economics is actually a turning point." src="../images/turning_point.png"></p>
+<p>A comparison of the criteria:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Mathematics point.</th>
+<th>Economics/news "Treatment"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What's the change?</td>
+<td>Second-stage guide number <span class="math">\(f''\)</span>(Blank direction)</td>
+<td>First-class guide number <span class="math">\(f'\)</span>(GROWLING)</td>
+</tr>
+<tr>
+<td>Trends themselves</td>
+<td>No change, just accelerate the rate of change (or vice versa)</td>
+<td>Inverted, up, down, down.</td>
+</tr>
+<tr>
+<td>English</td>
+<td>inflection point</td>
+<td>turning point</td>
+</tr>
+</tbody>
+</table>
+<p>This confusion is to a large extent a translation accident. In English, the difference is clear, and the Chinese is all translated into the "Turning Point." The word "turn point" sounds like a natural "turn" and the media is the mainstream.</p>
+<p>There are practical consequences to this misapprehension. The next time you see a report of a "closure of an indicator", you can ask more: is it a change of pace or of direction? "The rise in the price of a house" (the increase has been slow but is still rising) and "the price of a house" (the beginning of the fall) have a very different meaning for decisions to buy a house, and many reports have deliberately or inadvertently obscured the distinction. In most cases, the media speak of the latter.</p>
+<h2>What's "linear"?</h2>
+<p>The first two are questions of "name perspective" and "translation" and the more serious is the "linear": it's probably the most important adjective in mathematics, but it's also the best dilution in everyday usage. It's a word worth talking about.</p>
+<h3>Two strict definitions.</h3>
+<p>Math, a map. <span class="math">\(f\)</span> It's linear, when and when two characteristics are satisfied:</p>
+<ul>
+<li><strong>Rectangular</strong>（homogeneity）：<span class="math">\(f(\alpha x) = \alpha f(x)\)</span>, as many times as input scale, and as many times as output scale;</li>
+<li><strong>Addability</strong>（additivity）：<span class="math">\(f(x+y) = f(x) + f(y)\)</span>, the input add up, which is equal to the output add up.</li>
+</ul>
+<p>There's nothing else about these two articles. But the whole linear algebra, by its very nature, is the expression of these two principles.</p>
+<p>Look at a pit that many people have stepped on:<span class="math">\(f(x)=2x+1.5\)</span> Is it a linear function?</p>
+<p><img alt="Linear vs imitation: Nothing but the original is a difference." src="../images/linear_vs_affine.png"></p>
+<p>The word "linear" in the day-to-day and engineering is mostly about "image is a straight line". The "linear growth" that the media likes is typical: it's against "index growth," which means a flat increase, and that's exactly what it does. <span class="math">\(ax+b\)</span> This line with cut-off. Two justice tests are a problem:<span class="math">\(f(0)=1.5 \neq 0\)</span>, the chronology is not working on the spot - double the input and not double the output (<span class="math">\(f(2)=5.5\)</span>，<span class="math">\(2f(1)=7\)</span>）. This function has a special name. <strong>Simulation</strong>(affine) function: a linear section plus a horizontal shift. The real linear function has to go beyond its original point.<span class="math">\(f(0)=0\)</span> It's a direct inference of two principles of justice.</p>
+<p>Two other high-frequency (HF) methods in everyday life are much farther from mathematics: "linear thinking" is about man's strength, and it's only causally induced; "Line narrative" "Line flow" means that a game or film goes through a fixed path (the "open world"). It's all a "single, predictable" metaphor, and it has nothing to do with the two principles of justice.</p>
+<p>The difference is not a word for words. As will be seen below, all the useful properties of linear systems are built on those two principles of justice, and they will be destroyed by the tablets (which, to be precise, require additional processing).</p>
+<h3>Geometrically.</h3>
+<p>Linear objects are line, plane, super plane at the point of origin, and promotion is the vector space (subspace). The non-linear target is all kinds of bending things: parabolic lines, spherical surfaces, saddled faces, general flow shapes.</p>
+<p>The linear object has a very special character: <strong>At any local scale, the structure is the same as the whole.</strong>. The line is straight or straight, and the plane is cut in one piece or flat. Non-linear objects can bend differently in different locations, and the condensed, turning points of the conversation live in this "different bending" space. It's all about non-linear, but it's the "never-blank" exception.</p>
+<h3>Overlaying principles</h3>
+<p>Together, the two justices directly introduce the core nature of the linear system - <strong>Overlaying principles</strong>：</p>
+<blockquote>
+<p>If <span class="math">\(x_1\)</span>、<span class="math">\(x_2\)</span> It's the solution of a linear equation. <span class="math">\(c_1 x_1 + c_2 x_2\)</span> It's also an explanation.</p>
+</blockquote>
+<p>In other words, complex issues can be broken down into simple questions, solved separately and added back. The sum of part equals the whole, there is no cross-section, there is no accident. There's a long list of foods on this one:</p>
+<ul>
+<li><strong>Fourier analysis.</strong>: the splitting of the signal into a supersediment of a sine wave and the processing and re-composing of the signal on a case-by-case basis, the legitimacy is derived from the principle of supersidius;</li>
+<li><strong>Quantum mechanics</strong>: The Shertenian equation is linear, the principle of state superseding is the basic assumption of quantum theory, and wave functions can be linearly combined;</li>
+<li><strong>Circuit analysis</strong>: multiple power-activated circuits, equal to the sum of the responses (and theorems) of each power source acting alone;</li>
+<li><strong>Linear models in structural mechanics, signal processing, machine learning</strong>: Same sense.</li>
+</ul>
+<p>The non-linear system is no longer a good thing: it cannot collide, it cannot spell out the whole picture, and it can also be confused, confused and qualitatively new. There is a general lack of generic resolution of non-linear issues, and the root causes are here.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Linear</th>
+<th>Non-linear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overlaying principles</td>
+<td>Establishment</td>
+<td>Not normally.</td>
+</tr>
+<tr>
+<td>Proportionality</td>
+<td>Multiplies input and output</td>
+<td>Not necessarily.</td>
+</tr>
+<tr>
+<td>Typical object</td>
+<td>Line/ plane/super plane across point</td>
+<td>Curve, Curve, Flow</td>
+</tr>
+<tr>
+<td>Predictability</td>
+<td>High. The whole is determined in part.</td>
+<td>Low. There may be confusion and mutation.</td>
+</tr>
+<tr>
+<td>Solve</td>
+<td>There are systematic methods (goss negatives, matrix decomposition...)</td>
+<td>There's often no generic resolution.</td>
+</tr>
+</tbody>
+</table>
+<h3>Linearization: a basic strategy to tackle non-linearity</h3>
+<p>It's not because the world is more or less linear — on the contrary, it's almost non-linear — but because... <strong>Linearity is the only tool we have that's completely tamed.</strong>. So the whole math developed a basic strategy: to deal with a non-linear object, it was linear in part, to figure it out, and to try to get back to the whole picture.</p>
+<p>This strategy runs through higher mathematics:</p>
+<ul>
+<li><strong>Numerical </strong>It's linear in itself:<span class="math">\(f(x+\Delta x) \approx f(x) + f'(x)\,\Delta x\)</span>Taylor started to throw out the high-level items, leaving a linear approximation;</li>
+<li><strong>Micro-Flow</strong>: Curved space is linear space at each point of the cut-off, with a differential geometry being the rounding between the cut-off space (linear) and the flow (non-linear);</li>
+<li><strong>Power systems</strong>• Study of behaviour in the vicinity of the balance point, with the first step being linearization, with a view to the characteristics of the alcoa matrix;</li>
+<li><strong>Machine Learning</strong>: The nerve network introduces non-linear by the activation function, but the interstory is still the alternation of "linear transformation + non-linear activation" and the gradient reverses the whole journey as a linear approximation under the chain rule.</li>
+</ul>
+<p>Turning back to the cam function of section I, which is also connected to linearity: the linear function is "the most direct" and the condensed function is "only one direction" and the optimized chart is sorted along the more or less difficult ladder of "linear chords and bulges and non-composts." Optimization is more mature, precisely because it is the most recent curve of the offline.</p>
+<h2>There's a long list of these words.</h2>
+<p>Putting three wrong places together, the pattern is the same:</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Daily/media implications</th>
+<th>Math meanings</th>
+<th>The source of the misappointment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Combles</td>
+<td>Curves on the outside</td>
+<td>The upper section of the curve is the convection.</td>
+<td>Naming Perspective: Looking at Shadow rather than Line</td>
+</tr>
+<tr>
+<td>Turn around.</td>
+<td>Reverse trend (up and down)</td>
+<td>Second-stage variable, bending in reverse.</td>
+<td>Translation accident: inflection/turning</td>
+</tr>
+<tr>
+<td>Linear</td>
+<td>Single predictable (linear thinking/narrative/growth)</td>
+<td>Rectangular + Addable, beyond originality</td>
+<td>Declining terminology: strict definition is misconstrued</td>
+</tr>
+</tbody>
+</table>
+<p>There is also a long line of words in mathematics: "simple group" names are like "simplified group" and a limited group of taxonomics write thousands of pages; "False numbers" are not fictional, and circuits and quantum mechanics are "real" more than anyone; Irrational "unjustified" is meant to mean "not integer ratio," not "unrational" -- translation backside; The term "almost everywhere" sounds vague, but it is the exact term used in the measurement theory, allowing for the sifting of exceptions up to the entire reasoned set; "normal" of "fluent" comes from the Latin word "vertical" and has nothing to do with "normal"..</p>
+<p>Math name history is a history of "just name yourself, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you know, you, you know, you know, you know, you know, you know, you know, So tripping by these words does not have to doubt their instincts — instincts are often right, but the meanings have just drifted away for centuries. There is only one way to deal with it: <strong>Don't speculate from your name. Go back to definition.</strong>. The name is the burden of history and the definition is the truth.</p>
+<h2>Talk about the symbol.</h2>
+<p>There's something deeper beyond that: symbols. And this is another trick I learned in mathematics -- when I couldn't read the formula, to study the symbol itself.</p>
+<p>The name is the burden of the language, and the symbol is the product of the design. The same mathematical object used to write a symbol, and the reading experience was very different. The one I used to write.<a href="./various_notations_for_weighted_sums.html">Weighted Sum and Scrolling.</a>It's a small example: it's also a "weighted sum," math. <span class="math">\(\sum_i w_i x_i\)</span>"Physical writing of Einstein's request for peace. <span class="math">\(w_i x^i\)</span>Engineering <span class="math">\(\mathbf{w}^\top\mathbf{x}\)</span>The machine learns to write a line. <code>np.dot(w, x)</code>— The essence is completely equal, but each writing carries the context and intent of the subject. The paper doesn't get it. It's not the concept. It's the symbol 's dialect' that's not right. So when you read the cardboard, you can ask, "Why is this symbol so designed?" What does it want to highlight and hide? You know, if you think about it, you're always talking.</p>
+<p>There are not many books with mathematical symbols, but there are a few.</p>
+<table>
+<thead>
+<tr>
+<th>Cover</th>
+<th>Books</th>
+<th>A word.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="../images/book-shuxue-fuhao-shi.jpg" width="120" alt="数学符号史"></td>
+<td><strong>"The History of Maths" </strong>Seo Peng Fong, Zhang Hong, Science Press</td>
+<td>The Chinese world's few specialized works, which confirm the history of more than 200 symbols, from the numeric symbol to advanced mathematics, Wu Wenjun assessed it as "filling the gap."</td>
+</tr>
+<tr>
+<td><img src="../images/book-cajori-notations.jpg" width="120" alt="A History of Mathematical Notations"></td>
+<td><strong>A History of Mathematical Notations</strong>, Florian Cajori</td>
+<td>The foundational work in this field (1928-29, two volumes, Dover has a consolidated version). Check the flow of any symbol, and most of the final references point to it.</td>
+</tr>
+<tr>
+<td><img src="../images/book-words-of-mathematics.jpg" width="120" alt="The Words of Mathematics"></td>
+<td><strong>The Words of Mathematics</strong>, Steven Schwartzman</td>
+<td>The source dictionary of mathematical English terms -- why is "vertical" and "irrical" why is "unmatched" in response to the theme of "misname."</td>
+</tr>
+<tr>
+<td><img src="../images/book-fuhao-lijie.jpg" width="120" alt="数学符号理解手册"></td>
+<td><strong>" Mathys Symbols Understanding Manual " </strong>Black Mu Jedd. Learn Lin Press.</td>
+<td>Easy reading, math from elementary school. <span class="math">\(+\)</span>、<span class="math">\(-\)</span> All the way to calculus. <span class="math">\(\int\)</span> Why do you look like a hook? It's for flipping.</td>
+</tr>
+</tbody>
+</table>
+<p>Finally, the story we have just heard today, and the full text echoes. Today, a video of the differentials, which refers to Charles Babbage -- yes, the computer pioneer -- is one of the most enthusiasts of our youth, and is, <strong>The British are keeping Newton's calculus, not Lebnitz.</strong>. Newton's got the numbers on it. <span class="math">\(\dot{y}\)</span>(first dot) Lebnitz. <span class="math">\(dy/dx\)</span>. Behind the symbol contest is the sentiment of the priority struggle: Britain’s math community holds Newton’s “point” and hardly reads the continental literature written with the Lebnitz symbol, and as a result, for a hundred years of rapid progress in European continental analysis, the UK has almost dropped out of line.</p>
+<p>In 1812, John Herschel and George Peacock also founded the Analytic Society, which studied at Cambridge. The purpose of the Society is to promote "purely" in the famous pymph of Babeche himself. <strong>d</strong> It's a genre. <strong>d</strong>-I'm against the university. <strong>Points </strong>I'm not. <strong>dot</strong>":d-ism tune deism (natural theology, then progressive thinking), dot-age tune dotage. They translated French teaching materials, and Picco was the subject of the Cambridge Tripos exam and simply used the Lybnitz symbol title -- and you wouldn't get an honorary degree. A few years ago,<span class="math">\(dy/dx\)</span> The 100-year symbol war was won, and English mathematics was re-orbited to the continent.</p>
+<p>You see, this is two sides of the same coin: the name starts at random, the bite is the definition; The symbol is a tool that is hand-in-hand, and its good and bad are magnified into a generation of efficiency. So the conclusion could be expanded by two sentences: <strong>The name is the burden of history and the definition is the truth; The symbol is a defined coat. It's well-dressed. People can walk faster in a time.</strong>.</p>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

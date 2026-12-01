@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="Optimizing Intel Hybrid CPUs on Windows" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/optimizing_intel_hybrid_architecture_cpu_on_windows.html" />
+					<link rel="alternate" hreflang="en" href="../en/optimizing_intel_hybrid_architecture_cpu_on_windows.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/optimizing_intel_hybrid_architecture_cpu_on_windows.html">
+					<link rel="alternate" hreflang="zh-CN" href="../optimizing_intel_hybrid_architecture_cpu_on_windows.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Optimizing Intel Hybrid CPUs on Windows · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../optimizing_intel_hybrid_architecture_cpu_on_windows.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/optimizing_intel_hybrid_architecture_cpu_on_windows.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/optimizing_intel_hybrid_architecture_cpu_on_windows.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Optimizing Intel Hybrid CPUs on Windows</h1>
+	<time class="post-date" datetime="2026-07-13">2026-07-13</time>
+	<p>The mandatory system gives priority to the large core (P, performance) by modifying the power set-up hidden by Windows.</p>
+<h2>Open hidden power options</h2>
+<p>Here. <strong>Administrator Identity </strong>Run the command hint (CMD) or PowerShell, enter the following command in turn and return the car:</p>
+<div class="highlight"><pre><span></span><code>powercfg<span class="w"> </span>-attributes<span class="w"> </span>SUB_PROCESSOR<span class="w"> </span>7f2f5cfa-f10c-4823-b5e1-e93ae85f46b5<span class="w"> </span>-ATTRIB_HIDE
+powercfg<span class="w"> </span>-attributes<span class="w"> </span>SUB_PROCESSOR<span class="w"> </span>93b8b6dc-0698-4d1c-9ee4-0644e900c85d<span class="w"> </span>-ATTRIB_HIDE
+powercfg<span class="w"> </span>-attributes<span class="w"> </span>SUB_PROCESSOR<span class="w"> </span>bae08b81-2d5e-4688-ad6a-13243356654b<span class="w"> </span>-ATTRIB_HIDE
+</code></pre></div>
+
+<h2>Modify Power Plan Settings</h2>
+<p>Opens the Control Panel - Hardware and Sound - Power Options, click on the Change Plan Settings next to the power plan currently in use (e.g. Balance) - Change Advanced Power Settings.</p>
+<p>Find the Processor Power Management in the list and expand it. You see three new and emerging options:</p>
+<p>"Existing heterogeneity policy": set to "Use heterogeneity policy 0".</p>
+<p>"Alternative Thread Scheduler Policy": Set to "Prior High Performance Processor".</p>
+<p>"Extra-species short run-range deployment policy": set to "Preferred high performance processor".</p>
+<p><img alt="Power Options" src="../images/power-options.jpg"></p>
+</div>
+		</div>
+	</body>
+</html>

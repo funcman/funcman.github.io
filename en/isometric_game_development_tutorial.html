@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="An Isometric Game Development Tutorial" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../en/isometric_game_development_tutorial.html" />
+					<link rel="alternate" hreflang="en" href="../en/isometric_game_development_tutorial.html">
+					<link rel="alternate" hreflang="zh-CN" href="../isometric_game_development_tutorial.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/isometric_game_development_tutorial.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>An Isometric Game Development Tutorial · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../en/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="../isometric_game_development_tutorial.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/isometric_game_development_tutorial.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/isometric_game_development_tutorial.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">An Isometric Game Development Tutorial</h1>
+	<time class="post-date" datetime="2026-09-04">2026-09-04</time>
+	<p>The Isometrich is one of the most dynamic visions in the history of the game. From the Simulator City, the Age of the Empire, to The Darkness of the Darkness, to a mass of national production 2D Internet trips around the millennium, this "arranged 45 degrees overlooking" image has been the beginning of an entire era. I was involved in the development of a few of these 2.5D web-based clients, and then I studied similar systems in modern engines, and found that two generations of answers to this question constitute a very good learning path: **The same problem, with the two constraints of "soft rasters" and "modern engines", will evolve into two distinct but equally sophisticated structures. **</p>
+<p>This is the course that goes through the path: from the coordinates, to the map rendering, to the real technical core of this kind of game — the masking sorting — and finally to the search and performance project. The codes in the text are indicative C++ pseudo-codes, which focus on the expression structure rather than on direct compilation.</p>
+<h2>I'm not sure it's the same as real.</h2>
+<p>The academicly defined isometrich projection (the like-axis projection) requires a two-and-a-half-cord angle of 120°, with an angle of about 35.26°, and a width ratio of ⁇ 3:1 ⁇ 1.73:1. And it's almost all used in the game. <strong>2: 1 dimetric (second axis)</strong>: The diamond is twice as wide as the height, and the equivalent angle is atan (0.5) ⁇ 26.57°.</p>
+<p>Why is the game industry group choosing 2:1? Because of pixels. The two-to-one slope on the pixel grid is the perfect ladder of "two points across, one point across" and the line is clean and uncut; And the three-to-one is an unreasonable proportion, and it's all about the fury. So the industry's "Isometric Game" is the default of 2:1 dimetric, and this is the same practice used here.</p>
+<p>The core contradiction of this kind of game is just one thing:**2D Rendering line does not have a deep buffer (Z-buffer), and who is blocking who on the screen is solely in the order of drawing. ** The first one will be covered by the later -- this is the painter's Algoritthm. So, "The first few drawings of each object" became the whole engine, and half the space of the paper was going around it.</p>
+<h2>I. Coordinate system: starting point for everything</h2>
+<p>There are at least three coordinates in the equation, and the newbies are the easiest to get lost here:</p>
+<ul>
+<li><strong>Logical grid coordinates (x, y) </strong>The world of game logic. Roads, collisions, archives are all in this system, in the "g" unit;</li>
+<li><strong>Screen pixel coordinates (screenX, screenY)</strong>: bitmap and the world shown, in pixels;</li>
+<li><strong>Port of Vision Coordinates</strong>: Screen coordinates minus camera origin point, only the former level.</li>
+</ul>
+<p>The change of logic grid to screen pixels is the first page of all the tutorials:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 一个逻辑格投影到屏幕上是一个 64×32 的菱形（2:1）</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">TILE_W</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">;</span><span class="w">   </span><span class="c1">// 菱形宽</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">TILE_H</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span><span class="w">   </span><span class="c1">// 菱形高</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">WorldToScreen</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sx</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sy</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">sx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">TILE_W</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">   </span><span class="c1">// (x - y) * 32</span>
+<span class="w">    </span><span class="n">sy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">TILE_H</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">   </span><span class="c1">// (x + y) * 16</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">ScreenToWorld</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">sx</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">sy</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">sx</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sy</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="c1">// 整数运算，落地时向下取整</span>
+<span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">sy</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">sx</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Geometric intuition is simple: the world X axis points to the screen. <strong>Bottom Right </strong>Y-Axis of the World <strong>Bottom Left </strong>One step in each direction, and the Y-screen moves down a garblywood-shaped height. So there was a natural order on the screen. <strong>The bigger you are, the closer you are to the bottom of the screen, the closer you are to the observer.</strong>. Remember that, it's the foundation of all sorted algorithms behind it.</p>
+<p><img alt="Queue grid and coordinate conversion: World X Axis point to the bottom right of the screen and World Y Axis to the bottom left; A logic projection of 64 x 32" src="../images/iso-grid-coords.png"></p>
+<p>Mouse pick-up is a problem in the opposite direction: the player has ordered a pixel, you know which cell it is. First. <code>ScreenToWorld</code> Get the candidate. Do it again. <strong>Point-Ring Test </strong>Correct error - because the four angles of the diamond are adjacent:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 判断点 (px, py) 在菱形 (cx, cy) 内的哪个区域</span>
+<span class="c1">// 利用 2:1 斜率：|dx| / 32 + |dy| / 16 &lt;= 1 即在菱形内</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">PointInDiamond</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">py</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cy</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">abs</span><span class="p">(</span><span class="n">px</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cx</span><span class="p">),</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">abs</span><span class="p">(</span><span class="n">py</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cy</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">TILE_H</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">TILE_W</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">TILE_W</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">TILE_H</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3>An observation that can subvert the perception.</h3>
+<p>This is a variant that's used in textbooks. But there's a more radical approach in business: **The projection was never done during the run-off. ** The entire map is baking in the art pipe with 3D software into a 2D bitmap with a equidistance angle, and running the period is only going to do one thing -- move this bitmap to the camera's original point of origin, blit:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">Map::Draw</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// m_Bitmap 是离线烘焙好的整张地图；m_CamX/m_CamY 是相机原点</span>
+<span class="w">    </span><span class="n">Blit</span><span class="p">(</span><span class="o">-</span><span class="n">m_CamX</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">m_CamY</span><span class="p">,</span><span class="w"> </span><span class="n">m_Bitmap</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>This approach reduced the "3D Rendering" problem to the "2D Pixel Synthesis" problem: there was no projection math during run-time. <strong>Bitmap Coordinate = Screen Coordinate</strong>, all systems (cover, search, sorting of objects) share the same integer pixel coordinates and search each other for a zero conversion. The cost is the complexity of memory and art tubes, in exchange for the simplicity and stability of the operating period. This idea of "offline carrying complexity, online carrying performance" runs through the whole text.</p>
+<h2>II. Map drawing: from vagrancy to baking of the whole map</h2>
+<p>The equidistance map at the entry level is a double-cycle, tile-by-wall drawing, using a key technique - <strong>Staggered</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rows</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">row</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">cols</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">col</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 奇数行横向错开半格，纵向每行下移 1/4 格</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">sx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">TILE_W</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">row</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">TILE_W</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">sy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">TILE_H</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">        </span><span class="n">DrawSprite</span><span class="p">(</span><span class="n">tileSprite</span><span class="p">[</span><span class="n">map</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">col</span><span class="p">]],</span><span class="w"> </span><span class="n">sx</span><span class="p">,</span><span class="w"> </span><span class="n">sy</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The tile-by-wall scheme is flexible (which can be run-time-changing, editor-editing), but commercial MMOs mostly choose another way: <strong>Fine arts set up the whole scene in 3D software and baked it into bits with a strictly aligned camera.</strong>. The parameters of this camera are the soul of the whole pipe:</p>
+<table>
+<thead>
+<tr>
+<th>Parameters</th>
+<th>Take Value</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Projection Method</td>
+<td>Orthographic</td>
+<td>Destroying the trans-optic deformation is as big as it is in a distance.</td>
+</tr>
+<tr>
+<td>azimuth</td>
+<td>45°</td>
+<td>I'm looking at an angle.</td>
+</tr>
+<tr>
+<td>Angle</td>
+<td>atan(0.5) ≈ 26.57°</td>
+<td>Force 2.1 dimetric ratio</td>
+</tr>
+<tr>
+<td>Pixels Proportion</td>
+<td>1 World Unit = 1 pixel</td>
+<td>Zero zooming of the dry map</td>
+</tr>
+</tbody>
+</table>
+<p>The same scene usually bakes two products: <strong>Main Pixmap</strong>(Photo image) and <strong>Cover the mask.</strong>(Each alpha clipping of lifts — walls, houses, trees — + it's in the outside rectangle in the bitmap). The masked rectangular angle points are adsorbed to the grid, which allows a smooth indexing of the running period. This masked data is the lead in chapter V, remembering its existence.</p>
+<p>The run-time was so simple and boring: camera rolling was just a change. <code>(camX, camY)</code> Two integers, drawing a whole picture, blit. All the real complexity was pushed into the offline.</p>
+<h2>iii. Painter algorithms and Y sequences: 80% of the scene is enough.</h2>
+<p>After the map is finished, it's the turn of the dynamic object: the player, the NPC, the falling object, the magic effect. They have no deep buffers available, and the only weapon is a drawing order - <strong>From far to near painting, it covers far away.</strong>.</p>
+<p>The simplest sort of view of the first section is the Y row at the bottom of the foot:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Obj</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w">          </span><span class="c1">// 脚底点（位图像素坐标）</span>
+<span class="w">    </span><span class="n">Sprite</span><span class="o">*</span><span class="w"> </span><span class="n">sprite</span><span class="p">;</span><span class="w">    </span><span class="c1">// 绘制时以脚底点为锚，向上画</span>
+<span class="p">};</span>
+
+<span class="c1">// 每帧：按脚底 Y 升序排序，依次绘制</span>
+<span class="n">std</span><span class="o">::</span><span class="n">sort</span><span class="p">(</span><span class="n">objs</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">objs</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span>
+<span class="w">          </span><span class="p">[](</span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="o">-&gt;</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="p">});</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">objs</span><span class="p">)</span><span class="w"> </span><span class="n">DrawSprite</span><span class="p">(</span><span class="n">o</span><span class="o">-&gt;</span><span class="n">sprite</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">);</span>
+</code></pre></div>
+
+<p>If the object has a logical grid coordinates, the equivalent is <code>depth = x + y</code>Exactly. <code>screenY = (x+y)×16</code> The monotonous. Many of the courses ended here, and in practice it did cover about 80 per cent of the cases. But as a developer, it has to know in which three situations it will be able to break through:</p>
+<p><img alt="Three classic scenarios with Y sorting invalids: Y-same, tree crowns of high individuals, vertical stacking" src="../images/iso-sort-failures.png"></p>
+<ol>
+<li><strong>Y is different from X</strong>: two characters standing in the same row, almost equal to the bottom of the foot, the Y-ordered order, who can draw after all, and who can flash back and forth between the frames;</li>
+<li><strong>High Individual</strong>: A tree has a far lower foot than a character (Y), but a tall canopy crosses the role on the screen. Sort by y foot, tree first, role later, role head over the tree crown -- visual characters like they're squeezed from the tree crown front;</li>
+<li><strong>Vertical Stack</strong>: The same grid folds three boxes, and Y is exactly the same, and Z dimension must be involved.</li>
+</ol>
+<p>The remaining section is the two generations of engineers' different answers to the three questions.</p>
+<h2>iv. Extracting business rules from geometry first</h2>
+<p>Before entering geometry, old-school engineers ask one question: **Is it all geometry that determines all the hidden relationships? **</p>
+<p>The answer is no. There is a kind of iron law that works in the Internet: the body must lie at the feet of all living people; The fall of the object was to be pressed on the body but was trampled by the living; Magical effects always float at the top. Such rules have nothing to do with geometry, so geometry sort of meets the risk they are.</p>
+<p>It's a simple and effective solution: <strong>Preclassification of barrel</strong>. The drawing and collection phase is divided by type of business, with the absolute painter order between the drum and the barrel, and geometry occurs only in the barrel:</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">DrawQueue</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">List</span><span class="w"> </span><span class="n">m_DieList</span><span class="p">;</span><span class="w">   </span><span class="c1">// 尸体（躺平的）</span>
+<span class="w">    </span><span class="n">List</span><span class="w"> </span><span class="n">m_ItmList</span><span class="p">;</span><span class="w">   </span><span class="c1">// 地面物品</span>
+<span class="w">    </span><span class="n">List</span><span class="w"> </span><span class="n">m_ObjList</span><span class="p">;</span><span class="w">   </span><span class="c1">// 活物：NPC / 玩家 / 特效</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Collect</span><span class="p">(</span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">o</span><span class="o">-&gt;</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">DEAD</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">frame</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">FALL_FRAMES</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">InsertSorted</span><span class="p">(</span><span class="n">m_DieList</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">);</span><span class="w">      </span><span class="c1">// 死透了：平躺的尸体</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">o</span><span class="o">-&gt;</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ITEM</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">InsertSorted</span><span class="p">(</span><span class="n">m_ItmList</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">);</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">InsertSorted</span><span class="p">(</span><span class="n">m_ObjList</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">);</span><span class="w">          </span><span class="c1">// 其余都是&quot;站着的&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Flush</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">                           </span><span class="c1">// 提交：严格按 尸体→物品→活物</span>
+<span class="w">        </span><span class="n">DrawList</span><span class="p">(</span><span class="n">m_DieList</span><span class="p">);</span>
+<span class="w">        </span><span class="n">DrawList</span><span class="p">(</span><span class="n">m_ItmList</span><span class="p">);</span>
+<span class="w">        </span><span class="n">DrawList</span><span class="p">(</span><span class="n">m_ObjList</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>Watch out for the first judgment. <code>frame &gt;= FALL_FRAMES</code>: Animation of Role Death <strong>Falling Process</strong>(Preliminary) or "scientific" to participate in geometry with the living; Only when it was finished and laid flat was the barrel of the body sank. A line of code separates the visual entities of "closure" and "casualty" -- the details of which are replaced by the bugs that debug the countless bodies that cover the living.</p>
+<p>What's the algorithm for sorting in a barrel? The answer may be unexpected: <strong>Insert Sort</strong>. The reason is a series of specific engineering facts, not the complexity of textbooks:</p>
+<ul>
+<li>Very little change in the position of the object between the adjacent frames (a few pixels per frame moved), to be sorted <strong>Close to order.</strong>– This is the scene of the insertion of an equal distribution of O(N);</li>
+<li>Only one or 200 visible objects are usually removed from the view. N is too small to collect the constant of complex algorithms;</li>
+<li>I'm going to use two-way chains to save the buckets.<code>InsertBefore</code> It's O(1), Cache friendly, with the smallest number of codes.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">InsertSorted</span><span class="p">(</span><span class="n">List</span><span class="o">&amp;</span><span class="w"> </span><span class="n">list</span><span class="p">,</span><span class="w"> </span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Node</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">list</span><span class="p">.</span><span class="n">head</span><span class="p">;</span><span class="w"> </span><span class="n">p</span><span class="p">;</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Compare</span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// 找到第一个&quot;不比 o 远&quot;的位置</span>
+<span class="w">            </span><span class="n">list</span><span class="p">.</span><span class="n">InsertBefore</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">);</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">list</span><span class="p">.</span><span class="n">AddTail</span><span class="p">(</span><span class="n">o</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The whole collection-submission process <strong>Do not maintain any framework status</strong>: Redistributed, reordered, painted and discarded per frame. This "no state" has been replaced by absolute strength, with the number of objects being subject to the eye-to-eye limit -- without the constant "permanent confusion caused by the memory of a given frame" in the incremental sequence.</p>
+<h2>V. Proximity arbitration: the static mask programme (the end-of-life answer)</h2>
+<p>Now deal with hard bones: what if two close objects in the same barrel, Y, fail to sort?</p>
+<h3>Two-part comparison: far shortcuts, near actuarial</h3>
+<p>The first insight is... <strong>Most objects don't need to be judged.</strong>. The first section of the memoirs: a logical grid on the screen is 64 x 32 of a diamond. If the bottom of the feet of two objects is greater than 64 (vertical cross-breed) or X is more than 128, they're wrapped in a diamond convex. <strong>There's no overlap.</strong>— At this point simple y-orders are necessarily correct:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">Compare</span><span class="p">(</span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="o">-&gt;</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="o">-&gt;</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 快路径：离得够远，Y 说了算</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dy</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">64</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">-64</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">128</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">-128</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">dy</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 慢路径：近邻冲突，请&quot;裁判&quot;仲裁（下文）</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Mask</span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">QueryMasksNear</span><span class="p">(</span><span class="n">a</span><span class="o">-&gt;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">-&gt;</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">BODY_OFFSET</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">c1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">quad</span><span class="p">.</span><span class="n">Classify</span><span class="p">(</span><span class="n">a</span><span class="o">-&gt;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">);</span><span class="w">   </span><span class="c1">// a 相对掩码：前/内/后</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">quad</span><span class="p">.</span><span class="n">Classify</span><span class="p">(</span><span class="n">b</span><span class="o">-&gt;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">);</span><span class="w">   </span><span class="c1">// b 相对掩码：前/内/后</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c1</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span><span class="w">       </span><span class="c1">// a 在掩码之后且屏幕更低 → a 实际更远</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="o">+</span><span class="mi">1</span><span class="p">;</span><span class="w">       </span><span class="c1">// a 在掩码之前且屏幕更高 → a 实际更近</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">dy</span><span class="p">;</span><span class="w">   </span><span class="c1">// 没有掩码命中，退回 Y 排序</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>This structure guarantees:<strong>98% compared to O(1) fast track, only a very small number of neighboring conflicts get into a cover arbitration</strong>. Geometric accuracy and sequencing.</p>
+<h3>Where did the referee come from: pre- baking diamond-shaped encirclement frame?</h3>
+<p>Arbitration requires a third-party reference. It's a second-class baking line. <strong>Static Mask</strong>. Each lifting (wall, house, tree) generates two data during the baking period: a pixel-by-pixel alpha clipping, and one <strong>2:1 diamond-shaped siege frame</strong>—from an external rectangle diagonal inverted:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Quad</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Point</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span><span class="w">   </span><span class="c1">// 固定顺序：上、左、下、右</span>
+
+<span class="w">    </span><span class="c1">// 只给外接矩形的对角线 (x1,y1)-(x2,y2)，强制反算出 2:1 菱形</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Make</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y1</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y1</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">W</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">      </span><span class="c1">// 左右顶点相对上下对角线的水平外扩</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">W</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">      </span><span class="c1">// 垂直外扩，保持 2:1 斜率</span>
+<span class="w">        </span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">y1</span><span class="p">};</span><span class="w">              </span><span class="c1">// 上</span>
+<span class="w">        </span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">x1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">y1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">};</span><span class="w">      </span><span class="c1">// 左</span>
+<span class="w">        </span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="n">y2</span><span class="p">};</span><span class="w">              </span><span class="c1">// 下</span>
+<span class="w">        </span><span class="n">v</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">x2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">y2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">};</span><span class="w">      </span><span class="c1">// 右</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>Why do you have a diamond instead of a rectangle? Because the dividing line between "front/back" and "front/back" in the world is itself an oblique one -- a two-to-one of the four sides of the diamond-shaped is exactly the same as the two axes in the coordinates of the world, and it is used to divide "front/inner/back" and the geometrical meaning is the cleanest:</p>
+<p><img alt="Dot-Ring determination: Aggression of roughness of the encirclement box, fine four fork mark, return ex (0)/inner (1)/after (2)" src="../images/iso-quad-compare.png"></p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 返回 0=前方（屏幕下方，会遮挡别人）1=内部 2=后方（屏幕上方）</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">Quad::Classify</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">py</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">py</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">              </span><span class="c1">// 包围盒粗判：上面</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">py</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">].</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">              </span><span class="c1">// 下面</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">px</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">x</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">px</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">3</span><span class="p">].</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">       </span><span class="c1">// 左右两侧：看斜边再定</span>
+<span class="w">        </span><span class="c1">// …… 同样用叉积符号判断</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// 包围盒内：对四条边各做一次叉积符号测试</span>
+<span class="w">    </span><span class="c1">// 叉积 &gt; 0 表示点在这条边的&quot;外侧后方/前方&quot;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Cross</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="n">py</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="c1">// 上边外侧 → 后</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Cross</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="n">py</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// 左边外侧 → 前</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Cross</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="n">py</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// 下边外侧 → 前</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Cross</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="n">py</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="c1">// 右边外侧 → 后</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">                                       </span><span class="c1">// 内部</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>So the logic of arbitrage goes to the following: two near-neighbors A, B, who are on the bottom Y, who are more "post" than the diamond shape of the same wall. <code>Compare</code> The one in there. <code>(c1, c2, dy)</code> The three-member team judged that the essence of the question was: **Who should be blocked by the cover when it's between them? **</p>
+<p>Two details of the project merit a separate description:</p>
+<ol>
+<li><strong>Mask-barrel index</strong>. The masked external rectangular adsorption to 32x32 grid, and then build a map. <code>桶[格W × 格H]</code> array, each cell is hung over it in the mask list. Query <code>x/32, y/32</code> One-time positioning, O(1) getting a candidate, usually with only 0-2 masks per cell;</li>
+<li><strong>Query points need to move up one position</strong>. It's on the floor, but the wall covers it. <strong>Body height </strong>That area. So when you look for the mask, you don't have to use the bottom Y, but rather the bottom Y. <code>y - 身高偏移</code>(e.g. 50 pixels ⁇ + half-heavy) Put the query point in the position of the body of the character -- that's the "the rowing box behind you" and the most sensitive place to cover the relationship. This rigid deviator code is the most common practice, at the expense of the wrong size of a giant animal or young child, and the way to save up to the object.</li>
+</ol>
+<h3>End: Pixels-level mask correction</h3>
+<p>Sorting solves "who draws first" but there are some kind of residual problem: the role is standing behind the wall, sorting it right, and the whole part of the role is still stuck on the wall pixels (because the wall is baked into the map and the role is painted later). The way is... <strong>Once you're done with the role, use the same mask to fix it.</strong>: calculate the grid range covered by the role sprite, reset the mask pixels "in front of the role" and erase the lower half of the gang.</p>
+<p><img alt="Cover correction: Sorting ensures big relationship, mask pixels recapturing the lower part of the role" src="../images/iso-mask-fix.png"></p>
+<p>Watch the beauty here: <strong>Sorting arbitrations are made with a diamond-shaped frame, and pixels are modified with it.</strong>— The same geometric object, with a rough determination at the object level, then a fine correction at the pixel level, and the natural agreement between the two conclusions, without the contradiction of "sorting behind the wall, correcting the wall, and rubbing it in the face."</p>
+<p>The last piece of the puzzle is... <strong>Remove prefix</strong>: Use the object before entering the barrel <code>脚底点 ± 安全余量</code>(About 100 pixels, take care of the " tall man with the soles of his feet but the upper half is still inside the screen") Filtering off the screen. I'm not sure if it's the first time I've been able to do this. <strong>Never again in a barrel.</strong>- Because blocking the ruling requires A to know B exists, even B not to be painted.</p>
+<h2>VI. Another road for modern engines: relying on charting and mapping</h2>
+<p>Time is coming to the age of modern engines. The binding changes: the object is no longer "a sprite + a foot bottom point" but an entity with a complete 3-D encirclement (AABB); Rendering line lines support automatic sorting by Z value; The CPU is also coming up with a few orders of magnitude. The same sort of sorting problem, which evolved into a very different solution: **Modelling "who's against whom" into a dependency map and "what floor is the painting" into a visible depth. **</p>
+<h3>Step 1: Who draws the front of two objects - the penetrating depth and the dominant axis</h3>
+<p>Two sets of world coordinates AABB (minimal angle + dimension) were determined for input. There are two layers of thinking:</p>
+<ol>
+<li>**Do you want to sort it out? ** The two AABBs have a projection overlap on the X/Y plane and Z also have a Z superheavy, which may create a shield;</li>
+<li><strong>Who's in front? ** Calculating the depth of penetration on the three axes -- the shortest distance that would be required to stagger the two along the axis -- the axis is the one that's the one that's the one that's the one that's the one that's the one that's the one that's the one that's the one that's the one. </strong>Main axis**(They're the "most unlikely to separate" directions); On the dominant axis, the other side that invaded the other side drew in front.</li>
+</ol>
+<p><img alt="AABB Main Axe: The most convenient thing to stagger with X is the main axis." src="../images/iso-aabb-dominant-axis.png"></p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 返回 true 表示 &quot;b 应画在 a 前面&quot;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">Depends</span><span class="p">(</span><span class="n">Vec3</span><span class="w"> </span><span class="n">aMin</span><span class="p">,</span><span class="w"> </span><span class="n">Vec3</span><span class="w"> </span><span class="n">aSize</span><span class="p">,</span><span class="w"> </span><span class="n">Vec3</span><span class="w"> </span><span class="n">bMin</span><span class="p">,</span><span class="w"> </span><span class="n">Vec3</span><span class="w"> </span><span class="n">bSize</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Vec3</span><span class="w"> </span><span class="n">aMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aMin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">aSize</span><span class="p">,</span><span class="w"> </span><span class="n">bMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bMin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bSize</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 高度不交叠（一个在另一个正上方且足够高）→ 无遮挡关系</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">overlapZ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">bMax</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">aMin</span><span class="p">.</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">aMax</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">bMin</span><span class="p">.</span><span class="n">z</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">overlapXY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">aMax</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">bMin</span><span class="p">.</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">aMax</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">bMin</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">overlapZ</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">overlapXY</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 三个轴上的互相侵入量</span>
+<span class="w">    </span><span class="n">Vec3</span><span class="w"> </span><span class="n">dA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">aMax</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">bMin</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">aMax</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">bMin</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">bMax</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">aMin</span><span class="p">.</span><span class="n">z</span><span class="p">};</span>
+<span class="w">    </span><span class="n">Vec3</span><span class="w"> </span><span class="n">dB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">bMax</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">aMin</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">bMax</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">aMin</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">aMax</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">bMin</span><span class="p">.</span><span class="n">z</span><span class="p">};</span>
+
+<span class="w">    </span><span class="c1">// 沿各轴错开所需的最小距离；越小越&quot;难舍难分&quot;</span>
+<span class="w">    </span><span class="n">Vec3</span><span class="w"> </span><span class="n">dP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aSize</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bSize</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Abs</span><span class="p">(</span><span class="n">dB</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">dA</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dP</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">dP</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">dP</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">dP</span><span class="p">.</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">dA</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dB</span><span class="p">.</span><span class="n">x</span><span class="p">;</span><span class="w">  </span><span class="c1">// X 主导</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dP</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">dP</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">dP</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">dP</span><span class="p">.</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">dA</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dB</span><span class="p">.</span><span class="n">y</span><span class="p">;</span><span class="w">  </span><span class="c1">// Y 主导</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">dA</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dB</span><span class="p">.</span><span class="n">z</span><span class="p">;</span><span class="w">                                    </span><span class="c1">// Z 主导（垂直堆叠）</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Note that this determination naturally solves the three failures of Chapter III: vertical stacking is handled by Z-axis; High-level individuals are automatically correct because AABB has a real height; The objects close to Y are divided by the x or Y-lead axis. One decision, O (1).</p>
+<h3>Step 2: Sorting from two to two in global order - scale up</h3>
+<p>For each of the overlapping objects, a dependency edge ( "A relies on B" = B first drawing), the whole scene is covered by a directional map. Turn it into linear drawing order, with a Depth priority going through:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="nf">Place</span><span class="p">(</span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">o</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">startDepth</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">o</span><span class="o">-&gt;</span><span class="n">placed</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">startDepth</span><span class="p">;</span><span class="w">    </span><span class="c1">// 防重入，顺带破环</span>
+<span class="w">    </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">placed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">dep</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">depends</span><span class="p">)</span><span class="w">          </span><span class="c1">// 先递归安置所有&quot;比我远&quot;的</span>
+<span class="w">        </span><span class="n">startDepth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Place</span><span class="p">(</span><span class="n">dep</span><span class="p">,</span><span class="w"> </span><span class="n">startDepth</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">startDepth</span><span class="p">;</span><span class="w">                   </span><span class="c1">// 给 o 分配独占的深度层</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">startDepth</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">zExtent</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">STEP</span><span class="p">;</span><span class="w"> </span><span class="c1">// 下一个对象从&quot;我的顶&quot;开始</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Three design points:</p>
+<ul>
+<li><strong><code>placed</code> Two arrows with one mark</strong>: both the DFS access mark and the first-to-first-to-first, direct-to-closer ring when relying on the edge of an accidental ring (the two-way determination of boundary geometry may be established);</li>
+<li><strong>Exclusive Z Area</strong>: each object is assigned to <code>[startDepth, startDepth + extent + STEP)</code> No one will use the depth of this segment. This brings with it a wonderful nature - even if the change in the sequence of the frame leads to a difference in the Z value. <strong>There's no overlap, no tension on the screen, no sparkling.</strong>. Stability is not guaranteed by "stabilized ranking algorithms", but by geometry, which simply does not overlap;</li>
+<li>The assigned Z directly writes into the remix coordinates of the object, so that the standard line of the engine is naturally drawn by Z, and algorithms and rendering are completely decorated.</li>
+</ul>
+<h3>Step 3: Do not do useless work -- spatial indexing and dirty markings</h3>
+<p>The two decisions are O (N2) and a screen is not acceptable to hundreds of objects. Two packages:</p>
+<ul>
+<li><strong>Space Index of the Four-Fork Tree</strong>: Indexed by the object's screen surrounding box, each object relies only on the candidate in the adjacent node and the total complexity is down to O(N) K, and K is the average number of neighbours (typical scenario 5-20). Tree Support Incremental Movement (<code>MoveItem</code>: Update only the encirclement box without crossing the border), reuse of node and entry object ponds, steady zero-state GC;</li>
+<li><strong>Dirty tag (dirty flag)</strong>: object moves/scaling/entry and access points are dirty; Each frame only re-establishes the dependency edge of the dirty object; <strong>If no one gets dirty in the whole frame, the whole thing goes through.</strong>—Standing expenses for static scenes are zero.</li>
+</ul>
+<h3>Bigenerational programme comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Dimensions</th>
+<th>End-to-end programme (chapter V)</th>
+<th>Modern programmes (chapter VI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object Model</td>
+<td>Two integers at the bottom</td>
+<td>Complete 3D AABB</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>Pre- baking static mask (Broar)</td>
+<td>Two or two sentences for the subject.</td>
+</tr>
+<tr>
+<td>Global Order</td>
+<td>Bar + Insert Sorting</td>
+<td>Sort based on +DFS Popup</td>
+</tr>
+<tr>
+<td>Depth Expression</td>
+<td>Invisible (in the order itself)</td>
+<td>Visible (separate Z area)</td>
+</tr>
+<tr>
+<td>Static expenses</td>
+<td>Full reordering per frame</td>
+<td>Dirty mark, static zero.</td>
+</tr>
+<tr>
+<td>The neighbors found out.</td>
+<td>32x32 cylinder index</td>
+<td>Four fork tree.</td>
+</tr>
+<tr>
+<td>I'm good at it.</td>
+<td>Mass the same type sprite, soft raster</td>
+<td>2D/3D Mixed, vertical stacking, dynamic scene</td>
+</tr>
+<tr>
+<td>Soft ribs.</td>
+<td>Dynamic Object Covers Under Cover</td>
+<td>AABB will underestimate the revolving object screen.</td>
+</tr>
+</tbody>
+</table>
+<p>No good or bad, only the constraints are different: one saves every CPU operation to the floppy glit, one can build a lot of plans, run a lot, distribute the depth of the floating point. **It is more important to understand how constraints shape structures than to remember any algorithm. **</p>
+<h2>VII. MOBILIZATION AND FINDING: DON'T USE THE ROBIN PACKAGE</h2>
+<p>A counterintuitive conclusion: **The road-seeking grid of the equidistance game is not a diamond, but a rectangle. **</p>
+<p>The diamond shape is a visual concept, not a grid concept -- it doesn't have a clean definition of "neighbor." # Dotting next to each other # # Write about the road # # will come and go # In practice, it is the practice to break down each 64x32 diamond formation into 2x2 = 4 <strong>rectangular sub-bar for 16x8 </strong>The search is standard for this regular rectangular grid 8 Neighbor Extension:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 子格粒度：宽 = 格宽/2，高 = 格高/4</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">SUB_W</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">SUB_H</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+
+<span class="c1">// 8 邻 BFS / A*：就是最普通的矩形网格寻路</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">DIRS</span><span class="p">[</span><span class="mi">8</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">{</span><span class="mi">-1</span><span class="p">,</span><span class="mi">0</span><span class="p">},{</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">},{</span><span class="mi">0</span><span class="p">,</span><span class="mi">-1</span><span class="p">},{</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">},</span><span class="w">      </span><span class="c1">// 四邻</span>
+<span class="w">    </span><span class="p">{</span><span class="mi">-1</span><span class="p">,</span><span class="mi">-1</span><span class="p">},{</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">},{</span><span class="mi">1</span><span class="p">,</span><span class="mi">-1</span><span class="p">},{</span><span class="mi">-1</span><span class="p">,</span><span class="mi">-1</span><span class="p">}</span><span class="w">    </span><span class="c1">// 四对角</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p><img alt="Diamonds and Pathfinders: Visually 64x32 diamond, logically 16x8 rectangular grid" src="../images/iso-pathfinding-grid.png"></p>
+<p>16x8 This ratio of 2:1 is not random: it allows the nick to fit the visual shape of the equidistance space on the screen (just four positions per diamond), while keeping all the conveniences of the rectangular grid - the direct mapping of arrays,8 the neighbour's extension is the axle alignment shift, and the cost of moving the corner is good.</p>
+<p>There's another data design worth copying: <strong>The barrier map and the road search site share the same memory</strong>. Both are identical in particle size (all 16x8 sub-gauges, equal sizes) and BFS writing distance and backtracking is done directly on the barrier map during the road search. Zero redundancies, automatic consistency -- never "the barriers are renewed, but the road cache is forgotten."</p>
+<h2>VIII. SUMMIT OF PROGRESS ISSUES</h2>
+<p>**Altitude and terrain rise and fall. ** Draw position upwards after each +z coordinates <code>z × 层间距</code>, the Depth formula becomes <code>depth = x + y + z</code>. This is reflected in the old scheme as a masked "height shift" and multi-layer maps; Z in the new scheme is already an axle of AABB, which is directly free of charge.</p>
+<p>**Performance list. ** (a) Sorting of inputs by output: 1 ejection of permanently prefixed by mouth, which is the optimization of the order of magnitude; 2 Sorting data structure sieve table + insert sorting, using inter-frame correlation; 3 Space index (barrells or fork trees) reduces a neighbour's discovery to O (N.K); 4 Obsolete markings allow static scenes to spend no cost; 5 Target pool elimination frame-by-frame distribution.</p>
+<p><strong>A list of traps (all of the real bugs):</strong></p>
+<ul>
+<li>It's okay that the comparator does not meet the strict full order - inserts a sequence that does not depend on passivity, but <strong>Don't put it in there. <code>std::sort</code></strong>, the latter encounters a contradictory comparator as an undefined act;</li>
+<li>Reliance on graphing is geometrical, not a bug, and the break-ring strategy (first-to-first-to-first-to-preliminary) needs to be designed in advance;</li>
+<li>Rotating objects, projecting for screen AABB with 4 angles, underestimates -- either using an eight-point angle or accepting occasional bludgeoning;</li>
+<li>(a) Operational lacuna (casualties/items/effects) should never be handed over to geometric sorting "by";</li>
+<li>When the screen coordinates project AABB, the polar point of the equidistance transformation of the rectangle is not necessarily on the corner — this is the pit that removes and relies on the decision to share.</li>
+</ul>
+<h2>Concluding remarks</h2>
+<p>The technology of the equidistance game is essentially an answer to a question: **How to simulate a 3D space containment order using a 2D means of certainty. **</p>
+<p>The path down this course is: the coordinate system establishes the foundation of the "Y" or depth, pre-cooks the projection out of the running period, the painter algorithm + Y sorts out most of the problems, the barrel classification strips the business rules from geometry, the static mask arbitration close conflict, the modern solution is to generalize the problem by relying on maps and pouncer sorting, the search path back to rectangular grids.</p>
+<p>Today, writing a quid pro quo game, you may be able to meet 80% of the demand directly with the engine YSort or staking Order. But when the day comes when the characters are modeled, objects blinking and the sequences are confused, it is hoped that the lesson will let you know that every inch of land beneath your feet is filled with real pits by two generations of engineers.</p>
+</div>
+		</div>
+	</body>
+</html>
