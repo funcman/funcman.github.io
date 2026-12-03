@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="2026年に3A級ファミコンゲームを開発する方法" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/how_to_develop_a_aaa_nes_game_in_2026.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/how_to_develop_a_aaa_nes_game_in_2026.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/how_to_develop_a_aaa_nes_game_in_2026.html">
+					<link rel="alternate" hreflang="ko" href="../ko/how_to_develop_a_aaa_nes_game_in_2026.html">
+					<link rel="alternate" hreflang="zh-CN" href="../how_to_develop_a_aaa_nes_game_in_2026.html">
+					<link rel="alternate" hreflang="en" href="../en/how_to_develop_a_aaa_nes_game_in_2026.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>2026年に3A級ファミコンゲームを開発する方法 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../how_to_develop_a_aaa_nes_game_in_2026.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/how_to_develop_a_aaa_nes_game_in_2026.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/how_to_develop_a_aaa_nes_game_in_2026.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/how_to_develop_a_aaa_nes_game_in_2026.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/how_to_develop_a_aaa_nes_game_in_2026.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">2026年に3A級ファミコンゲームを開発する方法</h1>
+	<time class="post-date" datetime="2026-09-02">2026年09月02日</time>
+	<p>最近、またファミコン開発という世界に注目しています。以前<a href="./mmc3_irqs.html">MMC3のIRQ割り込み</a>を書き、<a href="./why_is_it_difficult_to_chineseize_fc_mother.html">『MOTHER』（地球冒険）がなぜ漢化しにくいのか</a>も分析しました。この分野には少なからぬ興味がありますが、実際にゲームを作ったことはありません。</p>
+<p>そこでひとつの問いを思いました。2026年だとして、「3A級」のFCゲームを作りたいなら、いまはどんなやり方になるのか、と。</p>
+<p>ここの「3A」はもちろん引用符付きです。PS5 Proも普及し、Unreal Engine 5の描画はもう映画に迫っている。40年前の8ビット機で3Aを語るなど、冗談に聞こえるでしょう。でも『Former Dawn』というゲームは、この話を本当に実現しました。Something Nerdy Studiosが開発したNES向けJRPGで、「達成不可能なNES RPG」を自称しています。背景は画面あたり960タイル、属性テーブルは8×1の粒度、64スプライトを同一画面で点滅させず、SFCクラスに近い音楽。そしてその媒体は、ごく普通の72ピンNESカートリッジです。</p>
+<p>まずは戦闘画面を見て、「本当にFCなのか?」という感触をつかんでください：</p>
+<p><img alt="『Former Dawn』のボス戦" src="./images/former-dawn-crab-boss.png"></p>
+<p><img alt="2026年のファミコン開発" src="./images/nes-aaa-2026-hero.png"></p>
+<p>この記事は私の調査をまとめたものです。コードを書くところから実物カートリッジを作るところまで、2026年にこの道のりがだいたいどのようになるかを扱います。</p>
+<h2>開発ツールチェーン</h2>
+<h3>Cで書く、アセンブリにこだわらない</h3>
+<p>いまFCゲームを書くのに、6502アセンブリを全部手書きする必要はありません。主流は<strong>cc65</strong>です。Cを6502マシン語にコンパイルするオープンソースのツールチェーンで、Shiru氏が作った<strong>neslib</strong>ライブラリと組み合わせて使います。neslibはよく使うことをすべてカプセル化してくれました：</p>
+<ul>
+<li>スプライト管理（OAM更新、8×8と8×16モード）</li>
+<li>背景スクロール（Nametable切り替え、分割IRQ）</li>
+<li>パッド入力</li>
+<li>音楽エンジン（FamiTone2、作曲はFamiStudio）</li>
+</ul>
+<p><code>main.c</code>はだいたいこんな感じです：</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;neslib.h&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ppu_off</span><span class="p">();</span>
+<span class="w">    </span><span class="n">pal_bg</span><span class="p">(</span><span class="n">palette</span><span class="p">);</span>
+<span class="w">    </span><span class="n">vram_adr</span><span class="p">(</span><span class="n">NTADR_A</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">));</span>
+<span class="w">    </span><span class="n">vram_write</span><span class="p">(</span><span class="s">&quot;HELLO 2026&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ppu_on_all</span><span class="p">();</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>コンパイル、リンク、<code>.nes</code>ファイルの出力まで、すべてコマンドラインで、とても快適です。</p>
+<h3>デバッガーはMesen</h3>
+<p>デバッガーはもう議論の余地がなく、<strong>Mesen</strong>です。以前『MOTHER』のPPUタイミングを分析したときもこれを使いました。当時から、このエミュレータのデバッグ機能は突飛なほど強力だと感じました：</p>
+<ul>
+<li>フレームごとのデバッグ。CPU、PPU、APUサイクルをすべてステップ実行</li>
+<li>任意のメモリアドレスをリアルタイムで参照</li>
+<li>条件付きブレークポイント。例：「<span class="math">\(8000に書き込み、値が\)</span>05のときに中断」</li>
+<li>PPUビューア。Pattern Table、Nametable、Paletteをリアルタイムで表示</li>
+<li>録画と再生も可能。バグの現場を録って繰り返し見られる</li>
+</ul>
+<p>開発の日常ループはこうです。コードを書く → <code>make</code> → Mesenで実行 → デバッグ → コードを直す。ほとんどの時間をエミュレータの中で過ごします。</p>
+<h3>Linuxでもまったく問題なし</h3>
+<p>このツールチェーンはLinuxでもネイティブ対応です。cc65はパッケージマネージャでそのまま導入、Mesenにはコミュニティがメンテナンスしている版があり、FamiStudioはクロスプラットフォームです。VS Code + Terminalひとつで作業でき、Windows仮想マシンを起動する必要はありません。</p>
+<h2>Mapperの選択</h2>
+<p>MapperはFC開発でもっとも重要な技術的判断のひとつで、ゲームをどこまで作れるか、実物化にいくらかかるかを直接決めます。</p>
+<h3>初心者は最初からMMC5を選ぶな</h3>
+<p>MMC5が「任天堂公式最強Mapper」と聞いて、いきなり使いたくなる人は多いです。しかしMMC5にはいくつかハードな欠点があります：</p>
+<ol>
+<li>実物化が非常に面倒。互換チップがなく、FPGAで実装せざるを得ず、カートリッジ1枚のコストがすぐに¥100超</li>
+<li>8×8属性とハードウェアスクロールが衝突する。『Just Breed』のスクロールグリッチがその例</li>
+<li>PCMチャネルはCPUがバイト単位でデータを供給する必要があり、ゲームエンジンにとっては大きな災い</li>
+</ol>
+<p>そこで提案はこうです。最初のカートリッジは、<strong>UNROM（Mapper 2）</strong>か<strong>MMC3（Mapper 4）</strong>から堅実に始めましょう。</p>
+<h3>UNROM：最も安い実物化の方案</h3>
+<p>目標が単に「ゲームを実物カートリッジにして友だちに贈る」だけであれば、UNROMがいちばんコスパが良いです：</p>
+<ul>
+<li>PRG：256KB（16バンク切り替え）</li>
+<li>CHR：8KB固定</li>
+<li>Mapperチップは74HC161が1個だけ（¥0.5）。ジェネリックなロジックチップでバンク切り替えをする</li>
+<li>総コストは1枚あたり約¥25〜35</li>
+</ul>
+<p>BOMリストはだいたいこうです。SST39SF040 2個（PRGとCHR、電気消去なので何度でも書き込める）、74HC161 1個、カスタムラベルを貼った空のカートリッジケース、そしてJLC（嘉立创）製の4層PCB（1.6mm金沈め、30°面取り）。書き込みはCH341Aライター（¥15）でフラッシュチップを挟んで焼けばOKです。</p>
+<p>ええ、74系チップでMapperを作るというのは本当に可能です。以前D社のカートリッジはまさにそうやって作られていました。『MOTHER』の記事でも触れました。</p>
+<h3>MMC3：RPGの定番</h3>
+<p>IRQスキャンライン割り込み、セーブ、CHR動的切り替えが必要なら、MMC3に進みましょう。以前<a href="./mmc3_irqs.html">そのIRQ機構</a>を専門に書きましたので、ここでは省略します。実物化の要点：</p>
+<ul>
+<li>台湾製の互換MMC3チップは手に入りやすく、1個¥5〜10</li>
+<li>セーブはもう6264 SRAM＋電池の組み合わせを使わないでください。<strong>FM18W08（FRAM）</strong>を直接使います。停電しても永久保存され、電池・ダイオード・電池ホルダーも不要。はんだ付けすれば生涯メンテナンスフリー</li>
+<li>総コストは1枚あたり約¥50〜70</li>
+</ul>
+<h3>カスタムMapper：Former Dawnが歩んだ道</h3>
+<p>目標がFormer Dawnクラスのレベル —— 画面あたり960タイル、8×1属性、グリッチのない8方向スクロール、拡張音声 —— なら、既存のMapperでは足りず、自分で作るしかありません。</p>
+<p>Former DawnのMXM-0開発プロセスはそのまま真似る価値があります。3段階に分かれます：</p>
+<div class="highlight"><pre><span></span><code>第1阶段：C++原型（Mesen fork）
+  └─ 在Mesen源码里新建MXM0.cpp，用C++把Mapper逻辑全验证一遍
+  └─ 好处是编译只要5秒，能打断点，能逐周期调试
+
+第2阶段：Verilog实现（FPGA）
+  └─ 把C++逻辑翻译成Verilog
+  └─ 用testbench验证输出和C++原型一致
+
+第3阶段：硬件验证
+  └─ 在EverDrive N8 Pro上加载自定义Mapper的bitstream
+  └─ 或者拿逻辑分析仪抓真机时序
+</code></pre></div>
+
+<p>このプロセスの核心はこうです。<strong>エミュレータこそが主戦場であり、FPGAは最終配備にすぎない</strong>。C++プロトタイプで合わせたロジックをVerilogに翻訳して初めて意味があり、FPGAの上で直接調整するのは自殺行為です。</p>
+<h2>FPGAの中国製代替</h2>
+<p>カスタムMapperを作るにはFPGAが必要です。以前はこれが高く、Altera純正チップも安くありませんでした。2026年の状況は、中国製FPGAで完全に足りるというものです。</p>
+<h3>安路科技（最も推奨）</h3>
+<ul>
+<li>Linuxネイティブ対応。公式にGUIとコマンドラインの2モード</li>
+<li>合成、レイアウト配線、タイミング解析、ビットストリーム生成まで、ツールチェーンが一式そろっている</li>
+<li>推奨モデルはEF2L45LG。性能はCyclone IV EP4CE6を上回り、Cyclone Vに近い</li>
+<li>1個¥20〜40</li>
+</ul>
+<p>Linuxでのコマンドラインコンパイル：</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/path/to/td/lib
+td<span class="w"> </span>-mode<span class="w"> </span>batch<span class="w"> </span>-script<span class="w"> </span>build.tcl
+</code></pre></div>
+
+<h3>AGM（遨格芯）</h3>
+<ul>
+<li>Alteraとピン互換。以前EP4CE6を使っていた基板はそのままチップを交換できる</li>
+<li>Quartusプロジェクトを直接インポートしてコンパイル可能</li>
+<li>純粋なコマンドラインバッチ処理を非常によくサポート</li>
+<li>1個¥15〜30。大量ならさらに安い</li>
+</ul>
+<p>すでにQuartusプロジェクトがあり、シームレスに中国製チップへ乗り換えたい人に向いています。</p>
+<h3>高雲 Gowin</h3>
+<ul>
+<li>教育版は無料。論理リソースはEP4CE6レベルをカバー</li>
+<li>書き込みは<strong>openFPGALoader</strong>が使える。オープンソースでクロスプラットフォーム、Linuxでは<code>apt install</code>で終わり、公式のWindows専用Programmerを完全に迂回できる</li>
+<li>公式IDEはDebian/Ubuntuで依存関係の問題が多く、手動でいろいろ弄る必要がある</li>
+</ul>
+<h3>どう選ぶか</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">状況</th>
+<th style="text-align: left;">推奨</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ゼロから、Linuxネイティブ</td>
+<td style="text-align: left;">安路EF2L45LG + TangDynasty</td>
+</tr>
+<tr>
+<td style="text-align: left;">すでにQuartusプロジェクトがあり、そのまま交換したい</td>
+<td style="text-align: left;">AGM互換シリーズ</td>
+</tr>
+<tr>
+<td style="text-align: left;">極めて低価格を追求、いじるのは厭わない</td>
+<td style="text-align: left;">高雲 + openFPGALoader</td>
+</tr>
+</tbody>
+</table>
+<h2>実物カートリッジにする</h2>
+<p>プロトタイプから手に取れるカートリッジまで、3段階で進みます：</p>
+<p><strong>第一段階：エミュレータ検証（コスト0）。</strong> cc65 + neslibで開発し、Mesenで完璧に動くよう調整。成果物は<code>.nes</code>ファイルひとつです。</p>
+<p><strong>第二段階：EverDrive N8 Pro検証（約¥400）。</strong> カスタムMapperを作るなら、N8 Proは最高の検証プラットフォームです。FPGA（Cyclone IV）がカスタムMapperのビットストリーム読み込みに対応しており、Krikzzが全MapperのSystemVerilogコードをオープンソース化しているため（github.com/krikzz/EDN8-PRO）、そのまま比較対象にできます。</p>
+<p><strong>第三段階：自作カートリッジ。</strong> 方案の複雑さとコストで並べると：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">方案</th>
+<th style="text-align: left;">コスト</th>
+<th style="text-align: left;">複雑さ</th>
+<th style="text-align: left;">向いているもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">UNROMカートリッジ</td>
+<td style="text-align: left;">¥25〜35</td>
+<td style="text-align: left;">手さえあればOK</td>
+<td style="text-align: left;">シンプルなゲーム、友だちへの贈り物</td>
+</tr>
+<tr>
+<td style="text-align: left;">MMC3+FRAMカートリッジ</td>
+<td style="text-align: left;">¥50〜70</td>
+<td style="text-align: left;">中程度</td>
+<td style="text-align: left;">RPG、セーブが必要</td>
+</tr>
+<tr>
+<td style="text-align: left;">FPGAカスタムMapperカートリッジ</td>
+<td style="text-align: left;">¥150〜300</td>
+<td style="text-align: left;">複雑</td>
+<td style="text-align: left;">Former Dawnクラス</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="自作FCカートリッジのPCB" src="./images/nes-aaa-2026-cartridge-pcb.png"></p>
+<p>PCBの試作はJLC（嘉立创）に頼みます。4層基板、1.6mm金沈め、30°面取り、5枚で¥5（毎月無料枠あり）。書き込みは先ほどのCH341Aです。</p>
+<h2>Former Dawnの示唆と現実の境界</h2>
+<p>Something Nerdy Studiosは<strong>6年</strong>を費やし、<strong>$216,679</strong>をクラウドファンディングで集めて、ようやくNESの限界をその水準まで押し上げました。彼ら自身の言葉はとても清醒です：</p>
+<blockquote>
+<p>既存のどのNES Mapperも、高度なレベルデザイン、豊かな音楽と効果音、高フレームのスプライトアニメーション、複雑な背景アニメーション、そしてSNES/PS1クラスの対話量を備えた広大なゲームを支えられるだけの空間を提供することはできません。</p>
+</blockquote>
+<p>シーンの画像を見れば、この言葉が謙遜ではないと分かります。このレベルの背景精度は、FCでは前例がありません：</p>
+<p><img alt="『Former Dawn』雪原のシーン" src="./images/former-dawn-snowy-swamp.png"></p>
+<p><img alt="『Former Dawn』森のシーン" src="./images/former-dawn-durple-forest.png"> <img alt="『Former Dawn』溶岩湖のシーン" src="./images/former-dawn-lava-lake.png"></p>
+<p>だから彼らは最後に、自前のMXM-0/MXM-1 FPGA Mapperを設計しました。そしてこのMapperは独自のもので、オープンソースではありません。</p>
+<p>ですから、MXM-0を一発で作ろうなんて考えないでください。現実的なロードマップはこうです：</p>
+<div class="highlight"><pre><span></span><code>第1步：用NROM/MMC3做一个完整游戏（3~6个月）
+       └─ 能在Mesen里完美运行，做出UNROM实体卡带
+
+第2步：在Mesen里fork并扩展Mapper（2~3个月）
+       └─ 实现4屏Nametable、更精确的IRQ
+
+第3步：上FPGA验证（2~3个月）
+       └─ 在安路/AGM开发板上跑通自定义逻辑
+
+第4步：设计实体卡带（1~2个月）
+       └─ 5张带精美标签的成品卡带
+</code></pre></div>
+
+<p>コスト全体像：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">コスト</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">開発ツールチェーン</td>
+<td style="text-align: left;">¥0（すべてオープンソース）</td>
+</tr>
+<tr>
+<td style="text-align: left;">CH341Aライター</td>
+<td style="text-align: left;">¥15</td>
+</tr>
+<tr>
+<td style="text-align: left;">UNROMカートリッジ5枚（PCB+ケース+チップ）</td>
+<td style="text-align: left;">¥125〜175</td>
+</tr>
+<tr>
+<td style="text-align: left;">安路FPGA開発ボード</td>
+<td style="text-align: left;">¥80〜150</td>
+</tr>
+<tr>
+<td style="text-align: left;">EverDrive N8 Pro（任意）</td>
+<td style="text-align: left;">¥400〜500</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ゼロから実物カートリッジ5枚まで</strong></td>
+<td style="text-align: left;"><strong>約¥200〜350</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>最後に</h2>
+<p>2026年にFCゲームを作るとき、最大の誤解は「ハードウェアは強ければ強いほど良い」と考えることです。しかし『Micro Mages』はMapper 0（NROM）だけで商業レベルの品質のゲームを作り、『Former Dawn』は独自FPGAをハードウェアの限界まで追い込んだ —— 彼らが本当に凄いところは、結局のところゲームデザインそのものです。</p>
+<p>256×240の解像度、64スプライト、25色パレット。これらの制約は欠陥ではなく、フレームワークです。そしてこのフレームワークの中で、cc65、Mesen、中国製FPGA、JLCのPCBが、2026年にかなり完成度の高い8ビット機開発パイプラインを構成しています。</p>
+<p>あなたのゲームはSFCゲームになる必要はありません。ただ最高のFCゲームになればよいのです。</p>
+<p>この記事は主に調査まとめで、私はまだ実際にカートリッジを作っていません。間違っているところがあればご指摘ください。</p>
+<blockquote>
+<p>本記事で使用した『Former Dawn』のゲーム画面は、公式<a href="https://somethingnerdy.com/former-dawn-press-kit/">Press Kit</a>からのもので、公式がメディア使用を明確に許諾しています。別の2枚のシーンイラストはAI生成の模式図であり、実際のゲーム画面ではありません。</p>
+</blockquote>
+<p><strong>参考資料</strong></p>
+<ul>
+<li>NESdev Wiki：nesdev.org/wiki（ハードウェアの聖書）</li>
+<li>Mesenソース：github.com/SourMesen/Mesen</li>
+<li>EDN8-PRO Mapperコード：github.com/krikzz/EDN8-PRO</li>
+<li>Former Dawn開発ブログ：somethingnerdy.com/unlocking-the-nes-for-former-dawn</li>
+<li>Former Dawn公式Press Kit：somethingnerdy.com/former-dawn-press-kit</li>
+<li>安路科技：anlogic.com</li>
+<li>AGM（遨格芯）：agm-micro.com</li>
+</ul>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="パーセプトロンについて語る" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/about_perceptron.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/about_perceptron.html">
+					<link rel="alternate" hreflang="ko" href="../ko/about_perceptron.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_perceptron.html">
+					<link rel="alternate" hreflang="en" href="../en/about_perceptron.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_perceptron.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>パーセプトロンについて語る · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../about_perceptron.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_perceptron.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/about_perceptron.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/about_perceptron.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_perceptron.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">パーセプトロンについて語る</h1>
+	<time class="post-date" datetime="2026-09-02">2026年09月02日</time>
+	<p>最近機械学習を入门し始め、パーセプトロンから学んでいる。この1958年の古いモデルの構造はとても単純なので、30分で読み流せると思っていたのだが、実際に読み込んでいくと、つまずく箇所が次から次へと出てきた。バイアスは一体なぜ必須なのか、超平面は2次元以上ではどんな形をしているのか、「訓練とは分割線を見つけること」という言い方が正しいのか、高次元空間のデータはどうして2次元の図に描けるのか。最後には、もうC++で一度実装し、実際のデータで走らせてみるまでに至った。</p>
+<p>この記事は、まさにその学習過程をまとめたものだ。昨日書いた<a href="./various_notations_for_weighted_sums.html">『重み付き和のさまざまな記法』</a>も、実は今回の研究過程の小さな枝分かれで、単独で抜き出したものだ。</p>
+<h2>まず年表を並べる</h2>
+<p>パーセプトロンはニューラルネットワークの歴史においてどんな位置か？　並べればすぐ分かる：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">年</th>
+<th style="text-align: left;">出来事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1958</td>
+<td style="text-align: left;">Frank Rosenblattが<strong>パーセプトロン（Perceptron）</strong>を提案。最も単純な単層全結合ネットワーク</td>
+</tr>
+<tr>
+<td style="text-align: left;">1986</td>
+<td style="text-align: left;">Rumelhartらが<strong>誤差逆伝播</strong>を普及させる。多層全結合ネットワーク（MLP）が実用化され始める</td>
+</tr>
+<tr>
+<td style="text-align: left;">1989</td>
+<td style="text-align: left;">Yann LeCunらが<strong>畳み込みニューラルネットワーク</strong>を手書き数字認識に用いる（LeNetの雏形）</td>
+</tr>
+<tr>
+<td style="text-align: left;">1998</td>
+<td style="text-align: left;"><strong>LeNet-5</strong>が正式に発表。最初に広く知られたCNNアーキテクチャ</td>
+</tr>
+</tbody>
+</table>
+<p>全結合ネットワークはCNNより約30年早かった。CNNの登場は、全結合ネットワークが画像を扱う際の二つの欠点——パラメータが多すぎること、ピクセル間の空間構造を無視すること——を解決するためだった。そして1958年まで遡れるこのパーセプトロンが、これから語る主人公だ。</p>
+<h2>パーセプトロンとは何か</h2>
+<h3>構造：重み付き和＋階段関数</h3>
+<p>パーセプトロンは本質的に<strong>二値線形分類器</strong>であり、構造は一文で言い終わるほど単純だ。入力を重み付き和し、バイアスを加え、階段関数を一度通して、0または1を出力する。</p>
+<p><img alt="パーセプトロンの構造と階段活性化関数" src="./images/perceptron-structure.png"></p>
+<p>数式表現：</p>
+<div class="math">$$\hat{y} = f\Big(\sum_{i=1}^{n} w_i x_i + b\Big), \qquad f(z) = \begin{cases} 1, &amp; z &gt; 0 \\ 0, &amp; z \le 0 \end{cases}$$</div>
+<h3>幾何学的意味：一本の分割線</h3>
+<p>パーセプトロンの決定ルールは <span class="math">\(\sum_i w_i x_i + b &gt; 0\)</span> だ。2次元平面上では、等号が成り立つすべての点が一本の直線をなし、平面を二つに分ける。一方は1を出力し、他方は0を出力する。</p>
+<p>ANDとXORという二つの古典的な問題で比較するのが最も直感的だ：</p>
+<p><img alt="AND問題とXOR問題の線形分離可能性の比較" src="./images/perceptron-and-xor.png"></p>
+<ul>
+<li><strong>AND問題</strong>：4点を一本の直線で完全に分けられ、パーセプトロンはこれを学習する。</li>
+<li><strong>XOR問題</strong>：どんなに直線を引いても分けられない。これがパーセプトロンの致命的な限界——<strong>線形分離可能な問題しか解けない</strong>。</li>
+</ul>
+<h3>学習則：誤り駆動</h3>
+<p>パーセプトロンの学習方式も素朴だ。<strong>予測が間違っていれば重みを調整し、決定境界を誤りを減らす方向へ動かす</strong>。</p>
+<div class="math">$$w \leftarrow w + \eta (y - \hat{y}) x$$</div>
+<p>ここで <span class="math">\(\eta\)</span> は学習率（例えば0.1）、<span class="math">\(y\)</span> は真のラベル、<span class="math">\(\hat{y}\)</span> は予測値だ。直感的には：</p>
+<ul>
+<li>真は1なのに0と予測：誤差 <span class="math">\(y-\hat{y}=+1\)</span>、重みが増えて <span class="math">\(\sum w_i x_i\)</span> が大きくなる。</li>
+<li>真は0なのに1と予測：誤差は <span class="math">\(-1\)</span>、重みが小さくなる。</li>
+<li>予測が当たった：更新しない。</li>
+</ul>
+<p><img alt="パーセプトロンの学習過程" src="./images/perceptron-learning.png"></p>
+<p>上の図は実際のシミュレーションだ。ランダムな重みから始め、各ラウンドで誤分類されたサンプルを一つずつ取り出して直し、決定境界が一歩ずつ動き、第4ラウンドで全部分類正しくなり収束した。</p>
+<p>この背後には有名な<strong>パーセプトロン収束定理</strong>（Rosenblatt自身が証明した）がある。データが線形分離可能なら、このアルゴリズムは有限ステップで収束することを保証する。逆に、データが線形分離不可能なら、永遠に振動し続ける——XORがまさにこのケースだ。この「振動」は理論上の脅しではなく、この記事最後の実測で実際に目にすることになる。</p>
+<h2>バイアスは一体なぜ必須なのか</h2>
+<p>これが私が本当に最初につまずいた点だ。<span class="math">\(b\)</span> は取るに足らない定数に見えるが、その数学的本質は<strong>決定境界に「平行移動の自由度」を与えること</strong>だ。</p>
+<p><img alt="バイアスの役割" src="./images/perceptron-bias.png"></p>
+<p>三つのレベルで理解できる：</p>
+<p><strong>幾何学的レベル：バイアスがなければ、境界は原点を通らなければならない。</strong> 決定境界は <span class="math">\(\sum_i w_i x_i + b = 0\)</span> を満たすすべての点だ。<span class="math">\(b=0\)</span> に固定すると、方程式は <span class="math">\(w \cdot x = 0\)</span> となり、原点 <span class="math">\(x=0\)</span> は自明に満たす——境界が原点に固定され、「回転」という自由度だけが残る。上の図の左半分がまさにこの苦境だ。あのデータは明らかに斜めの直線一本で分けられるのに、原点を通る直線ではどれもできない。</p>
+<p><strong>代数的レベル：<span class="math">\(b\)</span> は直線方程式の定数項だ。</strong> 2次元直線の標準形は <span class="math">\(ax + by + c = 0\)</span> で、<span class="math">\(c\)</span> が位置を決め、<span class="math">\(a\)</span>、<span class="math">\(b\)</span> が方向を決める。<span class="math">\(w\)</span> が方向を担当し、<span class="math">\(b\)</span> が位置を担当するので、どちらも欠かせない。<span class="math">\(b\)</span> がなければ、表現力は即刻半減する。</p>
+<p><strong>統一的な視点：<span class="math">\(b\)</span> は「常に1である仮想入力」の重みだ。</strong> これはとても優雅な理解だ。入力ベクトルに一次元を追加して拡大すると、</p>
+<div class="math">$$\tilde{x} = (x_1, \dots, x_n, 1), \qquad \tilde{w} = (w_1, \dots, w_n, b)$$</div>
+<p>すると <span class="math">\(\tilde{w} \cdot \tilde{x} = \sum_i w_i x_i + b\)</span> となり、パーセプトロンは再び「純粋な重み付き和」の形に戻り、バイアスは特別扱いする必要がなくなる。多くのニューラルネットワークのフレームワークが内部でこのように実装しており、文末のC++コードでもこの技法を使った。</p>
+<p>直喩を一つ：パーセプトロンを入学審査システムだと想像しよう。バイアスがないのは「重み付き総点が0より大きくなければ合格しない」というのと同じだ——この0という閾値が固定されている。バイアスは、各科の重みに触れずに合格線の高さを独立して調整できるようにする。</p>
+<p>ひと言で：<strong>バイアスはおまけではなく、線形モデルの完全な表現力に必要な構成要素</strong>だ。</p>
+<h2>超平面：2次元だけではない</h2>
+<p>ここで一つ明らかにすべき概念がある。直線は2次元空間の超平面か？　答えは：そうだ。ただし特殊なケースにすぎない。</p>
+<p>超平面の定義は：<strong><span class="math">\(n\)</span> 次元空間において、次元が <span class="math">\(n-1\)</span> の線形部分空間</strong>。「超（hyper）」は平面よりハイグレードだという意味ではなく、属する空間よりちょうど一次元低いという意味だ。</p>
+<p><img alt="超平面の2次元・3次元空間における形態" src="./images/perceptron-hyperplane.png"></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">空間の次元</th>
+<th style="text-align: left;">超平面は何か</th>
+<th style="text-align: left;">超平面の次元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2次元</td>
+<td style="text-align: left;">直線</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">3次元</td>
+<td style="text-align: left;">平面</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">784次元（28×28グレースケール画像のピクセル）</td>
+<td style="text-align: left;">想像できない「平たい」構造</td>
+<td style="text-align: left;">783</td>
+</tr>
+</tbody>
+</table>
+<p>何次元であっても、超平面には二つの不変の性質がある。次元が空間より一つ少ないこと、空間をちょうど二つの半空間に切ること。パーセプトロンの決定境界はどの次元でもこの二つを満たすので、それは常に超平面だ——2次元では線として目に見えるが、784次元では存在するが描けない。</p>
+<h2>訓練は超平面を見つけることだが、見つけたものが最善とは限らない</h2>
+<p>ここまで来ると一句まとめられる。パーセプトロンの訓練は、その分割超平面を見つけることだ。この言葉は<strong>大まかに正しいが、二つの限定をつける必要がある</strong>。</p>
+<p>第一に、パーセプトロンは超平面を解析的に「計算で出す」のではなく、反復的に試行錯誤で近づける。毎回 <span class="math">\(w \leftarrow w + \eta(y-\hat{y})x\)</span> と更新することは、幾何学的には境界を回転・平行移動させて、誤りを減らす方向へ動かすことと等価だ。</p>
+<p>第二に、そしてより重要なのは：<strong>収束定理は「完全に分類できる超平面のどれか一つ」を見つけることを保証するだけで、「最も良いもの」は保証しない</strong>。それはたまたまサンプルの縁を掠めるように通ることがあり、ノイズに非常に敏感だ。</p>
+<p><img alt="パーセプトロンとSVMが見つける超平面の比較" src="./images/perceptron-vs-svm.png"></p>
+<p>これがパーセプトロンとSVMの分岐点だ：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">パーセプトロン</th>
+<th style="text-align: left;">SVM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">目的</td>
+<td style="text-align: left;"><strong>一つ</strong>見つけて分かれればいい</td>
+<td style="text-align: left;"><strong>マージンが最大</strong>のものを見つける</td>
+</tr>
+<tr>
+<td style="text-align: left;">解の性質</td>
+<td style="text-align: left;">実行可能解、一意ではない</td>
+<td style="text-align: left;">最適解、一意</td>
+</tr>
+<tr>
+<td style="text-align: left;">新サンプルに対して</td>
+<td style="text-align: left;">旧サンプルの縁に張り付くことがあり、よく転ぶ</td>
+<td style="text-align: left;">両クラスからできるだけ遠く、より安定</td>
+</tr>
+</tbody>
+</table>
+<p>だから後にSVMが「最適な超平面を見つける」問題を解決し、多層ニューラルネットワークが「データが線形分離不可能」な問題を解決した。パーセプトロンの二つの短所が、それぞれ一つの技術路線を生んだのだ。</p>
+<h2>重み付き和が計算するものはいったい何か</h2>
+<p>これが私が二番目に本当につまずいた点だ。パーセプトロンの模式図を見ていると、いつも高次元の値を2次元平面に「写像（マッピング）」しているように感じるのだが、その中の数学的意味を言葉にできなかった。分解すると実は二つの問題だ。</p>
+<p><strong>問題1：<span class="math">\(z = \sum_i w_i x_i + b\)</span> の結果は何か？</strong> スカラーだが、このスカラーの幾何学的意味は豊かだ。それは<strong>「符号付き距離」のスケーリング版</strong>だ。</p>
+<ul>
+<li><span class="math">\(z &gt; 0\)</span>：点は境界の正側（<span class="math">\(w\)</span> が指す側）にあり、1を出力。</li>
+<li><span class="math">\(z &lt; 0\)</span>：負側、0を出力。</li>
+<li><span class="math">\(|z|\)</span> の大きさは、点から境界への垂直距離に比例する（正確には、距離 <span class="math">\(= |z| / \|w\|\)</span>）。</li>
+</ul>
+<p>別の等価な言い方をすれば：<span class="math">\(z\)</span> はベクトル <span class="math">\(x\)</span> の法線ベクトル <span class="math">\(w\)</span> 方向への<strong>射影の長さ</strong>（<span class="math">\(\|w\|\)</span> を掛けて <span class="math">\(b\)</span> を足したもの）だ。</p>
+<p><img alt="重み付き和の幾何学的意味と高次元スライス" src="./images/perceptron-weighted-sum.png"></p>
+<p><strong>問題2：784次元のデータはどうして2次元の図に描けるのか？</strong> 答えは：私たちは「写像」しておらず、ただ<strong>スライス</strong>しているだけだ。</p>
+<p>直喩を一つ：立方体の正面写真を撮ると、写真は2次元だが、立方体はまだ3次元であり、あなたは深さ軸だけが見えない。画像データも同様だ。28×28のグレースケール画像で、ピクセルを平らに伸ばすと784次元ベクトルになる。2次元散布図はそのうち <span class="math">\(x_i\)</span>、<span class="math">\(x_j\)</span> 二つの座標だけを示し、残りの782次元はまだ存在するが、描かれていないだけだ。</p>
+<p>そして、このスライスの図は近似の比喩ではなく、正確な数学的事実だ。他の782個の変数を固定すると、<span class="math">\(w_i x_i + w_j x_j + (\text{定数}) = 0\)</span> は <span class="math">\((x_i, x_j)\)</span> 平面上で一本の直線になる。<strong>783次元超平面と2次元座標平面の交線は、必ず直線</strong>だ。</p>
+<p>ついでに言うと、<span class="math">\(\sum_i w_i x_i\)</span> という式そのものにも多くの等価な記法（内積、行列積、アインシュタインの和の規約……）がある。私はそれを<a href="./various_notations_for_weighted_sums.html">前の記事</a>に単独でまとめたので、ここでは繰り返さない。</p>
+<h2>一次元だけで観察できるか</h2>
+<p>スライスの発想からさらに進めよう。2Dが単なるスライスなら、1Dで分割を観察することはできるか？　可能だが、1D観察は情報を失い、さらには誤解を生むことがある。</p>
+<p>境界方程式 <span class="math">\(w_1 x_1 + w_2 x_2 + b = 0\)</span> の <span class="math">\(x_2\)</span> を固定して解くと、一次元の閾値点になる：</p>
+<div class="math">$$x_1 = -\frac{w_2 x_2 + b}{w_1}$$</div>
+<p>問題は、<strong>この閾値があなたが隠した次元に依存する</strong>ことだ。</p>
+<p><img alt="1Dスライスと2D観察の比較" src="./images/perceptron-slice-1d-2d.png"></p>
+<p>上の図の左は完全な2Dビューで、中央と右は <span class="math">\(x_2 = 1.0\)</span> と <span class="math">\(x_2 = 3.2\)</span> に沿って切り出した二本の1Dの数直線——同じ超平面なのに、切り出された閾値は一方が3.1、一方が1.0で、全く違う。そして中央の図では、二つの赤い点と青い四角形の射影が閾値の近くに押し寄せており、1Dではそれらの実際の空間的関係を到底判断できない。</p>
+<p>直喩を言うと：1D観察はドアの隙間から部屋を見るようなもので、2D観察は窓から見るようなものだ——窓もまだ射影だが、少なくとも二つの次元がどのように共に分類を決めるかは分かる。</p>
+<p>もちろん1Dが無用なわけではない。個々の特徴量の寄与を分析する時、決定木を理解する時（決定木は本質的に連続した1D閾値分割の列だ）、非技術者に「この指標がある値を超えたら正クラスと判定する」と説明する時、こうした場面では1D閾値の方がむしろ最も直感的だ。ただ心の中ではっきりさせておくべきだ。<strong>それは、あなたが選んだスライス方向における高次元超平面の一つの「影」にすぎない</strong>と。</p>
+<h2>実装してみる：C++でパーセプトロンを書く</h2>
+<p>理論は終わったので、実際に書いてみよう。パーセプトロンは核となるコードが30行で足りるほど単純だ（C++17、依存ゼロ）：</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 单层感知机：ŷ = step(w·x + b)</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Perceptron</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">w</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span><span class="w">                 </span><span class="c1">// 学习率 η</span>
+
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Perceptron</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">predict</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 错误驱动：预测错了才更新 w ← w + η(y-ŷ)x</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">update</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">predict</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="n">b</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p><code>predict</code> は前文の <span class="math">\(\hat{y} = f(\sum_i w_i x_i + b)\)</span> であり、<code>update</code> は学習則 <span class="math">\(w \leftarrow w + \eta(y-\hat{y})x\)</span> で、各行が対応し、他に何もない。</p>
+<h3>まずANDを走らせる：6ラウンドで収束</h3>
+<p>AND問題の4サンプルを食べさせた時の出力：</p>
+<div class="highlight"><pre><span></span><code>AND: epoch 6 收敛, w=(0.20, 0.10), b=-0.20
+  (0, 0) -&gt; 0 (期望 0)
+  (0, 1) -&gt; 0 (期望 0)
+  (1, 0) -&gt; 0 (期望 0)
+  (1, 1) -&gt; 1 (期望 1)
+</code></pre></div>
+
+<p>第6ラウンドで収束し、学習された境界は <span class="math">\(0.2x_1 + 0.1x_2 - 0.2 = 0\)</span>、すなわち <span class="math">\(2x_1 + x_2 = 2\)</span> だ。これは <span class="math">\((1,1)\)</span> と他の三点をちょうど分ける。収束定理の通り、線形分離可能なら有限ステップで済む。</p>
+<h3>次に実際のデータへ：目の当たりにする「振動」</h3>
+<p>次に、これを使って実際の課題を一つ走らせる。古典的な手書き数字画像データセットで、訓練画像60,000枚＋テスト画像10,000枚、各画像は28×28グレースケール、全部で10クラス。ファイル形式はとても単純だ——4バイトのビッグエンディアンのマジックナンバー＋次元情報＋生ピクセルバイト。十数行のコードでパースできる。データは公式ミラーからダウンロードできる：<a href="https://storage.googleapis.com/cvdf-datasets/mnist/">storage.googleapis.com/cvdf-datasets/mnist</a>。</p>
+<p>パーセプトロンは二値分類器なので、10クラス分類の標準的なやり方は<strong>one-vs-rest</strong>だ。パーセプトロンを10個訓練し、<span class="math">\(k\)</span> 番目は「数字 <span class="math">\(k\)</span> か？」にだけ答えさせる。予測時は重み付き和 <span class="math">\(z\)</span> が最大のものを取る。ピクセルは <span class="math">\([0,1]\)</span> に正規化し、入力の末尾に定数1の次元を一つ追加してバイアスを重みに織り込む——バイアスの節で言った技法だ。実測出力（学習率0.1、サンプルごとに更新、10ラウンド）：</p>
+<div class="highlight"><pre><span></span><code>epoch  1: 测试集准确率 85.95%
+epoch  2: 测试集准确率 85.88%
+epoch  3: 测试集准确率 86.05%
+epoch  4: 测试集准确率 87.42%
+epoch  5: 测试集准确率 84.95%
+epoch  6: 测试集准确率 85.07%
+epoch  7: 测试集准确率 89.03%
+epoch  8: 测试集准确率 87.95%
+epoch  9: 测试集准确率 88.52%
+epoch 10: 测试集准确率 87.52%
+</code></pre></div>
+
+<p>この曲線の形を見てほしい。<strong>不安定に上昇もせず、収束もせず、85%〜89%の間を行ったり来たりしている</strong>——第4ラウンドは87.42%、第5ラウンドはかえって84.95%に落ちている。これがまさに収束定理のもう一つの面だ。手書き数字のピクセル空間は線形分離可能ではなく、誤分類ゼロの超平面は存在しない。パーセプトロンは永遠にあれこれ直し続けるしかない。理論が予言した振動を、実測で本当に目にした。</p>
+<h3>対照群：隠れ層二つを追加するといくらになるか</h3>
+<p>私は以前、ゼロから三層全結合ネットワーク（784→256→128→10、ReLU＋Softmax＋交差エントロピー＋誤差逆伝播）を書いて同じデータで走らせた。実測テスト精度は <strong>97.35%</strong> で、精度は訓練とともに安定して上がった。並べて見よう：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">単層パーセプトロン×10</th>
+<th style="text-align: left;">三層全結合ネットワーク</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">構造</td>
+<td style="text-align: left;">784 → 10（純粋線形）</td>
+<td style="text-align: left;">784 → 256 → 128 → 10</td>
+</tr>
+<tr>
+<td style="text-align: left;">決定境界</td>
+<td style="text-align: left;">超平面10個</td>
+<td style="text-align: left;">区分的線形の「折り目のある面」</td>
+</tr>
+<tr>
+<td style="text-align: left;">テスト精度</td>
+<td style="text-align: left;">85%〜89%、振動して収束しない</td>
+<td style="text-align: left;">97.35%、安定的に収束</td>
+</tr>
+<tr>
+<td style="text-align: left;">訓練方式</td>
+<td style="text-align: left;">誤り駆動の更新則</td>
+<td style="text-align: left;">誤差逆伝播＋SGD</td>
+</tr>
+</tbody>
+</table>
+<p>この中間の約10ポイント差が、あの二つの隠れ層が買ってきたものだ。「直線しか描けない」を「曲面に折れる」へアップグレードしたのだ。完全なIDXパースとデータローディングのコードは貼らない（マジックナンバーを読む、次元を読む、バイトごとに正規化する、というのはすべて肉体労働だ）。核心ロジックはすべて上の30行の中にある。</p>
+<h2>最後に</h2>
+<p>一周研究してみて、1958年のこの古いモデル、パーセプトロンは私が思っていたよりずっと噛み応えがあった：</p>
+<ul>
+<li>構造は極めて単純：重み付き和＋バイアス＋階段関数、30行のC++で実装可能。</li>
+<li>幾何学的本質：線形分類器、決定境界は超平面。</li>
+<li>学習方式：誤り駆動の反復、線形分離可能なら必ず収束。</li>
+<li>二つの短所：「実行可能」を保証するだけで「最適」は保証しない、線形分離不可能なら直接解なし——実測で精度が振動して収束しないのは、まさにこの短所の実証。</li>
+<li>歴史上の地位：その失敗が直接、多層ニューラルネットワークとSVMを生んだ。</li>
+</ul>
+<p>パーセプトロンの失敗がなければ、その後の深層学習もなかったかもしれない——この言葉は誇張ではない。そして私自身の収穫は、こうしたモデルを学ぶ時に、<strong>すべての記号を幾何学的意味まで問い詰めること</strong>（バイアスは何か、スカラー <span class="math">\(z\)</span> は何か、図はどう描かれるのか）が、公式を暗記するよりずっと有用だということだ。そして実際にコードを書いて走らせること。</p>
+<p>この記事は学習ノートの性格のまとめであり、私自身の理解が必ずしもすべて正しいわけではないので、間違っているところがあればご指摘ください。</p>
+<p><strong>参考資料</strong></p>
+<ul>
+<li>F. Rosenblatt, <em>The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</em>, 1958</li>
+<li>M. Minsky &amp; S. Papert, <em>Perceptrons: An Introduction to Computational Geometry</em>, 1969</li>
+<li>李航『統計学習方法』第2章：パーセプトロン</li>
+<li>周志華『機械学習』第5章：ニューラルネットワーク</li>
+<li>手書き数字データセット（IDX形式）：<a href="https://storage.googleapis.com/cvdf-datasets/mnist/">storage.googleapis.com/cvdf-datasets/mnist</a></li>
+</ul>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

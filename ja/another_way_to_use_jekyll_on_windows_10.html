@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="Windows 10でJekyllを使う別の方法" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/another_way_to_use_jekyll_on_windows_10.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/another_way_to_use_jekyll_on_windows_10.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/another_way_to_use_jekyll_on_windows_10.html">
+					<link rel="alternate" hreflang="zh-CN" href="../another_way_to_use_jekyll_on_windows_10.html">
+					<link rel="alternate" hreflang="ko" href="../ko/another_way_to_use_jekyll_on_windows_10.html">
+					<link rel="alternate" hreflang="en" href="../en/another_way_to_use_jekyll_on_windows_10.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Windows 10でJekyllを使う別の方法 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../another_way_to_use_jekyll_on_windows_10.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/another_way_to_use_jekyll_on_windows_10.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/another_way_to_use_jekyll_on_windows_10.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/another_way_to_use_jekyll_on_windows_10.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/another_way_to_use_jekyll_on_windows_10.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Windows 10でJekyllを使う別の方法</h1>
+	<time class="post-date" datetime="2019-03-31">2019年03月31日</time>
+	<p>最近ブログを続けようと思っていて、Jekyll環境をインストールする必要があった。</p>
+<p>手元にMacもPCもあるのだが、通勤中持ち歩くのはPCなので、やはりWindowsでJekyll環境を構築することにした。</p>
+<p>Jekyll公式サイトの方法ではRubyInstallerをインストールするようになっている。しかしRubyInstaller自体がMSYS2ベースで、自分のPCにはすでにMSYS2が入っているので、もうひとつ増やしたくない。そこでMSYS2をベースにRubyとJekyllをインストールすることにした。</p>
+<p>MSYS2はCygwinに似ており（実際にはCygwinのフォークだ）、WindowsでUNIX環境の一式を利用できるようにするものだ。ここでまず関連する概念を紹介しておく。</p>
+<ul>
+<li>
+<p>PacmanはArch Linuxで広く使われているソフトウェアパッケージ管理ソフトである。</p>
+</li>
+<li>
+<p>MinGWはWindowsで使われるGNUツールチェーンで、MinGW-w64は新世代のMinGWであり、32ビットと64ビットの両方を同時にサポートする。</p>
+</li>
+<li>
+<p>MSYSはMinGWをWindowsで使えるようにするため、MinGWとともに提供される基本的なPOSIX操作環境である。古いCygwinプロジェクトを基に作られた分岐だ。MSYS2とMSYSは同一プロジェクトの別バージョンではなく、それぞれ独立したプロジェクトである。</p>
+</li>
+</ul>
+<p>MSYS2はPacmanとMinGW-w64を統合している。</p>
+<p>中国でMSYS2を使うなら、国内のミラーを設定しておくのがよい。ネット上の記事はほぼすべて<a href="https://lug.ustc.edu.cn/wiki/mirrors/help/msys2">中国科学技術大学（USTC）のミラー</a>を使えと書いているが、今はそちらに少し問題があるため、やむなく<a href="https://mirrors.tuna.tsinghua.edu.cn/help/msys2">清華大学（Tsinghua）のミラー</a>に切り替えた。残念ながら、実のところ中国科学技術大学は私の近くにある。</p>
+<p>ページの説明に従ってミラーを設定し、以下を実行する。</p>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-Syu
+</code></pre></div>
+
+<p>最後にMSYS2を終了するよう指示が出たら、ウィンドウの×を押して閉じ、MSYS2のインストールディレクトリでautorebase.batを実行する。それからMSYS2を開き、更新を実行する。</p>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-Su
+</code></pre></div>
+
+<p>その後、いくつかのソフトウェアをインストールする。自分は以下のとおり。</p>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-S<span class="w"> </span>vim<span class="w"> </span>git<span class="w"> </span>base-devel<span class="w"> </span>mingw-w64-x86_64-toolchain<span class="w"> </span>mingw-w64-x86_64-ruby<span class="w"> </span>mingw-w64-x86_64-ruby-native-package-installer
+</code></pre></div>
+
+<p>mingw64/mingw-w64-x86_64-rubyを使ったのは、msys/rubyではなく、最初にこちらを試してみたところ、GemでJekyllをインストールするときにいつもひとつのライブラリがコンパイルできなかったからだ。深追いはせず、ひとまずこれで行く。あとで時間があれば解決方法を探してみたい。</p>
+<p>このバージョンのRubyをインストールした後は、<a href="https://github.com/msys2/msys2/wiki/MSYS2-introduction#subsystems">shell type</a>をmingw64に設定してMSYS2環境に入る必要がある。つまり「MSYS2 MSYS」ではなく「MSYS2 MinGW 64-bit」から起動する。前者はPATHに/mingw64/binを追加し、このバージョンのRubyは/mingw64/binにインストールされる。</p>
+<p>次に、GemでBundlerとJekyllをインストールした。</p>
+<div class="highlight"><pre><span></span><code>gem<span class="w"> </span>install<span class="w"> </span>bundler<span class="w"> </span>jekyll
+</code></pre></div>
+
+<p>昔書いたまま久しく触っていない古いブログがあるのでアップグレードが必要で、ブログのディレクトリに入って以下を実行した。</p>
+<div class="highlight"><pre><span></span><code>bundle<span class="w"> </span>update
+</code></pre></div>
+
+<p>Gemのアップグレードはかなり面倒くさいことだと聞く。Rubyのプログラマーは往々にしてGemを一つずつアップグレードし、一括でbundle updateすると問題が起きやすい。私もbundle installとbundle updateの間を行ったり来たりしながら、ようやくこれを片付けた。詳細は<a href="https://bing.com/search?q=bundle%20install%20bundle%20update%20%E5%8C%BA%E5%88%AB">bundle installとbundle updateの違い</a>を検索すれば分かる。</p>
+<p>アップグレードが終われば、あとは<a href="https://jekyllrb.com/docs/step-by-step/01-setup">Jekyllでブログを書く</a>を続ければよい。</p>
+<p>PS:</p>
+<p>Jekyllの使い方を復習しようと、Jekyll Step by Step Tutorialをざっと読んでみた。最初のステップではjekyll serveでJekyllを起動すると説明していて、私たちが普段使うbundle exec jekyll serveのやり方と少し違う。実際のところ第十ステップに<a href="https://jekyllrb.com/docs/step-by-step/10-deployment/#gemfile">いったいどういうことか</a>が説明されている。私もRubyには詳しくないし、Jekyllを使っている多くの人もおそらくそうだろう。とにかくBundlerは、同一のGemの異なるバージョンが同時に参照されるのを処理するツールだということで、それを使うということを覚えておけばよい。</p>
+<p>なお、この記事はタイトルがWindows 10となっているが、以前のWindowsバージョンには適用できないという意味ではない。ただ試したことがないだけだ。</p>
+</div>
+		</div>
+	</body>
+</html>

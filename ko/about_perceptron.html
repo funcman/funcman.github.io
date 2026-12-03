@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="퍼셉트론에 대해 이야기해 보자" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ko/about_perceptron.html" />
+					<link rel="alternate" hreflang="ko" href="../ko/about_perceptron.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_perceptron.html">
+					<link rel="alternate" hreflang="en" href="../en/about_perceptron.html">
+					<link rel="alternate" hreflang="ja" href="../ja/about_perceptron.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_perceptron.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>퍼셉트론에 대해 이야기해 보자 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ko/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="../about_perceptron.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_perceptron.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/about_perceptron.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/about_perceptron.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_perceptron.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">퍼셉트론에 대해 이야기해 보자</h1>
+	<time class="post-date" datetime="2026-09-02">2026년 09월 02일</time>
+	<p>최근 머신러닝을 처음 배우면서 퍼셉트론부터 시작했다. 이 1958년의 오래된 모델이 구조가 워낙 단순해서 30분이면 훑고 지나갈 수 있으리라 생각했는데, 정말 들여다보니 막히는 곳이 하나씩 나왔다. 편향은 도대체 왜 반드시 있어야 하는지, 초평면은 2차원 이외에는 어떤 모양인지, "훈련은 곧 분할선을 찾는 것"이라는 말이 맞는지, 고차원 공간의 데이터는 어째서 2차원 그림 위에 그릴 수 있는지. 마지막에는 그냥 C++로 한 번 구현해 보고, 실제 데이터에 돌려 보기까지 했다.</p>
+<p>이 글은 바로 그 학습 과정을 정리한 것이다. 어제 쓴 <a href="./various_notations_for_weighted_sums.html">《가중 합의 여러 가지 표기법》</a>도 사실 이번 연구 과정의 작은 갈래로, 따로 떼어냈다.</p>
+<h2>먼저 시간 순서를 놓아 보자</h2>
+<p>퍼셉트론은 신경망의 역사에서 어떤 위치인가? 나열해 보면 바로 알 수 있다:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">연도</th>
+<th style="text-align: left;">사건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1958</td>
+<td style="text-align: left;">Frank Rosenblatt가 <strong>퍼셉트론(Perceptron)</strong>을 제안. 가장 단순한 단일층 완전연결 네트워크</td>
+</tr>
+<tr>
+<td style="text-align: left;">1986</td>
+<td style="text-align: left;">Rumelhart 등이 <strong>역전파</strong>를 대중화. 다층 완전연결 네트워크(MLP)가 실용화되기 시작</td>
+</tr>
+<tr>
+<td style="text-align: left;">1989</td>
+<td style="text-align: left;">Yann LeCun 등이 <strong>합성곱 신경망</strong>을 손글씨 숫자 인식에 사용(LeNet 시초)</td>
+</tr>
+<tr>
+<td style="text-align: left;">1998</td>
+<td style="text-align: left;"><strong>LeNet-5</strong> 정식 발표. 처음으로 널리 알려진 CNN 구조</td>
+</tr>
+</tbody>
+</table>
+<p>완전연결 네트워크가 CNN보다 약 30년 빨랐다. CNN의 등장은 완전연결 네트워크가 이미지를 처리할 때의 두 가지 문제 — 매개변수가 너무 많고, 픽셀 사이의 공간 구조를 무시한다 — 를 해결하기 위한 것이었다. 그리고 1958년까지 거슬러 올라가는 이 퍼셉트론이 바로 아래에서 이야기할 주인공이다.</p>
+<h2>퍼셉트론이란</h2>
+<h3>구조: 가중 합 + 계단 함수</h3>
+<p>퍼셉트론은 본질적으로 <strong>이진 선형 분류기</strong>이며, 구조가 한 문장으로 끝날 만큼 단순하다. 입력을 가중 합하고, 편향을 더하고, 계단 함수를 한 번 통과시켜, 0 또는 1을 출력한다.</p>
+<p><img alt="퍼셉트론의 구조와 계단 활성 함수" src="./images/perceptron-structure.png"></p>
+<p>수학 표현:</p>
+<div class="math">$$\hat{y} = f\Big(\sum_{i=1}^{n} w_i x_i + b\Big), \qquad f(z) = \begin{cases} 1, &amp; z &gt; 0 \\ 0, &amp; z \le 0 \end{cases}$$</div>
+<h3>기하학적 의미: 하나의 분할선</h3>
+<p>퍼셉트론의 결정 규칙은 <span class="math">\(\sum_i w_i x_i + b &gt; 0\)</span>다. 2차원 평면에서 등호가 성립하는 모든 점은 하나의 직선을 이루고, 평면을 두 조각으로 나눈다. 한쪽은 1을 출력하고 다른 쪽은 0을 출력한다.</p>
+<p>AND와 XOR 두 고전 문제로 비교하면 가장 직관적이다:</p>
+<p><img alt="AND 문제와 XOR 문제의 선형 분리 가능성 비교" src="./images/perceptron-and-xor.png"></p>
+<ul>
+<li><strong>AND 문제</strong>: 네 점을 하나의 직선으로 완벽하게 나눌 수 있고, 퍼셉트론은 이것을 학습한다.</li>
+<li><strong>XOR 문제</strong>: 아무리 직선을 그어도 나눌 수 없다. 이것이 퍼셉트론의 치명적 한계다 — <strong>선형 분리 가능한 문제만 풀 수 있다</strong>.</li>
+</ul>
+<h3>학습 규칙: 오차 구동</h3>
+<p>퍼셉트론의 학습 방식도 소박하다. <strong>예측이 틀리면 가중치를 조정해 결정 경계를 오류를 줄이는 방향으로 옮긴다</strong>.</p>
+<div class="math">$$w \leftarrow w + \eta (y - \hat{y}) x$$</div>
+<p>여기서 <span class="math">\(\eta\)</span>는 학습률(예: 0.1), <span class="math">\(y\)</span>는 실제 레이블, <span class="math">\(\hat{y}\)</span>는 예측값이다. 직관적으로:</p>
+<ul>
+<li>실제는 1인데 0으로 예측: 오차 <span class="math">\(y-\hat{y}=+1\)</span>, 가중치가 커지고 <span class="math">\(\sum w_i x_i\)</span>가 커진다.</li>
+<li>실제는 0인데 1로 예측: 오차는 <span class="math">\(-1\)</span>, 가중치가 작아진다.</li>
+<li>예측이 맞으면: 갱신하지 않는다.</li>
+</ul>
+<p><img alt="퍼셉트론의 학습 과정" src="./images/perceptron-learning.png"></p>
+<p>위 그림은 실제 시뮬레이션이다. 무작위 가중치에서 시작해, 각 라운드마다 잘못 분류된 샘플을 하나씩 꺼내어 고치고, 결정 경계가 한 걸음씩 옮겨가서 4라운드째 전부 정확히 분류해 수렴했다.</p>
+<p>이 뒤에는 유명한 <strong>퍼셉트론 수렴 정리</strong>(Rosenblatt 자신이 증명했다)가 있다. 데이터가 선형 분리 가능하면 이 알고리즘이 유한 단계 안에 수렴을 보장한다. 반대로 데이터가 선형 분리 불가능하면, 영원히 진동한다 — XOR이 바로 이 경우다. 이 "진동"은 이론적으로 겁주는 게 아니라, 이 글 마지막의 실측에서 직접 보게 될 것이다.</p>
+<h2>편향은 도대체 왜 반드시 있어야 하는가</h2>
+<p>이것이 내가 처음으로 진짜 막힌 지점이었다. <span class="math">\(b\)</span>는 사소한 상수처럼 보이지만, 그 수학적 본질은 <strong>결정 경계에 "평행 이동의 자유도"를 부여하는 것</strong>이다.</p>
+<p><img alt="편향의 역할" src="./images/perceptron-bias.png"></p>
+<p>세 층위에서 이해할 수 있다:</p>
+<p><strong>기하학 층위: 편향이 없으면 경계는 원점을 지나야 한다.</strong> 결정 경계는 <span class="math">\(\sum_i w_i x_i + b = 0\)</span>을 만족하는 모든 점이다. 강제로 <span class="math">\(b=0\)</span>이면 방정식은 <span class="math">\(w \cdot x = 0\)</span>이 되고, 원점 <span class="math">\(x=0\)</span>은 자연히 만족한다 — 경계가 원점에 고정되고 "회전"이라는 자유도만 남는다. 위 그림의 왼쪽이 바로 이 딜레마다. 그 데이터는 분명 기울기 있는 직선 하나로 나눌 수 있는데, 원점을 지나는 모든 직선으로는 할 수 없다.</p>
+<p><strong>대수적 층위: <span class="math">\(b\)</span>는 직선 방정식의 상수항이다.</strong> 2차원 직선의 표준형은 <span class="math">\(ax + by + c = 0\)</span>이고, <span class="math">\(c\)</span>가 위치를 결정하며 <span class="math">\(a\)</span>, <span class="math">\(b\)</span>가 방향을 결정한다. <span class="math">\(w\)</span>가 방향을 담당하고 <span class="math">\(b\)</span>가 위치를 담당하니, 둘 다 필요하다. <span class="math">\(b\)</span>가 없으면 표현력이 바로 반으로 줄어든다.</p>
+<p><strong>통일된 관점: <span class="math">\(b\)</span>는 "항상 1인 가상 입력"의 가중치이다.</strong> 이는 매우 우아한 이해다. 입력 벡터에 한 차원을 추가해 확장하면,</p>
+<div class="math">$$\tilde{x} = (x_1, \dots, x_n, 1), \qquad \tilde{w} = (w_1, \dots, w_n, b)$$</div>
+<p>그러면 <span class="math">\(\tilde{w} \cdot \tilde{x} = \sum_i w_i x_i + b\)</span>가 되어, 퍼셉트론은 다시 "순수 가중 합"의 형태로 돌아가고 편향은 특별히 처리할 필요가 없다. 많은 신경망 프레임워크가 내부적으로 이렇게 구현하고, 글 마지막의 C++ 코드에서도 이 기법을 썼다.</p>
+<p>비유하자면: 퍼셉트론을 입학 사정 시스템이라고 상상해 보자. 편향이 없다는 건 "가중 총점이 0보다 커야 합격"이라는 것과 같다 — 이 0이라는 문턱이 고정되어 있다. 편향은 각 과목의 가중치를 건드리지 않고도 합격선의 높낮이를 독립적으로 조정할 수 있게 해 준다.</p>
+<p>한마디로: <strong>편향은 사치가 아니라 선형 모델의 완전한 표현력에 필요한 구성 요소</strong>다.</p>
+<h2>초평면: 2차원뿐이 아니다</h2>
+<p>여기서 짚고 넘어갈 개념이 있다. 직선은 2차원 공간의 초평면인가? 답은: 그렇다. 하지만 특수한 경우일 뿐이다.</p>
+<p>초평면의 정의는: <strong><span class="math">\(n\)</span>차원 공간에서 차원이 <span class="math">\(n-1\)</span>인 선형 부분 공간</strong>. "하이퍼(hyper)"는 평면보다 더 고급이라는 뜻이 아니라, 속한 공간보다 딱 한 차원 낮다는 뜻이다.</p>
+<p><img alt="초평면의 2차원과 3차원 공간에서의 형태" src="./images/perceptron-hyperplane.png"></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">공간 차원</th>
+<th style="text-align: left;">초평면은 무엇인가</th>
+<th style="text-align: left;">초평면 차원</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">2차원</td>
+<td style="text-align: left;">직선</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr>
+<td style="text-align: left;">3차원</td>
+<td style="text-align: left;">평면</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">784차원(28×28 그레이스케일 이미지의 픽셀)</td>
+<td style="text-align: left;">상상할 수 없는 "납작한" 구조</td>
+<td style="text-align: left;">783</td>
+</tr>
+</tbody>
+</table>
+<p>아무리 차원이 높아도 초평면에는 두 가지 변하지 않는 성질이 있다. 차원이 공간보다 하나 적고, 공간을 정확히 두 개의 반공간으로 자른다. 퍼셉트론의 결정 경계는 어떤 차원에서도 이 두 가지를 만족하므로, 그것은 언제나 초평면이다 — 2차원에서는 선이 보이지만, 784차원에서는 존재는 하지만 그릴 수 없다.</p>
+<h2>훈련은 초평면을 찾는 것이지만, 찾은 것이 최선은 아닐 수 있다</h2>
+<p>여기까지 오면 한마디로 요약할 수 있다. 퍼셉트론의 훈련은 그 분할 초평면을 찾는 것이다. 이 말은 <strong>대체로 맞지만, 두 가지 제한을 달아야 한다</strong>.</p>
+<p>첫째, 퍼셉트론은 초평면을 해석적으로 "계산해 내는" 것이 아니라, 반복적으로 시행착오하며 접근한다. 매번 <span class="math">\(w \leftarrow w + \eta(y-\hat{y})x\)</span>로 갱신하는 것은 기하학적으로 경계를 회전하고 평행 이동시켜 오류를 줄이는 방향으로 옮기는 것과 같다.</p>
+<p>둘째, 그리고 더 중요한 것: <strong>수렴 정리는 "완벽하게 분류하는 초평면 중 하나"를 찾을 것을 보장할 뿐, "가장 좋은 것"을 보장하지 않는다</strong>. 그것은 우연히 샘플 가장자리를 스치고 지나가게 될 수도 있고, 잡음에 매우 민감하다.</p>
+<p><img alt="퍼셉트론과 SVM이 찾은 초평면의 비교" src="./images/perceptron-vs-svm.png"></p>
+<p>이것이 퍼셉트론과 SVM의 갈림길이다:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">퍼셉트론</th>
+<th style="text-align: left;">SVM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">목표</td>
+<td style="text-align: left;"><strong>하나</strong>를 찾아 분리되기만 하면 된다</td>
+<td style="text-align: left;"><strong>마진이 최대</strong>인 것을 찾는다</td>
+</tr>
+<tr>
+<td style="text-align: left;">해의 성질</td>
+<td style="text-align: left;">가능해, 유일하지 않음</td>
+<td style="text-align: left;">최적해, 유일</td>
+</tr>
+<tr>
+<td style="text-align: left;">새 샘플에 대해</td>
+<td style="text-align: left;">이전 샘플 가장자리에 붙을 수 있어 자주 실패</td>
+<td style="text-align: left;">두 클래스 모두에서 가능한 한 멀어 더 안정적</td>
+</tr>
+</tbody>
+</table>
+<p>그래서 이후 SVM이 "최적 초평면을 찾는" 문제를 해결하고, 다층 신경망이 "데이터가 선형 분리 불가능하다"는 문제를 해결했다. 퍼셉트론의 두 가지 약점이 각각 한 가닥 기술 노선을 낳은 것이다.</p>
+<h2>가중 합이 계산해 내는 것은 도대체 무엇인가</h2>
+<p>이것이 내가 두 번째로 진짜 막힌 지점이다. 퍼셉트론의 개략도를 볼 때, 늘 고차원의 값을 2차원 평면으로 "사상(mapping)"하는 것 같은데, 그 안의 수학적 의미를 말할 수가 없었다. 분해해 보면 사실 두 가지 문제다.</p>
+<p><strong>문제 1: <span class="math">\(z = \sum_i w_i x_i + b\)</span>의 결과는 무엇인가?</strong> 스칼라이지만, 이 스칼라의 기하학적 의미는 풍부하다. 그것은 <strong>"부호 있는 거리"의 스케일링된 버전</strong>이다.</p>
+<ul>
+<li><span class="math">\(z &gt; 0\)</span>: 점은 경계의 양의 측(<span class="math">\(w\)</span>가 가리키는 쪽)에 있고, 1을 출력한다.</li>
+<li><span class="math">\(z &lt; 0\)</span>: 음의 측, 0을 출력한다.</li>
+<li><span class="math">\(|z|\)</span>의 크기는 점에서 경계까지의 수직 거리에 비례한다(정확히 말하면, 거리 <span class="math">\(= |z| / \|w\|\)</span>).</li>
+</ul>
+<p>다른 동등한 말로 하면: <span class="math">\(z\)</span>는 벡터 <span class="math">\(x\)</span>의 법선 벡터 <span class="math">\(w\)</span> 방향으로의 <strong>투영 길이</strong>(<span class="math">\(\|w\|\)</span>를 곱하고 <span class="math">\(b\)</span>를 더한 것)다.</p>
+<p><img alt="가중 합의 기하학적 의미와 고차원 슬라이스" src="./images/perceptron-weighted-sum.png"></p>
+<p><strong>문제 2: 784차원의 데이터는 어떻게 2차원 그림 위에 그릴 수 있는가?</strong> 답은: 우리는 "사상"하지 않고 그냥 <strong>슬라이스</strong>를 뜨는 것이다.</p>
+<p>비유하자면, 정육면체의 정면 사진을 찍으면 사진은 2차원이지만 정육면체는 여전히 3차원이고, 당신은 깊이축만 보지 못한다. 이미지 데이터도 마찬가지다. 28×28 그레이스케일 이미지에서 픽셀을 펴면 784차원 벡터가 되고, 2차원 산포도는 그중 <span class="math">\(x_i\)</span>, <span class="math">\(x_j\)</span> 두 좌표만 표시하며, 나머지 782차원은 여전히 존재하지만 그려져 있지 않을 뿐이다.</p>
+<p>그리고 이런 슬라이스 그림은 근사의 비유가 아니라 정확한 수학적 사실이다. 다른 782개 변수를 고정하면, <span class="math">\(w_i x_i + w_j x_j + (\text{상수}) = 0\)</span>은 <span class="math">\((x_i, x_j)\)</span> 평면에서 하나의 직선이다. <strong>783차원 초평면과 2차원 좌표 평면의 교선은 반드시 직선</strong>이다.</p>
+<p>덧붙이자면, <span class="math">\(\sum_i w_i x_i\)</span> 그 자체에도 여러 동등한 표기(내적, 행렬 곱셈, 아인슈타인 합 규칙 등)가 있다. 나는 그것을 <a href="./various_notations_for_weighted_sums.html">이전 글</a>에 따로 정리했으니 여기서는 반복하지 않는다.</p>
+<h2>1차원만으로 관찰할 수 있을까</h2>
+<p>슬라이스의 발상에서 더 나아가 보자. 2D가 그냥 슬라이스라면, 1D로 분할을 관찰할 수 있을까? 가능하지만, 1D 관찰은 정보를 잃고 심지어 오해를 낳을 수 있다.</p>
+<p>경계 방정식 <span class="math">\(w_1 x_1 + w_2 x_2 + b = 0\)</span>에서 <span class="math">\(x_2\)</span>를 고정하고 풀면 하나의 1D 임계점이 된다:</p>
+<div class="math">$$x_1 = -\frac{w_2 x_2 + b}{w_1}$$</div>
+<p>문제는 <strong>이 임계점이 당신이 숨긴 차원에 의존한다</strong>는 것이다.</p>
+<p><img alt="1D 슬라이스와 2D 관찰의 비교" src="./images/perceptron-slice-1d-2d.png"></p>
+<p>위 그림 왼쪽은 전체 2D 뷰이고, 가운데와 오른쪽은 <span class="math">\(x_2 = 1.0\)</span>과 <span class="math">\(x_2 = 3.2\)</span>를 따라 잘라낸 두 개의 1D 수직축 — 같은 초평면인데, 잘라낸 임계점은 하나는 3.1, 하나는 1.0으로 완전히 다르다. 그리고 가운데 그림에서 빨간 두 점과 파란 사각형의 투영이 임계점 근처에 모여 있어, 1D에서는 그것들의 실제 공간 관계를 전혀 판단할 수 없다.</p>
+<p>비유하자면, 1D 관찰은 문틈으로 방을 보는 것과 같고, 2D 관찰은 창문으로 보는 것과 같다 — 창문도 여전히 투영이지만, 적어도 두 차원이 어떻게 함께 분류를 결정하는지 알 수 있다.</p>
+<p>물론 1D이 쓸모없는 것은 아니다. 개별 특성의 기여를 분석할 때, 결정 트리를 이해할 때(결정 트리는 본질적으로 연속된 1D 임계 분할의 나열이다), 비전문가에게 "이 지표가 특정 값을 넘으면 양성 클래스로 판정한다"를 설명할 때, 이런 상황에서는 1D 임계점이 오히려 가장 직관적이다. 다만 마음속으로 명확히 해야 한다. <strong>그것은 당신이 고른 슬라이스 방향에서의 고차원 초평면에 대한 하나의 "그림자"일 뿐</strong>이다.</p>
+<h2>직접 구현: C++로 퍼셉트론을 작성</h2>
+<p>이론은 끝났으니, 직접 한번 써 보자. 퍼셉트론은 핵심 코드가 30줄이면 충분할 만큼 단순하다(C++17, 의존성 없음):</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 单层感知机：ŷ = step(w·x + b)</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Perceptron</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">w</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span><span class="w">                 </span><span class="c1">// 学习率 η</span>
+
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Perceptron</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">predict</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 错误驱动：预测错了才更新 w ← w + η(y-ŷ)x</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">update</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">predict</span><span class="p">(</span><span class="n">x</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="n">b</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p><code>predict</code>는 앞의 <span class="math">\(\hat{y} = f(\sum_i w_i x_i + b)\)</span>고, <code>update</code>는 학습 규칙 <span class="math">\(w \leftarrow w + \eta(y-\hat{y})x\)</span>이며, 각 줄이 대응하고 다른 것은 없다.</p>
+<h3>먼저 AND를 돌려 보자: 6 라운드 수렴</h3>
+<p>AND 문제의 샘플 4개를 넣었을 때의 출력:</p>
+<div class="highlight"><pre><span></span><code>AND: epoch 6 收敛, w=(0.20, 0.10), b=-0.20
+  (0, 0) -&gt; 0 (期望 0)
+  (0, 1) -&gt; 0 (期望 0)
+  (1, 0) -&gt; 0 (期望 0)
+  (1, 1) -&gt; 1 (期望 1)
+</code></pre></div>
+
+<p>6라운드째에 수렴했고, 학습된 경계는 <span class="math">\(0.2x_1 + 0.1x_2 - 0.2 = 0\)</span>, 즉 <span class="math">\(2x_1 + x_2 = 2\)</span>다. 이것은 <span class="math">\((1,1)\)</span>과 나머지 세 점을 정확히 나눈다. 수렴 정리처럼, 선형 분리 가능하면 유한 단계 안에 해낸다.</p>
+<h3>다시 실제 데이터에: "진동"을 직접 보자</h3>
+<p>이번에는 실제 과제 하나를 돌려 본다. 고전적인 손글씨 숫자 이미지 데이터셋으로, 훈련 이미지 60,000장 + 테스트 이미지 10,000장, 각 이미지는 28×28 그레이스케일, 총 10개의 클래스. 파일 형식은 매우 단순하다 — 4바이트 빅엔디언 매직 넘버 + 차원 정보 + 원시 픽셀 바이트. 열 몇 줄이면 파싱할 수 있다. 데이터는 공식 미러에서 내려받을 수 있다: <a href="https://storage.googleapis.com/cvdf-datasets/mnist/">storage.googleapis.com/cvdf-datasets/mnist</a>.</p>
+<p>퍼셉트론은 이진 분류기이므로, 10개 분류를 하는 표준적인 방법은 <strong>one-vs-rest</strong>다. 퍼셉트론 10개를 훈련시키고, <span class="math">\(k\)</span>번째는 "숫자 <span class="math">\(k\)</span>인가?"에만 답하도록 한다. 예측할 때는 가중 합 <span class="math">\(z\)</span>가 가장 큰 것을 고른다. 픽셀은 <span class="math">\([0,1]\)</span>로 정규화하고, 입력 맨 끝에 상수 1인 차원 하나를 추가해 편향을 가중치에 합쳐 넣는다 — 편향 절에서 말한 기법이다. 실측 출력(학습률 0.1, 샘플마다 갱신, 10 라운드):</p>
+<div class="highlight"><pre><span></span><code>epoch  1: 测试集准确率 85.95%
+epoch  2: 测试集准确率 85.88%
+epoch  3: 测试集准确率 86.05%
+epoch  4: 测试集准确率 87.42%
+epoch  5: 测试集准确率 84.95%
+epoch  6: 测试集准确率 85.07%
+epoch  7: 测试集准确率 89.03%
+epoch  8: 测试集准确率 87.95%
+epoch  9: 测试集准确率 88.52%
+epoch 10: 测试集准确率 87.52%
+</code></pre></div>
+
+<p>이 곡선의 형태를 보라. <strong>불안정하게 올라가지도 수렴하지도 않고, 85%~89% 사이를 왔다 갔다</strong>한다 — 4라운드 87.42%, 5라운드에는 오히려 84.95%로 떨어진다. 이것이 바로 수렴 정리의 다른 면이다. 손글씨 숫자의 픽셀 공간은 선형 분리 가능하지 않고, 오분류가 0인 초평면은 존재하지 않으므로, 퍼셉트론은 영원히 이것저것 고치기만 할 수밖에 없다. 이론이 예언한 진동을 실측으로 실제로 보았다.</p>
+<h3>대조군: 은닉층 두 개를 추가하면 얼마짜리가 될까</h3>
+<p>나는 이전에 처음부터 3층 완전연결 네트워크(784→256→128→10, ReLU + Softmax + 교차 엔트로피 + 역전파)를 작성해 같은 데이터를 돌려 본 적 있다. 실측 테스트 정확도 <strong>97.35%</strong>였고, 정확도가 훈련에 따라 안정적으로 올랐다. 나란히 놓고 보자:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">단일층 퍼셉트론 ×10</th>
+<th style="text-align: left;">3층 완전연결 네트워크</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">구조</td>
+<td style="text-align: left;">784 → 10(순수 선형)</td>
+<td style="text-align: left;">784 → 256 → 128 → 10</td>
+</tr>
+<tr>
+<td style="text-align: left;">결정 경계</td>
+<td style="text-align: left;">초평면 10개</td>
+<td style="text-align: left;">조각난 선형의 "꺾인 면"</td>
+</tr>
+<tr>
+<td style="text-align: left;">테스트 정확도</td>
+<td style="text-align: left;">85%~89%, 진동하며 수렴 안 함</td>
+<td style="text-align: left;">97.35%, 안정적으로 수렴</td>
+</tr>
+<tr>
+<td style="text-align: left;">훈련 방식</td>
+<td style="text-align: left;">오차 구동 갱신 규칙</td>
+<td style="text-align: left;">역전파 + SGD</td>
+</tr>
+</tbody>
+</table>
+<p>이 중간의 약 10포인트 차이가 바로 그 두 개의 은닉층이 사 온 것이다. "직선만 그릴 수 있다"를 "곡면으로 접을 수 있다"로 업그레이드한 것이다. 완전한 IDX 파싱과 데이터 로딩 코드는 생략한다(매직 넘버 읽기, 차원 읽기, 바이트마다 정규화는 전부 노가다다). 핵심 로직은 전부 위 30줄 안에 있다.</p>
+<h2>마지막으로</h2>
+<p>한 바퀴 연구해 보니, 1958년의 이 오래된 모델 퍼셉트론이 내가 생각한 것보다 훨씬 씹을 것이 많았다.</p>
+<ul>
+<li>구조는 극도로 단순: 가중 합 + 편향 + 계단 함수, 30줄 C++로 구현 가능.</li>
+<li>기하학적 본질: 선형 분류기, 결정 경계는 초평면.</li>
+<li>학습 방식: 오차 구동 반복, 선형 분리 가능하면 반드시 수렴.</li>
+<li>두 가지 약점: "가능한" 것만 보장하고 "최적"은 보장하지 않으며, 선형 분리 불가능은 그냥 해가 없음 — 실측에서 정확도가 진동하며 수렴하지 않은 것이 바로 이 약점의 실증.</li>
+<li>역사적 지위: 그것의 실패가 직접 다층 신경망과 SVM을 낳았다.</li>
+</ul>
+<p>퍼셉트론의 실패가 없었다면 훗날의 딥러닝도 없었을지 모른다 — 이 말은 과장이 아니다. 그리고 나 스스로의 수확은, 이런 모델을 배울 때 <strong>모든 기호를 기하학적 의미까지 추궁하는 것</strong>(편향은 무엇인지, 스칼라 <span class="math">\(z\)</span>는 무엇인지, 그림은 어떻게 그려지는지)이 공식을 외우는 것보다 훨씬 유용하다는 것이다. 그리고 직접 코드를 작성해 돌려 보는 것.</p>
+<p>이 글은 학습 노트 성격의 정리이고, 나 스스로의 이해가 반드시 다 맞는 것은 아니므로, 틀린 곳이 있으면 가르쳐 주기 바란다.</p>
+<p><strong>참고 자료</strong></p>
+<ul>
+<li>F. Rosenblatt, <em>The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</em>, 1958</li>
+<li>M. Minsky &amp; S. Papert, <em>Perceptrons: An Introduction to Computational Geometry</em>, 1969</li>
+<li>李航, 《통계 학습 방법》 제2장: 퍼셉트론</li>
+<li>周志华, 《기계 학습》 제5장: 신경망</li>
+<li>손글씨 숫자 데이터셋(IDX 형식): <a href="https://storage.googleapis.com/cvdf-datasets/mnist/">storage.googleapis.com/cvdf-datasets/mnist</a></li>
+</ul>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

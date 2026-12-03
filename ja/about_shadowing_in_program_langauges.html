@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="プログラミング言語における変数シャドーイング(Shadowing)" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/about_shadowing_in_program_langauges.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/about_shadowing_in_program_langauges.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_shadowing_in_program_langauges.html">
+					<link rel="alternate" hreflang="ko" href="../ko/about_shadowing_in_program_langauges.html">
+					<link rel="alternate" hreflang="en" href="../en/about_shadowing_in_program_langauges.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_shadowing_in_program_langauges.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>プログラミング言語における変数シャドーイング(Shadowing) · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../about_shadowing_in_program_langauges.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_shadowing_in_program_langauges.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/about_shadowing_in_program_langauges.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/about_shadowing_in_program_langauges.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_shadowing_in_program_langauges.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">プログラミング言語における変数シャドーイング(Shadowing)</h1>
+	<time class="post-date" datetime="2026-08-01">2026年08月01日</time>
+	<p>プログラミング言語において、<strong>シャドーイング</strong>(Shadowing)とは次のような状況を指します。内側のスコープで、外側のスコープと<strong>同名</strong>の識別子(変数、関数、引数など)を宣言すると、外側のその識別子が現在のスコープ内で一時的に「見えなく」なります。</p>
+<h2>核心的な仕組み</h2>
+<div class="highlight"><pre><span></span><code>外层作用域:  let x = 10
+                ↓
+内层作用域:  let x = 20  ← 外层的x被遮蔽了
+                ↓
+           在内层访问x，得到的是20，而非10
+</code></pre></div>
+
+<p>注意すべきは、シャドーイングは<strong>オーバーライドではない</strong>という点です。外側の変数自体は変更されておらず、単に一時的に「透明」になっただけです。内側のスコープを抜けると、外側の変数は再び見えるようになります。</p>
+<h2>代表的な例</h2>
+<h3>JavaScript</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;全局&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">greet</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;局部&quot;</span><span class="p">;</span><span class="w">  </span><span class="c1">// 遮蔽了外层的name</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">name</span><span class="p">);</span><span class="w">   </span><span class="c1">// &quot;局部&quot;</span>
+<span class="p">}</span>
+
+<span class="nx">greet</span><span class="p">();</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">name</span><span class="p">);</span><span class="w">       </span><span class="c1">// &quot;全局&quot;，外层完好无损</span>
+</code></pre></div>
+
+<h3>Python</h3>
+<div class="highlight"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">foo</span><span class="p">():</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="mi">200</span>      <span class="c1"># 这里创建了一个新的局部变量x，遮蔽了全局的x</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>     <span class="c1"># 200</span>
+
+<span class="n">foo</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>         <span class="c1"># 100</span>
+</code></pre></div>
+
+<blockquote>
+<p>ここで注意すべきは、Pythonで<code>x = 200</code>と書くとローカル変数が作成されるという点です。しかし<strong>単に読み取るだけ</strong>の場合、Pythonは外側の変数への直接アクセスを許可します(LEGBルール)。修正と参照の両方をしたい場合は<code>global</code>や<code>nonlocal</code>を使う必要があります。</p>
+</blockquote>
+<h3>Rust（シャドーイングに特に親和的）</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="c1">// 合法！这里不是修改变量，而是创建了一个同名的新绑定</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="c1">// 再次遮蔽</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;{x}&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// 12</span>
+</code></pre></div>
+
+<p>Rustはさらに、異なる型の値によるシャドーイングも許可します。</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">spaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;   &quot;</span><span class="p">;</span><span class="w">      </span><span class="c1">// &amp;str</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">spaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spaces</span><span class="p">.</span><span class="n">len</span><span class="p">();</span><span class="w"> </span><span class="c1">// usize，同名但不同类型</span>
+</code></pre></div>
+
+<h3>Java</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span> <span class="nc">Example</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">  </span><span class="c1">// 字段</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">method</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 参数遮蔽了字段</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">value</span><span class="p">);</span><span class="w">      </span><span class="c1">// 传入的参数值</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="na">value</span><span class="p">);</span><span class="w"> </span><span class="c1">// 10，用this突破遮蔽</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>シャドーイング、オーバーライド、再定義</h2>
+<p>これらの概念は混同されやすいため、比較すると明確になります。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">概念</th>
+<th style="text-align: left;">発生場面</th>
+<th style="text-align: left;">本質</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">シャドーイング(Shadowing)</td>
+<td style="text-align: left;">異なるスコープ、同名の変数/引数</td>
+<td style="text-align: left;">内側の識別子が外側の識別子を隠す</td>
+</tr>
+<tr>
+<td style="text-align: left;">オーバーライド(Overriding)</td>
+<td style="text-align: left;">サブクラスがスーパークラスのメソッドを書き換える</td>
+<td style="text-align: left;">実行時ポリモーフィズム、スーパークラスの振る舞いを置き換える</td>
+</tr>
+<tr>
+<td style="text-align: left;">再定義(Redefinition)</td>
+<td style="text-align: left;">同一スコープ内での重複宣言</td>
+<td style="text-align: left;">通常は文法エラー（C/C++の一部を除く）</td>
+</tr>
+</tbody>
+</table>
+<h2>なぜシャドーイングを許可するのか</h2>
+<ol>
+<li>名前空間の汚染を避けるため。内側のロジックは外側でどんな名前を使ったかを気にする必要がなく、<code>i</code>、<code>x</code>、<code>tmp</code>のような簡潔な変数名を安心して使えます。</li>
+<li>型変換の利便性。例えばRustの<code>let s = "text"; let s = s.len();</code>では、変数名を変えずに型を変換できます。</li>
+<li>関数引数の直感性。メソッドの引数とフィールドが同名(<code>this.name = name</code>)であることは、ありふれた読みやすい書き方です。</li>
+</ol>
+<h2>潜在的な落とし穴</h2>
+<h3>意図せぬシャドーイングによるバグ</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Alice&quot;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w">  </span><span class="c1">// 不小心遮蔽了，后续代码可能误以为外层的user变了</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3>クロージャにおける「古典的な落とし穴」（厳密なシャドーイングではないが関連する）</h3>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">i</span><span class="p">),</span><span class="w"> </span><span class="mf">100</span><span class="p">);</span><span class="w">  </span><span class="c1">// 输出3, 3, 3</span>
+<span class="p">}</span>
+<span class="c1">// 用let替代var后，每次迭代有自己的块级作用域，避免了这个问题</span>
+</code></pre></div>
+
+<h3>長すぎるシャドーイングの連鎖による混乱</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4</span><span class="p">;</span>
+<span class="w">            </span><span class="c1">// 此时到底是哪个a？需要向上追溯多层，可读性极差</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>言語ごとの態度</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">言語</th>
+<th style="text-align: left;">シャドーイングに対する態度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Rust</td>
+<td style="text-align: left;">推奨、イディオムと見なす</td>
+</tr>
+<tr>
+<td style="text-align: left;">JavaScript/TypeScript</td>
+<td style="text-align: left;">サポート、ブロックスコープ(<code>let</code>/<code>const</code>)の導入後により一般的に</td>
+</tr>
+<tr>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;">関数レベルのシャドーイングをサポートするが、ブロックスコープはない(<code>if</code>/<code>for</code>内での代入は新しいスコープを作らない)</td>
+</tr>
+<tr>
+<td style="text-align: left;">C/C++</td>
+<td style="text-align: left;">サポートするが、ミスしやすい(例: <code>if (int x = ...) { int x = ...; }</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Go</td>
+<td style="text-align: left;">サポートするが、コミュニティは慎重な使用を推奨</td>
+</tr>
+<tr>
+<td style="text-align: left;">Java</td>
+<td style="text-align: left;">サポート(フィールドが引数にシャドーイングされることはよくある)、コンパイラは未使用のシャドーイング変数を警告する</td>
+</tr>
+</tbody>
+</table>
+<h2>まとめ</h2>
+<p>シャドーイングはスコープシステムの自然な産物であり、それ自体は悪いものではありません。良いシャドーイングはコードを簡素化し、悪いシャドーイングはバグを隠します。</p>
+<p>したがって鍵は次の点です。シャドーイングする際はスコープの階層を明確に保ち、深く入れ子にしすぎず、内外の同名変数に同時にアクセスする必要がある場合は、言語が提供する仕組みを使ってシャドーイングを突破します。例えば<code>this.x</code>、<code>nonlocal</code>、<code>global</code>などです。また、チームのコーディング規約で「無意味なシャドーイング」を制限することもできます。例えばESLintの<code>no-shadow</code>ルールのように。</p>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="ゲーム世界の階層型シミュレーション" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/layered_world_simulation.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/layered_world_simulation.html">
+					<link rel="alternate" hreflang="zh-CN" href="../layered_world_simulation.html">
+					<link rel="alternate" hreflang="en" href="../en/layered_world_simulation.html">
+					<link rel="alternate" hreflang="ko" href="../ko/layered_world_simulation.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/layered_world_simulation.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>ゲーム世界の階層型シミュレーション · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../layered_world_simulation.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/layered_world_simulation.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/layered_world_simulation.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/layered_world_simulation.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/layered_world_simulation.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">ゲーム世界の階層型シミュレーション</h1>
+	<time class="post-date" datetime="2026-09-29">2026年09月29日</time>
+	<p>私はずっと、三国を舞台にしたロールプレイングゲームを作りたかった。</p>
+<p>『三國志』のように地図の外から都市をクリックするのでもなく、『真・三國無双』のように一人で戦場で草を刈るのでもない。私が欲しいのは、三国の世界の中に人がいるというものだ。駆け出しの小人物として黄巾の乱に巻き込まれ、劉備・関羽・張飛と知り合うこともできるし、ゆっくりと自分の部曲を持ち、官渡や赤壁に関わることもできる。さらに先には、一方の諸侯となって、個人の視点から命令を下し、数千人を戦わせることもできる。</p>
+<p>今年の初め、私は MuleRun の中で一文でこのゲームを作ってみてもみた。そして『三國志・英雄伝』というゲームのプロトタイプを得た。劉備は地図の上を歩き、諸葛亮に近づくと彼と話すこともできた。しかし、人物を三国の地図に置くことは、あくまで始まりに過ぎない。</p>
+<p><img alt="『三國志・英雄伝』のゲームプロトタイプにおける劉備と諸葛亮の会話" src="./images/sanguo-hero-dialog.png"></p>
+<p><em>今年の初めに MuleRun で一文から生成したゲームのプロトタイプ。スクリーンショットは実際のゲーム画面である。</em></p>
+<p>問題もそれに付いてきた。</p>
+<p>プレイヤーがまだ小人物のとき、ゲームは一壺の酒がいくらか、宿に空き部屋があるか、街の県卒が自分を知っているかを知る必要がある。プレイヤーが将軍になったあと、ゲームは今度は一万人の兵糧があと何日もつか、どの部隊が迂回しているか、どの県が敵に寝返ろうとしているかを知る必要がある。さらにやっかいなのは、この二つのスケールが別のゲームではないことだ。昨日自分と酒を飲んだ県卒が、今日は自分の軍陣にいるかもしれない。自分が焼いた麦畑が、半年後にはある城の饑饉になっているはずだ。</p>
+<p>すべてを正確に計算すれば、できるものは『ドワーフォートレス』にそっくりになる。遠くの場所に数値をいくつか残しておけば、イベントを吐き出す表になりがちだ。</p>
+<p>私が論じたいのは、その中間の道、すなわち<strong>階層型ワールドシミュレーション</strong>だ。</p>
+<h2>『ドワーフォートレス』はいったい何をシミュレートしているのか</h2>
+<p>『ドワーフォートレス』は「全量ワールドシミュレーション」の代表としてよく呼ばれる。この言い方はイメージとしてはよいが、厳密ではない。全世界のすべてのオブジェクトのすべてのロジックを、すべての tick で再計算しているわけではない。システムごとに更新頻度が異なり、地図の外の歴史的出来事は、より抽象的な処理を採用する。</p>
+<p><img alt="『ドワーフォートレス』の大型要塞" src="./images/dwarf-fortress-steam-gameplay.jpg"></p>
+<p><em>『ドワーフォートレス』 Steam 版のゲーム画面。スクリーンショットは<a href="https://store.steampowered.com/app/975370/Dwarf_Fortress/">公式ストアページ</a>から。画面の中には人口、在庫、部屋、機械装置、水域、そして多数の地形タイルが同時に存在する。</em></p>
+<p>Steam 版の前、コミュニティはクラシック版のために数多くのサードパーティ製の「グラフィックシェル」を作ってもいた。より正確には、これらはゲーム状態を読み取るビジュアライザであり、根底には同じ『ドワーフォートレス』がある。最も代表的なのは <strong>Stonesense</strong> だ。これは DFHack プラグインとして読み取り専用のウィンドウを開き、何層もの二次元グリッドをアイソメトリック 3D で描き直し、複数の Z 層を同時に表示することもできる。[13]</p>
+<p><img alt="Stonesense が表示する Roadtruss 要塞" src="./images/df-stonesense-roadtruss.jpg"></p>
+<p><em>Stonesense が表示する Roadtruss の地上要塞。スクリーンショットは <a href="https://docs.dfhack.org/en/stable/docs/tools/stonesense.html">DFHack 公式ドキュメント</a>から。同じシミュレーション状態でも、観察の仕方を変えれば、元のインターフェースでは表現しにくかった高さと建物の構造が見える。</em></p>
+<p>もう一つのプロジェクト <strong>Armok Vision</strong> はさらに急進的だ。これは単体で動作する Unity アプリケーションで、DFHack の <code>remotefortressreader</code> インターフェースを通じて地図を読み取り、自由に観察できるだけでなく一人称で歩き回れる 3D シーンを生成する。[14]</p>
+<p><img alt="Armok Vision の溶岩池と地形断層" src="./images/df-armok-vision.png"></p>
+<p><em>Armok Vision が『ドワーフォートレス』の地図を読み込んだ後の 3D 視点。溶岩池、地形断層、手前の斜面が地図の高さを表している。</em></p>
+<p>これらのツールにはとても興味深い示唆がある。<strong>シミュレーションの解像度と画面の解像度は同じものではない。</strong> ASCII、ピクセルタイル、アイソメトリック 3D、一人称 3D は、同じワールド状態の別の投影にすぎない場合がある。逆に、画面を 3D にしても、自動的にワールドの深さが増えるわけではない。私が作ろうとしている三国ゲームにとって、これは、キャラクターの視点、戦場の視点、州郡の地図が、必ずしも喧嘩を売る三つのワールドを必要とするのではなく、それぞれのスケールに応じた三つの観察・操作方法があればよいことを意味する。</p>
+<p>本当にすごいところは、プレイヤーのいる場所の多くのシステムを、対話可能なオブジェクトの上に落とし込んだことだ。ドワーフには性格、欲求、スキル、記憶、身体部位がある。アイテムには材質、品質、帰属がある。液体はマス単位で流れる。戦闘は具体的な組織を撃つ。ワールド生成時には、地形、気候、文明、戦争、歴史的人物まで生成される。</p>
+<p>これらは互いに見えない数値の山ではない。つながることができる。</p>
+<p>最も有名な例は、おそらく 2015 年の「猫アルコール中毒事件」だろう。酒場のドワーフは酒を床にこぼす。もともと血の足跡を広げるためのコードが、酒液の上を通った猫の足を酒に濡らし、猫は毛づくろいをする生き物で、毛づくろいのときに体についた汚染物を飲み込み、アルコールシステムが最後に体サイズに応じて酔っ払いの反応を計算する。単独で見ればどれも妥当ないくつかのルールがつながり、その結果として猫が酔っ払い、嘔吐し、初期バージョンではアルコール中毒で死ぬことさえあった。本当の bug は、毛づくろいのときに付着した酒をたっぷり一杯分として計算していたことで、猫の体サイズには用量が大きすぎた。[11][12]</p>
+<p><img alt="猫アルコール中毒事件をもとに描き直した模倣ゲームのスクリーンショット" src="./images/dwarf-fortress-drunk-cats.png"></p>
+<p><em>猫アルコール中毒事件をもとに描き直した模倣ゲームのスクリーンショットであり、『ドワーフォートレス』の公式画像ではない。下部には、酒がこぼれる、猫の足に酒が付く、足をなめて毛づくろいする、酔うという因果の連鎖が順に描かれている。</em></p>
+<p>この出来事の最も見事な点は、コードの中に「猫が酒場に入ったらランダムに酔っ払う」という筋書きのルールがまったくないことだ。開発者が実装したのは、液体の付着、足跡、毛づくろい、摂取、体サイズ、アルコール反応だけであり、馬鹿げた結果はシステム同士のインターフェースが自ら導き出した。用量の誤りを修正した後も、猫は酒をなめて酔うことはできるが、簡単には死ななくなった。<strong>よい創発は空虚なランダムではなく、予期せぬ結果がルールに沿って一段ずつ遡れることだ。</strong></p>
+<p>あるドワーフが身内を失い、気分が悪くなり、作業効率が下がり、他人と衝突し、その衝突がさらに多くの人に影響する。ありふれた襲撃が、身体、アイテム、心理、社会関係といういくつかのシステムを経て、最後にはプレイヤーが何年も覚えている物語になる。このような物語は脚本ライブラリから引き出されたものではなく、状態とルールの連続した作用の中から生えてきたものだ。</p>
+<p>Tarn Adams は『Simulation Principles from Dwarf Fortress』の中で四つの原則をまとめた。モデルをできるだけ早く動かすこと。システムを基本要素と相互作用に分解すること。無意味な複雑さを作らないこと。現実の対応物をできるだけ参考にすること。彼は特に、プレイヤーが見える階層、あるいはその一段下だけをシミュレートするよう注意した。『ドワーフォートレス』は複雑だが、開発者でさえ「変数が多ければ多いほど」美徳だとは考えていなかったので、この言葉は重要だ。[1]</p>
+<p>言い換えれば、『ドワーフォートレス』の鍵は「すべてを計算する」ことではなく、<strong>計算されるものが統一された状態を持ち、そして別のシステムが互いに責任を持とうとすること</strong>だ。</p>
+<h2>全量シミュレーションの問題は遅いだけではない</h2>
+<p><span class="math">\(N\)</span> 体のキャラクターがいるとしよう。各キャラクターが行動を選ぶときに他の <span class="math">\(N-1\)</span> 体すべてを調べなければならないと、素朴な計算量は次のようになる:</p>
+<div class="math">$$
+T(N) = O(N^2)
+$$</div>
+<p>一百人なら一万程度の関係チェック、一万人なら一億になる。経路探索、アイテム探索、社会関係、戦闘対象の選択は、こっそりとこの規模に育つ可能性がある。各キャラクターが近くの人だけを探すとしても、近くの人数は密度の上昇とともに増えるので、コストは急速に増大する。</p>
+<p>もっと多いのは、<span class="math">\(O(N)\)</span> に見えるシステムがたくさん重なっていることだ:</p>
+<div class="math">$$
+T_{tick} = \sum_{s=1}^{m} N_s c_s
+$$</div>
+<p><span class="math">\(N_s\)</span> は <span class="math">\(s\)</span> 番目のシステムに参加するオブジェクトの数、<span class="math">\(c_s\)</span> は一回の更新のコストである。人口、アイテム、温度マス、液体マス、植物、任務、関係をそれぞれなぞると、個々のループは怖くなくても、合計すれば恐ろしい。『ドワーフォートレス』の開発者も、アイテム、運搬、経路探索、温度、天候がもたらすパフォーマンスの圧力を公然と語っている。[2]</p>
+<p>しかし CPU が最も難しい問題ではない。</p>
+<p><strong>第一の問題はデバッグである。</strong> システムが増えれば因果の連鎖は長くなる。プレイヤーはある城が突然飢えて死ぬのを見て、開発者はそれが輸送の失敗か、在庫集計の誤りか、道路の占有か、あるいはある県令の任務が止まっているのかを判断しなければならない。いわゆる創発は、時に素晴らしい物語であり、時に再現の難しい bug だ。</p>
+<p><strong>第二の問題はパラメータ調整である。</strong> 五十個の変数が自動的に五十倍の深さを生むわけではない。互いに打ち消し合い、ノイズを生み、設計者が結果に対する制御を失うこともある。</p>
+<p><strong>第三の問題はコンテンツ利用率である。</strong> プレイヤーは一度にひとつの場所にしかいられない。千里のかなたの村人の今日の朝食が何かを計算したとしても、その状態がプレイヤーのいる地域に伝わらず、その後のワールドにも影響しないなら、それは少しの電力を燃やしただけだ。</p>
+<p><strong>第四の問題は、決定性を持っても物語は救われないことだ。</strong> 全量シミュレーションは因果が成立することを保証できるが、因果が面白いことを保証はできない。現実のワールドでも毎日退屈なことが大量に起きている。細かくシミュレートすることは、創発の条件を整えるだけで、自動的に物語を手にするわけではない。</p>
+<p>これは私の心配だけではない。Michael Mateas らは『ドワーフォートレス』や『シムズ』のような創発的ナラティブシステムを研究しながら、古い問題を改めて提起した。下位のシミュレーションは豊かなのに、プレイヤーはその中の物語を見とは限らない。彼らはこれを <strong>Tale-Spin effect</strong> と呼んだ。シミュレータは、大量のありふれた出来事の中からどれが物語に値するか必ずしも識別できるわけではなく、それをプレイヤーにどう提示すべきか必ずしも知っているわけではない。だから彼らは「物語の識別」と「物語の支援」を別々の設計上の難問として挙げた。[4]</p>
+<p>この見方は「全量シミュレーション崇拝」にとって非常に必要な冷水だ。バックグラウンドで一万のことが起きても、プレイヤーが一万の物語を得るわけではない。本当に役立つシステムは、異常な因果の連鎖を発見し、関係する人物と前後の因果をつなぎ、適切な形でプレイヤーの前に届ける必要がある。</p>
+<p>2026 年のインタビューで、Tarn Adams は、ある階層のシミュレーションを追加する価値があるかを判断するとき、自ら繰り返し体験すると語った。その過程で、よいナラティブのビートが徐々に形作られるのを見ることができて初めて、有効かもしれないと言える。[5] この基準に数学的な味はなく、しかし実利的だ。シミュレーションの単位は変数ではなく、最終的にプレイヤーが話したがる出来事を形作れるかどうかである。</p>
+<p>だから私は『ドワーフォートレス』の規模を複製したくない。むしろその因果性を複製したい。</p>
+<h2>階層型シミュレーションはいったい何を近似しているのか</h2>
+<p>「階層型シミュレーション」の一般的な英語名は <strong>Simulation LOD</strong>、<strong>multiresolution simulation</strong>、あるいは <strong>hierarchical simulation</strong> だ。これはレンダリング LOD にとても似ている。近くには完全なモデルを描き、遠くには単純化したモデルを描く。ただしレンダリング LOD は見た目が大体一致すればよいのに対し、シミュレーション LOD は帳簿が合わなければならない。</p>
+<p>この考え方はゲーム開発の場当たり的な処方箋ではない。シミュレーションの分野では Multiple Resolution Modeling と呼ばれ、軍事、交通、サプライチェーンなどの大規模システムに以前から使われてきた。関連する概説は、resolution をモデルが現実のオブジェクトを記述するときに使う詳細と精度と定義し、戦域級モデルは数十日を高速に走らせる必要があり、工程級モデルは非常に短い過程を非常に細かく計算できると指摘し、両者はもともと別の問いに答えている。[6]</p>
+<p>多層エージェントシミュレーションの研究も、微視から巨視への変換を aggregation と呼び、巨視をふたたび個体へ戻すことを disaggregation と呼ぶ。Mathieu らは、多層モデルは計算量を節約するためだけでなく、分野の専門家が本当に注目する組織階層を明示的に表現したり、異なるスケールのモデルを互いに結合させたりできると論じた。[7] これは三国ゲームに大きな示唆を与える。県、軍隊、一族、勢力は、最適化のために急いで捏造したキャッシュであってはならず、もともとゲームワールドの中の現実のアクターなのだ。</p>
+<p><img alt="三層のワールドシミュレーション" src="./images/layered-simulation-overview.svg"></p>
+<p>三国ゲームでは、まず三層に分ける:</p>
+<ol>
+<li><strong>キャラクターレイヤー</strong>: プレイヤーの周囲の街路、屋敷、戦場。人物は位置、装備、負傷、関係、現在の意図を持つ完全な実体だ。</li>
+<li><strong>集団レイヤー</strong>: プレイヤーが当面見られない県、軍隊、商隊。人口分布、食料、財富、士気、疾病率、派閥などの統計量だけを保持する。</li>
+<li><strong>ワールドレイヤー</strong>: 州郡と勢力。税、移住、戦争の趨勢、外交、演義のイベントの制約を扱う。</li>
+</ol>
+<p>完全な微視状態を <span class="math">\(x\)</span>、集計状態を <span class="math">\(z\)</span>、具体のオブジェクトの群れを統計量へ圧縮する操作を <span class="math">\(A\)</span> としよう:</p>
+<div class="math">$$
+z = A(x)
+$$</div>
+<p>微視シミュレータは <span class="math">\(F\)</span>、粗い解像度のシミュレータは <span class="math">\(G\)</span> だ。二つのシステムが一人一人のすべての動作で一致することを要求はできないが、粗いモデルを進めた結果と、微視モデルを進めてから集計した結果が近くなることを要求することはできる:</p>
+<div class="math">$$
+G(A(x)) \approx A(F(x))
+$$</div>
+<p>これが階層型シミュレーションの最も核心となる式だ。</p>
+<p>左辺は「まず県城を統計データに圧縮し、一日をシミュレートする」こと。右辺は「県城の全員に本当に一日を生きたもらい、結果を集計する」こと。両辺の人口、食料、財富、死傷者、主要イベントの確率が近ければ、プレイヤーがいないときは左辺を安心して使える。</p>
+<p>ここの「近い」も、単なる感覚の一文で済ませてはいけない。誤差を定義できる:</p>
+<div class="math">$$
+E = \alpha_p |P_c-P_f| + \alpha_g |G_c-G_f| +
+    \alpha_e D_{JS}(q_c \parallel q_f)
+$$</div>
+<p><span class="math">\(P\)</span> は人口、<span class="math">\(G\)</span> は食料、<span class="math">\(q\)</span> はイベント分布、<span class="math">\(D_{JS}\)</span> は二つの確率分布の差を測る Jensen-Shannon ダイバージェンスだ。下付き添字 <span class="math">\(c\)</span> は粗いシミュレーション、<span class="math">\(f\)</span> は細かいシミュレーションを表す。ゲームごとに重み <span class="math">\(\alpha\)</span> で何がより重要かを決められる。</p>
+<p>プレイヤーは遠くの県城の 317 番目の農民が昨日どの道を通ったか気にしないが、この県城が五千石の食料を根拠なく抱えていてはいけないことや、三か月も戦ったと言っておきながら一人も死なないことがあってはいけないことには気を遣う。</p>
+<p>したがって階層型シミュレーションが求めるのは<strong>軌跡が一致すること</strong>ではなく、<strong>保存量が一致し、分布が近く、重要な因果が失われないこと</strong>だ。</p>
+<h2>最大の落とし穴は階層の継ぎ目にある</h2>
+<p>集計は簡単だ。二百人の兵士を「兵力 200、平均訓練 0.63、士気 0.71、弓兵の割合 25%」に圧縮できる。難しいのは、プレイヤーが馬に乗って到着した後、この数値をもう一度二百人の人間に戻す方法だ。</p>
+<p>この過程は通常 realization や instantiation、すなわち具現化と呼ばれる。</p>
+<p><img alt="集計と具現化" src="./images/layered-simulation-roundtrip.svg"></p>
+<p>最悪の方法は、場当たり的に二百人の兵士をランダム生成することだ。プレイヤーは、前回会った百夫長が消え、軍隊は明らかに飢えたことがあるのに全員が健康で、帳簿には負傷者が十人しかいないのに現場には二十人が横たわっている、と見つけるからだ。</p>
+<p>シミュレーションの文献はこの問題についてもっと直接的だ。異なる解像度のモデルをつなぐときには、専用の resolution converter が必要であり、そうでなければ二つのモデルが交換する実体、属性、空間スケール、時間スケールがいずれも合わない可能性がある。[6] ゲームの中の「プレイヤーが地図に入る」は実は一回の解像度変換であり、変換が失敗しても論文の誤差報告を受けるのではなく、ただちにちぐはぐな場面に変わってしまう。</p>
+<p>より確実な方法は、状態を三つに分けることだ:</p>
+<ul>
+<li><strong>決して集計しないアンカー</strong>: プレイヤーが出会った人物、歴史上の人物、神器、憎しみ、誓約、重傷など。数は少ないが、アイデンティティを永続的に保持しなければならない。</li>
+<li><strong>集計してよい保存量</strong>: 人口、食料、金、兵器、死傷者。これらは厳密に照合されなければならない。</li>
+<li><strong>再サンプリングできる分布</strong>: 一般兵の年齢、熟練度、軽傷、性格。具現化のときに保存された分布からサンプリングする。</li>
+</ul>
+<p>具現化関数を <span class="math">\(R\)</span> と書けば、少なくとも往復一致性を満たすべきだ:</p>
+<div class="math">$$
+A(R(z)) \approx z
+$$</div>
+<p>すなわち、統計状態を個体に展開してからもう一度集計しても、別の軍隊になってはいけないという意味だ。</p>
+<p>私はさらに、各領域に乱数シードを保存する。そうすれば、同じ集計状態は新しいイベントがないとき、安定して同じ詳細を生成でき、プレイヤーが地図に出入りするたびに別の人物が「リフレッシュ」されるのを防げる。重要なオブジェクトは固定保存し、一般のオブジェクトは階層的なシードで生成する。これはセーブ容量とワールドの連続性の妥協だ。</p>
+<h2>実際に実装できる更新方法</h2>
+<p>階層は近、中、遠の三つの固定された円だけであってはならない。三国のワールドでは、遠くの赤壁の戦いのほうがプレイヤーのすぐ隣の鶏よりも重要かもしれない。シミュレーションの精度は、「距離」と「因果的な重要度」の両方で決めるべきだ。</p>
+<p>領域や実体に重要度を定義できる:</p>
+<div class="math">$$
+I = w_d \frac{1}{1+d} + w_r r + w_e e + w_h h
+$$</div>
+<p><span class="math">\(d\)</span> はプレイヤーまでの距離、<span class="math">\(r\)</span> はプレイヤーとの関係の強さ、<span class="math">\(e\)</span> は現在のイベントの重要度、<span class="math">\(h\)</span> は歴史アンカーの重みだ。<span class="math">\(I\)</span> に従って更新方法を決める:</p>
+<ul>
+<li><span class="math">\(I \ge \tau_2\)</span>: キャラクターレイヤー。各 tick または固定フレームで更新。</li>
+<li><span class="math">\(\tau_1 \le I &lt; \tau_2\)</span>: 集団レイヤー。数秒ごと、またはゲーム内時刻ごとに更新。</li>
+<li><span class="math">\(I &lt; \tau_1\)</span>: ワールドレイヤー。毎日、またはイベントでトリガーされて更新。</li>
+</ul>
+<p>そのうえで予算スケジューラを追加する。各フレーム、シミュレーションには固定された時間 <span class="math">\(B\)</span> だけを与え、更新待ちのすべてのタスクを重要度と期限超過時間で並べる:</p>
+<div class="math">$$
+priority_i = I_i + \beta \frac{t_i-t_i^{last}}{\Delta t_i}
+$$</div>
+<p>第二項は、重要度の低いオブジェクトが永遠にキューの中で飢え死ぬのを防ぐ。近くのオブジェクトは頻繁に更新され、遠くのオブジェクトはゆっくり更新される。戦争、飢饉、プレイヤーと関係する人物などは一時的に昇格する。</p>
+<p>遠くの静かな県城は一日ごとにポーリングする必要もない。次の出来事が起きる時刻を計算して眠ればよい。たとえばある種のイベントの発生率が <span class="math">\(\lambda\)</span> なら、次のイベントまでの待ち時間は指数分布からサンプリングできる:</p>
+<div class="math">$$
+\Delta t = -\frac{\ln U}{\lambda}, \quad U \sim Uniform(0,1)
+$$</div>
+<p>人口が多く治安が悪いほど盗賊イベントの <span class="math">\(\lambda\)</span> は高くなり、食料が少ないほど逃亡と嘩変の <span class="math">\(\lambda\)</span> は高くなる。システムは、イベントが発生したとき、外部入力が届いたとき、プレイヤーが近づいたときにのみ、この領域を起こす。これは各 tick で「今日は反乱するか」と尋ねるよりずっときれいだ。</p>
+<p>実装の順序としては、こうする:</p>
+<ol>
+<li>まず唯一のワールド台帳を作る。人口、物資、人物のアイデンティティには、ただ一つの権威ある情報源だけを置く。</li>
+<li>キャラクターレイヤーの精密なシミュレーションを作り、まず小さな県城をひとつ走らせる。</li>
+<li>各サブシステムについて集計量と保存量を定義し、それから <span class="math">\(A\)</span> と <span class="math">\(R\)</span> を書く。</li>
+<li>キャラクターレイヤーをオフラインで何度も走らせ、県城が異なる入力に対して出す産出、死傷者、イベント分布を測る。</li>
+<li>集団レイヤーのルールを書き、<span class="math">\(G(A(x))\)</span> と <span class="math">\(A(F(x))\)</span> を継続的に比較する。</li>
+<li>最後に自動昇降と予算スケジューリングを実装する。</li>
+</ol>
+<p>この順序は Tarn Adams の考え方にとても近い。巨大なアーキテクチャを先に描かず、小さなモデルを先に動かし、実行結果の中から本当に必要な抽象を見つける、ということだ。[1]</p>
+<h2>細かいシミュレーションで粗いモデルを教える</h2>
+<p>上の第四步には別の進め方もある。細かいシミュレーションがすでに小さな範囲で走るのだから、オフラインで何度も実行させ、入力と結果を貯めて訓練セットにするのだ。たとえば、ある県城に異なる人口、土地、貯蔵食料、税率、治安を与え、徴兵、干ばつ、商隊の到着といった外部入力を加え、一か月後の食料、人口、逃亡者数を記録する。粗いモデルは必ずしも全部手書きでなくてもよく、機械学習にこの入力と出力の関係を当てさせることもできる。これが代理モデル(surrogate model)の発想だ。高価な細かい計算を一回、安価な予測で一回置き換える。[15]</p>
+<p>細かいシミュレーションを <span class="math">\(F\)</span>、集計を <span class="math">\(A\)</span>、外部の行動を <span class="math">\(u\)</span> と書けば、訓練データはこう書ける:</p>
+<div class="math">$$
+\mathcal D=\{(A(x_t),u_t,A(F^{\Delta}(x_t,u_t)))\},\qquad G_\theta(A(x_t),u_t)\approx A(F^{\Delta}(x_t,u_t))
+$$</div>
+<p><span class="math">\(G_\theta\)</span> が学ぶのは「すべての人に代わって物語を作ること」ではなく、「この条件では一か月後にはおよそどうなるか」だ。飢饉や戦乱のようなランダム性の大きい結果に当たったら、平均値を一つ報告するだけでなく、分布を予測するほうがよい。訓練サンプルがみな太平の世だけであってはならない。そうでないと、モデルは「県城は普段は何も起きない」ことだけを学び、最も重要な極端な状況をかえって計算できなくなってしまう。</p>
+<p>ここでは開発期間とゲームの実行期間を分けて計算しなければならない。訓練データの生成やモデルの調整は確かに遅いが、この作業はオフラインで完了でき、プレイヤーの各フレームで繰り返されることはない。細かいシミュレーション一回のコストを <span class="math">\(C_{fine}\)</span>、小さなモデルの推論コストを <span class="math">\(C_{infer}\)</span>、遠くの県城が合計 <span class="math">\(M\)</span> 回進む必要があり、そのうち <span class="math">\(K\)</span> 回だけ戦争やプレイヤーの接近によって細かいシミュレーションへ戻るとすれば、実行期間のコストはおよそ次のようになる:</p>
+<div class="math">$$
+T_{full}\approx M C_{fine},\qquad T_{layered}\approx M C_{infer}+K C_{fine}
+$$</div>
+<p><span class="math">\(C_{infer}\ll C_{fine}\)</span> で <span class="math">\(K\ll M\)</span> である限り、実行時に計算を大幅に節約できる。何千、何万ものキャラクターを更新する必要のある県城なら、これは実現できる可能性がある。訓練の代償は主に開発者が負い、プレイヤーが払うのは、代理モデルが不正確かもしれないという点であり、その場で訓練を待つことではない。もちろん、もともと単純な足し算引き算のルールで済むなら、モデルをもう一つ重ねる必要はない。</p>
+<p>もっと難しいのは、誤差が雪だるま式に膨らむことだ。一段が少しずれていれば、数年間の連続予測で、豊かな県を被災地と計算してしまうかもしれない。だから次の一か月だけでなく、複数段階の進化をテストし、モデルの出力を正当な状態へ射影し直して食料と人口を照合できるようにし、信頼度が低かったり、戦争やプレイヤー自身の介入に遭遇したりしたら、細かいシミュレーションや明示的なルールに切り替えるべきだ。これは遠くのワールドの計算を節約するのには適しているが、目の前の因果を検査免除にするのには適していない。</p>
+<h2>演義のイベントをシミュレーションのワールドにどう入れるか</h2>
+<p>歴史のタイムテーブルに従って完全に強制トリガーすれば、シミュレーションは脚本の背景にすぎない。歴史を完全に無視すれば、劉備は黄巾の乱の前に転んで死ぬかもしれず、いわゆる三国の背景はあっという間に失われる。</p>
+<p>私の考えは、演義のイベントを<strong>制約として作り、録画として作らない</strong>ことだ。</p>
+<p>「桃園の誓い」は、ある日に強制的に一遍マップを再生するものではなく、一組の条件だ。三人が涿郡の近くにいること。互いの関係と政治的目的が閾値に達すること。黄巾の脅威が存在すること。彼らがまだ互いに排他的な勢力に加わっていないこと。条件を満たしたあと、システムはこのイベントの発生確率を上げる。条件がプレイヤーによって壊されれば、失敗させたり、変形させたり、別の人物に代わらせたりすることを許す。</p>
+<p>こうすれば、なじみのある歴史的な重力を保ちつつ、個人の行動が痕跡を残すことも許せる。ワールドレイヤーが大きな時代の圧力を維持し、キャラクターレイヤーが物事が具体的にどう起きるかを決める。</p>
+<p>これは、なぜ階層型シミュレーションが三国の題材に向いているのかも説明してくれる。演義はもともと多尺度の物語だ。前の章では帳の中で一人を説得して降伏させ、次の章ではもう「兵五十万を起こす」になっている。小説は五十万人が毎日何を食べたかは説明しないが、重要な人物の約束、裏切り、死はたえず連続していなければならない。それは何を集計すべきか、何を失ってはいけないかを本能的に知っている。</p>
+<h2>大規模言語モデルはどのレイヤーに置くべきか</h2>
+<p>前の粗いモデルが学ぶのは、状態がどう変化するかだ。しかしプレイヤーが県城に入り、小吏になぜ倉を開けないのかと聞きたくなっても、人口、食料、税率の数値の組だけでは答えられない。ワールドには話せる人間が必要で、同じ出来事を奏報、噂、あるいは回想として語り直す人間も必要だ。ここに初めて大規模言語モデルの出番が来る。</p>
+<p>誘惑もまたここにある。これほど物語をうまく語れるのだから、物語の中でいったい何が起きたかを、ついでに決めさせてしまおうか、と。私はこの一歩は慎重にすべきだと思う。大規模言語モデルが得意なのは「次の一文がどうあるか」であり、「倉庫にいったいどれだけの食料が残っているか」ではない。それには本来自然的な保存の制約がなく、何ラウンドもの対話の後で同じ精密な状態を維持するのも苦手だ。ワールド状態を直接これに渡せば、死者が蘇り、物資が根拠なく増え、キャラクターが知ってはいけない情報を得る、ということが遅かれ早かれ起きる。これはプロンプトをもう数文書き足すだけで根本的に解決できる問題ではない。</p>
+<p>『歴史シミュレーター：崇禎』はとても興味深い観察の角度を提供してくれる。少雲は老許との<a href="https://www.xiaoyuzhoufm.com/episode/6aaecaf1ac389df827346b47">ポッドキャストでの議論</a>の中で、プレイヤーが大臣が次のターンに聖旨を忘れる場面に出会い、明末に原爆を作ろうとも試みる、と言及した。「聖旨を忘れる」を、皇帝が権威を失ったと解釈してかえって味わい深いと感じる人もいれば、時代を超えた発明も架空歴史の遊び方になりうる。[16] この二つの反応はどちらも私には理解できる。問題は、ゲームの中に原爆が絶対にあってはならないというのではなく、それがいったいどんな研究開発、資源、時間の過程を経たかだ。プレイヤーが「作れた」と言ったからといってモデルがそのまま先へ書き進めるなら、それは言語生成がワールド状態を乗り越えてしまったのだ。ゲームが時代を超えた技術を明確に許容し、その代償と結果をルールに組み込むなら、それははじめて追及できる創発だ。大臣が命令を忘れるのも同じだ。表向き従いながら裏で逆らうことはあってもよいが、誰が命令を受け、誰が逆らうと決めたかの記録を残さねばならず、文脈の喪失を唯一の仕組みとしてはならない。</p>
+<p><img alt="『歴史シミュレーター：崇禎』の大臣との対話インターフェース" src="./images/chongzhen-gameplay.jpg"></p>
+<p><em>『歴史シミュレーター：崇禎』の大臣との対話インターフェース。プレイヤーは自然言語で問いかけ、大臣は奏対で答える。スクリーンショットは <a href="https://shouyou.3dmgame.com/news/75798.html">3DM のゲーム初テスト報道</a> から。この画像は「原爆を作る」場面ではない。</em></p>
+<p>だから私は『崇禎』の境界を越える遊びをひとくちに bug だと断じたくない。プレイヤーがシステムの境界を使って実験するのは、もともとゲームの楽しみだ。少雲もポッドキャストでこの点を強調している。[16] しかし、私が作ろうとしているのが、個人の視点から因果を追及できる三国のワールドなら、どの境界は越えさせてよいか、どの帳簿は絶対にごまかしてはならないかを先に決めねばならない。大規模言語モデルに案を出させ、人物を演じさせ、奏報を書かせるのはすべてよい。実際に何かを造り出すかどうかは、ワールドのルールに委ねて裁定させる。</p>
+<p>大規模言語モデルは、このようなエンジンの上に置かれてこそ、とても役に立つ。</p>
+<p>スタンフォードの Generative Agents 実験は、肯定的な例を一つ示してくれる。25 体のエージェントが観察、記憶検索、内省、計画を通じて、『シムズ』に似た小さな町の中で、招待を広め、関係を築き、共に約束の場所へ赴くといった社会的行動を形成した。アブレーション実験は、記憶、内省、計画がいずれも「信頼できる人間に見える」ことに寄与することを示した。[8] これは、大規模言語モデルが伝統的なゲーム AI の最も弱い社会的解釈と自然言語の層を補いうることを示すが、この実験の規模は、それが三国のワールド一つ全体からはまだ遠いことも私たちに思い出させてくれる。</p>
+<p>もう一方では、研究者が GPT-4 の生成した対話を『ディスコ・エリュシオン』の状態と対話構造の中に入れ、本物のプレイヤー 28 名に評価してもらった。人間の対話の論理的一貫性に対する選好率は 61%、GPT-4 は 28% で、生成結果の 32% は少なくとも一人のプレイヤーに、次の文をつないだときに非論理的だと考えられた。モデルは同じ一文を書き直すのはとても得意だが、現在の状態に合わない情報を、ついでに追加してしまうことも多い。[9] 『アウターワールド』に向けて構築された KNUDGE データセットは、さらに「任務構造、人物の背景、ワールド設定に忠実であること」を独立した問題として扱い、言語モデルが当然のようにやってくれると前提しない。[10]</p>
+<p>だから、大規模言語モデルをゲームに接続した後に最も重要なのは、それに形容詞をもっと多く与えることではなく、より狭く、より信頼できる権限を与えることだ。</p>
+<p><strong>第一に、ナラティブの翻訳器にする。</strong> エンジンが構造化された事実を渡す。「建安五年八月、輸送隊が白馬の近くで食料 320 石を失った。理由は渡し場が破壊されたためだ。」大規模言語モデルは同じ事実を、それぞれ軍報、酒場の噂、兵士の家族への手紙、敵軍の檄文に書き分けられる。事実を決めるのはそれではなく、表現を仕上げるのはそれだ。</p>
+<p><strong>第二に、認知的フィルタにする。</strong> 各キャラクターは自分が知っている事実だけを受け取る。県令が見るのは戸籍と税穀で、斥候が見るのは道路と敵軍で、庶民が聞くのはノイズの混じった噂だ。大規模言語モデルはキャラクターの身分に応じて言葉を組み立てるが、知識ベースを越えてワールドの真実を読んではいけない。</p>
+<p><strong>第三に、異常の解釈とテストにする。</strong> 開発段階では、大規模言語モデルにイベントログを読ませ、「この城の人々はなぜ飢えたのか」をまとめさせたり、極端なテストシナリオを自動生成させてわざとルールを騙そうとさせたりして、「原爆を作れ」という聖旨が誤って実行されないか確かめたりできる。しかし最終判定は、依然としてコードと assertion が行う。</p>
+<p>最も確実な分業は、ひとことで要約できる:</p>
+<blockquote>
+<p>コードは事実を保存し、確率モデルは進化を近似し、大規模言語モデルは事実を人間に語る役割を担う。</p>
+</blockquote>
+<h2>最後に</h2>
+<p>『ドワーフォートレス』は一つ証明した。多くの単純なシステムが同じワールドを共有するだけで、開発者が書いていない物語が本当に生えてくる、ということだ。その代償もまた明白だ。パフォーマンス、デバッグ、パラメータ調整、そして長い開発時間だ。</p>
+<p>私が作ろうとしている三国ゲームにとって、全量シミュレーションは目的ではない。プレイヤーがこのワールドを信じるのは、バックグラウンドでいくつのオブジェクトがこっそり更新されたかではなく、もっと具体的ないくつかのことによる。物資は根拠なく現れず、人物は理由なく記憶を失わず、遠くで起きた戦争は死傷者と難民を残し、昨日知り合った人物は今日も同じ人物だ、ということだ。</p>
+<p>階層型シミュレーションが犠牲にするのは目に見えない個体の軌跡で、守り抜くのは追及できる因果だ。</p>
+<p>いつかプレイヤーは、名もなき小卒から軍を率いる将軍となり、何年も前に通りかかった県城に戻り、あの年救った小吏がもう県令になっていることに気づく。彼はあの飢饉を語ることができ、プレイヤーが焼いた穀倉を覚えており、そのために軍糧の提供を拒む。私は、ここまでできれば、このワールドはもう生きていると考える。</p>
+<p>その県城にいるほかの三千人が昨日の朝に何を食べたかは、本当に計算しなくてよい。</p>
+<h2>参考文献</h2>
+<ol>
+<li>Tarn Adams, <a href="https://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter41_Simulation_Principles_from_Dwarf_Fortress.pdf">Simulation Principles from Dwarf Fortress</a>, <em>Game AI Pro 2</em>, 2015.</li>
+<li>Bay 12 Games, <a href="https://www.bay12games.com/media/df_talk_combined_transcript.html">Dwarf Fortress Talk 集</a>。ここで開発者たちが、経路探索、運搬、アイテム、温度、天候のパフォーマンス上の問題を議論している.</li>
+<li><a href="https://store.steampowered.com/app/975370/Dwarf_Fortress/">Dwarf Fortress Steam ストアページ</a>。ゲームのワールド、人格、戦闘、天候、地質シミュレーションに関する公式の説明.</li>
+<li>James Ryan, Michael Mateas, Noah Wardrip-Fruin, <a href="https://eis.ucsc.edu/papers/ryanEtAl_OpenDesignChallengesForInteractiveEmergentNarrative.pdf">Open Design Challenges for Interactive Emergent Narrative</a>, 2015。この論文は、創発的ナラティブにおけるモジュラーなコンテンツ、組合せによる表現、物語の識別、物語の支援について論じている.</li>
+<li>PC Gamer, <a href="https://www.pcgamer.com/gaming-industry/game-development/dwarf-fortress-creator-says-we-have-a-natural-lean-towards-human-made-stories-but-but-were-all-going-to-be-very-sorely-tested-in-the-coming-years-by-ai/">Dwarf Fortress creator says we have a natural lean towards human-made stories</a>, 2026。Tarn Adams のシミュレーションシステム、ナラティブのビート、生成的 AI についての見解を含む.</li>
+<li>Mario Marin, Gene Lee, Jaeho Kim, <a href="https://www.mdpi.com/2078-2489/11/10/469">Multiple Resolution Modeling: A Particular Case of Distributed Simulation</a>, <em>Information</em>, 2020.</li>
+<li>Philippe Mathieu, Gildas Morvan, Sébastien Picault, <a href="https://doi.org/10.1016/j.simpat.2017.12.015">Multi-level agent-based simulations: Four design patterns</a>, <em>Simulation Modelling Practice and Theory</em>, 2018.</li>
+<li>Joon Sung Park ほか, <a href="https://arxiv.org/abs/2304.03442">Generative Agents: Interactive Simulacra of Human Behavior</a>, UIST 2023.</li>
+<li>Nader Akoury, Qian Yang, Mohit Iyyer, <a href="https://aclanthology.org/2023.findings-emnlp.151/">A Framework for Exploring Player Perceptions of LLM-Generated Dialogue in Commercial Video Games</a>, <em>Findings of EMNLP 2023</em>。『ディスコ・エリュシオン』の対話と Lua のゲーム状態を用いて生成テキストを評価する研究.</li>
+<li>Nathaniel Weir ほか, <a href="https://aclanthology.org/2024.emnlp-main.520/">Ontologically Faithful Generation of Non-Player Character Dialogues</a>, EMNLP 2024.</li>
+<li>PC Gamer, <a href="https://www.pcgamer.com/how-cats-get-drunk-in-dwarf-fortress-and-why-its-creators-havent-figured-out-time-travel-yet/">How cats get drunk in Dwarf Fortress, and why its creators haven't figured out time travel yet</a>, 2016。Tarn Adams が、酒液、足跡、毛づくろい、摂取量、体サイズ計算が形作る因果の連鎖を解説している.</li>
+<li>Dwarf Fortress Bug Tracker, <a href="https://dwarffortressbugtracker.com/view.php?id=9270">0009270 Tavern Keepers Serve Drinks to Animals potentially causing inebriation and death</a>, 2015。元の問題記録と、猫の自己毛づくろいの仕組みに関する調査.</li>
+<li>DFHack Documentation, <a href="https://docs.dfhack.org/en/stable/docs/tools/stonesense.html">Stonesense</a>。このツールは、ゲーム状態に読み取り専用でアクセスできる等距 3D ビジュアライザである.</li>
+<li>RosaryMala, <a href="https://github.com/RosaryMala/armok-vision">Armok Vision</a>。Unity、DFHack、protobuf のリモートインターフェースに基づくリアルタイム 3D ビジュアライザ.</li>
+<li>Michael Tynes ほか, <a href="https://www.sciencedirect.com/science/article/pii/S1877750326002036">Will it blend? Achieving rapid, realistic dynamics with on-the-fly control and learning of surrogate models</a>, <em>Journal of Computational Science</em>, 2026。高価なシミュレーションの部分過程を機械学習の代理モデルで置き換えること、および推論・訓練・元のモデル呼び出しの間のコストのトレードオフを論じている.</li>
+<li><a href="https://www.xiaoyuzhoufm.com/episode/6aaecaf1ac389df827346b47">AI ゲームの生産、体験、創発についてもう一度語る</a>、小宇宙ポッドキャスト、2026。文中の崇禎の事例は、ポッドキャストでの議論と聴いた後のノートをもとに転述したもの.</li>
+</ol>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

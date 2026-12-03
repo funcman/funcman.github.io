@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="PC 2D Blitterエンジン：色圧縮とRLEはいかにしてハードウェアに迫られたか" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/pc_2d_blitter_engine_color_compression_and_rle.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/pc_2d_blitter_engine_color_compression_and_rle.html">
+					<link rel="alternate" hreflang="ko" href="../ko/pc_2d_blitter_engine_color_compression_and_rle.html">
+					<link rel="alternate" hreflang="en" href="../en/pc_2d_blitter_engine_color_compression_and_rle.html">
+					<link rel="alternate" hreflang="zh-CN" href="../pc_2d_blitter_engine_color_compression_and_rle.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/pc_2d_blitter_engine_color_compression_and_rle.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>PC 2D Blitterエンジン：色圧縮とRLEはいかにしてハードウェアに迫られたか · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../pc_2d_blitter_engine_color_compression_and_rle.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/pc_2d_blitter_engine_color_compression_and_rle.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/pc_2d_blitter_engine_color_compression_and_rle.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/pc_2d_blitter_engine_color_compression_and_rle.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/pc_2d_blitter_engine_color_compression_and_rle.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">PC 2D Blitterエンジン：色圧縮とRLEはいかにしてハードウェアに迫られたか</h1>
+	<time class="post-date" datetime="2026-09-05">2026年09月05日</time>
+	<p>最近、2000年代初頭の国産2Dオンラインゲームエンジンのソースコードを読み返した（Blitterアーキテクチャ、DirectDraw描画）。その中に長く考えさせられたモジュールが二つあった。一つはOctree色量子化器、もう一つはAlphaフラグ付きのRLEスプライト符号化器だ。どちらもたいして難解なアルゴリズムではなく教科書にも載っているが、<strong>なぜこの二つのアルゴリズムを、このように組み合わせたのか</strong>は、時計をあの時代に戻して初めて分かる。</p>
+<p>この記事ではハードウェアの制約から話を始め、この二つの事情をひととおり辿る。文中のコードはすべて私が書き直した例示用の擬似コードであり、構造を伝えることに重点を置く。</p>
+<h2>〇、まず分岐する：ゲーム機とPCの二つの2D描画路線</h2>
+<p>本題に入る前に、「ゲーム機」と「PC」が2D描画において根本的にどこで分かれるのかを先に明らかにしておく価値がある。この記事で扱うエンジンは後者の路線を歩んでいる。</p>
+<p>ゲーム機（ファミコン、スーパーファミコン、MDの世代）のグラフィックチップ（PPU／VDP）には<strong>フレームバッファがまったく存在しない</strong>。その動作方式は<strong>スキャンラインコンポジタ（scanline compositor）</strong>である。チップはCRTの電子ビームとリアルタイムで同期し、一本の走査線が描かれるその瞬間に、ハードウェアがその場で背景タイル、スプライト、ウィンドウレイヤーを優先度に従って合成・彩色・出力する。画面は決して一枚の完全なフレームビットマップとして定着せず、全工程が「走査しながら描く」形だ。このアーキテクチャはスプライトに極めて親和的である。スプライトは本質的に「ある一本の走査線に属する一次元オブジェクト」であり、ハードウェアは線ごとにOAMの検索と重ね合わせを一度行うだけで済み、メモリコピーは皆無である。しかし代償もまた硬い。1線あたりのスプライト数、画面内のスプライト数、スプライトサイズはすべてチップに焼き付けられた上限であり、半透明、拡大・縮小、回転といった自由度は一切存在しない。<strong>ゲーム機は柔軟性を差し引いて確実性を得るのだ。</strong> リフレッシュレートは絶対的に安定し、画面構造はハードウェア仕様に拘束される（PPU側をもっと細かく解剖した内容は、私が以前書いた<a href="../about_some_oldschool_gpus.html">初期のグラフィック・ビデオチップの総覧</a>と<a href="../ways_to_build_retro_graphics.html">自作レトロ機のグラフィック路線選定</a>を参照してほしい。ここでは触れない）。</p>
+<p>PCは別の道を歩む。IBM PCはまともな2Dアクセラレーションハードウェアを提供したことがなく、VGAがくれるのはただの<strong>書き込める線形フレームバッファ</strong>にすぎない。Mode 13hの64KBからDirectDraw時代のビデオメモリSurfaceまで、本質はすべて「お前が描いて、描き終えたら俺が画面に出す」メモリである。走査線の合成を代わりにやってくれる者はなく、遮蔽、切り抜き、半透明、混合はすべて<strong>ソフトウェアが自ら計算</strong>しなければならない。スプライトを一つひとつの小さな矩形として、一枚ずつフレームバッファに運び込む——これがBlitter（block transfer）アーキテクチャである。「Blitter」という語はAmigaのBlitterチップとAtari STのBLiTTERに由来し、その二台のマシンはブロック転送をハードウェア化した。PCにおいては、それはより多くひとそろいの<strong>ソフトウェア・ブロック転送エンジン</strong>を指す。本記事の登場人物の一人は、まさにその種のエンジンに属するスプライトレンダラーだ。フレームバッファ路線のトレードオフはちょうど逆になる。<strong>PCは確実性と引き換えに柔軟性を手に入れる。</strong> 1線あたりのスプライト上限はなく、スプライトは好きなだけ大きく、好きなように変形できる。代償は、ピクセルひとつひとつのコストをCPUが自ら担うことだ。</p>
+<p>この記事で語りたいのは、まさにPC路線が2000年前後に示した完全な答えである。すべてのピクセルがCPUの手を経なければならない状況で、なぜ色圧縮とRLEが欠くことのできない二本柱なのか。</p>
+<h2>一、導入：私のゲームプログラミングは640KBから始まった</h2>
+<p>私がゲームプログラミングを門戸を叩いたのはDOSの下だった。今の若い世代には当時のメモリ構図を想像するのは難しいだろう。x86リアルモードでは、CPUは「セグメントアドレス×16＋オフセット」でアドレッシングを行い、一つのセグメントは最大64KB、アドレス空間全体は1MBに過ぎなかった。そしてその1MBからBIOS、ビデオメモリマッピング、さまざまな上位メモリブロックを差し引くと、<strong>プログラムに残されるコンベンショナルメモリ（Conventional Memory）はわずか640KB</strong>である。有名な「640Kなら誰にとっても十分だろう」という言葉の出所はまさにここだ（ゲイツが言ったかどうかは別として）。</p>
+<p>ゲームを作る上で最初の仕事は、この640KBと格闘することだった。素材が少し増えるだけで収まりきらなかった。そこで二つの延命策が生まれた:</p>
+<ul>
+<li><strong>XMS / EMS</strong>：拡張メモリ規格。<code>HIMEM.SYS</code>と<code>EMM386.EXE</code>をロードすると、1MBより外のメモリを「ページフレームマッピング」の方式で入れ替えて使える。読み出しには切り替えコストがかかるが、何とかマシンに残った十数MBを使える。</li>
+<li><strong>DOSエクステンダ（DOS Extender）</strong>：より徹底的な方策。プログラム起動後に32ビットプロテクトモードへ移行し、物理メモリ全体を直接フラットにアドレス指定する。当時は事実上の業界標準だった。『DOOM』が使っていたのがDOS/4GWで、起動画面の小さな「DOS/4GW Protected Mode Run-time」という行は一世代の共有記憶である。</li>
+</ul>
+<p>ビデオメモリも同様に逼迫していた。グラフィックプログラミングの入門儀礼はMode 13hへの切り替えだ:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 切到 320x200、256 色的 VGA Mode 13h</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">set_mode_13h</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kr">__asm</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">mov</span><span class="w"> </span><span class="n">ax</span><span class="p">,</span><span class="w"> </span><span class="mh">0x13</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="mh">0x10</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="c1">// 然后直接往 0xA0000 写字节，一个字节就是一个像素</span>
+<span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">far</span><span class="w"> </span><span class="o">*</span><span class="n">vram</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">far</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="mh">0xA0000000L</span><span class="p">;</span>
+<span class="n">vram</span><span class="p">[</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">320</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">color_index</span><span class="p">;</span><span class="w">   </span><span class="c1">// 写的就是&quot;调色板索引&quot;</span>
+</code></pre></div>
+
+<p>Mode 13hの美しさはシンプルさにある。64KBの線形ビデオメモリ、1バイト1ピクセル、書き終えればすぐに画面へ出る。その「呪い」もまたここにある。<strong>1画面につきわずか256色</strong>だ。すべての色は256項目のハードウェアパレット（VGA DAC、各項目RGBそれぞれ6ビット）から来ており、あなたが書く各バイトはその表のインデックスにすぎない。色を変えたいか？ポート0x3C8/0x3C9に表項目を書き込めばよい。フェードイン・アウトをやりたいか？表全体をグラデーションさせればよい。あの頃画面いっぱいの「呼吸感」演出は、実はピクセルをひとつも描いておらず、すべてパレットを弄んでいたのだ。</p>
+<p>その後Windows 95/98が普及し、DirectDrawがこれらすべてを引き継ぎ、表示モードも640×480／800×600の16ビットハイカラーへと進んだ。DOS時代に鍛えた二つの手練れ——<strong>パレット思考</strong>と<strong>あらゆるバイトへの偏執</strong>——はそのまま新しいエンジンに持ち込まれ、ほどよくこの記事の二大主人公の思想的基盤を構成した。</p>
+<p>あの時代における国内自主開発2Dエンジンの雰囲気も一言述べておく価値がある。雲風（呉雲洋）は1999年から大学在学中に2Dエンジン「風魂」を開発してオープンソース化し、多くの企業やチームに用いられた。網易の『大話西遊』の下層はまさに風魂の上に築かれており、雲風自身もこの功績で網易に招かれた（2001年）。その後になって『大話西遊2』と『夢幻西遊』の輝かしい成果があった（参照：<a href="https://m.36kr.com/p/2765694681725698">雲風へのインタビュー記事</a>）。興味深いことに、風魂系統のリソース形式は、この記事の二大主人公を偶然にも両方とも使いこなしている。『大話西遊2』『夢幻西遊』のWASアニメーションフォーマットは「256色パレット＋RLEラン長圧縮」であり、パレットは256項目、各項目は16ビット565色である（参照：<a href="https://blog.csdn.net/u012354020/article/details/12378573">WASファイル形式の分析</a>、<a href="https://max.book118.com/html/2012/0725/2527377.shtml">Was Tools取扱説明書</a>）。これはこの記事の第六節で語る「8ビットインデックス＋16ビットターゲット」方式とまったく同じ趣きである。</p>
+<p>時間をもっと昔のDOS時代へ遡ると、大宇の『仙剣奇侠伝』（1995）のリソースパックも同じ手口である。アイテム画像（BALL.MKF）とキャラクター肖像（RGM.MKF）はどちらも「パレット番号＋RLE圧縮」であり、戦闘アニメーションにはさらに自社形式のYJ_1圧縮を一段被せる（形式の詳細は<a href="https://chiuinan.github.io/game/game/intro/ch/c11/pal/pal/modify2.htm">仙剣資料サイト</a>、オープンソース再実装<a href="https://github.com/sdlpal/sdlpal">SDLPAL</a>で完全なデコードコードを読める）。海外も同じである。Westwoodの『コマンド＆コンカー』シリーズ（1995年より）が用いたSHPスプライト形式は、ファイル内には8ビットのパレットインデックスしか保存せず、色はすべて外部の<code>.PAL</code>ファイルにあり、ピクセルストリームは走査線単位でRLEが施される（形式の詳細は<a href="https://moddingwiki.shikadi.net/wiki/Westwood_SHP_Format_(TD)">ModdingWikiのSHP形式ドキュメント</a>）。「画像と表を分離する」やり方までも、後段の『スタークラフト』のGRPと同じ結論に至っている。このコンビネーションがどのチームの独得の秘伝ではなく、その世代の2Dエンジンが同じハードウェア制約に直面して収束した共通の答えであったことが分かる。この記事で語るエンジンも、まさにその界隈から生まれた産物である。</p>
+<h2>二、まず収支を勘定する：なぜ圧縮が不可避なのか</h2>
+<p>2000年6月、金山の西山居による『剣侠情縁2』が発売された。45度傾いた視点、リアルタイム戦闘のARPGである。公式宣伝で最も技術的な含量を含む一句はこうだ。「リアルタイム描画エンジンは1000枚以上のゲームテクスチャを同時に処理でき、プレイヤーは3Dアクセラレータカードなしで百人規模の大乱戦を体験できる」。このキャッチコピーの裏側に、その世代の2Dエンジンが直面したハードウェアの制約のすべてがある。</p>
+<p><img alt="『剣侠情縁2』（2000）天忍教総壇の戦い：45度傾いた視点で画面に十数体のキャラクタースプライト、大乱戦の後の乱雑に転がる死骸——これがソフトウェアレンダリング時代の「百人規模の大乱戦」である（画像はBYVoidの懐旧ブログ記事より、640×480のネイティブ解像度、2倍最近接隣整数拡大）" src="./images/jx2-battle.png"></p>
+<ul>
+<li>メモリ：主流は32〜64MBで、OSとゲームロジックが先に一画を食い潰す。</li>
+<li>ビデオメモリ：2〜8MBが常套で、AGP 4×がようやく普及し始めた頃であり、メインメモリからビデオメモリへの帯域幅は貴重だった。</li>
+<li>CPU：ペンティアムII／セレロン300〜500MHz。SIMDが使えないときはx86汎用命令に頼るしかなかった。</li>
+<li>ストレージ：CD-ROMの650MBは一見余裕があるように見えるが、プレイヤーのハードディスク容量は小さく、ダウンロードはなおさら贅沢だった。</li>
+</ul>
+<p>次に素材側を見よう。『剣侠情縁2』のようなゲームでは、主人公も敵も武功の光と影も、すべてフレーム単位で作られた2Dスプライトである。64×64のキャラフレームを32ビットトゥルーカラーで保存すれば16KBになる。1キャラあたり8方向×十数個のアクション×アクションあたりほぼ10フレームで、あっけなく千フレームを超え、十数MBになる——<strong>1キャラである</strong>。画面に数十ユニット、数百種のモンスター、そこにマップテクスチャ、UI、エフェクトを足せば、トゥルーカラーで直に保存するのはまったく成り立たない。</p>
+<p>だから圧縮は必須である。要点はここにある。<strong>圧縮はどの次元で行われるのか？</strong> 2Dスプライトのデータ冗長性は、ちょうど互いに直交する二つの次元を持っている:</p>
+<ol>
+<li><strong>色の次元</strong>：ピクセル一個の色を24/32ビットで保存するのはあまりに贅沢である。スプライト画像は手描きの色ブロック調であり、1フレームで実際に使われる色は往々にして256種類よりはるかに少ない。</li>
+<li><strong>空間の次元</strong>：スプライト画像の多数のピクセルが透明背景であり、不透明部分にも同じ色の領域がまとまって現れることが多い。</li>
+</ol>
+<p>この二つの次元に対して、その世代のエンジンの標準的な答えはこうだ。<strong>色の次元は量子化（Quantization）で8ビットパレットインデックスへ圧縮し、空間の次元はRLE（Run-Length Encoding）で重複を削り取る</strong>。片方は「ピクセル一個がどれだけ大きいか」を司り、もう片方は「いくつのピクセルを保存する価値があるか」を司る。以下ではそれぞれ分解して見ていく。</p>
+<h2>三、色圧縮：トゥルーカラーを256色パレットに押し込める</h2>
+<h3>3.1 パレットは制約ではなく資産である</h3>
+<p>今日の人々は「256色」を画質の妥協と理解しがちだが、パレットが本来の姿で主流だった時代には、まず<strong>パフォーマンスの資産</strong>であった。ピクセルあたり1バイトで、メモリ、ディスク、バス帯域幅がすべてがらりと縮んだ。そして「表を変えても絵は変えない」演出の伝統（フェードイン・アウト、昼と夜、毒で緑に染まる）も、すべてパレットがもたらしたものだった。</p>
+<p>だから問題は決して「パレットを使うか否か」ではない。<strong>アート担当から渡ってくるのは24/32ビットのトゥルーカラー画像であり、どうやって画面への損失を最小にする256色を選び出すか</strong>ということである。これが色量子化（Color Quantization）の問題だ。</p>
+<h3>3.2 Octree：RGB立方体をビットに沿って八つに切り分ける</h3>
+<p>2000年前後、オフラインのツールチェーンで最も広く使われた量子化アルゴリズムは<strong>Octree（八分木）量子化</strong>（Gervautz &amp; Purgathofer, 1988）だった。その着想は手品のように美しい。RGBの三チャンネルからそれぞれ1ビットずつを取り、3ビットの通し番号（0〜7）に組み立て、それを八分木のある階層の子ノード番号とする。ビットごとに（最上位ビットから最下位ビットへ）下へ進み、5〜8階層進むと、各葉がRGB立方体内の小さな色の塊を表すことになる。</p>
+<p><img alt="Octree色量子化：各層でRGBそれぞれ1ビットを取り出して3ビットの番号にし、色彩空間を再帰的に八等分する" src="./images/fig-octree.png"></p>
+<p>挿入時には葉においてのみ「落ち込んできたピクセル数」と「RGB成分の和」を累積する。全ピクセルを挿入し終えた後、葉が256枚を超えれば、<strong>重みが最も小さい葉を親ノードへと繰り返し併合する</strong>（親ノードがそのピクセル数と色の累積値を継承して新たな葉になる）。葉が256枚だけ残るまで繰り返す。各葉の「成分累積和÷ピクセル数」がパレットの一項目となり、葉の番号がインデックスとなる。例示擬似コード:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">OctreeNode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">pixelCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">          </span><span class="c1">// 落入该色域的像素数</span>
+<span class="w">    </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">sumR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">sumG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">sumB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// 分量累加和（取均值用）</span>
+<span class="w">    </span><span class="kt">int</span><span class="w">      </span><span class="n">paletteIndex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span><span class="w">       </span><span class="c1">// 量化完成后分配的调色板索引</span>
+<span class="w">    </span><span class="n">OctreeNode</span><span class="o">*</span><span class="w"> </span><span class="n">child</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span><span class="w">        </span><span class="c1">// 8 个子节点</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">Insert</span><span class="p">(</span><span class="n">OctreeNode</span><span class="o">*</span><span class="w"> </span><span class="n">node</span><span class="p">,</span><span class="w"> </span><span class="n">RGB</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">layer</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">layer</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MAX_LAYER</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">         </span><span class="c1">// 到达叶子：统计即可</span>
+<span class="w">        </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">pixelCount</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">sumR</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">r</span><span class="p">;</span><span class="w"> </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">sumG</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">g</span><span class="p">;</span><span class="w"> </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">sumB</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">b</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">bit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">layer</span><span class="p">;</span><span class="w">              </span><span class="c1">// 本层取第几个 bit</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">c</span><span class="p">.</span><span class="n">r</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">bit</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">             </span><span class="o">|</span><span class="w"> </span><span class="p">((</span><span class="n">c</span><span class="p">.</span><span class="n">g</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">bit</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">             </span><span class="o">|</span><span class="w"> </span><span class="p">((</span><span class="n">c</span><span class="p">.</span><span class="n">b</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">bit</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">node</span><span class="o">-&gt;</span><span class="n">child</span><span class="p">[</span><span class="n">slot</span><span class="p">])</span><span class="w"> </span><span class="n">node</span><span class="o">-&gt;</span><span class="n">child</span><span class="p">[</span><span class="n">slot</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">OctreeNode</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Insert</span><span class="p">(</span><span class="n">node</span><span class="o">-&gt;</span><span class="n">child</span><span class="p">[</span><span class="n">slot</span><span class="p">],</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">layer</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// 量化：不断合并&quot;最不重要&quot;的叶子，直到只剩 K 片</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Reduce</span><span class="p">(</span><span class="n">Octree</span><span class="o">*</span><span class="w"> </span><span class="n">tree</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">K</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">tree</span><span class="o">-&gt;</span><span class="n">leafCount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">K</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">OctreeNode</span><span class="o">*</span><span class="w"> </span><span class="n">victim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LeastSignificantLeaf</span><span class="p">(</span><span class="n">tree</span><span class="p">);</span><span class="w"> </span><span class="c1">// 像素少、层级浅者优先</span>
+<span class="w">        </span><span class="n">OctreeNode</span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">victim</span><span class="o">-&gt;</span><span class="n">parent</span><span class="p">;</span>
+<span class="w">        </span><span class="n">parent</span><span class="o">-&gt;</span><span class="n">pixelCount</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">victim</span><span class="o">-&gt;</span><span class="n">pixelCount</span><span class="p">;</span><span class="w">        </span><span class="c1">// 统计量上卷</span>
+<span class="w">        </span><span class="n">parent</span><span class="o">-&gt;</span><span class="n">sumR</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">victim</span><span class="o">-&gt;</span><span class="n">sumR</span><span class="p">;</span><span class="w"> </span><span class="cm">/* G、B 同理 */</span>
+<span class="w">        </span><span class="k">delete</span><span class="w"> </span><span class="n">victim</span><span class="p">;</span><span class="w">                                   </span><span class="c1">// 父节点变成叶子</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>「重み＝ピクセル数＋階層ペナルティ」というこの小さな式が古典的Octreeの精髄である。<strong>出現回数の少ない色、および浅い階層に位置する（すなわち他の色と差分は大きいが人気がない）葉が、先に犠牲になる。</strong> 直感的に言えば、「誰も使わない色が使われる色に譲る」ということだ。</p>
+<p>Median Cutやk-meansの類ではなくOctreeを選んだことは、あの時代にはきわめて合理的な工学的決定だった。挿入はO(N)、ピクセルあたり数回のビット演算で済み、メモリは有効な経路だけを占有し、数百行のC++で書き終えられる。数千枚のスプライト画像をパッケージ化するとき、速いか遅いかは分単位と時間単位の違いである。</p>
+<h3>3.3 これは可逆でない圧縮だ、損失はどこに</h3>
+<p>明確にしなければならない。<strong>Octree量子化は損失を伴う。</strong> 24ビットの色空間には1677万色があるが、これを256項目のパレットに圧縮するのは本質的に多対一写像であり、元のRGBは永遠に取り戻せない。そしてそれが捨てるものは、RLEとは全く別の次元である:</p>
+<table>
+<thead>
+<tr>
+<th>手段</th>
+<th>捨てるもの</th>
+<th>性質</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Octree / Median Cut / Wu</td>
+<td>色精度</td>
+<td>可逆でない、色空間の次元削減</td>
+</tr>
+<tr>
+<td>JPEG</td>
+<td>空間的な高周波詳細</td>
+<td>可逆でない、周波数領域の量子化</td>
+</tr>
+<tr>
+<td>RLE / LZW</td>
+<td>何も捨てない</td>
+<td>可逆、空間的冗長性</td>
+</tr>
+<tr>
+<td>ディザリング（Dithering）</td>
+<td>ほとんど捨てない</td>
+<td>ノイズと引き換えに精度を稼ぐ</td>
+</tr>
+</tbody>
+</table>
+<p>この直交性こそが、二段を串刺しにできる理由である。まずインデックス画像に量子化し、そのインデックス画像にRLEを施せば、互いに干渉しない。</p>
+<p>量子化の損失は二種類の画面に姿を現す。ひとつは<strong>大きな色ブロックのグラデーション</strong>——空、水面、霧——である。256色を滑らかなグラデーションに撒き散らすと、隣り合う色階の間に肉眼で見える段差（バンディング）が生じる。解決策は<strong>ディザリング</strong>であり、最も古典的なのはFloyd-Steinberg誤差拡散である。ピクセル一個を量子化した後、誤差を7/16、3/16、5/16、1/16の比率で右、左下、下、右下の四つの未処理の近傍に拡散させると、色階の段差は細かい粒子感へと化ける。</p>
+<p><img alt="同じグラデーションについて、非量子化、量子化・ディザリングなし、量子化・Floyd-Steinbergディザリングをそれぞれ適用した比較" src="./images/fig-banding.png"></p>
+<p>しかし直観に反する結論に一つ注意してほしい。<strong>ディザリングはスプライト画像にとって逆最適化である。</strong> スプライト画像は硬い輪郭の色ブロックで形を作るため、一度ディザリングをかけると縁が滲む。だから当時のワークフローでは、ディザリングはグラデーションの背景にだけ施し、スプライト画像は硬い輪郭を保つべきだった。この「レイヤーごとに差別的に扱う」原則は、今日のピクセル調ゲームにおいても依然として成立する。</p>
+<p>もう一つの被害を受ける画面は、色分布が極端な画像（例えば純黒の背景に数個のハイライト）である。Octreeはハイライトを併合しやすく、このような場面ではMedian CutやWuの分散分割の方が安定している。これは選択時に知っておくべき境界である。</p>
+<h3>3.4 ひとつのパレット、六つの顔</h3>
+<p>パレットにはDOS時代にすでに検証済みのもう一つの利点がある。<strong>表を変えても絵は変えない</strong>ことである。あのエンジンはこの利点を極限まで引き出した。各スプライトの読み込み時に、六種類のパレット変種を一括して事前生成するのだ:</p>
+<table>
+<thead>
+<tr>
+<th>変種</th>
+<th>用途</th>
+<th>典型的な場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原色</td>
+<td>通常描画</td>
+<td>既定</td>
+</tr>
+<tr>
+<td>ハイライト</td>
+<td>全体を明るく</td>
+<td>回復される、選択時の閃光</td>
+</tr>
+<tr>
+<td>グレースケール</td>
+<td>色を除く</td>
+<td>凍結、石化、死亡</td>
+</tr>
+<tr>
+<td>赤染め</td>
+<td>赤み寄り</td>
+<td>火炎弾に当たる、暴走</td>
+</tr>
+<tr>
+<td>緑染め</td>
+<td>緑み寄り</td>
+<td>中毒</td>
+</tr>
+<tr>
+<td>青染め</td>
+<td>青み寄り</td>
+<td>凍結、魔力関連</td>
+</tr>
+</tbody>
+</table>
+<p>実行時にキャラが凍結状態になっても、ピクセルをひとつも変更する必要はなく、描画時にパレットポインタを「グレースケールセット」へオフセットするだけでよい——<strong>染め分け演出の限界コストはポインタの加算一回である</strong>。1フレームに数百のスプライトを描かなければならなかったソフトウェアレンダリング時代には、これほど空間を費用に時間を買うのはきわめて割が良かった。6セット×256項目×2バイトで、1スプライトあたりわずか3KBである。</p>
+<p>ここにもう一つ踏み込みやすい工学的落とし穴がある。<strong>ひとそろいのパレットは、ひとつのアニメーションの全フレームに共有されなければならない。</strong> もしフレームごとに個別に量子化すると、「肌色」が1フレームではインデックス7、2フレームではインデックス23になるといったことが起きる。通常再生時には二色が近くて分からないが、一度グレースケールやハイライトの変種に切り替えると、二つのインデックスの変種表における差分が拡大され、キャラが身体の上で「チラつく」ことになる。したがってパッケージングツールは<strong>全フレームを同じOctreeに投入して共同量子化</strong>を行い、同一の元の色がすべてのフレームで同一のインデックスへ写像されることを保証しなければならない。この制約には実行時のバックストップが何もなく、完全にツールチェーンの自覚に委ねられている——これはあの世代のエンジンに典型的な「約束が検証に優先する」事例である。</p>
+<h2>四、RLE：「解凍しながら描く」圧縮</h2>
+<h3>4.1 なぜLZWではないのか</h3>
+<p>圧縮するのだから、もっと「正式な」LZW（GIFが使っていた方式）を使わないのか。<strong>解凍の形態が合わないからだ。</strong></p>
+<p>LZWの解凍では成長し続ける辞書を維持する必要があり、その出力は「まず完全なビットマップに展開してから全体を描く」というものである。しかし2D Blitterエンジンの核心的要求は<strong>ストリーミング描画</strong>だ。画面に並ぶ数百のスプライトは、それぞれ画面の端で半分に切られたり、建物に一角を隠されたりしかねない。「まず画像全体を一時ビットマップに展開してから切り抜いてblitする」などということは、絶対にやりたくないだろう——それはメモリ帯域幅をもう一度無駄払うに等しい。</p>
+<p>RLEはちょうど逆である。データは走査線順に並んだrunの流れであり、デコーダは「現在キャンバスのどの行、どのxに書き込んでいるか」というわずかな状態を維持するだけで、<strong>圧縮ストリームを読みながらピクセルをビデオメモリへ書き込める。</strong> クリップ領域に遭遇すればそのまま早送りする。デコードと描画は同一の走査であり、中間バッファはゼロである。辞書もなく、状態は極小で、一遍のストリーミングが可能——これが2Dスプライトの場面でRLEを選ぶ理由のすべてである。</p>
+<h3>4.2 透明ピクセルを一種のrunへ符号化する</h3>
+<p>スプライト画像最大の空間的冗長性は透明背景である。あのエンジンの処理は見事だ。スプライトに独立したマスクチャンネルを与えず、<strong>透明度をrunヘッダの中の1バイト</strong>にするのである:</p>
+<div class="highlight"><pre><span></span><code><span class="n">每个</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="n">长度 count</span><span class="o">][</span><span class="n">alpha</span><span class="o">][</span><span class="n">可选的 count 个调色板索引</span><span class="o">]</span>
+<span class="w">  </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w">     </span><span class="err">→</span><span class="w"> </span><span class="n">透明</span><span class="w"> </span><span class="n">run</span><span class="err">：</span><span class="n">没有数据字节</span><span class="err">，</span><span class="n">共</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">字节</span>
+<span class="w">  </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">255</span><span class="w">   </span><span class="err">→</span><span class="w"> </span><span class="n">实色</span><span class="w"> </span><span class="n">run</span><span class="err">：</span><span class="n">头</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">count</span><span class="w"> </span><span class="n">个索引字节</span>
+<span class="w">  </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="o">~</span><span class="mi">254</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">半透明</span><span class="w"> </span><span class="n">run</span><span class="err">：</span><span class="n">整段共享一个透明度</span>
+</code></pre></div>
+
+<p><img alt="スプライト画像の1行分のピクセルが、透明runと実色runが交互に並ぶバイトストリームへどう符号化されるか" src="./images/fig-rle-row.png"></p>
+<p>符号化側は素朴な行ごとの走査である:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 把一行 8-bit 索引图编码成 run 流；transparent 由 ColorKey 或 alpha 通道判定</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">EncodeLine</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">pixels</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">ByteStream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">width</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">transparent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CountRun</span><span class="p">(</span><span class="n">pixels</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">IsTransparent</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">opaque</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">CountRun</span><span class="p">(</span><span class="n">pixels</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">width</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">IsOpaque</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">transparent</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">min</span><span class="p">(</span><span class="n">transparent</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">));</span><span class="w">  </span><span class="c1">// 长度（单字节，上限 255）</span>
+<span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span><span class="w">                      </span><span class="c1">// alpha = 0：透明</span>
+<span class="w">            </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">transparent</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">min</span><span class="p">(</span><span class="n">opaque</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">));</span>
+<span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="mi">255</span><span class="p">);</span><span class="w">                    </span><span class="c1">// alpha = 255：实色</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">min</span><span class="p">(</span><span class="n">opaque</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">                </span><span class="n">out</span><span class="p">.</span><span class="n">Write</span><span class="p">(</span><span class="n">pixels</span><span class="p">[</span><span class="n">x</span><span class="o">++</span><span class="p">]);</span><span class="w">        </span><span class="c1">// 照搬 count 个调色板索引</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>注目すべき細部が二つある。第一に、<strong>1つのrunの長さの上限は255</strong>（1バイト）であり、それを超えると複数のrunに分割する。数十ピクセル幅のスプライトには無影響であり、これは「1バイトでデコーダの単純さを買う」というトレードオフである。第二に、符号化前にフレーム内の不透明ピクセルの<strong>最小包囲箱</strong>を先に求め、その部分だけを符号化し、フレームヘッダに元画像からのオフセットを記録する。不規則な輪郭のスプライトはそれゆえ矩形のキャンバスを占有する必要がなく、また一つ節約できる。</p>
+<p>経験的にこの形式はスプライト画像で2:1から6:1の圧縮率を得られ、透明ピクセルの割合が高いほどお得である。</p>
+<h3>4.3 デコードこそが描画</h3>
+<p>本当の工夫はデコード側にある。それは「解凍関数」ではなく、<strong>ストリーム走査、クリッピング、参照表引き、混合という四つのことをひと束ねにしたレンダラー</strong>である:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 流式绘制：src 指向 RLE 流，dst 指向 16-bit 显存当前行位置</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">DrawRLE</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="o">*</span><span class="w"> </span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">visibleWidth</span><span class="p">,</span>
+<span class="w">             </span><span class="k">const</span><span class="w"> </span><span class="kt">uint16_t</span><span class="o">*</span><span class="w"> </span><span class="n">palette16</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">clipLeft</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">clipRight</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">visibleWidth</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">src</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">src</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">dst</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w">               </span><span class="c1">// 透明：只推画布指针，零读写</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 裁剪：本 run 与 [clipLeft, clipRight] 求交，只画交集</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">,</span><span class="w"> </span><span class="n">src</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kt">int</span><span class="w"> </span><span class="n">px</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">px</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">clipLeft</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">px</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">clipRight</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">alpha</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">255</span><span class="p">)</span>
+<span class="w">                        </span><span class="o">*</span><span class="n">dst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">palette16</span><span class="p">[</span><span class="o">*</span><span class="n">src</span><span class="p">];</span><span class="w">            </span><span class="c1">// 查表，直写</span>
+<span class="w">                    </span><span class="k">else</span>
+<span class="w">                        </span><span class="o">*</span><span class="n">dst</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Blend</span><span class="p">(</span><span class="o">*</span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="n">palette16</span><span class="p">[</span><span class="o">*</span><span class="n">src</span><span class="p">],</span><span class="w"> </span><span class="n">alpha</span><span class="p">);</span><span class="w"> </span><span class="c1">// 定点混合</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">dst</span><span class="o">++</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>透明runの分岐の破壊力に注意してほしい。<strong>インクリメント二つでピクセルの一区間を飛び越える</strong>——データを読まず、表を参照せず、ビデオメモリにも書き込まない。2Dゲームでは画面いっぱいのスプライトが互いに遮蔽しあい、実際に見えるピクセルは全ピクセルよりはるかに少ない。この「スキップコストがゼロに近づく」性質こそがフレームレートそのものだ。当時この種のレンダラーは通常、全体をx86アセンブリ（のちにはMMX）で手書きし、四種類のクリップ象限（左切り／右切りの組み合わせ）を四本の専用パスへ展開し、レジスタ割り当てを一桁サイクルまで詰めた。アルファ混合も固定小数点だった。<code>dst = (src * a + dst * (32 - a)) / 32</code>、<code>mul</code>二本で済ませ、浮動小数点には触れない。</p>
+<h2>五、対照サンプル：『スタークラフト1』</h2>
+<p>この「8ビットパレット＋RLEスプライト」方式は、どのエンジンかの珍妙な技ではなく、あの時代の業界コンセンサスであった。最も有力な証拠はブリザードから来る。『スタークラフト1』（1998）は640×480、8ビットパレットで描画されるゲームであり、そのスプライト形式GRP（『ウォークラフト2』まで踏襲され、形式は初代『ウォークラフト』にまで遡れる）は、私たちが上で論じたことのほぼすべてについての生きた化石である。コミュニティによるリバースエンジニアリング資料（<a href="https://github.com/sjoblomj/irongrp">IronGRP</a> のドキュメントなど）がはっきりと語っている:</p>
+<ul>
+<li><strong>GRPはパレットインデックスのみを保存する</strong>：ピクセルあたり1バイトで、本物のRGBは外部の<code>.pal</code>パレットファイル（256項目×3バイト）にある。画像と表が分離しており、我々の言う「インデックス画像＋パレット」とそっくりである。</li>
+<li><strong>パレットインデックス0がすなわち透明である</strong>：ColorKey方式であり、独立したマスクは必要ない。</li>
+<li><strong>RLE圧縮はピクセルストリームの中に直接符号化される</strong>：制御バイトが三種類の命令を区別する——「次からのxピクセルは透明」「次からのxピクセルは同一色（インデックスを一度だけ保存）」「次からのxピクセルをそのままコピー」。ほとんどすべてのユニットと建物スプライトがRLE圧縮で保存される。</li>
+<li><strong>パレットの色替えを極める</strong>：プレイヤーカラーは素材の描き直しに頼らず、<code>tselect.pcx</code>のような<strong>リマッピング表</strong>を用いる。スプライト上の特定のインデックス区間のピクセルを、プレイヤー番号に従って別のインデックス群へ写像すれば、一つのマリンモデルが瞬時に8人のプレイヤーの8色になる。炎や爆発といった半透明効果は、<code>ofire.pcx</code>のような<strong>二次元参照表</strong>で実現される：スプライトインデックス×背景インデックス→新しいインデックス、純粋な表引きで擬似アルファ混合を生み出す。</li>
+</ul>
+<p><img alt="『スタークラフト1』オリジナルエンジン（1.16.1）の実戦画面：640×480、8ビットパレット描画の2D RTS。元画像は640×480で、ここでは2倍整数拡大表示（ピクセル1:1、フィルタなし）" src="./images/sc-classic-gameplay.png"></p>
+<p>これらを1998年のペンティアムIIの上で眺めてみると、すべての決定がハードウェアの急所を真っ向から狙っている。8ビットインデックスはユニットスプライトのメモリ使用量を半減させ、RLEは透明な輪郭を実質タダにし、パレットのリマッピングは「8プレイヤー×数百ユニット」の色替えをコストゼロにし、表引き式の半透明は爆発演出に掛け算を一切必要としなくした。<strong>ブリザードがこれらの技術を選んだのではなく、ハードウェアが彼らを選んだのである。</strong></p>
+<h2>六、よくある誤解：1画面256色？</h2>
+<p>パレットインデックス画像の話をすると、最もよく耳にする疑問はこうだ。「画像1枚に256色、1画面に数十枚では256色を超えるのではないか？」</p>
+<p>この疑問は<strong>保存形式</strong>と<strong>表示形式</strong>を取り違えている。2000年前後のPC 2Dエンジンは、表示側ではとっくに16ビットハイカラー（RGB565／RGB555、1画面上限65,536／32,768色）へ移行していた。8ビットインデックスはディスクとメモリの中にだけ存在し、描画の瞬間に「翻訳」されて消える:</p>
+<div class="highlight"><pre><span></span><code><span class="n">RLE</span><span class="w"> </span><span class="n">流里读出一个字节</span><span class="err">（</span><span class="n">调色板索引</span><span class="err">）</span>
+<span class="w">        </span><span class="err">│</span>
+<span class="w">        </span><span class="err">▼</span>
+<span class="n">在</span><span class="w"> </span><span class="mi">16</span><span class="o">-</span><span class="nc">bit</span><span class="w"> </span><span class="n">调色板里查表</span><span class="err">：</span><span class="n">color16</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">palette16</span><span class="o">[</span><span class="n">index</span><span class="o">]</span>
+<span class="w">        </span><span class="err">│</span>
+<span class="w">        </span><span class="err">▼</span>
+<span class="n">写进</span><span class="w"> </span><span class="mi">16</span><span class="o">-</span><span class="nc">bit</span><span class="w"> </span><span class="n">DirectDraw</span><span class="w"> </span><span class="n">Surface</span><span class="err">（</span><span class="n">RGB565</span><span class="o">/</span><span class="mi">555</span><span class="err">）</span>
+</code></pre></div>
+
+<p>各ピクセルはビデオメモリの中で手堅い2バイトの色であり、「画面全体で256色を共有する」こととは何の関係もない。それはDOS Mode 13h時代の枷鎖であり、DirectDraw時代にはとっくに打ち砕かれていた。</p>
+<p><img alt="8ビットインデックス＋RLEの完全なパイプライン：パッケージ時は量子化圧縮、実行時はストリーミングでデコードし表引きして16ビットビデオメモリへ書き込み" src="./images/fig-pipeline.png"></p>
+<p>ではなぜ8ビットインデックスを中間形式として使い続けるのか。三つの理由があり、すべて金のことだ:</p>
+<ol>
+<li><strong>メモリと帯域幅が半減</strong>：ピクセルあたり1バイト対2バイト。素材キャッシュはすぐ倍になり、メインメモリからビデオメモリへのコピー量も半分になる。</li>
+<li><strong>RLEのスキップがより安い</strong>：8ビットrunを1つスキップするのに1バイトのステップを進めるだけで済み、透明runならわずか2バイトのヘッダを読むだけである。</li>
+<li><strong>変種パレットが小さい</strong>：6セット×256項目×2バイト＝1スプライトあたり3KB。染め分け演出は自由自在に使える。</li>
+</ol>
+<p>これが「ディスク／メモリはインデックス、ビデオメモリはトゥルーカラー、その中間は表引きで接続する」という三層構造であり、Win98以降DirectDrawが普及した時代の標準的な2Dエンジン・パラダイムである。Octree量子化のあらゆる色の損失はオフラインのパッケージング時に起こり、<strong>実行時は表引きをするだけなので、精度をもう少しも失わない。</strong></p>
+<h2>七、終わりに：これらの技術は死んだのか</h2>
+<p>GPU時代が到来した後、ソフトウェアBlitter、パレット、手書きアセンブリのレンダラーはすべて博物館入りした。今日のテクスチャ圧縮はBC/ETC/ASTCに置き換わったが、これも同じく「可逆でなく、ブロック単位で、ランダムアクセス向けに最適化」という発想である。半透明の混合はハードウェアのBlend Unitに任せ、もはやピクセル一個の描画サイクルのためにアセンブリを書く者はいない。</p>
+<p>しかし実際には死ななかったものもいくつかある。RLEの「runの流れ＋ストリーミング消費」という思想は、さまざまなカラム型ストレージやスパースデータ構造の中で生きている。色量子化はあらゆるPNG最適化ツール（pngquantはいまだにMedian Cut＋Floyd-Steinbergのコンビネーションだ）の中で生きている。「変種を事前計算し、実行時に表を差し替える」という空間と時間の交換は、今日のLUTでの色補正やシェーダーの表引きと一脈相通じる。そして「コンテンツの種類に応じて差別的に扱う」——スプライトの硬い輪郭はディザリングせず、背景のグラデーションはディザリングする——ことは、あらゆる圧縮パイプラインが避けて通れない常識である。</p>
+<p>あの時代を振り返ると、最も心を打つのは特定のアルゴリズムではなく、<strong>64KBのセグメント、2MBのビデオメモリ、300MHzのCPUという隙間の中で、あらゆるバイト、あらゆるメモリアクセスを見事に順序立てる</strong>といった工学的な自覚である。制約が設計を生むという言葉は、まったくそのとおりだった。</p>
+</div>
+		</div>
+	</body>
+</html>

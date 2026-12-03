@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="Arch Linux の基本的なインストール" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/basic_arch_linux_installation.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/basic_arch_linux_installation.html">
+					<link rel="alternate" hreflang="zh-CN" href="../basic_arch_linux_installation.html">
+					<link rel="alternate" hreflang="ko" href="../ko/basic_arch_linux_installation.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/basic_arch_linux_installation.html">
+					<link rel="alternate" hreflang="en" href="../en/basic_arch_linux_installation.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Arch Linux の基本的なインストール · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../basic_arch_linux_installation.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/basic_arch_linux_installation.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/basic_arch_linux_installation.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/basic_arch_linux_installation.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/basic_arch_linux_installation.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Arch Linux の基本的なインストール</h1>
+	<time class="post-date" datetime="2026-04-18">2026年04月18日</time>
+	<p>久しぶりにブログを書く。最近はAIブームで忙殺されたが、かえって仕事の効率は上がった。そこでブログの執筆など、いくつもの穴を掘り始めた。</p>
+<h2>なぜArchか？</h2>
+<p>私はずっとDebian/Ubuntuユーザーで、以前はデスクトップとしても使っていた。ここ数年は主にサーバのOSとして使っており、とても使いやすく、乗り換えるつもりもない。</p>
+<p>そしてArchの場合は、主にその高いカスタマイズ性に注目した。Archを通じて、Linuxを再びデスクトップにおける生産の主力に戻したいと考えている。</p>
+<p>利点はあるはずだ。</p>
+<p>このインストールノートはあくまで基本インストールの記録であり、デスクトップの水準にも達しておらず、ユーザーすら設定していない。急がずにゆっくりやろう。後で進捗があればこの記事を更新する。</p>
+<h2>学習資料</h2>
+<ul>
+<li>
+<p><a href="https://github.com/nakanomikuorg/arch-guide">https://github.com/nakanomikuorg/arch-guide</a> 私は主にこれに従ってインストールした。このノートはこの資料をほぼそのまま写したと言ってもいい。</p>
+</li>
+<li>
+<p><a href="https://github.com/ArchLinuxStudio/ArchLinuxTutorial">https://github.com/ArchLinuxStudio/ArchLinuxTutorial</a> 👆上の資料が言及している資料で、もう少し真面目な雰囲気だ。</p>
+</li>
+</ul>
+<h2>マシン環境</h2>
+<p>インストールマシンには<strong>VirtualBox</strong>を使い、CPU 2コア・メモリ2G・HDD 64Gを割り当てた。</p>
+<p>後で実機でもインストールしてみる。たとえば2012年製のMBAとか。</p>
+<p>さて、それではisoファイルをvboxに入れて、インストールを始めよう～</p>
+<h2>UEFIモードの確認</h2>
+<div class="highlight"><pre><span></span><code>ls<span class="w"> </span>/sys/firmware/efi/efivars
+</code></pre></div>
+
+<h2>ネットワークの確認</h2>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>bilibili.com
+</code></pre></div>
+
+<h2>時計の設定</h2>
+<div class="highlight"><pre><span></span><code>timedetectl<span class="w"> </span>set-ntp<span class="w"> </span><span class="nb">true</span>
+timedatectl<span class="w"> </span>set-timezon<span class="w"> </span>Asia/Shanghai
+timedatectl<span class="w"> </span>status
+</code></pre></div>
+
+<h2>ミラーの設定</h2>
+<p>ミラーリストファイルを編集する</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/pacman.d/mirrorlist
+</code></pre></div>
+
+<p>正規表現置換で全てのミラーをコメントアウトする</p>
+<div class="highlight"><pre><span></span><code><span class="p">:</span><span class="k">v</span><span class="sr">/^\(#\|\s*$\)/</span> s<span class="sr">/^/</span>#/
+</code></pre></div>
+
+<p>その後、中科大（USTC）のミラーを先頭に置く</p>
+<div class="highlight"><pre><span></span><code>Server = https://mirrors.ustc.edu.cn/archlinux/$repo/os/$arch
+
+## Arch Linux ...
+##
+## ...
+</code></pre></div>
+
+<h2>パーティションとフォーマット</h2>
+<h3>パーティション</h3>
+<p>現在のパーティション状況を確認する</p>
+<div class="highlight"><pre><span></span><code>lsblk
+</code></pre></div>
+
+<p>その後パーティション作業を行う。一般的にSATAディスクはsda、sdbなど、NVMeディスクはnvme0n1、nvme1n2など。後は自分の実情に合わせる。</p>
+<div class="highlight"><pre><span></span><code>cfdisk<span class="w"> </span>/dev/sda
+</code></pre></div>
+
+<p>元のパーティションはDeleteで消し、Free spaceの上でNewで新しいパーティションを作れる。Typeでパーティションタイプを設定できる。</p>
+<ol>
+<li>最初のパーティションは256M。既に存在すれば削除せずそのまま使い、新規作成ならタイプはEFI Systemにする</li>
+<li>2番目のパーティションはディスクのほぼ全域を使い、メモリ容量の2倍をスワップパーティションに残す。タイプはデフォルトのLinux filesystem</li>
+<li>3番目のパーティションは仮想メモリのスワップ用で、残りの空間を使い切ればよい。タイプはLinux swap</li>
+</ol>
+<p>その後Writeで書き込み、yesを打って確認し、Quitでcfdiskを抜けてパーティション状況を確認する。</p>
+<div class="highlight"><pre><span></span><code>lsblk
+</code></pre></div>
+
+<h3>フォーマット</h3>
+<p>sda1はEFIパーティション。パーティション作成時に既に存在したなら削除もフォーマットもせず、以前に新規作成したものならフォーマットする。</p>
+<div class="highlight"><pre><span></span><code>mkfs.fat<span class="w"> </span>-F32<span class="w"> </span>/dev/sda1
+</code></pre></div>
+
+<p>sda2をBtrfsでフォーマットする</p>
+<div class="highlight"><pre><span></span><code>mkfs.btrfs<span class="w"> </span>-L<span class="w"> </span>Arch<span class="w"> </span>/dev/sda2
+</code></pre></div>
+
+<p>sda3をフォーマットする</p>
+<div class="highlight"><pre><span></span><code>mkswap<span class="w"> </span>/dev/sda3
+</code></pre></div>
+
+<p>サブボリュームを作成する。まずsda2を/mntにマウントする。</p>
+<div class="highlight"><pre><span></span><code>mount<span class="w"> </span>-t<span class="w"> </span>btrfs<span class="w"> </span>-o<span class="w"> </span><span class="nv">compress</span><span class="o">=</span>zstd<span class="w"> </span>/dev/sdxn<span class="w"> </span>/mnt
+</code></pre></div>
+
+<p>マウント状況を確認できる</p>
+<div class="highlight"><pre><span></span><code>df<span class="w"> </span>-h
+</code></pre></div>
+
+<p>サブボリュームを2つ作成する</p>
+<div class="highlight"><pre><span></span><code>btrfs<span class="w"> </span>subvolume<span class="w"> </span>create<span class="w"> </span>/mnt/@
+btrfs<span class="w"> </span>subvolume<span class="w"> </span>create<span class="w"> </span>/mnt/@home
+</code></pre></div>
+
+<p>その後サブボリューム状況を確認する</p>
+<div class="highlight"><pre><span></span><code>btrfs<span class="w"> </span>subvolume<span class="w"> </span>list<span class="w"> </span>-p<span class="w"> </span>/mnt
+</code></pre></div>
+
+<p>/mntをアンマウントする</p>
+<div class="highlight"><pre><span></span><code>umount<span class="w"> </span>/mnt
+</code></pre></div>
+
+<p>パーティションディレクトリのマウントは<strong>順番</strong>を守って行う</p>
+<div class="highlight"><pre><span></span><code>mount<span class="w"> </span>-t<span class="w"> </span>btrfs<span class="w"> </span>-o<span class="w"> </span><span class="nv">subvol</span><span class="o">=</span>/@,compress<span class="o">=</span>zstd<span class="w"> </span>/dev/sda2<span class="w"> </span>/mnt
+mkdir<span class="w"> </span>/mnt/home
+mount<span class="w"> </span>-t<span class="w"> </span>btrfs<span class="w"> </span>-o<span class="w"> </span><span class="nv">subvol</span><span class="o">=</span>/@home,compress<span class="o">=</span>zstd<span class="w"> </span>/dev/sda2<span class="w"> </span>/mnt/home
+mkdir<span class="w"> </span>/mnt/boot
+mount<span class="w"> </span>/dev/sda1<span class="w"> </span>/mnt/boot
+swapon<span class="w"> </span>/dev/sda3
+</code></pre></div>
+
+<p>終わったら確認できる</p>
+<div class="highlight"><pre><span></span><code>df<span class="w"> </span>-h
+free<span class="w"> </span>-h
+</code></pre></div>
+
+<h2>システムのインストール</h2>
+<h3>基本パッケージのインストール</h3>
+<div class="highlight"><pre><span></span><code>pacstrap<span class="w"> </span>/mnt<span class="w"> </span>base<span class="w"> </span>base-devel<span class="w"> </span>linux<span class="w"> </span>linux-firmware<span class="w"> </span>btrfs-progs
+</code></pre></div>
+
+<h3>仮想コンソール関連のエラーへの対処</h3>
+<p>上記のインストール中に<code>ERROR: file not found: '/etc/vconsole.conf'</code>というエラーが出たら、自分で<code>/etc/vconsole.conf</code>を作成する必要がある。</p>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;KEYMAP=us&#39;</span><span class="w"> </span>&gt;<span class="w"> </span>/mnt/etc/vconsole.conf
+</code></pre></div>
+
+<p>その後<strong>initramfsイメージ</strong>を再生成する。そうしないとシステムはこのファイルを追加したことを知らない。</p>
+<div class="highlight"><pre><span></span><code>arch-chroot<span class="w"> </span>/mnt<span class="w"> </span>mkinitcpio<span class="w"> </span>-P
+</code></pre></div>
+
+<p>まだカーネルモジュールが存在しないと表示されたら実行する</p>
+<div class="highlight"><pre><span></span><code>arch-chroot<span class="w"> </span>/mnt<span class="w"> </span>pacman<span class="w"> </span>-Syu<span class="w"> </span>linux
+</code></pre></div>
+
+<p>カーネルに合わせて再度実行する</p>
+<div class="highlight"><pre><span></span><code>arch-chroot<span class="w"> </span>/mnt<span class="w"> </span>mkinitcpio<span class="w"> </span>-P
+</code></pre></div>
+
+<h3>必要な機能ソフトウェアのインストール</h3>
+<div class="highlight"><pre><span></span><code>pacstrap<span class="w"> </span>/mnt<span class="w"> </span>networkmanager<span class="w"> </span>vim<span class="w"> </span>sudo<span class="w"> </span>zsh<span class="w"> </span>zsh-completions
+</code></pre></div>
+
+<h3>fstabの生成</h3>
+<div class="highlight"><pre><span></span><code>genfstab<span class="w"> </span>-U<span class="w"> </span>/mnt<span class="w"> </span>&gt;<span class="w"> </span>/mnt/etc/fstab
+cat<span class="w"> </span>/mnt/etc/fstab
+</code></pre></div>
+
+<h3>新システムへの切り替え</h3>
+<div class="highlight"><pre><span></span><code>arch-chroot<span class="w"> </span>/mnt
+</code></pre></div>
+
+<h2>ホスト名とHOSTSの設定</h2>
+<p>ホスト名設定ファイルを編集する</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/hostname
+</code></pre></div>
+
+<p>私は<code>funcman-arch</code>に設定した。</p>
+<p>注意：ホスト名には文字、数字、ハイフン(-)、ドット(.)、アンダースコア(_)だけを含められる。</p>
+<p>hostsを設定する</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/hosts
+</code></pre></div>
+
+<p>私の設定</p>
+<div class="highlight"><pre><span></span><code>127.0.0.1   localhost.localdomain localhost
+::1         localhost.localdomain localhost
+127.0.1.1   funcman-arch.localdomain funcman-arch
+</code></pre></div>
+
+<p>追加した<code>127.0.1.1</code>は必須ではないが、設定するといくつかの問題を回避できる。</p>
+<h2>タイムゾーンとロケールの設定</h2>
+<p>タイムゾーンファイルをリンクするだけでよい</p>
+<div class="highlight"><pre><span></span><code>ln<span class="w"> </span>-sf<span class="w"> </span>/usr/share/zoneinfo/Asia/Shanghai<span class="w"> </span>/etc/localtime
+</code></pre></div>
+
+<p>その後時刻をハードウェアに同期する</p>
+<div class="highlight"><pre><span></span><code>hwclock<span class="w"> </span>--systohc
+</code></pre></div>
+
+<p>Localeの設定</p>
+<p>設定ファイルを開く</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/locale.gen
+</code></pre></div>
+
+<p><code>en_US.UTF-8 UTF-8</code>と<code>zh_CN.UTF-8 UTF-8</code>を見つけて<code>#</code>コメントを外す</p>
+<p>その後実行する</p>
+<div class="highlight"><pre><span></span><code>locale-gen
+<span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;LANG=en_US.UTF-8&#39;</span><span class="w"> </span>&gt;<span class="w"> </span>/etc/locale.conf
+</code></pre></div>
+
+<h2>rootユーザーのパスワード設定</h2>
+<div class="highlight"><pre><span></span><code>passwd<span class="w"> </span>root
+</code></pre></div>
+
+<p>同じパスワードを2回入力する。</p>
+<h2>マイクロコードのインストール</h2>
+<p>使っているCPUメーカーに応じたマイクロコードをインストールする。</p>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-S<span class="w"> </span>intel-ucode<span class="w"> </span><span class="c1">#Intel</span>
+pacman<span class="w"> </span>-S<span class="w"> </span>amd-ucode<span class="w"> </span><span class="c1">#AMD</span>
+</code></pre></div>
+
+<p>仮想マシンではインストールしなくてよい。</p>
+<h2>ブートローダーのインストール</h2>
+<div class="highlight"><pre><span></span><code>pacman<span class="w"> </span>-S<span class="w"> </span>grub<span class="w"> </span>efibootmgr<span class="w"> </span>os-prober
+grub-install<span class="w"> </span>--target<span class="o">=</span>x86_64-efi<span class="w"> </span>--efi-directory<span class="o">=</span>/boot<span class="w"> </span>--bootloader-id<span class="o">=</span>ARCHBOOT
+</code></pre></div>
+
+<p>GRUB設定を編集してカスタマイズする</p>
+<div class="highlight"><pre><span></span><code>vim<span class="w"> </span>/etc/default/grub
+</code></pre></div>
+
+<p><code>GRUB_CMDLINE_LINUX_DEFAULT</code>を見つけて、次のように変更する：</p>
+<ul>
+<li><code>quiet</code>を外す</li>
+<li><code>loglevel</code>を<code>3</code>から<code>5</code>に変える</li>
+<li><code>nowatchdog</code>パラメータを追加する。これはオン・オフの速度を著しく高めてくれる</li>
+</ul>
+<p>設定を生成する</p>
+<div class="highlight"><pre><span></span><code>grub-mkconfig<span class="w"> </span>-o<span class="w"> </span>/boot/grub/grub.cfg
+</code></pre></div>
+
+<h2>インストールの終了</h2>
+<p>実行する</p>
+<div class="highlight"><pre><span></span><code><span class="nb">exit</span><span class="w">           </span><span class="c1">#退回安装环境</span>
+umount<span class="w"> </span>-R<span class="w"> </span>/mnt<span class="w"> </span><span class="c1">#卸载新分区</span>
+reboot<span class="w">         </span><span class="c1">#重启</span>
+</code></pre></div>
+
+<p>再起動時にインストールメディアを忘れずに取り外す。</p>
+<p>ひとまずこれで終わり～</p>
+</div>
+		</div>
+	</body>
+</html>

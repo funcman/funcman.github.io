@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="ポインタがNULLかどうかを判定すべきタイミング" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/when_should_determine_whether_a-pointer_is_null.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/when_should_determine_whether_a-pointer_is_null.html">
+					<link rel="alternate" hreflang="ko" href="../ko/when_should_determine_whether_a-pointer_is_null.html">
+					<link rel="alternate" hreflang="zh-CN" href="../when_should_determine_whether_a-pointer_is_null.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/when_should_determine_whether_a-pointer_is_null.html">
+					<link rel="alternate" hreflang="en" href="../en/when_should_determine_whether_a-pointer_is_null.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>ポインタがNULLかどうかを判定すべきタイミング · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../when_should_determine_whether_a-pointer_is_null.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/when_should_determine_whether_a-pointer_is_null.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/when_should_determine_whether_a-pointer_is_null.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/when_should_determine_whether_a-pointer_is_null.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/when_should_determine_whether_a-pointer_is_null.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">ポインタがNULLかどうかを判定すべきタイミング</h1>
+	<time class="post-date" datetime="2007-10-12">2007年10月12日</time>
+	<p>今日、<a href="http://fsfoundry.org/codefreak/2007/09/16/a-couple-of-things-about-pointer-to-null/">《NULLポインタ二三話》</a>というブログ記事を見かけました。記事で扱っているテーマはまさにこの記事のタイトルで、ここでは原文を簡単にメモしておきます。</p>
+<p>記事で取り上げられている問題は、私たちが普段も直面する問題です。ポインタを操作する前に、判定が不要な場所でNULLかどうかを判定し、判定が必要な場所では当たり前のように省略してしまうのです。</p>
+<p>たとえば delete のとき、NULLポインタに対して問題なく動作できるのに、余計な <code>if(ptr!=NULL)</code> 判定を足してしまいます。
+また strlen のとき、引数にNULLポインタを渡すとプログラム全体が落ちてしまうのに、strlenが自分でNULLポインタをチェックして、NULL引数を受け取ったらreturnするものだと思い込んでいます。</p>
+<p>さらに、原文のコメント欄にある一問一答が、strlenのようなポインタ引数を取る関数が、なぜ <code>if(NULL==ptr)return;</code> のような処理をしないのかを適切に説明しています。うーん、効率のためです。こうするのはCの精神を十分に体現しています。間違った引数について、関数の戻り値を調べるのが、呼び出し前に引数を調べるよりも楽だと果たして言えるでしょうか。まして同じ引数が幾重にも関数呼び出しをくぐるとき、毎回関数の戻り値を調べるなんて恐ろしいものです。関数を呼び出す前に引数チェックを済ませるのがよいでしょう。実際、strlenのような関数も、関数内部で引数チェックをしていないわけではありません。ただ非常に合理的なassertアサーション機構を使っているだけです。機能も満たし、効率も満たすというわけです。</p>
+<p>今後ポインタを扱うときは、このことを覚えておいてください~</p>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="厳密な .gitattributes ファイル" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/a_rigorous_dot_gitattributes_file.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/a_rigorous_dot_gitattributes_file.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/a_rigorous_dot_gitattributes_file.html">
+					<link rel="alternate" hreflang="en" href="../en/a_rigorous_dot_gitattributes_file.html">
+					<link rel="alternate" hreflang="ko" href="../ko/a_rigorous_dot_gitattributes_file.html">
+					<link rel="alternate" hreflang="zh-CN" href="../a_rigorous_dot_gitattributes_file.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>厳密な .gitattributes ファイル · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../a_rigorous_dot_gitattributes_file.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/a_rigorous_dot_gitattributes_file.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/a_rigorous_dot_gitattributes_file.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/a_rigorous_dot_gitattributes_file.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/a_rigorous_dot_gitattributes_file.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">厳密な .gitattributes ファイル</h1>
+	<time class="post-date" datetime="2026-05-14">2026年05月14日</time>
+	<p>厳密な Git プロジェクトのリポジトリには <code>.gitattributes</code> ファイルがあるべきで、Git がさまざまな OS や状況のもとで、定められたルールに従ってファイルを扱うようにする。</p>
+<p><code>.gitattributes</code> ファイルのよくある用途は次のとおりだ:</p>
+<ol>
+<li>
+<p><strong>改行コード（CRLF / LF）の統一</strong>
+    Windows と Mac/Linux で共同作業するとき、改行コードの不一致によって大量の偽の変更が生じるのを防ぐ。
+    例：<code>* text=auto</code> で Git に自動処理させたり、<code>*.js text eol=lf</code> で JS ファイルに LF を強制したりする。</p>
+</li>
+<li>
+<p><strong>バイナリファイルの指定</strong>
+    Git が画像やアーカイブなどのバイナリファイルをマージしようとしたり、文字化けした diff を出力したりするのを防ぐ。
+    例：<code>*.png binary</code>。</p>
+</li>
+<li>
+<p><strong>diff 方針の定義</strong>
+    ロックファイルや圧縮済みコードなどの生成ファイルについて、通常の diff を見たくない場合は <code>-diff</code> と付けるか、独自の diff ツールを指定できる。
+    例：<code>*.lock binary</code> または <code>*.ipynb diff=jupyternotebook</code>。</p>
+</li>
+<li>
+<p><strong>マージ動作の制御</strong>
+    特定のファイルをマージするときに常にどちらかの版（<code>ours</code> や <code>theirs</code> など）を使うように指定する。
+    例：<code>config.xml merge=ours</code>。</p>
+</li>
+<li>
+<p><strong>内容のフィルタ（smudge / clean と組み合わせて）</strong>
+    チェックアウト／コミット時にスクリプトを自動実行する。たとえばテンプレートファイルの変数を自動置換したり、鍵ファイルを簡単に暗号化・復号したりする。
+    例：<code>*.secret filter=crypt</code>。</p>
+</li>
+<li>
+<p><strong>GitHub の言語統計への影響</strong>
+    GitHub が生成コードやテストデータなどの特定のファイルをプロジェクトの言語割合に数えないようにする。
+    例：<code>generated.js linguist-generated=true</code>。</p>
+</li>
+</ol>
+<p>私が作ったプロジェクトを例にとると、厳密な <code>.gitattributes</code> ファイルはこうなる:</p>
+<div class="highlight"><pre><span></span><code># 1. 设置默认安全策略（放在最前面）
+* text=auto
+
+# 2. 对所有文本文件强制执行LF标准（覆盖全局）
+#    这样能确保跨平台的基线统一
+* text eol=lf
+
+# 3. 为Windows专属文件，单独打破规则，强制使用CRLF（放在后面）
+#    这行规则的优先级高于上面的 &#39;* text eol=lf&#39;
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+*.ps1    text eol=crlf
+
+# 4. 明确标记所有二进制文件（放在最后，作为终极保障）
+#    这些规则会覆盖前面的所有文本处理规则，确保安全
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.pdf    binary
+*.zip    binary
+*.mp3    binary
+*.mp4    binary
+*.mov    binary
+*.webp   binary
+*.bytes  binary
+
+# 5. LFS文件，对于大尺寸文件，要纳入LFS管理
+#    “-text”表示这个文件非文本文件
+Assets/Resources/Data/Data.bytes filter=lfs diff=lfs merge=lfs -text
+</code></pre></div>
+
+<p><code>.gitattributes</code> をきちんと書かないと、潜在的な問題が起きる。</p>
+<p>たとえば今日、私の会社の Web 管理画面を再デプロイしたら、ロゴが欠けて表示されなくなったのを見つけた。じっくり調べて比較したところ、ローカルの png ファイルと Git リポジトリの中のファイルで、ファイルヘッダに<strong>大きな違い</strong>があることが分かった:</p>
+<div class="highlight"><pre><span></span><code>本地版本
+89 50 4E 47 0D 0A 1A 0A
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>Git库内版本
+89 50 4E 47 0A 1A 0A
+</code></pre></div>
+
+<p><img alt="良い PNG と悪い PNG" src="images/good-and-bad-png.png"></p>
+<p>明らかに Git がコミット時に <code>CRLF</code> を <code>LF</code> に変えていたのだ。</p>
+</div>
+		</div>
+	</body>
+</html>

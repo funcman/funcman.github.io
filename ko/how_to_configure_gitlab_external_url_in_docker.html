@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="Docker에서 실행되는 GitLab의 외부 주소 설정 방법" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ko/how_to_configure_gitlab_external_url_in_docker.html" />
+					<link rel="alternate" hreflang="ko" href="../ko/how_to_configure_gitlab_external_url_in_docker.html">
+					<link rel="alternate" hreflang="en" href="../en/how_to_configure_gitlab_external_url_in_docker.html">
+					<link rel="alternate" hreflang="ja" href="../ja/how_to_configure_gitlab_external_url_in_docker.html">
+					<link rel="alternate" hreflang="zh-CN" href="../how_to_configure_gitlab_external_url_in_docker.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/how_to_configure_gitlab_external_url_in_docker.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Docker에서 실행되는 GitLab의 외부 주소 설정 방법 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ko/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="../how_to_configure_gitlab_external_url_in_docker.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/how_to_configure_gitlab_external_url_in_docker.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/how_to_configure_gitlab_external_url_in_docker.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/how_to_configure_gitlab_external_url_in_docker.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/how_to_configure_gitlab_external_url_in_docker.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Docker에서 실행되는 GitLab의 외부 주소 설정 방법</h1>
+	<time class="post-date" datetime="2022-06-09">2022년 06월 09일</time>
+	<p>집에 NAS 서버를 마련하고, NAS에 Docker를 설치한 뒤 여러 내부 서비스를 Docker에서 실행하고 있다.</p>
+<p>그런데 GitLab을 설정할 때 문제가 좀 생겼고, 이리저리 삽질한 끝에 아주 간단한 해결 방법을 얻었다.</p>
+<p>먼저 문제부터 말하자. 대부분의 서비스는 웹 기반이라 80 포트를 열어 달라고 한다. Docker 위에는 서비스가 많으니, IP를 호스트와 공유하는 건 문제없지만 포트는 반드시 따로 지정해서 컨테이너 안의 80 포트로 매핑해야 한다.</p>
+<p>예를 들면 이렇다.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># docker run --detach                       \</span>
+<span class="w">    </span>-p<span class="w"> </span><span class="m">11443</span>:443<span class="w"> </span>-p<span class="w"> </span><span class="m">11480</span>:80<span class="w"> </span>-p<span class="w"> </span><span class="m">11422</span>:22<span class="w">    </span><span class="se">\</span>
+<span class="w">    </span>--name<span class="w"> </span>gitlab<span class="w">                           </span><span class="se">\</span>
+<span class="w">    </span>--restart<span class="w"> </span>always<span class="w">                        </span><span class="se">\</span>
+<span class="w">    </span>-v<span class="w"> </span>/gitlab/config:/etc/gitlab<span class="w">           </span><span class="se">\</span>
+<span class="w">    </span>-v<span class="w"> </span>/gitlab/logs:/var/log/gitlab<span class="w">         </span><span class="se">\</span>
+<span class="w">    </span>-v<span class="w"> </span>/gitlab/data:/var/opt/gitlab<span class="w">         </span><span class="se">\</span>
+<span class="w">    </span>gitlab/gitlab-ce
+</code></pre></div>
+
+<p>하지만 이렇게 설정하면 GitLab에서 프로젝트를 하나 만들고 나면, 프로젝트의 "복제"에 적절한 주소가 자동으로 제공되지 않고 이런 식의 것만 나온다:</p>
+<div class="highlight"><pre><span></span><code>http://b483cf8abf26/some_projects/project.git
+</code></pre></div>
+
+<p>정말 짜증나고, 쓸모없다!</p>
+<p>인터넷의 몇 글에 따르면 <code>/etc/gitlab/gitlab.rb</code>의 <code>external_url</code> 행을 고치면 된다고 한다. 예를 들어 이렇게 고치면:</p>
+<div class="highlight"><pre><span></span><code><span class="n">external_url</span><span class="w"> </span><span class="s2">&quot;http://192.168.1.114:11480&quot;</span>
+</code></pre></div>
+
+<p>하지만 이 변경을 적용하는 순간:</p>
+<div class="highlight"><pre><span></span><code>gitlab-ctl<span class="w"> </span>reconfigure
+</code></pre></div>
+
+<p>서비스에 아예 접근할 수 없게 된다.</p>
+<p>어떻게 된 것일까? 사실 이 <code>external_url</code> 설정에 포트가 붙으면, 서비스의 원래 80 포트가 설정한 포트로 바뀐다. 그러면 컨테이너를 만들 때 설정한 <code>-p 11480:80</code> 대로면 당연히 통하지 않는다.</p>
+<p>컨테이너의 포트 매핑을 바꿔서 그냥 <code>-p 11480:11480</code>로 하면 OK다. 또 하나 주의할 점은, 이 GitLab 이미지 내부에서 8080 포트도 사용하므로 가급적 쓰지 않는 게 좋다는 것이다. 쓰려면 <code>/etc/gitlab/gitlab.rb</code> 파일도 설정해야 한다:</p>
+<div class="highlight"><pre><span></span><code><span class="n">unicorn</span><span class="o">[</span><span class="s1">&#39;port&#39;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8800</span>
+</code></pre></div>
+
+<p>이 unicorn 포트 설정은 직접 시험해 보지 않았으므로, 그냥 노트 발췌로만 남긴다.</p>
+<p>이렇게 <code>external_url</code>을 설정하는 것은 첫 단계를 해결한 것일 뿐, 프로젝트 <code>복제</code>의 <code>HTTP 복제 사용</code>에 있는 주소는 되지만 <code>SSH 복제 사용</code>은 아직 정상이 아니고 포트가 맞지 않는다. 어떻게 고치나? 계속 <code>/etc/gitlab/gitlab.rb</code> 파일을 설정하면 된다:</p>
+<div class="highlight"><pre><span></span><code><span class="n">gitlab_rails</span><span class="o">[</span><span class="s1">&#39;gitlab_shell_ssh_port&#39;</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11422</span>
+</code></pre></div>
+
+<p>이제 GitLab을 재설정하고 재시작한다:</p>
+<div class="highlight"><pre><span></span><code>gitlab-ctl<span class="w"> </span>reconfigure
+gitlab-ctl<span class="w"> </span>restart
+</code></pre></div>
+
+<p>여기서 재시작은 사실별로 필요하지 않을 것 같지만, 여러 번 해도 해가 없다. 다 끝나면 복제에 표시되는 주소가 모두 정상적으로 사용 가능해져 있을 것이다.</p>
+<p>일이 끝났으니 포트 정보를 확인해 보자:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># netstat -l</span>
+Active<span class="w"> </span>Internet<span class="w"> </span>connections<span class="w"> </span><span class="o">(</span>only<span class="w"> </span>servers<span class="o">)</span>
+Proto<span class="w"> </span>Recv-Q<span class="w"> </span>Send-Q<span class="w"> </span>Local<span class="w"> </span>Address<span class="w">           </span>Foreign<span class="w"> </span>Address<span class="w">         </span>State
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>.0.0.0:22<span class="w">              </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9229<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9236<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>.0.0.0:8060<span class="w">            </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9168<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9187<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9090<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9093<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:9121<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8154<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8155<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8153<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8150<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8151<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8092<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8082<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:8080<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>.0.0.0:11480<span class="w">           </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>localhost:3000<span class="w">          </span><span class="m">0</span>.0.0.0:*<span class="w">               </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>:::22<span class="w">                   </span>:::*<span class="w">                    </span>LISTEN
+tcp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>:::9094<span class="w">                 </span>:::*<span class="w">                    </span>LISTEN
+udp<span class="w">        </span><span class="m">0</span><span class="w">      </span><span class="m">0</span><span class="w"> </span>:::9094<span class="w">                 </span>:::*
+Active<span class="w"> </span>UNIX<span class="w"> </span>domain<span class="w"> </span>sockets<span class="w"> </span><span class="o">(</span>only<span class="w"> </span>servers<span class="o">)</span>
+Proto<span class="w"> </span>RefCnt<span class="w"> </span>Flags<span class="w">       </span>Type<span class="w">       </span>State<span class="w">         </span>I-Node<span class="w"> </span>Path
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5584197</span><span class="w"> </span>/var/opt/gitlab/gitaly/gitaly.socket
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5588069</span><span class="w"> </span>/var/opt/gitlab/gitaly/run/gitaly-306/sock.d/ruby.1
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5584198</span><span class="w"> </span>/var/opt/gitlab/gitaly/run/gitaly-306/sock.d/intern
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5573442</span><span class="w"> </span>/var/opt/gitlab/gitaly/run/gitaly-306/sock.d/ruby.0
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5591350</span><span class="w"> </span>/var/opt/gitlab/postgresql/.s.PGSQL.5432
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5609652</span><span class="w"> </span>/var/opt/gitlab/gitlab-rails/sockets/gitlab.socket
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5591983</span><span class="w"> </span>/var/opt/gitlab/gitlab-workhorse/sockets/socket
+unix<span class="w">  </span><span class="m">2</span><span class="w">      </span><span class="o">[</span><span class="w"> </span>ACC<span class="w"> </span><span class="o">]</span><span class="w">     </span>STREAM<span class="w">     </span>LISTENING<span class="w">     </span><span class="m">5589222</span><span class="w"> </span>/var/opt/gitlab/redis/redis.socket
+</code></pre></div>
+
+<p><code>external_url</code> 설정 때문에 GitLab은 <code>80</code> 포트를 전혀 사용하지 않고 <code>11480</code>을 사용한다.</p>
+<p>GitLab이 외부 주소의 포트에 따라 내부에서 사용할 포트를 지정하다니, 누가 상상이나 했겠는가.</p>
+</div>
+		</div>
+	</body>
+</html>

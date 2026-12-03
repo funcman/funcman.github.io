@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="OS X El CapitanでCH34xチップ搭載USBシリアルアダプタを使う方法" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html">
+					<link rel="alternate" hreflang="ko" href="../ko/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html">
+					<link rel="alternate" hreflang="en" href="../en/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html">
+					<link rel="alternate" hreflang="zh-CN" href="../how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>OS X El CapitanでCH34xチップ搭載USBシリアルアダプタを使う方法 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/how_to_use_ch34x_usb_to_serial_adapter_on_osx_el_capitan.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">OS X El CapitanでCH34xチップ搭載USBシリアルアダプタを使う方法</h1>
+	<time class="post-date" datetime="2015-12-10">2015年12月10日</time>
+	<p>Taobaoには安価なUSB-シリアル変換アダプタケーブルがたくさんあり、その多くが南京にある沁恒（WCH）社のCH34xチップを使っている。</p>
+<p>「このMacについて」-「システムレポート」-「ハードウェア」-「USB」でアダプタのVID（ベンダID）を見れば、そのアダプタがCH34xチップ搭載かどうかが分かる。CH34xのVIDは0x1a86で、私の物のPID（プロダクトID）は0x7523だ。読者のPIDは違うかもしれないが、0x5523も使えるPIDである。</p>
+<p>チップが分かればあとはドライバを探すだけだ。沁恒のウェブサイトは<a href="http://www.wch.cn">http://www.wch.cn</a>で、そこから必要なドライバが見つかる。<a href="http://www.wch.cn/download/CH341SER_MAC_ZIP.html">Mac用ドライバもある</a>が、古すぎて署名がないため、AppleがOS X 10.11で追加したSIP<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>保護技術を通れない。このドライバをそのままインストールしても絶対に使えない。SIPによるkext<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>保護を必ず無効化しなければならない。</p>
+<p>SIPを設定するにはcsrutilが必要で、これはSIPの設定変更ツールだ。csrutilを使うには必ず復旧モードに入らなければならない。復旧モードへの入り方は、起動（再起動）時にCMDキーとRキーを同時に押すことだ。復旧モードに入ったら「ユーティリティ」から「ターミナル」を見つけ、ターミナルで次のように入力する：</p>
+<div class="highlight"><pre><span></span><code>csrutil<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--without<span class="w"> </span>kext
+</code></pre></div>
+
+<p>その後再起動する。そしてこの時点で沁恒社のウェブサイトからダウンロードしたMacドライバをインストールする。インストールが終わったらもう一度再起動し、システムに入ると<strong>/dev</strong>の下に<strong>tty.wchusbserial14130</strong>が見つかる。注意として、私のPIDは0x7523なので、tty.wchusbserialの後ろの数字は14130だ（つまり0x7523の十進数）。別の似たようなデバイスファイル名が見えることもある。</p>
+<p>こうすればCH34xアダプタケーブルを普通に使える。ただしシステムに対するSIPのいくつかの保護を失い、セキュリティは下がる。余裕があるなら、もう少し高くてもMacシステムを継続してサポートしてくれるアダプタケーブルを買うのがおすすめだ。買う前に、買おうとしているケーブルが最新のMacで本当に簡単に使えるかを確かめておこう。私のように、買うときに時間をかけず注文してしまい、届いてから半日かけてやっと使えるようになった、ということのないように。</p>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:1">
+<p>System Integrity Protection&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>OS Xのカーネル拡張。ドライバは一般的にこの形式で存在する&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+</div>
+		</div>
+	</body>
+</html>

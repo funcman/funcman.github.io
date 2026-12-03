@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="Unity ShaderLab 個人学習ノート" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/unity_shader_lab_note.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/unity_shader_lab_note.html">
+					<link rel="alternate" hreflang="zh-CN" href="../unity_shader_lab_note.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/unity_shader_lab_note.html">
+					<link rel="alternate" hreflang="ko" href="../ko/unity_shader_lab_note.html">
+					<link rel="alternate" hreflang="en" href="../en/unity_shader_lab_note.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Unity ShaderLab 個人学習ノート · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../unity_shader_lab_note.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/unity_shader_lab_note.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/unity_shader_lab_note.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/unity_shader_lab_note.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/unity_shader_lab_note.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Unity ShaderLab 個人学習ノート</h1>
+	<time class="post-date" datetime="2021-12-21">2021年12月21日</time>
+	<p>最近Unityのシェーダー知識を復習している。</p>
+<p>ここでは主に、個人がShaderLabで学んだ重点的な内容を記録する。</p>
+<p>この記事はこの復習を終えるまで継続して記録していく。</p>
+<h2>ShaderLabの基本構造</h2>
+<p>ShaderLabはCg（HLSL）ベースだが、Cgと同等ではない。その上にさらにもう一セットの仕組みを加えたもので、Shaderより上位のものだ。</p>
+<p>ある程度、ShaderLabコードはUnityのマテリアルと等しいと見なせる。全体の一式を含み、概念的にはHLSLベースのD3D Effectsに近い。</p>
+<div class="highlight"><pre><span></span><code><span class="n">Shader</span><span class="w"> </span><span class="s">&quot;ShaderName&quot;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Properties</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 属性</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">SubShader</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Pass</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 具体的Shader程序</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Pass</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 有时会用到多个Pass</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">SubShader</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 因为硬件的差异，有的旧硬件不支持某些Shader</span>
+<span class="w">        </span><span class="c1">// 可能需要提供多个子Shader供Unity选择</span>
+<span class="w">        </span><span class="c1">// Unity会选择第一个能运行的子Shader</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// 当所有子Shader都不能运行时</span>
+<span class="w">    </span><span class="c1">// 提供一个应急方案，双引号里是Shader名称</span>
+<span class="w">    </span><span class="c1">// 或者关掉这个功能</span>
+<span class="w">    </span><span class="c1">// 代码是：Fallback off</span>
+<span class="w">    </span><span class="n">Fallback</span><span class="w"> </span><span class="s">&quot;Diffuse&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>ここでFallbackには隠れた影響がある。Unityがシャドウを事前計算する際、SubShader内で関連するPassを探し、見つからない場合はFallbackが提供するものを使う。</p>
+<h2>Properties属性設定</h2>
+<p>Shaderを一组の機能、あるいは広義の関数と見なせば、PropertiesはShaderがGPUに実行を委ねる際にともに渡されるパラメータだ。</p>
+<div class="highlight"><pre><span></span><code><span class="p">...</span>
+
+<span class="n">Properies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 形式：</span>
+<span class="w">    </span><span class="c1">// Name(&quot;DisplayName&quot;, PropertyType) = DefaultValue</span>
+<span class="w">    </span><span class="c1">// 例如：</span>
+<span class="w">    </span><span class="n">_pos</span><span class="p">(</span><span class="s">&quot;Position&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Vector</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="p">...</span>
+</code></pre></div>
+
+<p>ここの<code>_pos</code>は後ろのShaderコードで「変数名」として使える。</p>
+<p>PropertyTypeは<code>Int</code>、<code>Float</code>、<code>Range(min,max)</code>、<code>Color</code>、<code>Vector</code>、<code>2D</code>、<code>Cube</code>、<code>3D</code>をサポートし、このうち後の3つがテクスチャ型だ。</p>
+<p>テクスチャ型はこのように書ける：<code>_tex("Texture", 2D) = "white"{}</code> デフォルトのテクスチャを指定する。<code>"white"</code>はデフォルトテクスチャ名だ。</p>
+<p>コードの属性はUnityマテリアルの属性設定パネルに対応する。</p>
+<h2>SubShaderの一般構造</h2>
+<div class="highlight"><pre><span></span><code><span class="p">...</span>
+
+<span class="n">SubShader</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// 不一定要有</span>
+<span class="w">    </span><span class="n">Tags</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 标签块</span>
+<span class="w">        </span><span class="c1">// 键值对形式</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 不一定要有</span>
+<span class="w">    </span><span class="n">RenderSetup</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 状态设置块</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Pass</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">        </span><span class="c1">// Pass的名字，不一定要给</span>
+<span class="w">        </span><span class="n">Name</span><span class="w"> </span><span class="s">&quot;Pass1&quot;</span>
+
+<span class="w">        </span><span class="c1">// Pass的Tags</span>
+<span class="w">        </span><span class="c1">// 注意和和SubRender的不一样</span>
+
+<span class="w">        </span><span class="c1">// 也可以有Pass自己的RenderSetup</span>
+
+<span class="w">        </span><span class="c1">// CGPROGAM/ENDCG 表示该块是Cg代码</span>
+<span class="w">        </span><span class="c1">// GLSLPROGAM/ENDGLSL 表示该块是glsl代码</span>
+<span class="w">        </span><span class="c1">// 但是不推荐使用glsl，因为Unity能够将Cg交叉编译给glsl，反之不能</span>
+<span class="w">        </span><span class="n">CGPROGRAM</span>
+
+<span class="w">        </span><span class="c1">// 指定具体的功能函数入口</span>
+<span class="w">        </span><span class="cp">#pragma vertex      vert</span>
+<span class="w">        </span><span class="cp">#pragma fragment    frag</span>
+
+<span class="w">        </span><span class="n">float4</span><span class="w"> </span><span class="n">vert</span><span class="p">(</span><span class="n">float4</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">POSITION</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">SV_POSITION</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">mul</span><span class="p">(</span><span class="n">UNITY_MATRIX_MVP</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">fixed4</span><span class="w"> </span><span class="n">frag</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">SV_Target</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">fixed4</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">ENDCG</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="p">...</span>
+</code></pre></div>
+
+<p>TagsとRenderSetupは後で記録する。</p>
+<p>実はShaderLabは固定レンダリングパイプラインもサポートするが、もうプログラマブルでないパイプラインのハードウェアはほとんど残っていないので、記録しない。</p>
+<h2>RenderSetup レンダリングステート設定</h2>
+<p>よく使うステート一覧：</p>
+<table>
+<thead>
+<tr>
+<th>ステート名</th>
+<th>設定項目</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cull</td>
+<td>Back, Front, Off</td>
+<td>カリングモード：背面、表面、オフ</td>
+</tr>
+<tr>
+<td>ZTest</td>
+<td>Less, Greater, LEqual, GEqual, Equal, NotEqual, Always</td>
+<td>深度テスト：&lt;、&gt;、&lt;=、&gt;=、==、!=、常に</td>
+</tr>
+<tr>
+<td>ZWrit</td>
+<td>On, Off</td>
+<td>深度書き込みスイッチ</td>
+</tr>
+<tr>
+<td>Blend</td>
+<td>元モード、宛先モード</td>
+<td>ブレンドモードをオンにして設定</td>
+</tr>
+</tbody>
+</table>
+</div>
+		</div>
+	</body>
+</html>

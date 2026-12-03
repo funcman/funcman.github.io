@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="Orthodox C++" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ko/orthodox_cpp.html" />
+					<link rel="alternate" hreflang="ko" href="../ko/orthodox_cpp.html">
+					<link rel="alternate" hreflang="en" href="../en/orthodox_cpp.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/orthodox_cpp.html">
+					<link rel="alternate" hreflang="zh-CN" href="../orthodox_cpp.html">
+					<link rel="alternate" hreflang="ja" href="../ja/orthodox_cpp.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Orthodox C++ · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ko/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="../orthodox_cpp.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/orthodox_cpp.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/orthodox_cpp.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/orthodox_cpp.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/orthodox_cpp.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Orthodox C++</h1>
+	<time class="post-date" datetime="2021-12-17">2021년 12월 17일</time>
+	<p>이 글은 <a href="https://gist.github.com/bkaradzic/2e39896bc7d8c34e042b">https://gist.github.com/bkaradzic/2e39896bc7d8c34e042b</a>를 번역한 것이며, 원작자는 <a href="https://twitter.com/bkaradzic">Бранимир Караџић</a>이다.</p>
+<h2>Orthodox C++란 무엇인가?</h2>
+<p>Orthodox C++(때로 <strong>C+</strong>라 불리기도 한다)는 C++의 최소 부분집합으로, C를 개선하면서도 이른바 현대 C++에 있는 불필요한 것을 모두 피한다. <a href="https://stackoverflow.com/questions/3661237/what-is-modern-c">현대 C++</a>의 전제와 정확히 반대다.</p>
+<h2>왜 현대 C++를 부정하는가?</h2>
+<p>1990년 말, 우리도 당시의 현대 C++ 유행을 따르는 사람들이었고, 최신 기능을 썼다. 우리는 모두가 그런 특성을 써야 한다고 말했다. 시간이 흐르면서 우리는 일부 언어 특성을 쓰는 것이 사실 대수롭지 않은 일이 아니라는 것을 알게 되었다. 우리가 쓰던 특성(RTTI, 예외, 스트림 같은 것)이 나쁜 것으로 증명되었고, 불필요한 코드 복잡성이 오히려 역효과를 낳는다는 것은 분명하다. 이것이 헛소리라고 생각한다면 몇 년만 더 기다려 보라. 그러면 <a href="http://archive.md/2016.05.17-214038/https://www.linkedin.com/pulse/why-i-dont-spend-time-modern-c-anymore-henrique-bucher-phd">당신도 현대 C++를 싫어하게 될 것이다</a>(LinkedIn 아카이브 글: 《왜 나는 더 이상 현대 C++를 연구하는 시간을 쓰지 않는가》).</p>
+<p><img alt="만화 한 편" src="../images/modern-cpp-caricature.png"></p>
+<h2>왜 Orthodox C++를 쓰는가?</h2>
+<p>Orthodox C++의 제한에 따라 작성된 코드는 더 이해하기 쉽고 더 간단해지며, 더 오래된 컴파일러로도 빌드할 수 있다. Orthodox C++ 부분집합으로 작성된 프로젝트는 다른 C++ 프로젝트에서 받아들이기 더 쉬운데, 이는 Orthodox C++가 쓰는 부분집합이 채택자의 C++ 부분집합 선호와 별로 충돌하지 않기 때문이다.</p>
+<h2>Orthodox C++로 작성한 Hello World</h2>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;hello, world</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>무엇을 써야 하나?</h2>
+<ul>
+<li>C 스타일의 C++가 좋은 시작이다. 코드가 더 많은 복잡성을 필요로 하지 않는다면, 불필요한 C++ 복잡성을 더하지 마라. 일반적으로, 코드는 C 언어에 익숙한 사람에게 읽을 수 있어야 한다.</li>
+<li><a href="http://archive.md/2014.04.28-125041/http://www.boost.org/doc/libs/1_55_0/libs/geometry/doc/html/geometry/design.html">이것</a>을 하지 마라. Orthodox C++의 "설계 원칙" 끝에는 "아주 간단하며, 사용할 수 있다. <strong>EOF</strong>"가 바로 이어져야 한다.</li>
+<li><a href="https://web.archive.org/web/20190116034706/http://www.lighterra.com/papers/exceptionsharmful/">예외</a>를 쓰지 마라.</li>
+</ul>
+<blockquote>
+<p>예외 처리는 복잡한 런타임 시스템의 지원을 필요로 하는 유일한 C++ 언어 특성이자, 쓰지 않더라도 런타임 비용을 치러야 하는 유일한 C++ 특성이다. 많은 경우, 예외는 모든 객체의 생성, 소멸, 그리고 try 블록의 진입/탈출 때 숨겨진 코드를 추가로 집어넣고, 컴파일러가 할 수 있는 최적화를 항상 크게 제한한다. 그러나 C++의 예외는 컴파일 시점에는 실행되지 않으므로, 어떤 오류 상황의 처리를 잊었는지조차 알지 못할 수 있다! 스타일 측면에서 보면, 오류 처리 예외는 C의 오류 반환 코드 스타일과 맞지 않는데, C++ 코드는 필연적으로 하위 C 라이브러리를 호출하기 때문에 이는 프로그래밍 스타일의 진짜 분열을 낳는다.</p>
+</blockquote>
+<ul>
+<li>RTTI를 쓰지 마라.</li>
+<li>C++ 런타임으로 포장된 C 런타임을 쓰지 마라. 예를 들어 <code>&lt;cstdio&gt;</code>, <code>&lt;cmath&gt;</code> 같은 것이다. C 런타임(<code>&lt;stdio.h&gt;</code>, <code>&lt;math.h&gt;</code> 등)을 써야 한다.</li>
+<li>스트림(<code>&lt;iostream&gt;</code>, <code>&lt;stringstream&gt;</code> 등)을 쓰지 마라. printf 스타일 함수로 대신하라.</li>
+<li>STL이 할당하는 메모리를 쓰지 마라. 메모리 관리를 신경 쓰지 않는다면 예외다. 자세한 내용은 <a href="https://www.youtube.com/watch?v=LIb3L4vKZ7U">CppCon 2015: 《std::allocator는 할당에, std::vector는 고민에》(Andrei Alexandrescu)</a> 강연을 참고하라.</li>
+<li>학술적 자위를 위해 메타프로그래밍을 과도하게 쓰지 마라. 적당히, 필요할 때, 코드 복잡도를 낮출 수 있을 때만 써라.</li>
+<li>현재의 표준 C++&lt;연도&gt;에서 도입된 어떤 특성에도 경계심을 가져야 하며, 그 특성이 표준의 다음 반복에서 개선될 때까지 기다리는 편이 좋다. 예를 들어, C++11의 "constexpr"는 C++14에서 채택할 때까지 기다려라(<a href="http://archive.md/2018.02.01-171248/https://twitter.com/lefticus/status/958931109009440768">Jason Turner</a> 출신, cppbestpractices.com의 운영자).</li>
+</ul>
+<h2>현대 C++&lt;연도&gt;의 기능을 써도 아직 안전한가?</h2>
+<p>컴파일러나 운영체제 배포판 등이 C++ 표준을 채택하는 데 늦어지기 때문에, 일반적으로 새로운 유용한 언어 특성을 즉시 쓰기 시작할 수는 없다. 일반적인 지침은 이렇다. 올해가 C++<em>연도</em>+5라면, C++_연도_의 특성을 <strong>선택적으로</strong> 쓰기 시작해도 안전하다. 예를 들어, 표준이 C++11이고 올해가 2016년 이상이면 기본적으로 안전하다. 코드를 컴파일하는 데 필요한 표준이 C++17인데 올해가 2016년이라면, 당신은 분명 "이력서 주도 개발" 방법론을 실천하고 있는 셈이다. 오픈소스 프로젝트를 하고 있다면, 그것은 다른 사람이 쓸 수 있는 것을 만드는 일이 아니다.</p>
+<p><strong>갱신</strong> 2019년 1월 14일 기준으로, Orthodox C++ 위원회는 C++14의 사용을 승인했다.</p>
+<h2>비슷한 생각으로 만든 다른 것들도 있나?</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Embedded_C%2B%2B">Embedded C++</a></li>
+<li><a href="http://archive.md/2016.08.07-162105/https://namandixit.github.io/blog/nominal-c++/">Nominal C++</a></li>
+<li><a href="http://archive.md/2016.08.07-162220/http://flohofwoe.blogspot.nl/2013/06/sane-c.html">Sane C++</a></li>
+<li><a href="http://archive.md/2017.03.19-055108/https://hacksoflife.blogspot.nl/2017/03/why-your-c-should-be-simple.html">왜 당신의 C++는 단순해져야 하는가</a></li>
+<li><a href="https://web.archive.org/web/20190227061553/https://c0de517e.blogspot.com/2019/02/c-its-not-you-its-me.html">C++, 네가 아니라 내 탓이다.</a></li>
+<li><a href="https://www.youtube.com/watch?v=lTXHOOwfTAo">《C-mple 유지》 Alexander Radchenko, 시드니 C++ 모임</a></li>
+<li><a href="https://web.archive.org/web/20200521234043/https://satish.net.in/20180302/">C++의 한 방언</a></li>
+</ul>
+<h2>코드 예시</h2>
+<ul>
+<li>C++ 컴파일러를 통과하는 모든 C 소스 코드</li>
+<li><a href="https://github.com/id-Software/DOOM-3-BFG">DOOM 3 BFG</a></li>
+<li><a href="https://github.com/qtproject">Qt</a> (RTTI 없이, 예외 없이 빌드한)</li>
+<li><a href="https://github.com/ocornut/imgui">dear imgui</a></li>
+<li><a href="https://github.com/bkaradzic/bgfx">bgfx</a></li>
+<li><a href="https://github.com/ConfettiFX/The-Forge">TheForge</a></li>
+<li><a href="https://github.com/floooh/oryol">Oryol</a></li>
+<li><a href="https://github.com/networknext/sdk">Network Next SDK</a></li>
+</ul>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="Apple ヘルスのプログラムを正しく書く方法" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/how_to_save_data_to_apple_health_correctly.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/how_to_save_data_to_apple_health_correctly.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/how_to_save_data_to_apple_health_correctly.html">
+					<link rel="alternate" hreflang="zh-CN" href="../how_to_save_data_to_apple_health_correctly.html">
+					<link rel="alternate" hreflang="en" href="../en/how_to_save_data_to_apple_health_correctly.html">
+					<link rel="alternate" hreflang="ko" href="../ko/how_to_save_data_to_apple_health_correctly.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Apple ヘルスのプログラムを正しく書く方法 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../how_to_save_data_to_apple_health_correctly.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/how_to_save_data_to_apple_health_correctly.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/how_to_save_data_to_apple_health_correctly.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/how_to_save_data_to_apple_health_correctly.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/how_to_save_data_to_apple_health_correctly.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Apple ヘルスのプログラムを正しく書く方法</h1>
+	<time class="post-date" datetime="2015-10-27">2015年10月27日</time>
+	<p>AppleヘルスはHealthKitを使って受信データの送信と読み取りを行い、プログラミングの観点から多くの場合この二つを同じものとみなしており、以下ではHKと略す。</p>
+<p>HKは権限管理においてとても特(とく)別(べつ)な——言い換えれば怪(け)異(い)な——ポイントがあり、しかも落とし穴でもある。すなわち、読み取り権限と書き込み権限は完全に分離されていて、書き込めても読めない状態があり得る。権限のコントロールは完全にユーザーが握っているため、アプリが読み取りと書き込みの両方を同時に要求しても、書き込み権限だけが得られて読み取り権限が得られないこともある。これが問題を引き起こす。アプリはHKにどんなデータが保存されているかを直接知ることができず、この落とし穴を避ける手段を講じないと、同じデータがHKに重複して書き込まれかねないのだ。</p>
+<p>データの重複書き込みを避けるには、アプリ側、さらにはクラウド側のデータストレージにおいて、HKに同期する必要のある各データにマーキングを行う必要がある。そうして初めてHKとのデータ同期を最善の状態にできる。</p>
+<p>個人的にはHK自体の設計について一つ考えがある。HKは同じデータソースから提出された同一データを自動的に統合すべきだというものだ。いくつかのデータで、その開始・終了時刻や数値などがすべて一致するならば、それらを同一のデータと見なすのはまったく妥当である。実際HKは重複データに対して統合アルゴリズムを持っており、データを累算することはない。しかしユーザーが「すべてのデータを表示」を開いたときにデータの重複を見かけると、少なからず気持ちの上でひっかかり、アプリ側を責めることになる。アップルはHKのデータプライバシーを非常に重視し、かなりの使い勝手を犠牲にしてまで、このように奇妙な権限メカニズムを設計したのである。</p>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="数学术語のずれ：凸関数、変曲点、「線形」とは何か" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/math_language_mismatch_convex_inflection_linear.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/math_language_mismatch_convex_inflection_linear.html">
+					<link rel="alternate" hreflang="en" href="../en/math_language_mismatch_convex_inflection_linear.html">
+					<link rel="alternate" hreflang="zh-CN" href="../math_language_mismatch_convex_inflection_linear.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/math_language_mismatch_convex_inflection_linear.html">
+					<link rel="alternate" hreflang="ko" href="../ko/math_language_mismatch_convex_inflection_linear.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>数学术語のずれ：凸関数、変曲点、「線形」とは何か · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../math_language_mismatch_convex_inflection_linear.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/math_language_mismatch_convex_inflection_linear.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/math_language_mismatch_convex_inflection_linear.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/math_language_mismatch_convex_inflection_linear.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/math_language_mismatch_convex_inflection_linear.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">数学术語のずれ：凸関数、変曲点、「線形」とは何か</h1>
+	<time class="post-date" datetime="2026-09-05">2026年09月05日</time>
+	<p>数学を学ぶと、かなり見えない種類のやっかいな問題に出くわす。<strong>数学と日常言語が同じ言葉を共有しながら、意味はしばしば合致しない</strong>。</p>
+<p>「凸関数」のグラフは、見た目は明らかに凹んでいる。「変曲点」はニュースでは一つの意味、数学では別の意味である。「線形」は日常でもっとも多く使われる——「線形的思考」「線形的物語」「線形的成長」——しかし、いずれも比喩的意味であり、数学の定義とは別物である。こうしたずれは学習者の問題ではなく、命名の歴史が残した落とし穴である。先に発見した者が名前を付け、後世の者は直すのが面倒で、翻訳者は気分次第だ。</p>
+<p>昨日私は「凸関数」と一格の勝負をし、ついでにこの数語を一つずつ洗い直した。本稿はその洗い直しの記録であり、同じ言葉につまずいた人たちのためのメモでもある。</p>
+<h2>凸関数がなぜ「凹」に見えるのか</h2>
+<p>教科書は <span class="math">\(f(x)=x^2\)</span> が凸関数(convex)だと言う。私はグラフをじっと見た。それは明らかに下にへこんだ碗の形だ。名前を付けるなら「凹関数」であるべきだろう。微分積分を学んだ人なら、誰もがこの命名につまずいたことがあるはずだ。</p>
+<p>定義そのものに曖昧さはない。</p>
+<ul>
+<li><strong>凸関数</strong>: グラフ上の任意の二点を結ぶ線分(弦)が、全体としてグラフの<strong>上</strong>にある。</li>
+<li><strong>凹関数</strong>(concave): グラフ上の任意の二点を結ぶ線分が、全体としてグラフの<strong>下</strong>にある。</li>
+</ul>
+<p>困惑は命名の視点から生じる。日常で言う「凹/凸」は曲線そのものの形を描写する。凸レンズは外へ膨らみ、碗は内へへこむ。しかし数学の命名が見ているのはその線ではなく、曲線上方を塗りつぶしてできる塊状の領域であり、この用語を上鏡図(epigraph)と呼ぶ。</p>
+<p><img alt="凸関数とその上鏡図" src="./images/convex_epigraph.png"></p>
+<p><span class="math">\(f(x)=x^2\)</span> のグラフ上方の領域をすべて塗りつぶすと、碗状のsolid（中身の詰まった）な領域ができる。この領域の中で任意の二点を取っても、結んだ線は依然として領域の中に完全に収まる——これがまさに凸集合の定義である。曲線上方が凸集合なので凸関数と呼ぶ。凹関数は対称的に下方を見る。グラフ下方の領域(hypograph)が凸集合なので凹関数と呼ぶ。</p>
+<p>だから実はどちらも間違っていない。直感は間違っていない。曲線は確かに「凹」に生まれている。命名も間違っていない。曲線上方の影の塊は確かに「凸」である。ただ、見ている対象が同じではないだけだ。覚え方も簡単だ。<strong>線ばかり見るのではなく、線の上の影の塊を見よ。</strong> あるいは語呂合わせを覚えよ。凸関数は碗の口が上を向いているから、水を湛えられる。</p>
+<p>この勝負には後日談がある。だれかが「丘状」のグラフを持ってきて尋ねた。この図は明らかに上に凸と盛り上がっているのに、どうして凹関数なのか。答えはやはり同じ規則である。丘状のグラフの結び線は曲線の下にあり、曲線下方の影の領域が凸集合なので、それは凹関数だ。名前と見た目が逆なのは錯覚ではなく、命名そのものが第一目の直感と食い違っているからだ。</p>
+<h2>変曲点：数学と経済学がそれぞれに語る</h2>
+<p>凸と凹を洗い直すと、自然に問うくなる。凸でも凹でもない関数とは何か。答えは「少し曲がった」関数の大半である。例えば <span class="math">\(x^3\)</span>、<span class="math">\(\sin x\)</span>。それらの二階導関数は符号が変わり、グラフ上に変曲点(inflection point)が存在し、変曲点の両側で凸凹が逆になる。</p>
+<p>数学の変曲点には、特に記憶しておくべき性質がある。後続の混同はすべてここに由来する。<strong>変曲点は曲がる方向だけを反転させ、趨勢は反転させない。</strong></p>
+<p><img alt="数学における変曲点：趨勢は変わらず、曲がる方向だけ反転" src="./images/inflection_point.png"></p>
+<p>図は <span class="math">\(f(x)=x^3+3x\)</span> である。この関数は原点に変曲点を持ち、左側は凹(増加の速さが鈍化)、右側は凸(増加の速さが加速)である。しかしオレンジ色の接線の傾きは常に正であり、関数は最初から最後まで上がり続ける。変曲点の前も上がり、後も上がる。変わるのはただ「だんだん遅く上がる」から「だんだん速く上がる」への切り替わりだけだ。導関数の言葉で言えば、変曲点は <span class="math">\(f''\)</span> の符号の変化を見るもので、<span class="math">\(f'\)</span> の符号とは無関係である。</p>
+<p>そして経済学の文脈に移ると、事態は乱れる。</p>
+<p>ミクロ経済学で具体的な関数を論じるとき、「変曲点」は数学の定義と一致する。総費用関数の変曲点は限界費用が逓減から逓増へ転換する点に対応し、生産関数の変曲点は「限界生産物逓減」の起点に対応する。この用法は問題ない。</p>
+<p>しかしマクロ経済と報道における「変曲点」は、基本的に別物である。「住宅価格に変曲点が現れた」は、住宅価格が上昇から下降へ転換したことを言い、「経済に変曲点が現れた」は、成長率が下降から回復へ転換したことを言う。これは趨勢の方向の反転であり、数学では極値点または転換点(turning point)と呼び、変曲点とは全く別物である。</p>
+<p><img alt="経済学文脈の「変曲点」は実は転換点" src="./images/turning_point.png"></p>
+<p>判定条件を比較してみよう。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>数学の変曲点</th>
+<th>経済/ニュースの「変曲点」</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>何の符号変化を見るか</td>
+<td>二階導関数 <span class="math">\(f''\)</span>(曲がる方向)</td>
+<td>一階導関数 <span class="math">\(f'\)</span>(騰落方向)</td>
+</tr>
+<tr>
+<td>趨勢そのもの</td>
+<td>不変、単に加速が減速(または逆)になるだけ</td>
+<td>反転、上がりが下がり、または下がりが上がりへ</td>
+</tr>
+<tr>
+<td>英語</td>
+<td>inflection point</td>
+<td>turning point</td>
+</tr>
+</tbody>
+</table>
+<p>この混同はかなりの部分、翻訳事故である。英語では inflection point と turning point ははっきり区別されているのに、中国語は両方を「変曲点」と訳した。文字どおり「方向を曲げる点」という意味なので、当然のように「転換」に聞こえ、それ故にマスメディアの用法のほうが主流になってしまった。</p>
+<p>このずれには実際の帰結がある。次に「何々指標に変曲点が現れた」という報道を見たら、もう一つ尋ねてみよう。成長率の変化を言っているのか、方向の変化を言っているのか。「住宅価格上昇率に変曲点」(上がる速さは鈍ったが、まだ上がっている)と「住宅価格に変曲点」(下がり始めた)では、住宅購入の判断に対する意味が天地ほど違う。それなのに多くの報道が、意図的または無自覚にこの区別を曖昧にしている。大概の場合、メディアが言っているのは後者である。</p>
+<h2>「線形」とは何か</h2>
+<p>前二つのずれはまだ「命名の視点」と「翻訳」の問題だったが、「線形」(linear)のずれはもっと深刻だ。それはおそらく数学で最も重要な形容詞であり、同時に日常用法によって最も薄められている一つでもある。この言葉は深く論じる価値がある。</p>
+<h3>厳密な定義はたった二つ</h3>
+<p>数学において、写像 <span class="math">\(f\)</span> が線形であるのは、次の二つの性質を満たすとき、かつそのときに限る。</p>
+<ul>
+<li><strong>同次性</strong>(homogeneity): <span class="math">\(f(\alpha x) = \alpha f(x)\)</span>、入力が何倍に拡大されれば、出力も何倍に拡大される。</li>
+<li><strong>加法性</strong>(additivity): <span class="math">\(f(x+y) = f(x) + f(y)\)</span>、入力を足すことは、出力をそれぞれ足すことと等しい。</li>
+</ul>
+<p>この二つだけで、他にはない。しかし線形代数学全体は、本質的にこの二つの公理から展開されたものである。</p>
+<p>まず多くの人がはまる落とし穴を見てみよう。<span class="math">\(f(x)=2x+1.5\)</span> は線形関数か。</p>
+<p><img alt="線形 vs アフィン：原点を通るかどうかが本質的な違い" src="./images/linear_vs_affine.png"></p>
+<p>日常や工学で「線形」と言うときは、たいてい「グラフが直線」という関係を指す。メディアの好む「線形的成長」はその典型で、「指数的成長」と対比され、等速度で増加するという意味である。そして等速度増加に対応するのは、まさに <span class="math">\(ax+b\)</span> のような切片を持つ直線である。二つの公理を当てはめて検証すると、問題が表面化する。<span class="math">\(f(0)=1.5 \neq 0\)</span> なので、同次性がたちまち崩れる——入力が二倍になっても、出力は二倍にならない(<span class="math">\(f(2)=5.5\)</span>、<span class="math">\(2f(1)=7\)</span>)。この種の関数には専門名がある。<strong>アフィン</strong>(affine)関数だ。線形部分に平行移動を加えたものである。本物の線形関数は必ず原点を通らねばならず、<span class="math">\(f(0)=0\)</span> は二つの公理の直接的帰結である。</p>
+<p>日常におけるもう二つの高頻度用法は、数学からさらに遠い。「線形的思考」は、人が一本気で単一因果の推論しかしないことを言い、「線形的物語」「線形的進行」は、ゲームや映画が固定された経路を最後までたどることを言う(「オープンワールド」と対比)。いずれも「直線のように単一で予測可能」という比喩的意味を取り、二つの公理とはもうほとんど関係がない。</p>
+<p>この区別はこだわりではない。以下で見るように、線形システムのそれらの便利な性質はすべてあの二つの公理の上に築かれており、平行移動の項はそれらを壊す(正確に言えば、追加の処理が必要になる)。</p>
+<h3>幾何学的に見ると</h3>
+<p>線形な対象は原点を通る直線、平面、超平面であり、一般化すればベクトル空間(の部分空間)である。非線形な対象はさまざまな曲がったものだ。放物線、球面、鞍面、一般的な多様体。</p>
+<p>線形な対象にはとても特別な性質がある。<strong>どの部分を拡大して見ても、構造は全体と同じである。</strong> 直線を一部分切り取ってもやはり直線で、平面を一切れ切り取ってもやはり平らである。非線形な対象は位置によって曲がり方が異なりうる。先に論じた凸凹や変曲点は、すべてこの「曲がり方が異なる」空間の中に生きている。先の「曲がり」はすべて非線形の具体例であり、線形は「至るところで曲がらない」その特殊例だと言える。</p>
+<h3>重ね合わせの原理</h3>
+<p>二つの公理を合わせると、線形システムの最も核心的な性質——<strong>重ね合わせの原理</strong>——が直ちに導かれる。</p>
+<blockquote>
+<p><span class="math">\(x_1\)</span>、<span class="math">\(x_2\)</span> が某個の線形(同次)方程式の解であれば、任意の結合 <span class="math">\(c_1 x_1 + c_2 x_2\)</span> も解である。</p>
+</blockquote>
+<p>すなわち、複雑な問題を簡単な問題に分解し、それぞれを解いてから足し戻せる。部分の和は全体に等しく、交差項もなく、予期せぬこともない。この一つで成り立つ分野が長々と続く。</p>
+<ul>
+<li><strong>フーリエ解析</strong>: 信号を正弦波の重ね合わせに分解し、個別に処理してから合成する。その正当性は重ね合わせの原理に由来する。</li>
+<li><strong>量子力学</strong>: シュレーディンガー方程式は線形であり、状態重ね合わせの原理は量子論の基本仮説であり、波動関数は線形結合できる。</li>
+<li><strong>回路解析</strong>: 複数の電源が作用する回路は、各電源が単独で作用したときの応答の和に等しい(重ね合わせの理)。</li>
+<li><strong>構造力学、信号処理、機械学習の線形モデル</strong>: 同様である。</li>
+</ul>
+<p>非線形システムにはこのような御馳走はない。解を重ね合わせられず、局所から全体を組み立てられず、さらにカオス、分岐、創発といった質的に全く新しい現象が現れることもある。非線形問題には普遍的な解析的手法が一般に存在せず、その根本原因もここにある。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>線形</th>
+<th>非線形</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重ね合わせの原理</td>
+<td>成立</td>
+<td>一般には成立しない</td>
+</tr>
+<tr>
+<td>比例性</td>
+<td>入力が二倍なら出力も二倍</td>
+<td>必ずしもそうではない</td>
+</tr>
+<tr>
+<td>典型的な対象</td>
+<td>原点を通る直線/平面/超平面</td>
+<td>曲線、曲面、多様体</td>
+</tr>
+<tr>
+<td>予測可能性</td>
+<td>高い、全体が局所によって決まる</td>
+<td>低い、カオスや急変がありうる</td>
+</tr>
+<tr>
+<td>求解</td>
+<td>系統的な方法がある(ガウスの消去法、行列分解など)</td>
+<td>普遍的な解析解はないことが多い</td>
+</tr>
+</tbody>
+</table>
+<h3>線形化：非線形に立ち向かう基本戦略</h3>
+<p>線形が重要なのは、世界が大方線形だからではない。まさにその逆で、世界はほとんど至るところ非線形だからだ。線形が重要なのは、<strong>線形が我々の手元にある唯一徹底的に馴致された道具</strong>だからである。そこで数学全体がある基本戦略を発展させた。非線形な対象に直面したら、まず局所で線形化して理解し、そのあとで全体に戻る方法を考えるのである。</p>
+<p>この戦略は高等数学全体を貫いている。</p>
+<ul>
+<li><strong>微分</strong>そのものが線形化である。<span class="math">\(f(x+\Delta x) \approx f(x) + f'(x)\,\Delta x\)</span> で、テイラー展開の高次項を捨てると残るのは線形近似である。</li>
+<li><strong>微分多様体</strong>: 曲がった空間の各点における接空間は線形空間であり、微分幾何学は接空間(線形)と多様体(非線形)の間を往復しながら進める。</li>
+<li><strong>力学系</strong>: 平衡点の近くの振る舞いを研究する際、第一段階は線形化であり、ヤコビ行列の固有値を見る。</li>
+<li><strong>機械学習</strong>: ニューラルネットワークは活性化関数で非線形を導入するが、各層の内部は依然として「線形変換 + 非線形活性化」の交替であり、勾配逆伝播は終始連鎖律の下での線形近似である。</li>
+</ul>
+<p>第一節の凸関数に戻って見ると、それも線形とつながる。線形関数は「最も直線的」であり、凸関数は「一方向にだけ曲がる」ものである。最適化の地形はだいたい「線形 → 凸 → 非凸」という難易度増加の階段で並ぶ。凸最適化が比較的成熟しているのは、凸性が線形に最も近い種類の曲がりだからである。</p>
+<h2>このような言葉はもっとある</h2>
+<p>三つのずれを並べると、パターンは同じである。</p>
+<table>
+<thead>
+<tr>
+<th>言葉</th>
+<th>日常/メディアの意味</th>
+<th>数学の意味</th>
+<th>ずれの根源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>凸関数</td>
+<td>外へ膨らんだ曲線</td>
+<td>曲線上方の領域が凸集合</td>
+<td>命名の視点：線ではなく影を見る</td>
+</tr>
+<tr>
+<td>変曲点</td>
+<td>趨勢の反転(上がり→下がり)</td>
+<td>二階導関数の符号変化、曲がる方向の反転</td>
+<td>翻訳事故：inflection/turning の混訳</td>
+</tr>
+<tr>
+<td>線形</td>
+<td>直線のように単一で予測可能(線形的思考/物語/成長)</td>
+<td>同次性 + 加法性、必ず原点を通る</td>
+<td>用語の降下：厳密な定義が比喩化されて流用される</td>
+</tr>
+</tbody>
+</table>
+<p>数学にはこのような言葉がもっとある。「単群」(simple group)は名前は「単純な群」のようだが、有限単群の分類定理は何万ページにも及ぶ。「虚数」は少しも虚しくなく、回路や量子力学では誰よりも「現実的」である。「無理数」の irrational の原義は「整数の比で書けない」であり、「不条理」とは無関係で、翻訳が罪を背負った。「ほとんど至るところ」は聞こえは曖昧だが、実は測度論の精密な用語であり、除外される例外点は有理数全体の集合ほど多くてもよい。「法線ベクトル」の normal はラテン語の「垂直の」に由来し、「正常」とは全く無関係である……</p>
+<p>数学の命名史とは、「とりあえず適当に名前を付け、後世の者は直すのが面倒で、翻訳者は気分次第」という歴史である。だからこうした言葉につまずいたからといって、自分の直感を疑う必要はない。直感はしばしば正しい。ただ語義が数百年の間にそっと漂っただけなのである。対処法もただ一つ。<strong>名前から意味を推測せず、定義に戻れ。</strong> 名前は歴史の荷物であり、定義こそ真理である。</p>
+<h2>ついでに記号の話</h2>
+<p>名前のほかに、もっと深い層がある。記号である。これも私が数学を学ぶもう一つのコツ——式が読めないときは、記号そのものを研究するのだ。</p>
+<p>名前は言語の荷物であり、記号は設計の産物である。同じ数学的対象をどの記号で書くかによって、読書体験は天地ほど違う。私が以前書いた <a href="./various_notations_for_weighted_sums.html">《加権和の式のさまざまな書き方》</a> が小さな例である。同じ「加権和」を、数学は <span class="math">\(\sum_i w_i x_i\)</span> と書き、物理学はアインシュタインの縮約規約 <span class="math">\(w_i x^i\)</span> と書き、工学は <span class="math">\(\mathbf{w}^\top\mathbf{x}\)</span> と書き、機械学習は <code>np.dot(w, x)</code> の一行で書く。本質は完全に等価だが、それぞれの書き方は当該分野の文脈と意図を帯びている。論文が読めないのは、しばしば概念を理解していないからではない。記号の「方言」が合致していないからであることが多い。だから式が行き詰まったら、もう一つ尋ねてみよう。この記号はなぜこう設計されたのか。何を浮かび上がらせ、何を隠したいのか。これを考え抜くと、式はしばしば自ら語り始める。</p>
+<p>数学記号を専門に扱う本は多くないが、確かに何冊かある。ついでに推奨しておく。</p>
+<table>
+<thead>
+<tr>
+<th>表紙</th>
+<th>本</th>
+<th>一行紹介</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="./images/book-shuxue-fuhao-shi.jpg" width="120" alt="数学記号史"></td>
+<td><strong>《数学記号史》</strong>、徐品方、張紅、科学出版社</td>
+<td>中国語圏で稀な専門著作。200以上の記号の来龍去脈を考証し、記数記号から高等数学まで一気に辿る。呉文俊は「空白を埋めた」と評した。</td>
+</tr>
+<tr>
+<td><img src="./images/book-cajori-notations.jpg" width="120" alt="A History of Mathematical Notations"></td>
+<td><strong>A History of Mathematical Notations</strong>、Florian Cajori</td>
+<td>この分野の奠基的な著作(1928–29 二巻、Dover に合本あり)。どの記号の源流を調べても、最後の参考文献はたいていこれを指す。</td>
+</tr>
+<tr>
+<td><img src="./images/book-words-of-mathematics.jpg" width="120" alt="The Words of Mathematics"></td>
+<td><strong>The Words of Mathematics</strong>、Steven Schwartzman</td>
+<td>数学英語用語の語源辞典——normal がなぜ「垂直」で、irrational がなぜ「比(非)比例」なのか。本稿の「名称のずれ」の主題にぴたりと応える。</td>
+</tr>
+<tr>
+<td><img src="./images/book-fuhao-lijie.jpg" width="120" alt="数学記号理解ハンドブック"></td>
+<td><strong>《数学記号理解ハンドブック》</strong>、黒木哲徳、学林出版社</td>
+<td>軽い入門書。小学校算数の <span class="math">\(+\)</span>、<span class="math">\(-\)</span> から、微分積分の <span class="math">\(\int\)</span> がなぜ鉤の形をしているのかまで一気に辿る。気軽にめくるのに向く。</td>
+</tr>
+</tbody>
+</table>
+<p>最後に、今日聞いたばかりの話を一つ。全文とちょうど呼応する。今日、階差機関を扱う動画を見て、そこでバベッジ(Charles Babbage)に言及があった。そう、あの「コンピュータの先駆者」である。彼が若い頃最も気に病んでいたことの一つは、<strong>イギリス人がニュートンの微分積分記号に固執し、ライプニッツのそれを採らないこと</strong>であった。ニュートンは導関数を <span class="math">\(\dot{y}\)</span> と書き(頭に点一つ)、ライプニッツは <span class="math">\(dy/dx\)</span> と書いた。記号をめぐる争いの背後には、優先権をめぐる争いの意地があった。イギリスの数学界はニュートンの「点」を手放さず、ライプニッツ記号で書かれた大陸の文献はほとんど読まなかった。その結果、ヨーロッパ大陸で解析学が飛躍的に発展した百年の間、イギリスはほとんど終始遅れたままだった。</p>
+<p>1812年、まだケンブリッジに学んでいたバベッジは、ハーシェル(John Herschel)とピーコック(George Peacock)を誘い、「解析学会」(Analytical Society)を設立した。学会の趣旨は、バベッジ自身の有名な駄洒落で言うなら、「純粋な <strong>d</strong> 主義(<strong>d</strong>-ism)を布き、大学の<strong>点</strong>代の愚かさ(<strong>dot</strong>-age)に抗する」ことであった。d-ism は deism(自然神論、当時の進歩的な思潮)と音が似ており、dot-age は dotage(老いぼれ)と音が似ている。彼らはフランスの教科書を翻訳し、ピーコックはその後ケンブリッジの Tripos 試験の出題者となり、思い切ってライプニッツ記号だけを使って出題した。できなければ栄誉学位など夢だところだった。数年も経たないうちに、<span class="math">\(dy/dx\)</span> がこの百年の記号戦争を制し、イギリス数学はようやくヨーロッパ大陸の軌道に再び乗った。</p>
+<p>ほら、これは前の「名称のずれ」と同じコインの裏表である。名前がどんなにいいかげんに付けられても、歯を食いしばって定義を覚えればよい。記号は毎日手にして使う道具であり、その良し悪しは一代の効率へと増幅される。だから結論は一句から二句へと拡張できる。<strong>名前は歴史の荷物であり、定義こそ真理である。記号は定義の外衣であり、外衣がきちんと仕立てられていれば、一つの時代の人々は皆、より軽やかに歩いていける。</strong></p>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

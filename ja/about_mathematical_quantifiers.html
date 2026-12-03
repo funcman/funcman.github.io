@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="数学の量化子から話を始めよう" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/about_mathematical_quantifiers.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/about_mathematical_quantifiers.html">
+					<link rel="alternate" hreflang="en" href="../en/about_mathematical_quantifiers.html">
+					<link rel="alternate" hreflang="ko" href="../ko/about_mathematical_quantifiers.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_mathematical_quantifiers.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_mathematical_quantifiers.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>数学の量化子から話を始めよう · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../about_mathematical_quantifiers.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_mathematical_quantifiers.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/about_mathematical_quantifiers.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/about_mathematical_quantifiers.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_mathematical_quantifiers.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">数学の量化子から話を始めよう</h1>
+	<time class="post-date" datetime="2026-10-06">2026年10月06日</time>
+	<p>この数学弱者は最近数学をやり直している。以前、記号を読むことが数学の学習にどれほど重要かを見ており、今は<strong>数学の言葉を理解すること</strong>もまた回避できないと気づいた。</p>
+<p>たとえば、一つの式の中の記号をすべて知っていても、その式全体が何を言っているかは必ずしも分からない。これは単語の暗記に似ている。単語を一つずつ調べても、文はまだ読めない。数学にもそのような場合がある。ただ、その文が文らしくない形をしていることがあるだけだ。</p>
+<p>今回この問題に気づかせてくれたのは、微積分の定義だった。定義を果たして暗記すべきか。私は暗記すべきだと思う。しかし暗記する前に、<strong>少なくともそれが何を言っているのかを確かめねばならない</strong>。そうでないと「任意の……に対して……が存在する」をそらんじても、別の場所で見ると、どうすればよいか分からないままだ。</p>
+<h2>任意と存在</h2>
+<p>極限を学ぶと、いわゆる <span class="math">\(\varepsilon\)</span>-<span class="math">\(\delta\)</span> 言葉に出会う。たとえば、関数が <span class="math">\(x\)</span> が <span class="math">\(x_0\)</span> に近づくとき、<span class="math">\(A\)</span> を極限とするという定義では、こう言う:</p>
+<blockquote>
+<p>任意の <span class="math">\(\varepsilon&gt;0\)</span> に対して、<span class="math">\(\delta&gt;0\)</span> が存在して、定義域内のすべての <span class="math">\(x\)</span> について、<span class="math">\(0&lt;|x-x_0|&lt;\delta\)</span> ならば <span class="math">\(|f(x)-A|&lt;\varepsilon\)</span> である。</p>
+</blockquote>
+<p>この文は少し長いが、まずこう読める。あなたが誤差の要求を出し、私が距離の制限を与え、独立変数が十分近づくとき、関数値があなたの誤差の要求を満たすことを保証する。ここの <span class="math">\(\varepsilon\)</span> は誤差の要求を表し、<span class="math">\(\delta\)</span> は距離の制限を表す。</p>
+<p><em>プログラムで浮動小数点数が等しいかを判定するとき、許容誤差を表すのに <code>epsilon</code> がよく使われる（浮動小数点数には丸め誤差があるので、直接等号判定すると問題になりやすい）。ここの <span class="math">\(\varepsilon\)</span> と意味が近い。<code>delta</code> はよく差分や変化量を表す。たとえば <code>deltaTime</code> のように。ここの <span class="math">\(\delta\)</span> は具体的には距離の制限を表す。</em></p>
+<p>しかし「一つ」と言っただけでは足りない。満たしやすい誤差の要求を一つ選べばよいのか、それとも誤差がどんなに小さくてもそのような保証を与えられるべきなのか。定義が言うのは後者だ。だから最初に「任意の <span class="math">\(\varepsilon&gt;0\)</span> に対して <span class="math">\(\delta&gt;0\)</span> が存在する」と書くのだ。<strong>どのような正の誤差の要求を出しても、それに見合う距離の制限が見つかる</strong>ということだ。</p>
+<p>このように見ると、定義の中の不等式は誤差と距離をどう計算するかを示し、「任意」と「存在」はこの保証をどこまでしなければならないかを示す。これらにはそれぞれ <span class="math">\(\forall\)</span> と <span class="math">\(\exists\)</span> という専用の記号がある。だから定義の最初を <span class="math">\(\forall\varepsilon&gt;0\,\exists\delta&gt;0\)</span> と書ける。この二つの言葉は普段も使うので、特に特別には見えないが、数学では明確な名前がある。量化子だ。</p>
+<p>ここの量化子は、国語の時間の「本一冊」「猫三匹」の「冊」「匹」とは別ものだ。数学の量化子は、日常で言う「すべて」「少なくとも一つ」により近い。</p>
+<ul>
+<li>
+<p><span class="math">\(\forall\)</span> は<strong>全称量化子</strong>で、「任意の」または「すべての」と読む。</p>
+<p><em>逆向きの大文字 A であり、論理学者<a href="https://zh.wikipedia.org/wiki/格哈德·根岑">ゲルハルト・ゲンツェン</a>が導入したもので、英語の all（すべて）を思い出して覚えられる。</em></p>
+</li>
+<li>
+<p><span class="math">\(\exists\)</span> は<strong>存在量化子</strong>で、「少なくとも一つ存在する」と読む。</p>
+<p><em>逆に書いた大文字 E であり、<a href="https://zh.wikipedia.org/wiki/朱塞佩·皮亞諾">ジュゼッペ・ピアーノ</a>が存在を表すのに使った記号に由来し、英語の exists（存在する）を思い出して覚えられる。</em></p>
+</li>
+</ul>
+<p>「任意」は議論の範囲の中の<strong>すべての対象が条件を満たすこと</strong>を要求し、漏らしてはならない。「存在」は<strong>少なくとも一つ</strong>あればよく、一つしかないとも言っていない。</p>
+<p>このように見ると、二つの記号そのものは難しくない。難しいのは、それらを並べたときに順序も意味を持つことだ。</p>
+<h2>全員が好きな本</h2>
+<p>「一人ひとりに好きな本が一冊ずつある」と「一冊の本があって、全員がそれを好きだ」は、明らかに別のものだ。</p>
+<p>前の文では、あなたは小説を好きでもよく、私は数学の本を好きでもよく、人それぞれだ。後の文は面倒だ。全員が好きな本を一冊見つけねばならないからだ。</p>
+<p>これを数式に書くために、まず <span class="math">\(x\)</span> を私たちが議論する人、<span class="math">\(y\)</span> を私たちが議論する本と約束し、<span class="math">\(P(x,y)\)</span> を「人 <span class="math">\(x\)</span> が本 <span class="math">\(y\)</span> を好きだ」としよう。</p>
+<p>第一の文はこう書ける:</p>
+<div class="math">$$
+\forall x\,\exists y\,P(x,y)
+$$</div>
+<p>第二の文はこうなる:</p>
+<div class="math">$$
+\exists y\,\forall x\,P(x,y)
+$$</div>
+<p>見た目は二つの記号の位置が入れ替わっただけだが、要求は変わっている。</p>
+<p>第一の書き方は、まず任意に一人を選び、その人に好きな本を一冊見つける。選んだ本は人によって変わってよい。</p>
+<p>第二の書き方は、まず本を一冊見つけ、全員がそれを好きかどうかを確かめる。本はすでに決まっている。誰かが好きではないと分かったからといって、その場で別の一冊に替えることはできない。</p>
+<p>だから量化子の順序は、もう一つを規定する。<strong>後ろの選択が、前に与えられたどの対象に依存するか</strong>だ。この区別は、日常の話し言葉では文脈でごまかせるかもしれないが、数学でははっきり書く必要がある。</p>
+<h2>この P は関数か</h2>
+<p><span class="math">\(P(x,y)\)</span> を見て、私はもう一つ疑問を持った。形は関数とよく似ているが、関数なのか。</p>
+<p>ここでは一般にこれを「<strong>述語</strong>」と呼ぶ。この名前は少し見知らぬ感じがするが、さっきの例に置くと、<span class="math">\(x\)</span> と <span class="math">\(y\)</span> によって真偽が決まる判断だ。</p>
+<p>「人 <span class="math">\(x\)</span> が本 <span class="math">\(y\)</span> を好きだ」は、人と本がまだ指定されていないとき、私たちはそれが真か偽か分からない。具体的な人と本に置き換えると、真偽を判定できる命題になる。</p>
+<p>述語を<strong>真偽を返す関数</strong>と理解してもよい:</p>
+<div class="math">$$
+P:\text{人集合}\times\text{书集合}\to\{\text{真},\text{假}\}
+$$</div>
+<p>ここの <span class="math">\(\times\)</span> は<strong>デカルト積</strong>を表し、すなわち一人と一冊の本を一組の対にする。矢印は、その対の対象を真か偽へ写像することを表す。こう言えば、プログラマーにとって分かりやすい。真偽値を返す関数に少し似ている。</p>
+<p>もちろん、数学でそれを書いたからといって、全員がいったいどの本を好きかを自動判定するプログラムが手に入るわけではない。それはまず一つの条件を表現しているのだ。</p>
+<p>述語は「<strong>どんな条件を満たすか</strong>」を言う役目を担い、量化子は「<strong>どの対象がその条件を満たすべきか</strong>」を言う役目を担う。この二つを組み合わせると、さきの二つの文の違いをはっきり書ける。</p>
+<h2>もう一度極限を見る</h2>
+<p>この例があれば、「任意の <span class="math">\(\varepsilon&gt;0\)</span> に対して <span class="math">\(\delta&gt;0\)</span> が存在する」をもう一度見ても、少し分かりやすくなる。</p>
+<p><span class="math">\(\varepsilon\)</span> は関数値に対する<strong>誤差の要求</strong>、<span class="math">\(\delta\)</span> は独立変数に対する<strong>距離の制限</strong>だ。まず誤差の要求を出し、その要求に応じて適切な距離の制限を見つける。</p>
+<p><span class="math">\(f(x)=2x\)</span> を例にとると、<span class="math">\(x\)</span> が <span class="math">\(1\)</span> に近づくとき、関数値は <span class="math">\(2\)</span> に近づく。なぜなら:</p>
+<div class="math">$$
+|2x-2|=2|x-1|
+$$</div>
+<p>だから、どんなに小さな <span class="math">\(\varepsilon&gt;0\)</span> を与えられても、<span class="math">\(\delta=\varepsilon/2\)</span> と取ればよい。<span class="math">\(0&lt;|x-1|&lt;\delta\)</span> である限り、<span class="math">\(|2x-2|&lt;\varepsilon\)</span> であることを保証できる。</p>
+<p>ここの <span class="math">\(\delta\)</span> は <span class="math">\(\varepsilon\)</span> に応じて変わってよい。誤差の要求が厳しくなるほど、距離の制限も厳しくしてよい。しかし <span class="math">\(\delta\)</span> を決めたあとでは、<strong>範囲内のすべての <span class="math">\(x\)</span> が要求を満たさねばならない</strong>。よく振る舞う <span class="math">\(x\)</span> を一つ選んで報告して済ませることはできない。</p>
+<p>なるほど、「無限に近づく」はこのように表現できる。あなたが誤差の基準をどんなに厳しく定めても、私は一つの範囲を与え、その範囲内の関数値が要求を満たすことを保証できる。</p>
+<p>連続と一様連続にも、似たような違いがある。関数がある集合上で連続だということは、点ごとにそれぞれ適切な <span class="math">\(\delta\)</span> を見つけてよいことを許す。一様連続は、<span class="math">\(\varepsilon\)</span> が与えられたあと、集合内の任意の二点に対して通用する <span class="math">\(\delta\)</span> を一つ見つけられることを要求する。</p>
+<p>一方は<strong>距離の制限が位置に応じて変わることを許し</strong>、一方は<strong>集合全体で同じ距離の制限を共有することを要求する</strong>。名前は「一様」の二字が増えただけだが、実際の要求はずっと強くなる。</p>
+<h2>このような言葉に何の役に立つか</h2>
+<p>ここまでで、数学がなぜありふれた言葉をこれほど厳密に書くのか、いくらか分かった。</p>
+<p>第一に、それは<strong>直感を検証できる定義に変える</strong>。「ますます近づく」は印象を生みやすいが、印象は十分に明確ではない。量化子と条件として書いたあとで、いったい何を満たさねばならないかが分かる。</p>
+<p>第二に、それは<strong>証明をどうすればよいかを教えてくれる</strong>。すべての対象がある条件を満たすことを証明するには、いくつかの例を調べただけではいけない。少なくとも一つ存在することを証明するには、条件を満たす対象を一つ見つけるか、それが必ず存在することを証明すればよい。</p>
+<p>逆に、「すべての対象が満たす」を覆すには、<strong>反例を一つ見つければ十分だ</strong>。たとえば「すべての素数は奇数だ」は、<span class="math">\(2\)</span> 一つで覆せる。他の素数をすべて調べる必要はない。</p>
+<p><strong>一つの文を否定するときでさえ、量化子を見ねばならない</strong>。「全員がこの本を好きなわけではない」は、少なくとも一人は好きではないことを言うだけだ。「誰もこの本を好きではない」が、全員が好きではないことを言う。この二つの文を混同してはならない。</p>
+<p>このような区別は、数学にだけ使われるものではない。たとえば「すべてのユーザーは少なくとも一台のサーバーにアクセスする権限を持つ」は、すべてのユーザーが同じ一台にアクセスする権限を持つことを要求しない。この要求が満たされていないと言うなら、「あるユーザーが存在して、どのサーバーにもアクセスする権限を持たない」となる。プログラムの条件を記述し、要求を点検するときにも、こうした問題に出会う。</p>
+<p>私は以前、定義を見るとき、注意を演算子と不等式だけに置きがちだった。今思えば、誰が先に与えられ、誰が後に選ばれるか、そして一つの条件がいったいどれだけの対象に対して成り立たねばならないかも、気を配る必要がある。そうでないと、計算の部分は分かっても、文全体の意味を読み違える可能性がある。</p>
+<h2>他にどんな数学の言葉があるか</h2>
+<p>量化子と述語は<strong>論理の言葉</strong>に属する。さらに外を見ると、<strong>集合の言葉</strong>もあり、<span class="math">\(x\in A\)</span> で帰属を、<span class="math">\(A\subseteq B\)</span> で包含を表す。<strong>関数の言葉</strong>もあり、<span class="math">\(f:X\to Y\)</span> で対応関係を表す。そして、代数、幾何、確率などの分野でよく使われる表現の仕方もある。</p>
+<p>すでに定義された対象を使って後の対象を次々と定義する、<strong>帰納的（再帰的）</strong>な定義の仕方もある。たとえば <span class="math">\(a_0=1\)</span>、<span class="math">\(a_{n+1}=2a_n\)</span> は、<span class="math">\(1\)</span> から始めて毎回二倍にすることだ。</p>
+<p>これらの言い方は互いに隔絶しているわけではない。<span class="math">\(\forall x\in\mathbb R,\ f(x)\geq0\)</span> という一つの文が、量化子、集合、関数、不等式を同時に使っている。</p>
+<p>これらは、先で学ぶところまで研究を続ければよい。次に定義に出会ったら、まずこう問うとよい。<strong>この文はいったい何を要求しているのか。</strong> 暗記は、読み終えてから覚えれば、きっと少し楽になる。</p>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="連続的なベクトル、離散的な記号" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/continuous_vectors_and_discrete_symbols.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/continuous_vectors_and_discrete_symbols.html">
+					<link rel="alternate" hreflang="zh-CN" href="../continuous_vectors_and_discrete_symbols.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/continuous_vectors_and_discrete_symbols.html">
+					<link rel="alternate" hreflang="en" href="../en/continuous_vectors_and_discrete_symbols.html">
+					<link rel="alternate" hreflang="ko" href="../ko/continuous_vectors_and_discrete_symbols.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>連続的なベクトル、離散的な記号 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../continuous_vectors_and_discrete_symbols.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/continuous_vectors_and_discrete_symbols.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/continuous_vectors_and_discrete_symbols.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/continuous_vectors_and_discrete_symbols.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/continuous_vectors_and_discrete_symbols.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">連続的なベクトル、離散的な記号</h1>
+	<time class="post-date" datetime="2026-09-06">2026年09月06日</time>
+	<p>「ファジー論理」という言葉に対する私の最初の印象は、小学校のころ見た一つのドキュメンタリーに由来する。具体的に何を扱っていたかはとうに忘れたが、テレビの中で「ちょっと暑い」「だいたい」といった日常的な言い回しが0から1の間の曲線として描かれていたことだけは覚えている。当時は驚いたものだ。機械は必ずしも黒か白かでなくてもよいのだし、言語に含まれるあいまいな部分も処理できるのだ、と。</p>
+<p>その後大学一年のときゲームAIの本を読んで、ニューラルネットワークとパーセプトロンに出会った。あの頃のゲームAIの本では、ニューラルネットワークと有限状態機械、ビヘイビアツリーを並べて説明することが多かった。パーセプトロンは本の中から分かれた道のように見えた。規則を一つずつ書くのではなく、データによって重みを調整するのだ。当時は深追いしなかったが、先日<a href="./about_perceptron.html">パーセプトロン</a>を書いた際に、その幾何学的意味と訓練過程をあらためて整理してみた。</p>
+<p>知識グラフが私の視野に入ったのはもっと後だ。昨年、大規模言語モデルのハルシネーションを緩和する方法を研究した際、私はそれを遡って確認できる外部の知識基盤として捉えた。モデルはパラメータの中の不安定な記憶だけを頼りに答えを書き続けてはならない。少なくとも、答えを明確な実体、関係、出典、時間に固定できなければならない。今年Palantirのオントロジーを研究して、認識はさらに深くなった。そこで関心を持つのはもはや「保管庫にどんな事実が保存されているか」だけでなく、組織がデータの中の対象・属性・関係を、現実の権限・プロセス・行動へどう接続するか、という点である。知識表現が意思決定に近づくと、問題は単に答えが合っているかどうかだけでなく、誰が何をもとに何をしたのか、間違ったときにどう遡及するのかをも含む。</p>
+<p>こうして整理すると、パーセプトロンと知識グラフがちょうど二つの世界観に対応していることに気づく。パーセプトロンの記事を書いたとき、私の手の中には常に連続した量があった。ピクセルは浮動小数点数で、重みは浮動小数点数で、重み付き和は浮動小数点数であり、勾配降下は連続した誤差曲面で下り方向を探すことである。たとえ最後にステップ関数を通って0か1だけを出力するとしても、パーセプトロンの腹の中の計算は始めから終わりまで連続的だ。</p>
+<p>知識グラフには<span class="math">\(0.847\)</span>のようなものはなく、それはこういう三つ組だ：</p>
+<div class="math">$$\langle \text{姚明},\ \text{效力于},\ \text{火箭队}\rangle$$</div>
+<p>辺があれば辺があるのであり、無ければ無い。それとパーセプトロンとの最も顕著な違いは、一方が「ニューラルネットワーク」、もう一方が「グラフ」という名前であることではなく、<strong>一方は主に連続空間で働き、もう一方はまず離散的な記号構造である</strong>という点にある。</p>
+<p>この文は単純に聞こえるが、追い込んでいくと一連の問いを引きずり出す。ファジー論理はどちらの側だ？大規模言語モデルが読んでいるのは明らかに離散的なトークンなのに、腹の中はどうして全部ベクトルなのか？知識グラフ埋め込みは、記号に「学習」をさせるのか、それとも計算の中で記号のもとの構造を溶かしてしまうのか？さらに、AIがとても流利な文を生成することと、それが真実のことを一言言うことの間には、一体何が違うのか？</p>
+<h2>パーセプトロン：差異を連続した方向へ写像する</h2>
+<p>パーセプトロンの核心の式は短い：</p>
+<div class="math">$$z = \mathbf{w}^\top\mathbf{x}+b$$</div>
+<p>画像にとって、<span class="math">\(\mathbf{x}\)</span>は長いピクセルの列、<span class="math">\(\mathbf{w}\)</span>は長い重みの列、<span class="math">\(z\)</span>は一つの実数である。訓練とは<span class="math">\(\mathbf{w}\)</span>と<span class="math">\(b\)</span>を絶えず改変して、異なるカテゴリのサンプルを超平面の両側に落とすことである。</p>
+<p>最も考察に値するのは「最後に二つのクラスに分けられた」ことではなく、中間にあるこの<span class="math">\(z\)</span>である。そこには「猫かどうか」といった読みうる意味はなく、ある方向に射影されたサンプルの数値でしかない。二つのサンプルはよく似ていればいいし、ある程度だけ似ても構わない。重みは0.1から0.1001へ滑らかに変わりうる。誤差は少しずつ下がりうる。システム全体は、世界の差異は定量でき、補間でき、局所的に修正できると前提している。まさにこれがニューラルネットワークの得手である。</p>
+<p>「7を七分、1を三分くらいに似せる」ピクセルの集まりは、人が明確な規則にまとめるのが難しい程度の差であるが、ネットワークは高次元空間の中でデータから直接方向を見つけ出す。代償は、「これは7だ」と言ったとき、モデルの中には「上の横線と右の縦線のせい」と直接読める規則が一つもないことである。重みも活性値もあるが、これらは通常の意味で人が読み解ける理由ではない。</p>
+<p>だからニューラルネットワークを単純に「ブラックボックス」と呼ぶのもあまり正確ではない。内部構造がないわけではない。内部構造の基本単位が、人が直接解釈できる命題ではなく、連続した数値関係であるだけである。</p>
+<h2>知識グラフ：ノード、関係、命題で世界を表す</h2>
+<p>知識グラフは別の道を行く。まず世界から実体と関係を切り分けられると仮定し、事実をグラフの辺として書き込む：</p>
+<div class="math">$$\langle \text{北京},\ \text{是首都},\ \text{中国}\rangle$$</div>
+<p>この表現において推論は構造に沿って展開される。「甲の父は乙、乙の父は丙」という事実に「父の父は祖父」という規則を添えれば、甲と丙の関係を導ける。各段階ははっきりしている。どの事実を使い、どの規則を当てはめ、どんな結論を得たか。これが幻覚緩和に関われる理由でもある。それは答えが真であることを根拠なく保証することはできないが、「モデルがそう言う」を点検できる一連の問いに書き換えられる。どの実体を指すのか？関係は存在するのか？証拠はどこから来たのか？どんな時間範囲で成立するのか？</p>
+<p>ただしグラフは現実をそのままデータベースに移し替えるものではない。実体をどう分割するか、関係にどう名付けるか、同じ人・デバイス・注文がシステムをまたいでも同じ対象とみなされるか、これらはすべてオントロジー設計が決断しなければならない選択である。Palantirのオントロジーを研究して強く印象に残ったのは、まさにこの選択をさらに業務対象と実行可能な操作へ接続している点だった。「対象」は単に表の中の一行のデータではなく、権限・プロセス・行動の文脈の中で使えなければならない。それが哲学的な意味でのオントロジーと必ずしも同じである必要はないが、一つ思い出させてくれる。世界をグラフとして整理するこのやり方は、決して中立的ではなく、システムが何を識別でき、誰が何をしてよいかを形作るのだ、と。</p>
+<p>これが記号システムの長所である。<strong>離散的であることは素朴であることを意味しない。むしろ精確に組み合わせられることを意味する。</strong>「父」「祖父」「〜の首都である」は再利用可能な単位である。文法と規則が残っている限り、見たことのない命題も組み立てられる。数学の証明、プログラミング言語、データベース問い合わせが頼りにするのはこうした能力だ。</p>
+<p>だが離散表現にも弱みがある。名前と境界に過敏すぎるのだ。グラフの中に「北京」と書かれ、ユーザーが「帝都」と入力すると、追加の知識がなければそれらは単に二つの別の文字列である。グラフの中に「だいたい首都」的な位置など、元々存在しない。現実の別名、誤り、文脈の変化は、どれもこの表現を苦しめる。</p>
+<p>この弱みは実はヴィトゲンシュタインがとうに掻いたところである。彼は『哲学研究』で二つの有名な言い方を残した。一つは「一つの言葉の意味は、その言語における使用にある」というもので、「帝都」が「北京」であるのは文字列一致のためではなく、その言葉を使う言語共同体の慣習のためである、と。もう一つは「家族類似」で、彼はさまざまな「ゲーム」を調べ、それらの間に共通の本質はなく、交差し重なる相似だけがあることを見出した。つまり、<strong>日常的な概念の多くは、本来自分の中に鋭い境界を持っていない</strong>、と。グラフがすべての概念に明確な名前と定義を要求することは、境界の曖昧な世界に離散の外套を無理やり着せることに等しく、苦しむのは当然である。</p>
+<p>ここでよくある混同を一つ防がねばならない。トークンが離散的だからといって、それがもう哲学的・論理的な意味での「記号」であるわけではない。大規模言語モデルのトークンはもちろん離散的な番号だが、番号そのものは安定した指示対象を保証せず、推論可能を保証せず、まして現実の対象に対応することを保証しない。トークンはコンピュータがテキストを分割する単位であり、記号は少なくとも識別可能で、組み合わせ可能で、検証可能な構造の中に置かれて初めて語れる。両者を「不連続」という理由だけで同一視してはならない。</p>
+<h2>ファジー論理は記号の妥協形態ではない</h2>
+<p>ファジー論理は両者の間にあって、特に誤解されやすい。</p>
+<p>ブール論理では「温度が高い」は真か偽のどちらかだが、ファジー論理はそれに帰属度を認める。たとえば30°Cの「高温」への帰属度は0.5、35°Cは0.8である。そして規則を書ける：</p>
+<blockquote>
+<p>もし温度が高く、かつ湿度が大きければ、ファンは速く回る必要がある。</p>
+</blockquote>
+<p>一見すると、ファジー論理は記号を連続化したように見える。しかしより正確な言い方はこうだ。それは「温度が高い」「湿度が大きい」「ファンが速い」といった読める概念と規則をそのまま保持し、ただ概念の境界を硬い切り替えから柔らかな移行へ変えただけなのである。帰属関数をどう描くか、規則をどう書くかは、やはり持ち出して審査し改変できる。</p>
+<p>入力が一つだけのファン・コントローラーで見るとより具体的だ。23.5°Cが「寒い」「快適」「暑い」三つの集合に同時に帰属する度合いがそれぞれ<span class="math">\(0\)</span>、<span class="math">\(0.75\)</span>、<span class="math">\(0\)</span>だとしよう。「快適」の規則は<span class="math">\(0.75\)</span>の強度で起動する。Mamdani推論は「ファン回転数は50%に等しい」とは直接言わず、まず「中速」の帰属関数を<span class="math">\(0.75\)</span>で平らに切り取る。起動したすべての規則の出力を点ごとに最大値をとったあと、重心法で精確な制御量を求める。この例の最終結果は50%だが、肝心なのはたまたま対称なこの数値ではなく、途中の過程が隠されていないことである。</p>
+<p><img alt="入力温度が23.5°Cのときの、ファジィ化、Mamdani規則の切り取り、集約、重心法による脱ファジィ化の全過程" src="./images/fuzzy-logic-demo.png"></p>
+<p>以下の疑似コードは全過程を概括している。まず温度が「寒い、快適、暑い」三つの集合に帰属する度合いを計算し、各<code>IF...THEN...</code>規則が前件の度合いで後件を制限する。次に各規則の出力を統合し、最後に合成曲線から重心を取る。こうして得られるのは、いくつかのハードコードされた段階ではなく、連続的に変わる回転数である。</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">triangle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">peak</span><span class="p">,</span> <span class="n">right</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="n">left</span> <span class="ow">or</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="n">right</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">peak</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">1.0</span>
+    <span class="k">return</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">left</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">peak</span> <span class="o">-</span> <span class="n">left</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">peak</span> <span class="k">else</span> <span class="p">(</span><span class="n">right</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">right</span> <span class="o">-</span> <span class="n">peak</span><span class="p">))</span>
+
+<span class="n">RULES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;冷&quot;</span><span class="p">:</span> <span class="s2">&quot;慢&quot;</span><span class="p">,</span> <span class="s2">&quot;舒适&quot;</span><span class="p">:</span> <span class="s2">&quot;中&quot;</span><span class="p">,</span> <span class="s2">&quot;热&quot;</span><span class="p">:</span> <span class="s2">&quot;快&quot;</span><span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">infer_fan_speed</span><span class="p">(</span><span class="n">temperature</span><span class="p">):</span>
+    <span class="n">degree</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;冷&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="mf">18.0</span> <span class="o">-</span> <span class="n">temperature</span><span class="p">)</span> <span class="o">/</span> <span class="mf">18.0</span><span class="p">)),</span>
+        <span class="s2">&quot;舒适&quot;</span><span class="p">:</span> <span class="n">triangle</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">,</span> <span class="mf">22.0</span><span class="p">,</span> <span class="mf">28.0</span><span class="p">),</span>
+        <span class="s2">&quot;热&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">temperature</span> <span class="o">-</span> <span class="mf">25.0</span><span class="p">)</span> <span class="o">/</span> <span class="mf">15.0</span><span class="p">)),</span>
+    <span class="p">}</span>
+    <span class="n">speeds</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">/</span> <span class="mi">10</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1001</span><span class="p">)]</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">speed</span> <span class="ow">in</span> <span class="n">speeds</span><span class="p">:</span>
+        <span class="n">speed_set</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;慢&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="mf">40.0</span> <span class="o">-</span> <span class="n">speed</span><span class="p">)</span> <span class="o">/</span> <span class="mf">40.0</span><span class="p">)),</span>
+            <span class="s2">&quot;中&quot;</span><span class="p">:</span> <span class="n">triangle</span><span class="p">(</span><span class="n">speed</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">70.0</span><span class="p">),</span>
+            <span class="s2">&quot;快&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">speed</span> <span class="o">-</span> <span class="mf">60.0</span><span class="p">)</span> <span class="o">/</span> <span class="mf">40.0</span><span class="p">)),</span>
+        <span class="p">}</span>
+        <span class="n">output</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">degree</span><span class="p">[</span><span class="n">before</span><span class="p">],</span> <span class="n">speed_set</span><span class="p">[</span><span class="n">after</span><span class="p">])</span>
+                          <span class="k">for</span> <span class="n">before</span><span class="p">,</span> <span class="n">after</span> <span class="ow">in</span> <span class="n">RULES</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">speed</span> <span class="o">*</span> <span class="n">mu</span> <span class="k">for</span> <span class="n">speed</span><span class="p">,</span> <span class="n">mu</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">speeds</span><span class="p">,</span> <span class="n">output</span><span class="p">))</span> <span class="o">/</span> <span class="nb">sum</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">infer_fan_speed</span><span class="p">(</span><span class="mf">23.5</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>  <span class="c1"># 50.0%</span>
+</code></pre></div>
+
+<p>だからそれはニューラルネットワークのように知識を重みの中に隠さず、知識グラフのすべての問題を解決するわけでもない。それは別の種類の不確かさを扱う。<strong>「事実が成立するか否か分からない」のではなく、日常的な概念には本来自分の中に明確な境界がない</strong>のだ。30°Cを高温とみなすかは、「北京が中国の首都か」とは同じ種類の問題ではない。前者には取り決め、場面、程度が必要であり、後者には主に事実の出典と時間的範囲が必要である。</p>
+<p>この区別は細かいが有用である。私たちはすべての「不確かさ」を何かにつけて確率と呼ぶ習慣があるため、かえって問題を混ぜてしまう。少なくとも一つは先に問える。それは概念の境界の曖昧さなのか、データノイズに起因する統計的不確かさなのか、あるいは事実そのものがまだ証明されていないのか。それに相応しい道具はそれぞれ違う。</p>
+<p>これは、今日なぜファジー論理を汎用AIの中心的な論点にする人がほとんどいないのかをも説明する。視覚、言語、推薦といった課題にはしばしば大量のデータがあり、エンドツーエンドで訓練されたニューラルネットワークの方が特徴や規則を学びやすい。ファジィシステムの帰属関数と規則は、人が設計・保守しなければならない。しかしデータが少なく、規則を操作者にはっきり説明しなければならず、制御器が滑らかな移行を必要とする場所では、それは時代遅れではない。それは大規模モデルから汎用知能の主導権を奪おうとするものではなく、領域の経験を実行可能で点検可能な制御ロジックとして書き記す方法なのである。</p>
+<h2>記号をベクトルへ写像する：橋か、代価か？</h2>
+<p>今日最もよくある妥協案は、離散構造を連続的なベクトルへ写像することである。</p>
+<p>知識グラフ埋め込みは実体と関係にベクトルを学習させ、言語モデルはトークンを埋め込みへ変え、検索強化生成（RAG）はまず外部文書を検索し、生成モデルが言語を構成する。こうするのは実用的である。連続空間は類似を見つけ、欠けた部分を補い、ノイズに耐えるのが得意であり、離散的な文書・データベース・グラフは逆に出典と制約を提供できる。</p>
+<p>しかし「融合」という言葉は軽々しすぎて、代価を覆い隠しやすい。「北京」「首都」「中国」を三つの浮動小数点数に変えると、機械はたしかに類似性を計算しやすくなるが、もはやもとの離散関係を自然に保持しない。ベクトル距離が近いのは意味が近いからかもしれないし、単に訓練コーパスの中でいっしょによく現れたからかもしれない。それはグラフの中の辺のように、そこに置いてあるだけで照合できる事実ではない。</p>
+<p>だから私は今、このような技術を統一ではなく翻訳として見たい。記号からベクトルへの翻訳は、学習可能性とエラー許容と引き換えにする。ベクトルから読めるテキストや規則への翻訳は、説明と照合と引き換えにする。翻訳が忠実かどうかは、「モデルが賢そうに見える」で判断できず、やはり個別の課題に戻らねばならない。</p>
+<p>たとえば検索・推薦では、「だいたい同じ意味」は普通ちょうど望ましいものだ。しかし医療診断、法的条項、財務数値の中の「だいたい」は大きな事故につながりかねない。ベクトル空間が連続的だからといって、すべての問題をそこへ押し込めるわけではない。</p>
+<h2>金観濤が提起した問題：流暢さだけでは、なぜ足りないのか</h2>
+<p>以上はまだAIの技術的な言語である。金観濤の近年の『消えた真実』『真実と仮想』を読んだとき、私は一層避けにくい問題に出くわした。<strong>記号の列が仮に完全に理解可能だとして、それがどうして真実なのか？</strong></p>
+<p>ここで金先生の「真実性哲学」に代わって完全な結論を下したいわけではない。その体系は直接原書を読まねばならない。二、三の二次的な概括で過度に単純化したり、ひいては歪めたりしやすいからだ。だがその中の一条の手がかりをAIと並べて見ると、確かになるほど示唆的である。記号システム、経験、主体の参与は、どれも容易には他に還元されない。</p>
+<p>数学の公式は比較的閉じた規則の中で検証できる。実験の結論には再現可能な操作と観察が必要である。自然言語の中の一文は、話し手、場面、約束、行動、責任までをも巻き込む。それらは皆記号を用いるが、同じ種類の「真」ではない。</p>
+<p>これはちょうど大規模言語モデルの核心的な境界を示している。モデルは「真実らしい」文を非常に巧みに書き継げる。なぜなら、それは人類がテキストの中で語、概念、議論をどう接続するかを学んでいるからだ。しかしそこには本来の実験装置がなく、話すことについて自分で責任を負う必要もなく、一文を間違えたからといって自動的に現実のフィードバック補正を受けることもない。存在しない論文を引用しうるのは、嘘をつきためではなく、「妥当な引用らしいもの」の方が「立ち止まって知らないと認める」よりも生成確率的にずっと簡単に生成されうるからである。</p>
+<p>これはAIの出力が必然的に真実でないという意味ではない。検索、データベース、ツール呼び出し、人手による再検討を組み合わせたあとでは、出力は立ち行く。ただその真実は「言語モデルが文をなめらかに書いた」に由来するのではなく、それが外部世界と築いた照合の連鎖に由来する。資料はどこから来たのか、バージョンは何か、誰が再検討できるのか、間違いはどう直すのか。</p>
+<p>どうしてもたとえ話を借りるなら、こう言いたい。モデルは両岸をつなぐ橋そのものではなく、せいぜいレンガ積みの上手な職人だ。レンガをきれいに積めたからといって、橋が実際に通じているということにはならない。</p>
+<h2>冒頭の言葉へ戻って</h2>
+<p>「記号は不連続である」という言葉は、今なら少し完全に言える：</p>
+<ul>
+<li>記号の離散性は、それを精確に引用し、組み合わせ、推論し、検証できるようにする。</li>
+<li>ベクトルの連続性は、相似、漸変、ノイズを表現し、データから学べるようにする。</li>
+<li>ファジー論理は、いくつかの概念の境界は本来一刀両断ではないことを我々に思い出させる。</li>
+<li>真の問題は前三者より一つ多い：これらの表現が最終的に現実の行為、観察、責任によってどう縛られるか、ということだ。</li>
+</ul>
+<p>私はこれの方が、「記号主義とコネクショニズムのどちらが勝つか」という問い方に意味があると考える。人の脳と社会は決して一つの表現だけを選んできたわけではない。私たちは住所、定理、契約書をはっきりと言わねばならない一方で、顔、口調、どことなくおかしい傾向を感覚で見抜かねばならない。AIも同じだ。本当に難しいのは、ベクトルに記号を置き換えさせたり、規則にデータを置き換えさせたりすることではなく、いつ連続でなくてはならず、いつ離散でなくてはならず、いつ立ち止まって現実へ戻って検証しなくてはならないかを知ることである。</p>
+<p><strong>参考文献</strong></p>
+<ul>
+<li>Frank Rosenblatt, <em>The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</em>, 1958</li>
+<li>Lotfi A. Zadeh, <em>Fuzzy Sets</em>, 1965</li>
+<li>金観濤, 『消えた真実』『真実と仮想』</li>
+<li>ルートヴィヒ・ヴィトゲンシュタイン, 『哲学研究』</li>
+<li>Stuart Russell, Peter Norvig, 『人工知能：現代的アプローチ』（知識表現、論理推論、機械学習に関する章）</li>
+<li>Palantirドキュメント, <em>Ontology</em>（業務対象、関係、行動に関する製品向けオントロジー・モデル）</li>
+</ul>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

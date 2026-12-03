@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="Intel 하이브리드(大/小 코어) CPU의 Windows 최적화" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ko/optimizing_intel_hybrid_architecture_cpu_on_windows.html" />
+					<link rel="alternate" hreflang="ko" href="../ko/optimizing_intel_hybrid_architecture_cpu_on_windows.html">
+					<link rel="alternate" hreflang="ja" href="../ja/optimizing_intel_hybrid_architecture_cpu_on_windows.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/optimizing_intel_hybrid_architecture_cpu_on_windows.html">
+					<link rel="alternate" hreflang="en" href="../en/optimizing_intel_hybrid_architecture_cpu_on_windows.html">
+					<link rel="alternate" hreflang="zh-CN" href="../optimizing_intel_hybrid_architecture_cpu_on_windows.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Intel 하이브리드(大/小 코어) CPU의 Windows 최적화 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ko/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="../optimizing_intel_hybrid_architecture_cpu_on_windows.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/optimizing_intel_hybrid_architecture_cpu_on_windows.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/optimizing_intel_hybrid_architecture_cpu_on_windows.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/optimizing_intel_hybrid_architecture_cpu_on_windows.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/optimizing_intel_hybrid_architecture_cpu_on_windows.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Intel 하이브리드(大/小 코어) CPU의 Windows 최적화</h1>
+	<time class="post-date" datetime="2026-07-13">2026년 07월 13일</time>
+	<p>Windows의 숨겨진 전원 설정을 고쳐, 시스템이 큰 코어(P 코어, 성능 코어)를 우선 사용하도록 강제한다.</p>
+<h2>숨겨진 전원 옵션을 열기</h2>
+<p><strong>관리자 권한</strong>으로 명령 프롬프트(CMD) 또는 PowerShell을 실행하고, 다음 명령을 차례대로 입력하고 엔터를 누른다:</p>
+<div class="highlight"><pre><span></span><code>powercfg<span class="w"> </span>-attributes<span class="w"> </span>SUB_PROCESSOR<span class="w"> </span>7f2f5cfa-f10c-4823-b5e1-e93ae85f46b5<span class="w"> </span>-ATTRIB_HIDE
+powercfg<span class="w"> </span>-attributes<span class="w"> </span>SUB_PROCESSOR<span class="w"> </span>93b8b6dc-0698-4d1c-9ee4-0644e900c85d<span class="w"> </span>-ATTRIB_HIDE
+powercfg<span class="w"> </span>-attributes<span class="w"> </span>SUB_PROCESSOR<span class="w"> </span>bae08b81-2d5e-4688-ad6a-13243356654b<span class="w"> </span>-ATTRIB_HIDE
+</code></pre></div>
+
+<h2>전원 계획 설정을 고치기</h2>
+<p>"제어판"-"하드웨어 및 소리"-"전원 옵션"을 열고, 현재 사용 중인 전원 계획(예: "균형") 옆의 "계획 설정 변경"-"고급 전원 설정 변경"을 클릭한다.</p>
+<p>목록에서 "프로세서 전원 관리"를 찾아 펼치면, 새로 나타난 세 개의 옵션을 볼 수 있다:</p>
+<p>"적용되는 이기종 전략": "이기종 전략 0 사용"으로 설정한다.</p>
+<p>"이기종 스레드 스케줄링 전략": "고성능 프로세서 우선"으로 설정한다.</p>
+<p>"이기종 단기 실행 스레드 스케줄링 전략": "고성능 프로세서 우선"으로 설정한다.</p>
+<p><img alt="전원 옵션" src="./images/power-options.jpg"></p>
+</div>
+		</div>
+	</body>
+</html>

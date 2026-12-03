@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="自作レトロ機のグラフィック方案" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/ways_to_build_retro_graphics.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/ways_to_build_retro_graphics.html">
+					<link rel="alternate" hreflang="zh-CN" href="../ways_to_build_retro_graphics.html">
+					<link rel="alternate" hreflang="en" href="../en/ways_to_build_retro_graphics.html">
+					<link rel="alternate" hreflang="ko" href="../ko/ways_to_build_retro_graphics.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/ways_to_build_retro_graphics.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>自作レトロ機のグラフィック方案 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../ways_to_build_retro_graphics.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/ways_to_build_retro_graphics.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/ways_to_build_retro_graphics.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/ways_to_build_retro_graphics.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/ways_to_build_retro_graphics.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">自作レトロ機のグラフィック方案</h1>
+	<time class="post-date" datetime="2026-09-03">2026年09月03日</time>
+	<p><a href="../ja/about_some_oldschool_gpus.html" title="いくつかの初期グラフィック/ビデオチップの情報を集めた">前回の記事</a>は、初期の家庭用コンピュータとゲーム機のグラフィック/ビデオチップを収集・整理したもので、当時の目的は自作ノスタルジックスタイルの<a href="https://en.wikipedia.org/wiki/Home_computer" title="ここでの「家庭用コンピュータ」は英語で「Home Computer」。1970年代末に登場し、1980年代に大流行した個人用コンピュータを特に指す。">家庭用コンピュータ</a>を準備することだった。ここ数年も資料を収集し続け、関心は「歴史上どんなチップがあったか」から「今日実際に手を動かすなら、グラフィック部分にはどんな実践的路線があるか」へと移った。本稿はその続編で、それらの方案を記録する。</p>
+<h2>一、まず考えよう：PPUはいったい何をしているのか</h2>
+<p><a href="https://en.wikipedia.org/wiki/Nintendo_Entertainment_System" title="任天堂ファミコン（红白机）">ファミコン</a>のPPU（2C02）を例に取ると、その核心の仕事はいくつかのブロックに分解できる。</p>
+<table>
+<thead>
+<tr>
+<th>モジュール</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>タイミングジェネレータ</td>
+<td>341ドット×262走査線（NTSC）、21.477MHzクロック、HBlank/VBlankを生成</td>
+</tr>
+<tr>
+<td>背景レンダラ</td>
+<td>8サイクルごとにネームテーブル→属性テーブル→パターンテーブルを取り出し、シフトレジスタでピクセルを直列出力</td>
+</tr>
+<tr>
+<td>スプライトレンダラ</td>
+<td>各走査線ごとにOAMエントリ64個を事前スキャンし、最大8個を選び、それぞれがシフトレジスタを保持</td>
+</tr>
+<tr>
+<td>ピクセルシンセサイザ</td>
+<td>背景/スプライトの優先順位調停、32バイトパレットRAMを参照</td>
+</tr>
+<tr>
+<td>CPUインタフェース</td>
+<td>レジスタ8個（<span class="math">\(2000-\)</span>2007）、ダブルバイトラッチ、OAM DMA</td>
+</tr>
+</tbody>
+</table>
+<p>この役割分担を理解すれば、以降の各路線はすべて「これらのブロックをどんな手段で再実装するか」と見なせる。</p>
+<p><img alt="互換機（Famiclone）のマザーボード：中央の2つのUMC（联华电子）製チップが、それぞれ複製されたCPU（UA6527P）とPPU（UA6538）" src="./images/umc-famiclone-chipset.jpg"></p>
+<p>当時のPPUの機能は、全体を複製できるほど単純だった。UMC（联华电子）のUA6527P（2A03 CPUの複製）とUA6538（2C02 PPUの複製）は、当時無数のファミコン互換機の標準チップセットであり、上の図は互換機のマザーボードで、中央にUMC製チップが2つ、両脇に現代（Hyundai）のRAMが2つある。その後、これらの複製チップはさらに単一の「牛糞（COB）パッケージ」NES-on-a-Chipに集約された。これは今日のFPGAでPPUを再現することが完全に現実的であることを、傍目から示してもいる。（図：Wikimedia Commons、Socram8888撮影、CC BY 3.0）</p>
+<h2>二、路線1：FPGAでPPUを再現</h2>
+<p>これが現在最も主流の路線である。<a href="https://github.com/MiSTer-devel/Main_MiSTer" title="MiSTer FPGAレトロコンピューティングプロジェクト">MiSTer</a>プロジェクトのNES、SNES、Genesisコアは、本質的にすべてVerilog/VHDLで当時のチップを書き直したものだ。</p>
+<p>FPGAでNES PPUを実装する要点：</p>
+<ul>
+<li>クロックは21.477272MHz（NTSCの色副搬送波の6倍）</li>
+<li>背景レンダリングは古典的な4段パイプライン：ネームテーブルバイト→属性バイト→パターン下位→パターン上位、8サイクルごとに1タイル</li>
+<li>スクロールはLoopyレジスタ（15ビットVRAMアドレス）で実現し、ファインXスクロールは別途3ビット</li>
+<li>スプライトは2段階：走査線の合間でOAM評価（64中8選択）、可視区間でスプライトごとにシフト出力</li>
+<li>パレット参照後に直接RGBへ変換してVGA/HDMIを出力し、NTSCの複合ビデオをシミュレートする必要はない</li>
+</ul>
+<p>よくある落とし穴：スプライト0ヒットのサイクル単位タイミング、パレットミラーリング（<span class="math">\(3F10が\)</span>3F00へミラーリング）、非VBlank期間に$2007を読むとバッファ値が返る。NESゲームはPPUのサイクル単位の挙動に極めて敏感で、粗雑な実装は画面を点灯させることはできてもゲームを正しく走らせられない。</p>
+<p>FPGA路線の天井は、古いチップの再現にとどまらない。後半の九節で、FPGA GPUを現代レベルに引き上げたプロジェクトを専門に扱う。</p>
+<h2>三、路線2：ディスクリートロジック＋Blitter —— GameTankの答え</h2>
+<p><a href="https://gametank.zone/" title="GameTank：74シリーズのロジックチップで作られたオープンソース8ビットゲーム機">GameTank</a>は全く異なる発想を提供する。<strong>PPUを作らない。フレームバッファとBlitterを作る。</strong></p>
+<p><img alt="GameTank本体にカートリッジを差し込み、コントローラを接続し、RCA経由でCRTテレビにブート画面を表示" src="./images/gametank-with-crt.jpg"></p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>構成</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>W65C02S @ 3.5MHz</td>
+</tr>
+<tr>
+<td>フレームバッファ</td>
+<td>128×128、1ピクセル1バイト、ダブルバッファ、32KBデュアルポートSRAMを共有</td>
+</tr>
+<tr>
+<td>グラフィックアクセラレーション</td>
+<td>Blitterハードウェアコピーエンジン、3.5MB/s、透明色とフリップをサポート</td>
+</tr>
+<tr>
+<td>グラフィックスソース</td>
+<td>512KB RAMにスプライト/タイルデータを格納</td>
+</tr>
+<tr>
+<td>出力</td>
+<td>NTSC複合ビデオ、200色パレットをハードコード</td>
+</tr>
+<tr>
+<td>オーディオ</td>
+<td>2つ目のW65C02S @ 14MHz + 4KB RAM + DAC</td>
+</tr>
+<tr>
+<td>ロジック実現</td>
+<td>74シリーズスルーホールチップのみ、FPGAなし、MCUなし</td>
+</tr>
+</tbody>
+</table>
+<p>その設計哲学は次の通り。解像度が十分に小さければ（128×128はわずか16KB）、毎フレーム背景を完全に描き直すコストは低く、1つの高速Blitterで従来のPPUの背景タイルデコーダとスプライト評価器を代替できる。ハードウェアは大幅に簡素化され、その代償としてCPUが能動的に描き直しを構成しなければならない。NESのようにレジスタを設定したきりにできない。</p>
+<p>このアーキテクチャはNESよりAtari Lynxに近い。利点は、すべてのチップをDigi-KeyやMouserで新しいスルーホール部品として購入でき、筐体全体を手作業ではんだ付けできることだ。</p>
+<h2>四、路線3：現代の「既製PPU」 —— Bridgetek EVE</h2>
+<p>「チップが市販されていて、機能がPPUに似るがはるかに強力」な方案が欲しいなら、現在唯一ぴったり合う商品チップはBridgetek（FTDI）のEVEシリーズ（Embedded Video Engine）だ。</p>
+<table>
+<thead>
+<tr>
+<th>型番</th>
+<th>世代</th>
+<th>解像度</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FT810-FT813</td>
+<td>EVE2</td>
+<td>800×600</td>
+<td>立創（LCSC）・Mouserで販売</td>
+</tr>
+<tr>
+<td>BT815/BT816</td>
+<td>EVE3</td>
+<td>800×600</td>
+<td>ASTCテクスチャ圧縮、外部NOR Flashを追加</td>
+</tr>
+<tr>
+<td>BT817/BT818</td>
+<td>EVE4</td>
+<td>1280×800</td>
+<td>AEC-Q100車載グレードあり</td>
+</tr>
+</tbody>
+</table>
+<p>EVEは<strong>ディスプレイリスト（Display List）アーキテクチャ</strong>だ。MCUがSPIで高度なコマンド（「X, Yにハンドル3のビットマップを描け」）を送ると、チップ内部でレンダリング、合成、タイミング生成、出力を自動的に完了し、主MCUはピクセルに一切触れない。理念上「CPUがOAMを書き、PPUが自動でレンダリング」と非常によく似ているが、規模が数十倍大きい上、オーディオPWM出力とタッチスクリーン制御も付いている。注意すべき実際上の制約がいくつか：ディスプレイリストには2048項目の上限（FT81x）、ベアチップはQFPパッケージで手はんだ付けが難しい、一般人が買うのは画面付きモジュール（Riverdi、New Havenなど、$30-80）であり、EVEは3.3Vデバイスなので5Vの6502システムに接続するにはレベル変換が必要だ。</p>
+<p>この「弱い主MCU＋SPI＋専用グラフィックエンジン」というパターンは紙上の空想ではない。量産レベルの先例がある。James Bowmanの<a href="https://excamera.com/sphinx/gameduino2/" title="Gameduino 2：FT800グラフィック拡張ボード、James Bowman">Gameduino 2/3</a>はFT800/FT810にArduino（ATmega328 @ 16MHz）を組み合わせたもので、Kickstarterで3世代にわたり量産され、主MCUの演算能力はW65C02Sと同じ程度だ。Bowmanは<a href="http://excamera.com/files/gd2book_v0.pdf" title="The Gameduino 2: Tutorial, Reference and Cookbook、著者公式サイトの無料PDF">《The Gameduino 2: Tutorial, Reference and Cookbook》</a>も著し、EVEのディスプレイリストプログラミングを体系的に解説している。著者の公式サイトで無料PDFが公開されている。</p>
+<p><img alt="Gameduino 2：FT800ディスプレイ拡張ボードがArduinoに重なり、サンプルプログラムを実行" src="./images/gameduino2-shield.jpg"></p>
+<p><img alt="《The Gameduino 2: Tutorial, Reference and Cookbook》の表紙。4枚のGameduino画面で書名を組み出す" src="./images/gameduino2-book-cover.jpg"></p>
+<p>公平に言って、6502とEVEの二つの界隈は現在ほとんど交わっていない。EVEのエコシステムはほぼすべてArduino/ESP32/STM32といった現代のMCUにあり、6502+EVEの公開された完成プロジェクトは見つけられていない。ただし6502側で65C22 VIAを使ってSPIをソフトウェアシミュレーション（SDカード接続）することは、自作機コミュニティの標準作業であり、両側とも成熟しているので、組み合わせる上で原理的な障害はない。</p>
+<p>W65C02Sと組み合わせてゲーム機を作る際の唯一の壁は、6502にSPIコントローラがないことであり、解決策は三つ：</p>
+<ol>
+<li>65C22 VIAによるソフトウェアSPIシミュレーション：約50-200Kbps、プロトタイプ可用、数百バイトのディスプレイリストが1フレームでかろうじて30fps</li>
+<li>安価なCPLD一台で6502のI/O空間にSPIブリッジをマッピング：1-4Mbps、CPU負荷ほぼゼロ、<strong>推奨</strong></li>
+<li>W65C816SまたはFPGAバスブリッジでQSPI：行き過ぎた設計</li>
+</ol>
+<p>典型的なレトロゲームの場面（背景レイヤ＋スプライト20個＋UI文字）では、フレームあたりのディスプレイリストが約500バイトで、SPIが1Mbps以上なら全く圧迫されない。この路線の開発難易度はFPGAやディスクリートロジックよりはるかに低い。6502+EVEはまだ誰も踏み込んでいないが、Gameduino 3世代の量産製品が土台となるアーキテクチャパターンがあるため、私は新人が最も挑戦する価値のある組み合わせだと思う。</p>
+<h2>五、路線4：中古VDP</h2>
+<p>どうしても「本物のVDP」を使いたいなら、中古部品を探すしかない。性能、ドキュメント、入手可能性を総合すると、順位は次の通り。</p>
+<table>
+<thead>
+<tr>
+<th>チップ</th>
+<th>用途</th>
+<th>評価</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yamaha V9958</td>
+<td><a href="https://en.wikipedia.org/wiki/MSX" title="MSXコンピュータ">MSX</a>2+/Turbo R</td>
+<td><strong>最優先</strong>。8ビット時代最強の量産VDPのひとつ、512×424、ハードウェアスクロール、19268色YJKモード、走査線ごとのスプライト点滅制限なし。公式データシートあり</td>
+</tr>
+<tr>
+<td>Yamaha V9938</td>
+<td>MSX2</td>
+<td>V9958の前世代、中古部品がより多く安い、YJKと水平スクロールなし</td>
+</tr>
+<tr>
+<td>TI TMS9918A</td>
+<td>TI-99/4A、ColecoVision、MSX1</td>
+<td>VDPの始祖だが、ほとんどの指標がNES PPUより弱い（16色、1ライン4スプライト）。教育用</td>
+</tr>
+<tr>
+<td>Sega 315-5313</td>
+<td><a href="https://en.wikipedia.org/wiki/Sega_Genesis" title="セガMD">MD</a></td>
+<td>性能は高いが、公式ドキュメントなし、QFPのはんだ剥がしが難しい、68000級のバスタイミングを要求、DIYリスク高</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Yamaha V9938チップ（©1984、ASCII/MSXシルク）" src="./images/yamaha-v9938.png"></p>
+<p><img alt="Yamaha V9958チップ（©1988）" src="./images/yamaha-v9958.png"></p>
+<p>V9958/V9938は標準的なパラレルバス周辺装置で、6502がレジスタを直接読み書きでき、SPIブリッジは不要だ。これらはVRAMを内蔵しないため、44256/41464などのDRAMを外付する必要がある。購入時には、サブボードにはんだ付けされたままの中古部品を買うのがベアチップより扱いやすい。この路線の実現可能性にも実物の先例がある。だれかがC64向けの完全な<a href="https://github.com/vossi1/c64-v9958-card" title="c64-v9958-card：C64向けYamaha V9958オープングラフィックカード">V9958グラフィックカード</a>（オープンハードウェア、拡張スロットに差すだけで使える）を作り、RC2014コミュニティにも既製のV99x8ビデオモジュールキットがある。</p>
+<h2>六、なぜアーケードチップに手を出してはいけないのか</h2>
+<p>アーケードは別の道を歩む。<strong>汎用VDPはなく、すべてカスタムASICだ。</strong></p>
+<ul>
+<li>Capcom CPS1のRicoh CPS-A-01：ドキュメントなし、故障率が高く、コミュニティはいまだにFPGAで逆設計して再構築中</li>
+<li>Sega System 16のYM7101：本質的にはMD VDPのアーケード強化版だが、中古部品はほぼ絶滅</li>
+<li>SNK Neo GeoのLSPC2-A2+PRO-B0チップセット：最も急進的な設計——<strong>ハードウェア背景レイヤがなく、すべての画面（背景を含む）が垂直スプライトの帯で全面に組み立てられている</strong>、4つのラインバッファで点滅のない高密度出力を実現、スプライト380個、同時4096色。理念は驚くべきものだが、チップセット全体が専用のVRAM/ROM体系に依存しており、単体で切り出して単独使用することはできない。</li>
+</ul>
+<p>カスタムASICにはデータシートがなく、タイミングが複雑で、ピンが多く、壊れても代替部品を買う場所がない。個人のDIYでは手を出すべきではない。</p>
+<h2>七、分かれ道：2Dスプライトを四角形に歪める —— セガサターンの3D</h2>
+<p>「2Dハードウェアで3Dをどう間に合わせるか」を挙げるなら、<a href="https://en.wikipedia.org/wiki/Sega_Saturn" title="セガサターン">サターン</a>が最も単独で論じる価値のある事例だ。そのVDP1は<strong>まったく三角形を描かない</strong>。描くのは「歪みスプライト」（Distorted Sprite）——テクスチャマップの2Dスプライトを、任意の4点で囲まれた四角形に歪めるものだ。サターンのゲームにおけるすべての「ポリゴン」は、このような四角形スプライトである。幾何部分（変換、ライティング、ソート）はすべてデュアルSH-2のソフトウェアが担当し、VDP1は塗りつぶしだけを行う。</p>
+<p><img alt="《VR戦士Remix》キャラクターのワイヤーフレームモデル。モデルが完全に四角形で組み立てられているのがはっきり見える" src="./images/saturn-vf-quads.png"></p>
+<p><img alt="同じ場面の最終レンダリング結果：四角形にテクスチャを貼ると、普通の3D画面になる" src="./images/saturn-vf-final.png"></p>
+<p>上の二枚は同じ例（《VR戦士Remix》1995）だ。テクスチャを外すと、キャラクターモデルは完全に四角形で組み立てられている。VDP1がテクスチャを各四角形に歪めて貼り付け、そこへVDP2が描いた2D背景レイヤを重ねると、下の最終画面になる。（スクリーンショットは<a href="https://www.copetti.org/writings/consoles/sega-saturn/" title="Sega Saturn Architecture - A Practical Analysis, Rodrigo Copetti">copetti.orgのサターンアーキテクチャ分析</a>）</p>
+<p>このアーキテクチャは一連の連鎖反応をもたらす。</p>
+<ul>
+<li><strong>Zバッファがない</strong>。遮蔽関係はCPUソート（画家のアルゴリズム）に依存するため、複雑な場面でミスしやすい</li>
+<li><strong>四角形が同一平面でないと歪む</strong>。そのためモデラーは意図的にモデルを規則的に分割しなければならない</li>
+<li><strong>ハードウェアクリッピングがない</strong>。頂点が画面外に出るとスプライトが誤って伸ばされるため、ソフトウェアでの事前クリッピングが必要</li>
+<li><strong>半透明がうまくできない</strong>。多くのゲームがチェッカーの網目（Mesh）で半透明を装う</li>
+</ul>
+<p>皮肉なことに、セガ自身のアーケード（Model 1/2）は本物のポリゴンハードウェアを使っていたのに、家庭用機では逆にスプライト歪み路線へ後退した。これがサターンの3D表現力がPS1に敗けた構造的な理由の一つだ。</p>
+<p>同じ「2Dハードウェアで3D」路線を歩んだもの：</p>
+<table>
+<thead>
+<tr>
+<th>プラットフォーム</th>
+<th>手法</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3DO</td>
+<td>CELエンジンで四角形Celを描く。同様に三角形なし、Zバッファなし</td>
+<td>サターンに最も近い発想</td>
+</tr>
+<tr>
+<td>Sega 32X</td>
+<td>フレームバッファ＋デュアルSH-2のソフトウェアレンダリング</td>
+<td>ハードウェアは画像出力だけ、3DはすべてCPU</td>
+</tr>
+<tr>
+<td>Super Scalerアーケード</td>
+<td>多数のスプライトをハードウェアで拡大/回転させて奥行きをシミュレート</td>
+<td>《Space Harrier》《Out Run》、疑似3Dの先駆け</td>
+</tr>
+<tr>
+<td>SNES Mode 7</td>
+<td>単層背景にアフィン変換（回転/拡大/透視）</td>
+<td>《F-Zero》《マリオカート》の地面</td>
+</tr>
+<tr>
+<td>GBAアフィンレイヤ</td>
+<td>Mode 7の正当な後継。各走査線で行列を変更可能</td>
+<td>後半の十節参照</td>
+</tr>
+<tr>
+<td>Neo Geo</td>
+<td>すべてのスプライトで背景を構成</td>
+<td>前の節参照。3Dはやらないが理念を同じくする</td>
+</tr>
+</tbody>
+</table>
+<p>それらの共通点はこれだ。<strong>ハードウェアは2Dプリミティブ（スプライト、背景レイヤ）だけを提供し、第三の次元はソフトウェアかプレイヤーの脳内補完に依存する。</strong> PS1の「GTEが幾何を計算し、GPUが三角形を描く」という組み合わせが現れた後、この分かれ道は終焉を迎えた——本物のポリゴンラスタライザが家庭用機に入るほど安くなると、歪みスプライトは存在理由を失った。</p>
+<h2>八、CPUの組み合わせ：6502、68000、SuperH</h2>
+<p>グラフィック方案が決まれば、主CPUの選択にもいくつか興味深い手がかりがある。</p>
+<p><strong>6502と68000は、同じ門から出た二つの極端である。</strong> 6502の父Chuck PeddleはMotorola 6800プロジェクトの核心メンバーであり、低価格路線を主張したが受け入れられずMOSへ去り、より少ないトランジスタで1桁安い6502を作った。68000はMotorolaの高級市場への回答である。16個の32ビットレジスタ、直交命令セット、「最もRISCに似たCISC」と揶揄されたが、確かにCISCだ（可変長命令、マイクロコード、メモリ-メモリ演算をすべて備える）。両者は競争することがほとんどなく、むしろ同じ機種で組になることが多かった。Commodore 64は6510を、Amigaは68000に6502系列をキーボード制御用として組み合わせた。</p>
+<p><strong>SuperHは純粋な日本血統である。</strong> 日立が1992年に自社開発した32ビットRISCで、最大の特徴は16ビット固定長命令がもたらす高いコード密度だ。SH-2（<a href="https://en.wikipedia.org/wiki/Sega_Saturn" title="セガサターン">サターン</a>デュアルコア28.6MHz）、SH-4（<a href="https://en.wikipedia.org/wiki/Dreamcast" title="セガDreamcast">Dreamcast</a> 200MHz、128ビットFPU 1.4GFLOPS）が二度にわたりゲーム機の頂点に登り、SH-5の64ビット試みが失敗した後、ルネサスに収められて車載MCUの主力となり、近年はオープンソースのソフトコアJ-Coreの形で新たな生命を得た。DreamcastのSH-4は浮動小数点が十分に強力だったため、SEGAはCPUにT&amp;Lをソフトウェアで処理させ、PowerVR2にはタイルラスタライズだけを任せた。これは再びあの法則を裏付ける。<strong>幾何処理（T&amp;L）はCPUに任せられるが、ピクセル塗りつぶしには必ず専用ハードウェアが必要だ。</strong> サターンもDCもそうであり、Voodooもそうであり、GBAのアフィンレイヤもそうだった。</p>
+<p><strong>68kは今日も生きているが、すでにレガシー状態だ。</strong> デスクトップラインの68020→68060は90年代半ばにPowerPCに敗れた。組み込みラインは生き残った：Palm PilotのDragonBall、今もNXPが供給するColdFire（新規顧客には実質推奨されない）。より活発なのはFPGAソフトコア（TG68、FX68K。MiSTerのAmiga/Genesisコアの下層はまさにそれら）とApollo Teamの68080である。AmigaのVampireアクセラレータカードに載る、スーパースカラでAMMX SIMD拡張を備えたあの「現代68k」は、「もしMotorolaが見捨てていなければ」という並行世界の答えだ。</p>
+<h2>九、現代FPGA GPUの基準：FuryGpu</h2>
+<p>FPGA路線の天井の事例は<a href="https://furygpu.com/" title="FuryGpu：個人が開発したFPGA PCIe外付けグラフィックカード">FuryGpu</a>だ。一人の人物が4年近くを費やし、Xilinx Zynq UltraScale+（Kria SoM）上でゼロからPCIeの外付けグラフィックカードを作り、Quakeを走らせられるようにした。</p>
+<p><img alt="FuryGpuの実物グラフィックカード。中央はファン付きのKria SoM、ゴールドフィンガーはPCIeインタフェース、ブラケットにはHDMIとDP出力端子" src="./images/furygpu-card.jpg"></p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>仕様</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>アーキテクチャ</td>
+<td>固定機能Tile-Basedラスタライザ、プログラム可能なシェーダーなし</td>
+</tr>
+<tr>
+<td>クロック</td>
+<td>480MHz</td>
+</tr>
+<tr>
+<td>ラスタライザ</td>
+<td>並列Rasterizer 4個、2×2 Quad</td>
+</tr>
+<tr>
+<td>テクスチャ</td>
+<td>Rasterizerごとにテクスチャユニット1個、バイリニア、Mipmap；4-way set associative 512KBテクスチャキャッシュ</td>
+</tr>
+<tr>
+<td>ホストインタフェース</td>
+<td>PCIe + 自前のWindows WDDMカーネルドライバ</td>
+</tr>
+<tr>
+<td>API</td>
+<td>独自のFuryGL、明示的なコマンドバッファ/キュー投入、Vulkan風シェル＋固定機能カーネル</td>
+</tr>
+</tbody>
+</table>
+<p>記録に値する判断がいくつか：</p>
+<p><img alt="Diamond Monster 3D、すなわち3dfx Voodoo Graphics（Voodoo 1）アクセラレータカード。左上に象徴的なVGAパススルーケーブル" src="./images/voodoo1-diamond-monster3d.jpg"></p>
+<ul>
+<li><strong>それは「スーパーVoodoo 1」の精神的な続編だ。</strong> どちらも固定機能、シェーダーなし、CPUソフトT&amp;L＋GPUハードラスタライズという分業。FuryGpuはfp32フロントエンド、Tile-Basedアーキテクチャ、現代的なキャッシュ設計でFPGAの効率上の不利を補い、QuakeのフレームレートはVoodoo 1と同程度の水準だ。</li>
+<li><strong>WDDMドライバを持つのにWindowsデスクトップを表示できない。</strong> DWMのデスクトップ合成はDirect3Dのプログラマブルパイプラインに依存し、固定機能GPUでは満たせない。WDDMドライバはハードウェアに「合法的な身分」を与えるだけだ。興味深いことにLinuxではむしろ容易だ。最小限のDRM/KMSドライバを書いてdumb bufferを露出すれば、GNOMEは自動的にllvmpipeのソフトウェアレンダリングデスクトップへ後退し、FuryGpuはスキャン出力用にだけ使われる。</li>
+<li><strong>ハードウェアT&amp;Lを追加するのは難しく、必要もない。</strong> ハードウェアT&amp;Lは1999年のGeForce 256まで現れなかった（ちなみに、3dfxの全ラインとGlideにはかつてハードウェアT&amp;Lが一度もなく、OpenGL仕様もハードウェアT&amp;Lを強制せず、ソフトウェア/ハードウェア実装はアプリケーションに対して透明である）。FuryGpuのDSPリソースはすでに逼迫しており、対象ゲームもCPUソフトT&amp;L時代の作品なので、追加しても純粋な浪費だ。</li>
+<li><strong>現代のプロセスでチップを作るのも不可能ではない。</strong> Voodoo 1は500nm/約100万トランジスタだが、SkyWater 130nmのオープンソースPDKでMPWを踏めば面積は2mm²未満で、スポンサーチャネルを使えば現金コストは数百ドルまで下がりうる——真の壁はテープアウト費用ではなくRTL設計と検証だ。私は個人的に好奇心から国内のMPWの値段も問い合わせた。IC教育チャネルに付属するMPWサービスの見積もりは人民元で十数万元〜二十万元程度、他のいくつかの廃止寸前プロセスのテープアウト見積もりは8〜10万元で、SkyWaterのスポンサーチャネルより高いが、先端プロセスで数百万円単位のマスク費用と比べればやはり小額だ。これもFuryGpuが将来オープンソース化した際に最も興味深いコミュニティの方向性の一つだ。</li>
+</ul>
+<p><img alt="FuryGpu実機でQuakeを走らせた画面。左下にフレーム処理時間16.54ms（約60fps）、右上にハードウェア内部のデバッグカウンタ" src="./images/furygpu-quake.jpg"></p>
+<h2>十、もう一つの参照軸：集積化</h2>
+<p>携帯機は「独立したVDPはないが機能がより強力」という例を提供した。<a href="https://en.wikipedia.org/wiki/Game_Boy_Advance" title="Game Boy Advance">GBA</a>はLCDコントローラをSoCに直接組み込み、ARM7とメモリバスを共有する。6つの表示モード（Mode 0-2はタイルモード、最大背景4レイヤ、うち2レイヤにアフィン変換；Mode 3-5はフレームバッファビットマップモード）、ハードウェアスプライト128個、アルファブレンド/輝度増減/ウィンドウクリッピングのエフェクトに、HBlank DMAで走査線ごとにレジスタを書き換えられるため、Mode 7風の疑似3Dも作れる。ピクセル合成は依然として純粋なハードウェア回路であり、DMAは転送とレジスタ更新だけを担当する。</p>
+<p>PC側は「2Dアクセラレーションが止まらず、取り込まれた」と言える。DirectDraw時代のハードウェアBlitter（BitBLT、カラーキー、ページフリップ）は、2000年代以降に統合シェーダーアーキテクチャに取り込まれた。今日の2Dインターフェースはすべて「二つの三角形にテクスチャを貼る」作業を3Dパイプラインにコストゼロで任せ、その上にDWMデスクトップ合成、独立したビデオコーデックエンジン、非同期Copy Engineを重ねている。当時独立していた2Dハードウェアの能力は消えず、ただ見えない場所に隠れただけだ。</p>
+<h2>十一、結論：どう選ぶか</h2>
+<table>
+<thead>
+<tr>
+<th>路線</th>
+<th>ハードウェア複雑度</th>
+<th>開発難易度</th>
+<th>ノスタルジア度</th>
+<th>どんな人に</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FPGAでPPUを再現</td>
+<td>中</td>
+<td>高（サイクル単位タイミング）</td>
+<td>★★★★★</td>
+<td>特定の昔の機種を正確に再現したい人</td>
+</tr>
+<tr>
+<td>ディスクリートロジック＋Blitter（GameTank式）</td>
+<td>高（74系チップ数十個）</td>
+<td>中</td>
+<td>★★★★★</td>
+<td>手作業だけで一台作りたい人</td>
+</tr>
+<tr>
+<td>W65C02S + Bridgetek EVE</td>
+<td>低</td>
+<td>低</td>
+<td>★★★</td>
+<td>早く遊べる機種を作りたい人</td>
+</tr>
+<tr>
+<td>6502 + 中古V9958</td>
+<td>中</td>
+<td>中〜高（DRAMタイミング）</td>
+<td>★★★★</td>
+<td>本物のVDPの趣が欲しい人</td>
+</tr>
+<tr>
+<td>FPGA自作GPU（FuryGpu式）</td>
+<td>低（Kria一枚）</td>
+<td>極めて高（年単位）</td>
+<td>★★★★★</td>
+<td>個人プロジェクトの天井に挑みたい人</td>
+</tr>
+</tbody>
+</table>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

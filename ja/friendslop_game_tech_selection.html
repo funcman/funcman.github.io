@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="フレンズロップゲームの設計と技術選定" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/friendslop_game_tech_selection.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/friendslop_game_tech_selection.html">
+					<link rel="alternate" hreflang="en" href="../en/friendslop_game_tech_selection.html">
+					<link rel="alternate" hreflang="ko" href="../ko/friendslop_game_tech_selection.html">
+					<link rel="alternate" hreflang="zh-CN" href="../friendslop_game_tech_selection.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/friendslop_game_tech_selection.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>フレンズロップゲームの設計と技術選定 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../friendslop_game_tech_selection.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/friendslop_game_tech_selection.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/friendslop_game_tech_selection.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/friendslop_game_tech_selection.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/friendslop_game_tech_selection.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">フレンズロップゲームの設計と技術選定</h1>
+	<time class="post-date" datetime="2026-09-04">2026年09月04日</time>
+	<p>2025年後半から、インディーゲーム界に半ば冗談で作られた新しい言葉が現れた。<strong>フレンズロップ（Friendslop）</strong>――「友達ゴミゲーム」、あるいは中国国内のプレイヤーが呼ぶところの<strong>友尽ゲーム</strong>。これはこうした一群の作品を指す：2〜12人の協力プレイ、物理エンジン駆動、安っぽくて不条理なグラフィック、近接音声チャット内蔵、「友達と一緒に遊ぶ」ためにデザインされている。この項目はWikipediaにまで収録されており、業界の分析レポートはもっと上品な名前を使った。「変人インディーコープ」（weirdo indie co-op）――奇妙なメカニクス、物理的インタラクション、近接音声を持つゲームは共有するに値する瞬間を生み出すため、ソーシャルメディアで自然に拡散し、高価な広告出稿費を節約できることが証明されている<a href="https://vibecode.game/blog/aaa-is-not-dead-its-irrelevant/" title="AAA Is Not Dead, It's Irrelevant ― Friendslopの潮流、Yapyap初週50万本、Evil Landfallパブリッシングレーベル、PEAK共同制作者の叫びを扱う分析">1</a>。</p>
+<p>このジャンルの成績表はすごい。《Lethal Company》は一人開発で、2023年12月のSteam同時オンラインピークが23.9万人を超えた<a href="https://www.pingaim.net/games/lethal-company/" title="Lethal Company Network Guide ― NGO＋Facepunch.Steamworks＋Dissonance VOIPの技術スタックと23.9万人のピーク同時オンライン記録">2</a>。《R.E.P.O.》は2025年2月にリリースされて以来、長くチャートを独り占めした。PEAKはAggro CrabとLandfallの二つのチームの共同制作で、2025年最大のサプライズヒットの一つとなった<a href="https://aggrocrab.com/" title="Aggro Crab公式サイト ― PEAKはAggro CrabとLandfallの共同制作">3</a>。2026年2月には「逆R.E.P.O.」と形容されるYapyapが初週50万本を売った<a href="https://vibecode.game/blog/aaa-is-not-dead-its-irrelevant/" title="AAA Is Not Dead, It's Irrelevant ― Friendslopの潮流、Yapyap初週50万本、Evil Landfallパブリッシングレーベル、PEAK共同制作者の叫びを扱う分析">1</a>。Landfallはさらにフレンズロップゲームに投資するパブリッシングレーベルEvil Landfallを専用に立ち上げ、そのCEOはもう毎日「このゲームはPEAKに似ています、投資してください」というメールに返信している<a href="https://vibecode.game/blog/aaa-is-not-dead-its-irrelevant/" title="AAA Is Not Dead, It's Irrelevant ― Friendslopの潮流、Yapyap初週50万本、Evil Landfallパブリッシングレーベル、PEAK共同制作者の叫びを扱う分析">1</a>。PEAKの共同制作者は2026年3月、インディーデベロッパーに向かって叫んだ。「お願いだから、このブームが死ぬ前に、早く友尽ゲームを作れ。」<a href="https://vibecode.game/blog/aaa-is-not-dead-its-irrelevant/" title="AAA Is Not Dead, It's Irrelevant ― Friendslopの潮流、Yapyap初週50万本、Evil Landfallパブリッシングレーベル、PEAK共同制作者の叫びを扱う分析">1</a></p>
+<p>本稿は「なぜこのジャンルがブームになったのか」をもう一度繰り返そうとはしない。そうした分析はもう十分ある。私がやりたいのは逆方向のことだ：<strong>すでにフレンズロップゲームを一つ作ると決めたとして、技術選定をどうすればよいのか？</strong>主眼はネットワークアーキテクチャにある。このジャンルには非常に直感に反する特性があるからだ。オンラインゲームの中でネットワーク技術には最もこだわらず、しかしネットワーク<strong>コスト構造</strong>には最もこだわるジャンルなのだ。クライアントエンジンとアートパイプラインについてもそれぞれ一章ずつじっくり扱う。この二つの決定がネットワークアーキテクチャと強く結合しているからである。</p>
+<p>事例となる資料は主に次のゲームたちから来ている。《Lethal Company》（一人開発）、《R.E.P.O.》（スウェーデンの小さなチームsemiwork）、《渔力全开》（Dazed Games、2人）、《午夜轮班》（Bun Muen、1人）、Content WarningとPEAK（Landfall系）、そして2026年8月発売のBig Walk（House House、《捣蛋鹅》の制作陣、4人チームが6年かけた）。</p>
+<h2>一、 ジャンルの輪郭：設計的特徴が技術的要求をどう決めるか</h2>
+<p>技術選定の第一歩は、いつまでも技術ではなく設計である。フレンズロップゲームには高度に収束した設計のレシピがあり、ひとつひとつの設計的特徵が正確にひとつの技術的制約へと投影される：</p>
+<table>
+<thead>
+<tr>
+<th>設計的特徴</th>
+<th>技術的帰結</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2〜8人のルーム制、友達同士のプレイが中心で見知らぬ人とのマッチングなし</td>
+<td>マッチングシステムは不要で、ロビーは極めて簡素で済む。「友達を引きずり込む」は<strong>オンライン接続成功率が第一の指標</strong>であることを意味する</td>
+</tr>
+<tr>
+<td>1回20〜60分、明確な開始と終了あり</td>
+<td>永続的なワールドは不要で、ルームがすべてである</td>
+</tr>
+<tr>
+<td>物理エンジンが駆動する「創発的コメディ」</td>
+<td>物理同期が最大の技術的難所であり、決定的同期は不可能である</td>
+</tr>
+<tr>
+<td>近接音声こそが遊びの本体</td>
+<td>音声は付属的な機能ではなく、自前で作るか統合しなければならない中核システムである</td>
+</tr>
+<tr>
+<td>配信／ショート動画向けに設計され、拡散によって獲得する</td>
+<td>画面は240pの切り抜きの中でもくっきり読めなければならない。ゲームは<strong>突発的なトラフィック急増</strong>に耐えられなければならない</td>
+</tr>
+<tr>
+<td>極小チーム（1〜4人）、コーヒー代程度の価格</td>
+<td><strong>運用コストはゼロに限りなく近づかなければならない</strong>。「サーバーチームを抱える必要がある」あらゆる案は即座に脱落する</td>
+</tr>
+<tr>
+<td>スローペース、非競争、純粋なPVE協力</td>
+<td>遅延許容度が高い。アンチチートはほとんど重要でない。ロールバック／フレーム同期は不要である</td>
+</tr>
+</tbody>
+</table>
+<p>この表をひとことに圧縮すると：<strong>フレンズロップゲームのネットワークアーキテクチャは、本質的に「できるだけ少ないサーバー代金で、最高のオンライン接続成功率と許容できる体験の下限を引き換えにすること」を最適化する問題である。</strong>ここに「最低の遅延」は含まれていないことに注意してほしい。遅延はこのジャンルでトップ3に入らない。</p>
+<p>これはまた、なぜこれらのゲームの技術スタックが「とても野暮ったく」見えるのかをも説明する。専用サーバークラスタもなく、自前のネットワークプロトコルもなく、ECSもない。正しい選択がちょうどそれだからだ。以下、階層ごとに展開する。</p>
+<h2>二、 まず規矩を決める：このジャンルに不要なもの</h2>
+<p>「何を選ぶか」を議論する前に、業界で慣習的に行われているいくつかの過剰設計を先に除外しよう。以下の項目にはひとつひとつ、実際にチームが踏んだ落とし穴がある。</p>
+<p><strong>ロールバック（Rollback）とフレーム同期（Lockstep）は不要である。</strong>ロールバック・ネットワークコードは格闘ゲームとFPSの解決策であり、その代償はゲームロジックが完全に決定的で、早送り・巻き戻し再生が可能でなければならないことである。フレンズロップゲームの中核は物理的カオスであり、浮動小数点ベースの物理エンジンはマシンもフレームレートも違えば決定性をまったく保証できない。もっと重要なのは、そもそも必要がないということだ。あなたのプレイヤーは格闘ゲームで2フレーム分の目押しを争っているのではなく、冷蔵庫を階段から運び下りようとしているのだ。状態同期でまったく十分である。</p>
+<p><strong>権威サーバーレベルのアンチチートは不要である。</strong>友達同士のPVEでは、チートが破壊するのはチート使用者自身の体験だ。市場には『渔力全开』のようなゲームを狙った多数の改造ツールが存在するが、それはその販売数を傷つけていない。ランキング、取引、見知らぬ人とのマッチングが登場したときのみ、アンチチートは要求へと昇格する。そしてそうした機能をフレンズロップゲームはちょうど持っていない。</p>
+<p><strong>MMOレベルのサーバーフレームワークは不要である。</strong>これは私が最も強調したい項目で、実際の選定の罠だからだ。誰かはこう考えるだろう。「サーバーを書くのだから、成熟したフレームワークを使おう。たとえばKBEngine Nex――エンティティ同期、AOI、ホットアップデートがあり、コミュニティ版にはKCPまで内蔵されている。」この考えはMMOには正しく、フレンズロップゲームには惨禍である。KBEngine系アーキテクチャはシームレスな大世界のために設計された。LoginApp、BaseApp、CellApp、DbMgrという一揃いのマルチプロセス分散コンポーネントであり、デプロイを終えると、ほとんどのプロセスが3人用の部屋のために空転しているのに気づくことになる。KBEngineで『午夜轮班』を作るのは、Kubernetesクラスタで個人ブログをデプロイするようなものだ。動くには動くが、自分に不要な機能群のために学習・デプロイ・運用コストを支払っていることになる。そうしたフレームワークが本当に力を発揮する場所については、第三章の末尾で改めて述べる。</p>
+<p><strong>自前の音声サーバークラスタも不要である。</strong>音声には成熟したサードパーティ製ソリューションがある。第七章を参照。</p>
+<p>消去法を終えると、残る問題は非常に絞り込まれる：プレイヤー同士はどうやってつながるのか、状態はどう同期するのか、音声はどう通すのか。これがネットワークアーキテクチャの主軸である。</p>
+<h2>三、 ネットワークアーキテクチャの三つの主要ルート</h2>
+<p>ここ数年のすべての大ヒットフレンズロップゲームを俯瞰すると、ネットワークアーキテクチャは三つのルートに収束している。第四のルートは存在しない。第四のルートを発明しようとするインディーチームは、最後には必ず元に戻る。</p>
+<p><img alt="フレンズロップゲームのネットワークアーキテクチャ三つの主要ルートのトポロジ比較：P2P Host＋プラットフォーム無料リレー／マネージドクラウドRelay／プラットフォームサービスハイブリッド、および自前権威サーバーとの対照" src="images/friendslop-network-topology.png"></p>
+<h3>3.1 ルートA：P2P Hostベース＋プラットフォーム無料リレー</h3>
+<p>これは<strong>大多数のフレンズロップゲームが実際に選んでいる道</strong>であり、新作がデフォルトで選ぶべきルートである。</p>
+<p>トポロジー：一名のプレイヤーがHost（部屋の主）となり、Hostのマシンはクライアントであると同時に権威サーバーである。他のプレイヤーはHostに直接接続する。すべてのゲームロジック（AI、物理判定、段階の進行）はHost側で走り、Clientは入力を送り、状態を受け取り、補間する。</p>
+<p>『渔力全开』はこのルートの標準的なサンプルだ。ゲームは中央のゲームサーバーを一切デプロイしておらず、オンライン接続は完全にSteamのフレンド招待に依存し、部屋の主が部屋を作成し、設計上の上限は4人である。この選択によって、2人スタジオのDazed Gamesのサーバー月額請求書は<strong>ゼロ円</strong>となった。だが代償もプレイヤーの評判に記されている。部屋の主のNATタイプが厳しすぎると仲間が入ってこられず、ホストが切断されると部屋全体が解散し、通信事業者間の直接接続でパケットロスが深刻なため「ボートの操縦がカクつき、スナイプのフリックに引っ掛かりを感じる」となり、ネットワーク環境によっては部屋に入ると画面が真っ黒になる。中国国内のプレイヤーにとっての標準的な解決策は、アクセラレータを起動して仮想LANで公衆網NATの問題を回避することだ。ネットワーク安定性というリスクは完全にプレイヤーに転嫁される。</p>
+<p>『Lethal Company』はこのルートの天井である。Unityエンジン、ネットワーク層はNetcode for GameObjects（NGO）で上位同期を担い、トランスポート層はFacepunch.SteamworksでSteamのP2Pネットワークに接続し、音声はDissonance VOIPで距離減衰を行う<a href="https://www.pingaim.net/games/lethal-company/" title="Lethal Company Network Guide ― NGO＋Facepunch.Steamworks＋Dissonance VOIPの技術スタックと23.9万人のピーク同時オンライン記録">2</a>。一人の開発者Zeekerssはこの組み合わせで23.9万人の同時オンラインを支えた。そして彼自身のサーバーコストは依然としてゼロである。</p>
+<p><img alt="Lethal Company ― 産業施設内での協力サルベージ風景" src="images/friendslop-lethal-company.jpg"></p>
+<p>このルートの重要な技術的コンポーネントは<strong>Steamworks Networking</strong>である。多くの人が「Steam P2P」を誤解して、プレイヤー同士が直接つながっていると思っている。実際にValveが提供しているのは一式のマネージドインフラだ。開発者は相手のSteamIDを知るだけでよく、<code>ConnectP2P</code>を呼び出せば接続を開始でき、IPアドレスを一切扱う必要がない。Steamの下位層は自動的にNATトラバーサルを試み、<strong>貫通に失敗すると自動的にSteam Datagram Relay（SDR）リレーネットワークへフェイルバック</strong>する。トラフィックはValve自前のグローバルバックボーンを通るため、プレイヤーのIPが互いに露出することはない<a href="https://partner.steamgames.com/doc/features/multiplayer/networking" title="Steamworks公式ドキュメント：Steam Networking ― SteamIDによるアドレッシング、自動NATトラバーサルとSDRリレーフォールバック">4</a>。これらはすべて開発者に対して完全に無料である（速度制限はあるが、フレンズロップゲームの帯域幅の規模に対しては有余りある）。</p>
+<p>ここで、開発者コミュニティで繰り返し論争を引き起こしてきた概念をひとつはっきりさせておきたい。<strong>リレーを経由した「P2P」は本物のP2Pではない。</strong>実際のトポロジーはpeer→relay→peerであり、双方向のホップがひとつ増える分、直接接続より遅延が高い。そしてゲームアーキテクチャの観点からは、依然としてHost-Clientのスター型構造である。いわゆるP2Pは「専用サーバーがない」という意味だけだ。この区別は重要である。なぜならあなたの遅延予算と障害モデルを決定づけるからだ。しかしこれは、Steam／PlayFab／EOSのあらゆる「P2P」宣伝の背後にある統一された真実なのである。</p>
+<p><strong>ルートAの適用条件</strong>：Steam独占、またはSteamでの初回リリースであること。プレイヤー数が8以下であること。「部屋の主のネットワーク＝部屋全体の体験」という現実を受け入れること。サーバー費用を一切払いたくないこと。</p>
+<p><strong>ルートAの固有のリスク</strong>（設計文書に書き留めること。存在しないふりをしないこと）：</p>
+<table>
+<thead>
+<tr>
+<th>リスク</th>
+<th>緩和手段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host Advantage（部屋の主は遅延ゼロ）</td>
+<td>PVEゲームでは影響が小さい。重要な判定（命中、つかみ）はすべてHostが仲裁する</td>
+</tr>
+<tr>
+<td>部屋の主の切断＝部屋全体の解散</td>
+<td>ゲーム内自動セーブ＋元の部屋の主が部屋を開き直して続行することを許可。Host移行はコストが高く、たいてい行わない</td>
+</tr>
+<tr>
+<td>NATトラバーサル失敗率（リレーの受け持ちがない場合）</td>
+<td>必ずリレーフォールバック付きの方式（SDR）を使うこと。UDPホールパンチングを素手で実装しないこと</td>
+</tr>
+<tr>
+<td>部屋の主のアップリンク帯域幅が人数に比例して線形に増加</td>
+<td>人数上限は控えめに（4〜6人）設計し、同期量を削る</td>
+</tr>
+<tr>
+<td>中国国内の通信事業者間／キャンパスネット環境の悪さ</td>
+<td>これは解決不能であり、アクセラレータがプレイヤーの標準装備なので、公式文書に明記しておくだけでよい</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 ルートB：マネージドクラウドRelay（Photon方式）</h3>
+<p>第二のルートは、「リレー」という作業を商業クラウドサービスに外注するもので、代表はPhotonである。</p>
+<p>『R.E.P.O.』の技術スタックはこうだ。Unity＋Photon Unity Networking（PUN）でオンライン接続、Photon Voiceで近接音声<a href="https://blog.photonengine.com/tag/pun/" title="Photon公式ブログ：R.E.P.O.事例 ― PUN＋Photon Voice＋グローバルクラウドホスティング">5</a>。Content Warningも同様にPhotonを主要なネットワーク手段としている<a href="https://github.com/RugbugRedfern/Mycelium-Networking-For-Content-Warning" title="Mycelium Networking ― LandfallがMOD作者に大量データのPhoton経由送信を控えるよう要請（帯域幅費用は公式負担）し、コミュニティがSteamチャネルへ移った経緯">6</a>。このルートでは、すべてのクライアントがPhotonのクラウドサーバーに接続し、クラウドがメッセージを中継し、部屋では通常Master Clientがロジック上の権威を担う。本質的には「SDRをPhotonのデータセンターに置き換えた」ものであり、引き換えにクロスプラットフォーム対応と、より手間のかからない部屋管理APIを得ている。</p>
+<p><img alt="R.E.P.O. ― 物理駆動の協力ホラー風景" src="images/friendslop-repo.jpg"></p>
+<p>このルートの利点は開発が速いことだ。PUNなら数時間でオンラインのプロトタイプを動かせ、部屋の作成／参加／プレイヤー一覧はすべて既製のAPIである。しかしその代償は重大なビジネスリスクである。<strong>CCU（同時オンライン数）で課金されるのに、フレンズロップゲームはまさに最も急に伸びやすいジャンルだ。</strong></p>
+<p>ここには、問題を非常に良く示してくれる実際の事例がある。Content WarningのMODコミュニティには、ある公式の態度が流布している。LandfallがMOD作者に対し<strong>大量のカスタムデータをPhotonを通じて送信しないよう明確に要請した。その帯域幅費用はLandfallが負担しているからだ</strong>。そこでコミュニティは、MODのRPCをSteamの無料P2Pチャネルに乗り換えさせ、Photonの課金を回避するために、Mycelium Networkingというライブラリをわざわざ作った<a href="https://github.com/RugbugRedfern/Mycelium-Networking-For-Content-Warning" title="Mycelium Networking ― LandfallがMOD作者に大量データのPhoton経由送信を控えるよう要請（帯域幅費用は公式負担）し、コミュニティがSteamチャネルへ移った経緯">6</a>。大ヒット作のメーカーがMOD作者のトラフィック代金を肩代わりしなければならないという事実そのものが、マネージドクラウドの課金モデルとバイラルに拡散するジャンルのあいだに構造的な摩擦があることを示している。</p>
+<p>PlayFabの方針変更はもう一つの警告である。マイクロソフトは2026年3月、PlayFabの無料枠を10万人の生涯アカウントから1,000人へと断崖的に削った。簡単な計算をしてみれば、その意味するところがわかる。Discordのクローズドテスト200人が一週間で1,000〜3,000のアカウントを生み、Steam新製品フェスティバルの体験版は初週で軽く1万を超える。つまり<strong>少しでもしぶきを上げたゲームは、すぐに壁にぶつかって課金区域へ入る</strong>ということであり、PlayFabの課金モデルは「スプレッドシートが一枚必要になる」ほど複雑である。インフラの面ではAzureは崩れない。崩れるのはあなたの請求書である。</p>
+<p><strong>ルートBの適用条件</strong>：クロスプラットフォームが必要なこと（Steam以外のエコシステムにはSDRのような無料のランチはない）。チームがサーバー運用に一切触れたくないこと。そして急拡大シナリオのコスト試算をすでに済ませていること。公式の料金計算ツールで「CCU 10万」といった悲観的なケースで計算し、その数字を受け入れられるかどうかを見ておくこと。</p>
+<h3>3.3 ルートC：プラットフォームサービスのハイブリッド（Big Walk方式）</h3>
+<p>2026年8月4日に発売されたBig Walkが第三のルートを示し、クロスプラットフォームのフレンズロップゲームにおける現時点の最適解である：<strong>Hostベースのロジック＋Epic Online Services（EOS）によるクロスプラットフォーム接続層</strong>。</p>
+<p>公式FAQから、アーキテクチャ全体を復元できる<a href="https://bigwalk.game/faq/" title="Big Walk公式FAQ ― Hostが進行を保存、Join Code、マッチングなし、クロスプラットフォームオンライン、近接音声の設計">7</a>。専用サーバーはなく、ホストプレイヤーがセーブデータ、ワールド状態、ゲームの進行をローカルに保存する。ホストがセッションを開始すると、他のプレイヤーはプラットフォームのフレンドリスト（同一プラットフォーム）またはJoin Code（クロスプラットフォーム）で参加する。ホストがセッションを閉じると全員が切断され、ホスト移行は行われない。元の部屋の主がオンラインに戻らない限り、この進行の旅路は待つしかない。EOSがここで担うのは、クロスプラットフォームの本人確認（Steam／PS5／Switch 2／Macのプレイヤーを統合）、NATトラバーサルとリレー、フレンドと招待のシステムである。ゲームは2〜12人に対応し、ホストが開始時に2人／3人／4人以上のワールド版を選んでパズルの難易度に合わせる。</p>
+<p>このアーキテクチャはHouse Houseのような4人チームにとって精明な分業である。<strong>EOSは無料</strong>であり、彼らの代わりにクロスプラットフォームオンラインで最も汚く辛い部分（貫通、リレー、本人確認）を解決し、ゲーム状態はプレイヤーのホスト機に預けられるため、House House自身は相変わらずサーバーを抱えていない。</p>
+<p><img alt="Big Walk ― クロスプラットフォームの協力冒険とコミュニケーションで解く謎" src="images/friendslop-big-walk.jpg"></p>
+<p>ただしルートCは、フレンズロップゲームの開発者が事前に知っておくべき<strong>プレイヤー側のコスト、すなわちコンソール会員の壁</strong>を持ち込む。この規則はプラットフォーム側のことで、あなたのネットワークアーキテクチャとは無関係だ。自前のサーバーを立てて費用を負担し、プレイヤーに無料オンラインを提供しても無意味である：</p>
+<table>
+<thead>
+<tr>
+<th>プラットフォーム</th>
+<th>プレイヤーのオンライン参入障壁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steam（PC/Mac）</td>
+<td>無料。会員制度の概念なし</td>
+</tr>
+<tr>
+<td>Xbox本体</td>
+<td>有料ゲームにはGame Pass Coreが必要（約$74.99/年）。F2Pは免除</td>
+</tr>
+<tr>
+<td>PlayStation</td>
+<td>有料ゲームにはPS Plusが必要。F2Pは免除</td>
+</tr>
+<tr>
+<td>Switch / Switch 2</td>
+<td>有料ゲームにはNintendo Switch Onlineが必要（約$19.99/年）。F2Pは免除</td>
+</tr>
+</tbody>
+</table>
+<p>Big Walkの実際の運用はこの規則どおりである。PS5プレイヤーにはPS Plusが、Switch 2プレイヤーにはNSOが、Steamプレイヤーには無料が要求される<a href="https://www.g2a.com/news/features/big-walk-platforms-and-crossplay-explained/" title="Big Walkのプラットフォームとクロスプレイの説明 ― 2〜12人、PS Plus/NSO会員要件、$19.99の価格">8</a>。コンソールのプラットフォームが徴収するのはサーバーの賃料ではなく「オンライン機能の利用資格料金」である。あなたが道路を敷き、彼らが高速道路の通行料を取る。これはあなたのプラットフォーム戦略に直接影響する：<strong>フレンズロップゲームがSteamを優先するのには理由がある。</strong>会員の壁がなければ、「友達を引きずり込む」という転換の経路が最も短くなる。コンソール版は、ユーザーを会員の壁で一度ふるいにかけることを受け入れるか、ゲームをF2Pに変えて回避するかのどちらかだ（だがそのためにはビジネスモデルを作り直す必要がある）。</p>
+<p>プラットフォーム側のP2P能力の現状も一筆しておく価値がある。Steamworksは完全に公開され無料で、SDRの受け持ち付きである。Xbox LiveのネイティブP2PはID@Xboxの審査が必要で、そのエコシステムはPlayFab Partyに吸収されつつある。PSNにはネイティブのNATトラバーサル／リレーインフラがあるが、SDKはNDAで保護されている。SwitchはPiaライブラリ（P2P／ローカルワイヤレス／LANの三モード）＋NPLNバックエンド（Google Cloud上に構築）で、登録は無料だがドキュメントも同様に閉じられている。そしてクロスプラットフォームが必須であるため、Switchは四つのプラットフォームの中で、開発者が自前で構築するかサードパーティのネットワークを使う比率が最も高い。任天堂自身もNakama、Edgegap、Photonを公式開発者ポータルに迎え入れている。</p>
+<h3>3.4 自前サーバーを建てるに値するのはいつか</h3>
+<p>三つのルートの外に、確かに第四の選択肢が存在する。自前のバックエンド（Nakama、Colyseus、KBEngine Nexなど）である。しかしフレンズロップゲームにおいては、その引き金となる条件が非常に明確で、以下のいずれかを満たしたときにのみ検討する：</p>
+<ol>
+<li><strong>サーバー権威を必要とするランキング／経済システム。</strong>「ランキング」ではなく「ランキングの検証」であることに注意してほしい。ColyseusもNakamaもランキングを内蔵しているが、クライアントが直接スコアを申告するランキングは、ランキングがないのと同じである。最低でもひとつのサーバーRPCで記録の妥当性検証を行うべきだ。</li>
+<li><strong>クロスプラットフォームが必要で、かつ単一のプラットフォームエコシステムに依存したくない場合。</strong>たとえばスマートフォン＋PC＋コンソールを全部やりたいのに、EOSが自分のターゲットとするプラットフォームの組み合わせをカバーしていない、という場合である。</li>
+<li><strong>長期運用。</strong>アカウント体系、フレンド、ギルド、クラウドセーブ、シーズン。これらはNakamaなら箱を開ければすぐ使えるもので、自前で車輪を再発明するには数か月を要する。</li>
+<li><strong>ルーム数と同時接続数が、P2P／マネージドクラウドでは割に合わないほど大きくなったとき。</strong>PhotonはCCUで課金し、Nakamaの自前ホスティングはマシン単位で課金するため、交差点は存在する。しかしフレンズロップゲームのルーム制という性質上、その交差点はあなたが想像するよりはるかに遠い。</li>
+</ol>
+<p>もしそれがトリガーになった場合、選定の勾配は次のとおりだ。<strong>Colyseus</strong>（Node.jsのルームフレームワーク、純粋なリアルタイム同期、アカウントやソーシャル機能はまったくない）＜<strong>Nakama</strong>（Go、アカウント／チャット／フレンド／ランキング／ウォレット／マッチングの一式、200万CCUクラスターの負荷テストを裏付けに、64コア128GBの単一マシンで実際のMMOロジックを回すとおよそ1〜3万人オンライン）＜<strong>KBEngine Nex</strong>（MMO級の分散アーキテクチャ、KCP内蔵、Pythonホットリロード。鶏を殺すのに牛刀を使うものであり、フレンズロップゲームの計画の奥にMMOが隠れていない限り）。</p>
+<p>Nakamaについて修正すべきよくある誤解が二つある。ひとつは「NakamaでP2Pはできるのか」。できない。公式の見解は明確で、これはサーバーアーキテクチャである。そのRelayed Multiplayer自体がサーバー側のリレーであり、すべてのトラフィックがサーバーを通るため、NATトラバーサルの問題は存在しない。代償はホップがひとつ増えるぶんの遅延である。もうひとつは「KCPがないからNakamaを使わないのではないか」。フレンズロップゲームに関しては、この懸念は余計である。詳しくは次章を参照いただきたい。</p>
+<h2>四、 トランスポート層：KCPは疑似需要であり、RelayはP2Pではない</h2>
+<p>トランスポート層は、インディーデベロッパーが最も過剰設計しやすい部分である。先に結論を述べよう：<strong>フレンズロップゲームにはTCP／WebSocketで十分であり、KCP（およびあらゆる信頼性UDP方式）はこのジャンルにおいて疑似需要にすぎない。</strong></p>
+<p>理由は二段階で述べる必要がある。第一はプレイのテンポである。KCPの核心的な利益がある場面は、FPS／MOBAのような高頻度かつ予測不能な入力が集中する速いテンポの対抗だ。パケットロスが生じると、TCPのヘッド・オブ・ライン・ブロッキングによって後続のデータが再送を待つことになり、それは「一度止まってから大きく跳ねる」という形で現れる。フレンズロップゲームの操作密度はMOBAより一桁以上低く、10Hzの状態同期にクライアント側の補間を加えるだけで、ネットワークの揺らぎの大半を均せる。公式には純粋なTCPだけでNakama上でZyngaの30人バトルロワイヤル『Tiny Royale』を走らせた実績があるのだから、あなたの4人協力ゲームがより神経質である理由はない。</p>
+<p>第二は工数とコストの勘定である。多くの人は「KCPを足すのは難しくない」と感じる。動くデモを作るのは確かに難しくない。Goのエコシステムにはkcp-goができているし、NakamaのクライアントSDKにはトランスポート層のインタフェースまで残されている。難しいのは、本番で使える水準にするということと、その後何年もフォークを背負っていくことだ。サーバー側のソケット層はプラグインの位置ではなくコアのコードである。KCP自体は信頼性と順序の保証されたストリームであり、あなたが欲しい「ロスしたらロスしただけ」を実現するには生のUDP二重チャネルを一段重ねる必要がある。上流がリリースを出すたびにコンフリクトをマージしなければならず（フォークを書くのに三週間、フォークを育てるのに三年）、UDPのロードバランス、DDoS防御、通信事業者による遮断への降格対応はどれも新しい落とし穴だ。正しい戦略の順序はこうだ。まず既製品の方法でゲームを作り、弱いネットワークでの実測を行う。KCPは「実測でTCPでは不十分だと証明されてから導入する」最適化項目であり、予防的な過剰設計であってはならない。</p>
+<p>ついでに、ひとつの概念を打ち付けておく。コミュニティの議論の多くが混同に起因しているからだ。<strong>ネットワークトポロジのP2PとゲームアーキテクチャのP2Pは別のものである。</strong>前者は接続の形態（直接接続か、リレーを経由するか）を指し、後者は権威の分布（各クライアントが各自シミュレートするか、Hostが一元に仲裁するか）を指す。2026年の現実はこうだ。「P2P」を称するほぼすべての商業的手段（SDR、PlayFab Party、EOS Relay）の既定のトポロジーはpeer→relay→peerであり、アーキテクチャはどれもスター型のHost-Clientである。真の全接続P2Pメッシュアーキテクチャは、チート、遅延が最も悪いプレイヤーに決まること、desyncによる全域の破壊、途中参加の不可能という四つの不治の病によって、二十年前にとうの昔に完全に滅んでいる。設計文書に「P2Pアーキテクチャ」と書くときは、自分がどの層を指しているのかを明確にしたほうがよい。</p>
+<p>国内のネットワーク環境について、もう一句本音を言っておく。通信事業者をまたぐこと、多層NAT、キャンパスネットという三つのデバフが重なり、国内ではどんな貫通方式の失敗率も欧米より著しく高くなる。これはあなたの技術で解決できる問題ではない。「アクセラレータの使用を推奨する」とFAQに書き添えることは、このようなゲームを国内で配信する際の業界慣例であり、『渔力全开』のプレイヤーたちはとっくに自分たちでこの共通認識を形成していた。</p>
+<h2>五、 ネットワークライブラリの横断評価：大ヒット作は実際に何を使っているか</h2>
+<p>アーキテクチャのルートを定めると、ネットワークライブラリの選択肢は実は非常に狭い。主戦場はUnityのエコシステムだ（なぜUnityなのかは第八章で述べる）。主な候補の全景は以下のとおりである：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>アーキテクチャ対応</th>
+<th>コスト</th>
+<th>特徴</th>
+<th>採用した大ヒット作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netcode for GameObjects (NGO)</td>
+<td>Host/Dedicated両対応</td>
+<td>無料（トランスポートは別料金）</td>
+<td>Unity公式、エコシステムの標準解</td>
+<td>Lethal Company</td>
+</tr>
+<tr>
+<td>Photon PUN</td>
+<td>Client-hosted（Master権威）</td>
+<td>CCU課金</td>
+<td>習得が最も早く、ルームAPIが最も充実</td>
+<td>R.E.P.O.、Content Warning</td>
+</tr>
+<tr>
+<td>Fish-Net</td>
+<td>Host/Dedicated両対応</td>
+<td>無料オープンソース（MIT）</td>
+<td>性能が最も高く、帯域幅がMirrorより90％以上低く、LTSの約束あり</td>
+<td>コミュニティの新貴</td>
+</tr>
+<tr>
+<td>Mirror</td>
+<td>Host/Dedicated両対応</td>
+<td>無料オープンソース（MIT）</td>
+<td>コミュニティ最大、ドキュメント最も充実、LTSなし</td>
+<td>多数の中小プロジェクト</td>
+</tr>
+<tr>
+<td>Photon Fusion</td>
+<td>サーバー権威／tickベース</td>
+<td>CCU課金</td>
+<td>性能は高いが学習曲線が急</td>
+<td>競技寄り</td>
+</tr>
+<tr>
+<td>Steamworks（素の使用）</td>
+<td>P2Pトランスポート層</td>
+<td>無料</td>
+<td>トランスポート層のみ、上位同期は自前</td>
+<td>たいてい上位フレームワークと併用</td>
+</tr>
+</tbody>
+</table>
+<p>少し展開する価値のある判断がいくつかある：</p>
+<p><strong>NGO＋Facepunch.SteamworksはSteam独占の新作における既定の答えである。</strong>Lethal Companyは、この組み合わせの天井が十分に高いことを証明した。NGOはNetworkBehaviour、RPC、NetworkVariableというエンジン内蔵の同期抽象の一式を提供し、Facepunch.Steamworksはトランスポート層をSteamの無料P2P＋SDRに置き換える。欠点も明白である。NGOは長らくコミュニティから「反復が遅く、落とし穴が多い」と批判されてきた（公式フォーラムでは「切断時の手順はいったいどうすればいいのか」といった基本的な質問が常になされている）。そして公式チュートリアルはますます開発者を有料のUnity Relayサービスへと誘導する傾向にある。NATトラバーサルのような、本来箱を開ければすぐ使えるはずの能力がNGOでは今なおすぐには使えない。これはUnityのビジネス戦略がネットワーク層に投影されたものである。</p>
+<p><strong>Fish-Netは現在、技術的な評判が最も良いオープンソースの選択肢である。</strong>そのコンポーネント体系こそが、このジャンルが最も必要としているものだ。NetworkObjectがライフサイクルと所有権を管理し、NetworkTransform／NetworkAnimatorが状態同期を担当し、NetworkObserverが見える範囲の間引き（AOI）を処理し、PlayerSpawnerが部屋入室時の生成を担う。そしてクライアント予測のサポートが一式そろっている（OfflineRigidbodyは予測再生中に物理が重複シミュレートされるのを防ぎ、NetworkTrigger／Collisionは予測中のEnter／Exitイベントを正しくシミュレートできる唯一のフレームワークだと謳っている）。SyncVar／SyncListでデータ同期の型も一通りそろっている。第三者による実測では、200 CCUのときFish-Netのサーバー性能はわずか7.4％低下したのに対し、Mirrorは同じ条件で83％低下した<a href="https://oceanviewgames.co.uk/blog/posts/cross-platform-multiplayer-networking-unity" title="FishNet、Mirror、Photonのクロスプラットフォームオンライン実測比較 ― 200 CCUの性能データ">9</a>。唯一の弱点は、コミュニティの規模がMirrorより小さいことと、高度な機能では時々ソースコードを読まなければならないことである。</p>
+<p><strong>Photon PUNの正しい開き方は、「クロスプラットフォームと手間の節約のために金を払う」である。</strong>その隠れたコストは先に説明したとおりだ（Content WarningのMOD事件）。しかし依然として、「オンラインのプロトタイプ」を時間単位に圧縮できる最短の道である。</p>
+<p><strong>自前エンジンの出口。</strong>もしクライアントが自前エンジン（in-house engine）なら、上述のUnity系の手段はすべて無効になる。Fish-NetはUnityのコンポーネントシステムに深く結びついており、コードはまったくコンパイルされない。このときはレイヤーごとに選ぶ。トランスポート層にはENetか、Valveがオープンソースとして公開したGameNetworkingSockets（C/C++、コンソールへ移植可能）を使い、バックエンドの能力が必要ならNakamaの公式C++ SDKを使う（コールバック駆動＋手動tickモデルであり、エンジンのメインループで定期的に<code>tick()</code>を呼び出す必要があり、コールバックは呼び出し元スレッドで実行され、JSONライブラリは自前で用意しなければならない点に注意）。エンティティ同期をタダで済ませたいなら、KBEngine NexはC++クライアントSDKの生成に対応している。ただし繰り返しになるが、それはMMOフレームワークである。よく考えてから触ること。</p>
+<p><strong>「あるゲームがどのネットワークライブラリを使ったか」を検証する方法論</strong>も一説の価値がある。ゲームのインストール先ディレクトリにあるDLLの一覧を見る（FishNet.<em>.dll、Mirror.</em>.dllは一目瞭然である）。MODコミュニティのパッチツールを見る（Lethal CompanyのMODはUnity Netcode Patcherを使い、それがNGOであることを直接的に証明している）。クラッシュレポートに記されたエンジンのバージョン番号を見る（『渔力全开』のUnity 6000.4.4f1もこのようにして確認された）。インディーのメーカーはたいてい技術ブログを出さないので、リバースエンジニアリングの手がかりのほうが公式発表より信用できる。</p>
+<h2>六、 物理同期：このジャンル固有の技術的難所</h2>
+<p>フレンズロップゲームの魂は、物理エンジンが作り出す偶発である。釣りをしている途中で魚が獲物を追いかけてくるようになり、冷蔵庫を運んでいた人物が滑って階段を転げ落ち、仲間がカモメにさらわれる。これらの「名場面」はすべて創発したものであり、スクリプトで書かれたものではない。しかし<strong>物理＋オンラインは固有の矛盾</strong>であり、扱いを誤れば、名場面は同期の災難現場へと変わる。</p>
+<p>矛盾の本質はこうだ。物理シミュレーションはカオス系であり、初期条件のわずかな差は指数関数的に増幅される。そして浮動小数点演算はマシンごとに精度が異なり、フレームレートも一致しない。だからこそ<strong>決定的物理同期（入力だけを同期し、各端末が各自シミュレートする方式）はクロスプラットフォームのオンラインでは実現不可能</strong>である。これは物理エンジンの数学的な性質が決めることであって、工学的能力の問題ではない。フレーム同期という「ロックステップ＋決定性」のルートは、物理サンドボックスに対して文字通りふさがれる。</p>
+<p>業界に沈殿して残った実現可能な解決策は<strong>所有権ベースの物理同期（owner-based physics）</strong>であり、その規則体系は概ね次のとおりである：</p>
+<ol>
+<li><strong>すべての物理オブジェクトは、ただひとつのシミュレーション権威の端末を持つ。</strong>インタラクションの対象となっていない物体はHostがシミュレートし、あるプレイヤーにつかまれた物体は、所有権がそのプレイヤーのクライアントに移り、そこでシミュレートされる。保持者のほうが「手応え」に最も敏感であり、ローカルでのシミュレートは遅延がゼロだからである。</li>
+<li><strong>権威の端末が結果を同期し、他の端末はレンダリング側として従うだけである。</strong>同期するのは位置／回転／速度のスナップショットであり、受信側は補間で滑らかにし、権威のない側の物理ボディはkinematicに設定する（ローカルの衝突判定に参加しない）。</li>
+<li><strong>所有権の移転には握手プロトコルが必要である。</strong>つかむときに「所有権の要求」を送り、Hostが仲裁する（二人が同時に箱をつかんでそれぞれが違う主張をし始めるのを防ぐ）。確認後に移転する。これはPUNのOwnership Transfer、Fish-NetのNetworkObject所有権がどちらも解決している問題であり、自分で発明してはいけない。</li>
+<li><strong>重要なイベントはHostが一元に仲裁する。</strong>死亡、落下、金額の精算、段階の切り替え。これらの「調停しがたい」状態にはただひとりの裁定者がいなければならず、それがHostである。クライアントはローカルで表現を予測してもよい（音効、アニメーションを先に再生する）が、結果はHostの放送を基準とする。</li>
+</ol>
+<p>この枠組みにおける<strong>補間（Interpolation）と予測（Prediction）の取舍</strong>は明快である。フレンズロップゲームは補間が主体で、予測が従である。遠方のプレイヤーと世界の物体はすべて補間する（100ms前後のバッファ遅延は、ゆったりした協力プレイでは感じられない）。ローカルプレイヤーのキャラクターコントローラーだけが、予測＋Host補正に値する。そして、それをしなくても、純粋なHost権威による移動は多くの大ヒット作で十分に生き延びており、その代償はHost Advantageであり、PVEなら受け入れられる。Fish-Netはクライアント予測を第一等の市民に据えている（代償は、予測再生中の物理の隔離を処理しなければならないことであり、OfflineRigidbodyのようなコンポーネントがまさにそのためのものだ）。NGO／Mirrorは基本的に補間だけである。この差異は選定時に知っておくべきだが、フレンズロップゲームにおいてこれを決定的な要素にすることはめったにない。</p>
+<p>最後に実務上の助言をひとつ。<strong>物理オブジェクトの同期規模は引き算でいくべきである。</strong>転がるリンゴひとつひとつに10Hzの同期が値するわけではない。オブジェクトに「スリープ閾値」（速度が一定値を下回ったら同期を止める）を設け、シーンのオブジェクトを等級分けし（重要なインタラクティブは高頻度同期、背景の雑物は低頻度または非同期）、数にも上限を設ける。R.E.P.O.のような、部屋中がインタラクティブな物品だらけのゲームで、帯域幅予算がこうして削られている。</p>
+<h2>七、 音声こそが遊び：Proximity Voiceの技術スタック</h2>
+<p>伝統的なオンラインゲームでは音声は加点項目だった。フレンズロップゲームでは<strong>音声はコアの遊びの一部</strong>である。Big Walkの公式FAQは、プレイヤーにDiscordを使うなと直接的に勧めている。そのサウンドシステムには距離減衰、廊下の残響、壁による遮断、トランシーバーによるチャンネル変更があり、外部の音声を使うことはゲームデザインの半分を切ってしまうのと同じだからだ<a href="https://bigwalk.game/faq/" title="Big Walk公式FAQ ― Hostが進行を保存、Join Code、マッチングなし、クロスプラットフォームオンライン、近接音声の設計">7</a>。R.E.P.O.ではモンスターがプレイヤーの声に引きつけられ、パニック時の悲鳴は感情表現であると同時にゲームの仕組みでもある。</p>
+<p><img alt="Content Warning ― 近接音声と恐怖撮影の遊び" src="images/friendslop-content-warning.jpg"></p>
+<p>技術選定における既製の手段：</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>モデル</th>
+<th>コスト</th>
+<th>適合する環境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dissonance VOIP</td>
+<td>下位のネットワークスタックに接続（NGO/Mirror/Fish-Netいずれとも統合あり）</td>
+<td>買い切り（Asset Storeの有料プラグイン）</td>
+<td>Unity＋自前のネットワーク層。Lethal Companyと同じ<a href="https://www.pingaim.net/games/lethal-company/" title="Lethal Company Network Guide ― NGO＋Facepunch.Steamworks＋Dissonance VOIPの技術スタックと23.9万人のピーク同時オンライン記録">2</a></td>
+</tr>
+<tr>
+<td>Photon Voice</td>
+<td>Photonクラウド経由</td>
+<td>CCU課金（PUNとは別料金）</td>
+<td>すでにPUNを使っているプロジェクト。R.E.P.O.と同じ<a href="https://blog.photonengine.com/tag/pun/" title="Photon公式ブログ：R.E.P.O.事例 ― PUN＋Photon Voice＋グローバルクラウドホスティング">5</a></td>
+</tr>
+<tr>
+<td>Vivox（Unity公式音声）</td>
+<td>クラウドリレー</td>
+<td>無料枠＋従量</td>
+<td>テキストフィルタリング、クロスプラットフォームが必要なプロジェクト</td>
+</tr>
+<tr>
+<td>EOS Voice</td>
+<td>Epicクラウド</td>
+<td>無料</td>
+<td>すでにEOSを組み込んだクロスプラットフォームプロジェクト（Big Walkルート）</td>
+</tr>
+<tr>
+<td>WebRTC自前</td>
+<td>P2P直接接続</td>
+<td>無料だが自前開発</td>
+<td>極小の部屋＋自前のシグナリング層がある場合</td>
+</tr>
+<tr>
+<td>Steam音声</td>
+<td>Steamエコシステム</td>
+<td>無料</td>
+<td>粗い粒度、空間減衰なし。たいてい物足りない</td>
+</tr>
+</tbody>
+</table>
+<p>音声システムを単なるプラグインとして適当に貼り付けて済ませられないようにする三つの設計上の要点がある。<strong>空間化</strong>（距離減衰はあくまで下限であり、遮蔽、リバーブ、媒質の変化こそが雰囲気の源泉）、<strong>ゲームの仕組みとの連動</strong>（声でモンスターを呼ぶ、トランシーバーのチャンネル、死後の幽霊チャンネル）、<strong>音量とパニックのダイナミックレンジ</strong>（静かに潜入するときは囁きが聞こえ、混乱時には全員が叫んでも一つに溶けてしまわない。これを試すのはミキシングとコンプレッサの戦略であり、ネットワークではない）。</p>
+<p>コストの面では、音声がフレンズロップゲームの帯域幅の最大の項目である。音声ストリーム一本のビットレートは、ゲームの状態同期すべてを合計した額をはるかに上回る。だから音声の方式の選択はネットワークアーキテクチャと連動して決めなければならない。PUNを選べば手近にPhoton Voiceをまとめて課金し、EOSを選べばその無料の音声を使い、NGOを選べばDissonanceを組み合わせてSteamの無料チャネルを通す。音声を単独で選定し、別々に金を払う組み合わせは最も愚かである。</p>
+<h2>八、 クライアントエンジン：なぜUnityなのか、そしてUnityのリスク</h2>
+<p>本章ではまず事実を述べ、次にリスクを述べる。</p>
+<p><strong>事実の面</strong>では、このジャンルはほぼUnityに独占されている。Lethal Company、R.E.P.O.、Content Warning、PEAK、『渔力全开』（Unity 6000.4.4f1）、『午夜轮班』はすべてUnityである。その理由は構造的である：</p>
+<ol>
+<li><strong>PhysX＋成熟したリジッドボディ／ラグドールのパッケージ。</strong>物理サンドボックスの遊びの開発コストはUnityが最も低い。Unityの物理が最も強いからではなく、「物理＋アニメーション＋ネットワーク＋エディタ」の閉ループが最も完全だからである。</li>
+<li><strong>ネットワークライブラリのエコシステム。</strong>第五章の表こそが答えである。NGO／Fish-Net／Mirror／PUNはすべてUnityのエコシステムにあり、そのまま使えるSteamworksのラッパーもある。</li>
+<li><strong>Asset Store。</strong>音声（Dissonance）、アニメーション、エフェクト、仮のプレースホルダセットに至るまで、一人チームの金がそのまま開発時間に化ける。</li>
+<li><strong>一人による保守可能性。</strong>エディタこそ生産性であり、一人がUnityの中でプログラミング、レベル制作、TAの仕事を同時にこなせる。</li>
+</ol>
+<p>しかし事実だけを語りリスクを語らないのは、読者のために穴を掘るようなものである。<strong>Unityという会社が過去三年間に示した商業行動は、すべての選定者に「エンジン供給者リスク」を意思決定表に書き留めることを要求する。</strong></p>
+<p>完全なタイムラインは、すべての開発者が記憶する価値がある<a href="https://www.cgchannel.com/2024/09/unity-scraps-controversial-runtime-fee-but-raises-prices/" title="UnityがRuntime Feeを廃止するも値上げ ― 千人の連名抗議、Riccitiello退任、Pro 8%/Enterprise 25%値上げ">10</a><a href="https://unity.com/blog/unity-is-canceling-the-runtime-fee" title="Unity公式発表：Runtime Feeの廃止、シート課金制へ復帰（2024-09-12）">12</a>：</p>
+<ul>
+<li><strong>2023年9月12日</strong>、UnityはRuntime Feeを突然発表した。2024年1月から、収益／インストール数の閾値を超えたゲームは<strong>インストールごとに</strong>料金を払わなければならなかった（Personalは1回あたり<span class="math">\(0.20、Proは\)</span>0.15から$0.02へ段階的に減少）。最も劣悪だったのは、当初はすでに発売済みのゲームにも遡及適用しようとしたことであり、しかも「インストール数」というデータはUnity自身が集計する。開発者コミュニティはすぐさま、install bombing（悪意を持ってインストール数を水増ししあなたを破産させる行為）、チャリティーパック、XGPへの収録、海賊版のインストールまですべて課金対象になるという途方もないシナリオを指摘した。1,000人を超える開発者が連名で抗議し、複数のスタジオがエンジンの移行を公然と脅かした。</li>
+<li>10日以内にUnityは方式を縮小したが、料金そのものは撤回されず、宙に吊ったまま一年を引き延ばした。CEOのJohn Riccitielloが「退任」し、Create部門責任者のMarc Whittenが去った。</li>
+<li><strong>2024年9月12日</strong>、新CEOのMatt BrombergはRuntime Feeを完全に廃止すると発表し、「顧客と敵であってはならない」と認めた。この料金は一度も実際に徴収されなかった。しかしそれは、<strong>この会社が、すでに発売済みのゲームの商業的条件を一方的に書き換える能力と意志を持っていることを証明した。</strong></li>
+<li>廃止の代償はすぐに転嫁された。2025年1月からProが8％値上げ（<span class="math">\(2,040→\)</span>2,200／シート／年）、Enterpriseが25％値上げ。そして<strong>2026年1月からさらに5％値上げ（Pro $2,310／シート／年）</strong>。公式の話術は「予測可能な年次の価格改定」であった<a href="https://80.lv/articles/unity-announces-its-upcoming-2026-price-changes" title="Unity 2026年価格改定の発表 ― Proが$2,310/シート/年、6.3よりHavok物理が同梱されず">13</a>。同時に、Unity 6.3からHavok物理はProに同梱されなくなり、Personal版はオンラインログインが義務付けられた（オフラインは最長3日）。</li>
+<li>大きな背景には、2022年の広告技術会社ironSourceとの合併、2024年1月の1,800人（従業員の25％）解雇がある。Unityの収益圧力は構造的なものであり、サブスクリプション料金が年々上がっていくのはこの構造の直接的な表れである。</li>
+</ul>
+<p>これらを選定の言語に翻訳すると：<strong>Unityの技術的エコシステムは依然としてこのジャンルにとって最適解だが、あなたが借りているのは、家主がいつでも家賃を値上げできる土地である。</strong>実用的なヘッジ戦略：</p>
+<ul>
+<li><strong>ゲームロジックとエンジンAPIの間に、自分自身の抽象層を一段挟む。</strong>本当に一週間でエンジンを移行できなければならないという意味ではなく、「移行」を「書き直し」から「アダプタ層の書き直し」へと格下げさせるということである。物理パラメータ、ネットワークプロトコル、セーブ形式はエンジン非依存として設計する。</li>
+<li><strong>代替品の成熟度曲线を注視する。</strong>Godot 4.xの3D能力とC#サポートは年々向上しており、MITライセンスはRuntime Feeのような問題が永遠に発生しないことを意味する。Unrealの5％ロイヤリティモデル（100万ドル以上の閾値以降）は高価格のゲームには割に合わないが、$10のフレンズロップゲームにとってはむしろ一度計算してみる価値がある。Unrealのレプリケーションシステム（Replication）はエンジン固有のネットワーク層であり、Unityのようにネットワークライブラリを外からぶら下げる必要がない。</li>
+<li><strong>バージョンを固定する。</strong>LTSのバージョンをひとつ選んだら、セキュリティパッチがない限り、プロジェクト期間全体を通じてエンジンをアップグレードしない。条項は変わりうるが、あなたがすでに受け入れたそのバージョンのEditor条項は、固定したバージョンに対して継続して有効である。これは2024年10月の条項更新において公式自身が確認したルールである<a href="https://unity.com/blog/unity-is-canceling-the-runtime-fee" title="Unity公式発表：Runtime Feeの廃止、シート課金制へ復帰（2024-09-12）">12</a>。</li>
+</ul>
+<p>ゼロから始めて3Dの要求が高くないチームなら、Godotを真面目に評価する時期はすでに来ている。目標がコンソールのプラットフォームであったり、最も厚いミドルウェアのエコシステムを必要としたりするなら、Unityが依然として正しい。ただし契約にサインする前に、前節のタイムラインをもう一度読み直してほしい。</p>
+<h2>九、 アート制作パイプライン：安っぽさは入念に設計された生産能力戦略</h2>
+<p>フレンズロップゲームのアートは、門外漢によってしばしば「グラフィックが粗い」とひとことで括られるが、これは完全な誤読である。Low-poly＋ラグドール物理は、アートスタイルの選択問題ではなく、<strong>極小チームの生産能力という制約の下での生産パイプラインの決定</strong>である。それはアセットの生産能力、アニメーションコスト、性能予算、そして拡散における可読性という四つの問題を同時に解決する。一つずつ分解してみよう。</p>
+<h3>9.1 キャラクター：シルエットと物理のために生まれる</h3>
+<p>このジャンルのキャラクターデザインの系譜を見ると、驚くべきほどの一貫性を発見できる。R.E.P.O.のSemibotは一輪の小さなロボットで、表情は目の液晶画面と頭の伸縮だけで作られる。Content WarningのキャラクターはASCIIの顔を載せたソフトボディの小さな人間だ。PEAKのスカウトはまん丸の豆形の人間である。Lethal Companyは思い切って、全员が制服を着ており、個体の差は体格だけが残る。これらのデザインはひとつの工学ロジックを共有している：</p>
+<ul>
+<li><strong>口も、指も、実物の骨格による顔も持たない。</strong>フェイシャルバインディングとリップシンクはキャラクターパイプラインで最も高価な部分であり、すべて削ぎ落とす。表情はテクスチャの切り替え（LCDの顔）か、骨二つ三つの押し縮めと伸ばしで解決する。</li>
+<li><strong>シルエットの可読性を最優先する。</strong>配信の切り抜きはしばしば240pのぼやけた画質であり、視聴者は一秒以内に「これはどのゲームだ、だれが痛い目に遭っているのだ」を見分けなければならない。誇張されたシルエット（一輪、豆形、潜水服）はサムネイルサイズでもまだ判別できる。これはアート設定集のためにデザインされたものではなく、拡散のためにデザインされたものである。</li>
+</ul>
+<p><img alt="PEAK ― 遠景でも判別できる豆形人間のシルエット" src="images/friendslop-peak.jpg"></p>
+<ul>
+<li><strong>アニメーションの代わりに物理。</strong>これはLandfall系作品の看板であり（Totally Accurateシリーズから一脈相承している）、キャラクターはアクティブラグドール（active ragdoll）／プロシージャルアニメーションで駆動され、歩き方そのものが笑いどころである。重要な収穫は：<strong>「魚に叩き飛ばされる」「階段から転がり落ちる」「仲間に引きずられる」それぞれにアニメーションを一套ずつ作る必要がなくなり、物理エンジンが自ら無限のパフォーマンスを生み出す。</strong>アニメーターの予算は「数百のモーションクリップ」から「いくつかの基本状態＋たくさんの物理パラメータ」へと下がる。</li>
+</ul>
+<p>1〜2人のチーム向けのキャラクターパイプラインの推奨構成はこうだ。Blenderでモデリング（無料であり、このジャンルのモデルの複雑さは完全にBlenderの快適圏内に収まる）→ 簡略化したスケルタルバインディング（骨は十数本、顔は触らない）→ モーションライブラリで基本移動を解決（Mixamoの無料ライブラリ、あるいは単にプロシージャルにする）→ 特殊な状態は物理に任せる。<strong>表情システムを作るな、毛髪をするな、布シミュレーションをするな。</strong>どれもこれも生産能力のブラックホールである。</p>
+<h3>9.2 背景と小道具：モジュラーキット＋単一アトラス</h3>
+<p>フレンズロップゲームの背景には二つのハードな要求がある。<strong>物理的にインタラクションできるものがたくさんあること</strong>（部屋中が手に取って投げられるものだらけ）、<strong>同一画面の物体数は多いがフレームレートは落ちてはいけない</strong>（物理＋音声＋ネットワークがどれもCPUを食う）。これに対応するアート戦略：</p>
+<ul>
+<li><strong>モジュラーキット（Modular Kit）。</strong>背景は「マップを一枚作る」ことではなく、組み立て可能なブロックの一式を作ることである。壁パーツ、扉パーツ、床、コーナー、数十種類のモジュールで無限の組み合わせを作り出す。これはプロシージャル生成にも直接に奉仕する。Lethal Companyの衛星の地表は手作業で作られているが、屋内設備はプログラムで組み立てられている。R.E.P.O.のマップも同様にプログラム生成である。モジュールの接続部の寸法は必ず厳密にグリッド化され（2m/4mモジュール）、アートの規格は決め打ちにしておかなければならない。そうでないと、プログラムで組み立てたときに隙間が八方に吹き出す。</li>
+<li><strong>物体ごとのテクスチャに代えてパレットアトラス（Palette Atlas）。</strong>Low-polyスタイルの定石である。すべての小道具が256×256の色ブロックアトラスを一枚共有し、UVは直接純色のブロックを指し、テクスチャを描かず、複雑なUV展開をせず、PBRプロセスを通さない（メタリック／ラフネステクスチャはすべて省略）。小道具ひとつのアート工数は「一日」から「数時間」へと下がる。光の雰囲気は、単一のアセットの精度に頼るのではなく、ポストプロセス（AO、Bloom、フォグ）で一律に引き上げる。</li>
+<li><strong>頂点色で変化を付ける。</strong>植生や岩石といった自然物は、頂点色＋グラデーションテクスチャ一枚で変化を作り出し、追加のテクスチャメモリはゼロである。</li>
+<li><strong>インタラクティブ物体の視覚的等級付け。</strong>つかめるもの、壊せるもの、純粋に背景であるものという三種類の物体は、安定した視覚的言語（輪郭線、配色、体積の示唆）を持たなければ、プレイヤーは「この部屋で何が遊べるのか」を一目で読み取れない。これは体験の問題だけではない。同時に同期予算の注記システムでもある。背景の雑物は最初からネットワーク同期の名簿に入らない。</li>
+</ul>
+<h3>9.3 アセットの出所：Asset Storeの正しい使い方</h3>
+<p>インディーゲームの界隈は「アセットの寄せ集め」（asset flip）に対して病的な羞恥心を抱いているが、このジャンルの成功者たちはそれを実に堂々と使っている。Lethal CompanyはAsset Storeのアセットを大量に使用し、プレイヤーは気にしない。最終的な体験が独自のものだからだ。正しい姿勢はこうだ。<strong>プレースホルダの段階では大胆に使い、発売前にスタイルを統一する。</strong>外部から購入したアセットをすべて統一されたパレットとポストプロセスで一度通し、「寄せ集め感」を「スタイル感」に洗い上げる。絶対に省いてはならないのは、キャラクターとコアなインタラクティブ小道具だ。この二つこそが識別性であり、必ずオリジナルでなければならない。</p>
+<h3>9.4 音声：アートより安い雰囲気のレバレッジ</h3>
+<p>このジャンルのホラー／コメディの雰囲気は、その半分が音声に頼っている。朗報は、音声の費用対効果が極めて高いことだ。歪んだラジオ音効、低サンプリングレートのモンスターの鳴き声、lo-fiな環境ノイズ。<strong>低クオリティはここでは欠陥ではなくスタイル</strong>であり、スマートフォンのマイク＋無料の効果音ライブラリ＋基礎的なミキサーという構成と完璧に適合する。唯一の必須投資は、先に述べた音声システムの空間化処理である。音楽は極めて簡素でも、あるいは不在でもよい（Lethal Companyにはほとんど劇伴がなく、寂靜そのものが劇伴である）。</p>
+<h3>9.5 AIツールの居場所</h3>
+<p>2026年となった以上、この問題は避けて通れない。フレンズロップゲームのパイプラインにおけるAI支援の実際の位置はこうだ。<strong>コンセプトアートの発散（前期のスタイル探索）とテクスチャ／アイコンの初稿</strong>は使ってよい。しかし、キャラクターとコア小道具の最終アセットには、AIの完成品を直接使わないこと。著作権リスク（SteamはAI生成コンテンツの開示を求めている）とスタイルの一貫性の問題が、後半で跳ね返ってくる。プロシージャル生成（レベル組み立て、戦利品のオプション）は別のトラックであり、AIとは無関係なので、いつもどおりに使う。</p>
+<h3>9.6 エンジニアリングの雑項</h3>
+<ul>
+<li><strong>バージョン管理：</strong>アートアセットにはGit LFSかUnity Version Controlを使う（2026年から後者のクラウドシートは人数課金をやめた）。リポジトリの規約がツールの選択より重要だ。モデルのソースファイル（.blend）とエクスポートファイル（.fbx）はディレクトリを分け、命名規則はCONTRIBUTINGに決めておくこと。2人チームにも必要である。半年後にはあなた自身が「別の人」になっているからだ。</li>
+<li><strong>性能予算表を先に：</strong>着手する前に、シーンごとの三角形数の上限、物理ボディの上限、同一画面の同期オブジェクト数の上限を決めておき、アートはその予算の中で自由に振る舞う。このジャンルのアートの自由度は、むしろ予算表を早く描いたことから生まれている。</li>
+</ul>
+<h2>十、 意思決定ツリー：全章を一枚に集約する</h2>
+<p>ここまで読めば、すべての結論をひとつの意思決定ツリーに圧縮できる：</p>
+<div class="highlight"><pre><span></span><code>Q1: 首发平台只有Steam吗？
+ ├─ 是 → 网络: NGO或Fish-Net + Facepunch.Steamworks（SDR免费兜底）
+ │       语音: Dissonance走Steam通道
+ │       后端: 无。排行榜等爆火之后再说
+ │       → 服务器月成本: ¥0
+ │
+ └─ 否（跨平台）
+    Q2: 能接EOS吗？（PC+主机，且接受绑定Epic生态）
+     ├─ 能 → Big Walk模式: Host-based + EOS（穿透/中继/语音全免费）
+     │       → 服务器月成本: ¥0，代价是跨平台工作量
+     │
+     └─ 不能 → Photon PUN + Photon Voice（按CCU计费）
+              先用官方计算器按10万CCU的悲观情形算一遍账单
+              爆火前写好限流和降级预案
+
+Q3: （任意路线）出现以下任一信号时，引入自建后端:
+    - 排行榜被刷分到不能看 → 加Nakama做成绩校验RPC
+    - 需要账号/好友/云存档长线运营 → Nakama全家桶
+    - 规划里出现持久化大世界/百人同服 → 这才轮到KBEngine Nex
+    （信号没出现时，一行业务后端代码都不要写）
+</code></pre></div>
+
+<p>エンジンとアートに関する結論もあわせて集約すると：</p>
+<table>
+<thead>
+<tr>
+<th>決定項目</th>
+<th>既定の答え</th>
+<th>例外条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>エンジン</td>
+<td>Unity（LTS版を固定、ロジック層に抽象を挟む）</td>
+<td>3D要件がなければGodotを検討。コンソールが目標でチームにUE経験があればUnrealを検討</td>
+</tr>
+<tr>
+<td>ネットワーク権威</td>
+<td>Host権威＋owner-basedの物理所有権移転</td>
+<td>見知らぬ人とのマッチング／競技要素があるときのみ専用サーバーを検討</td>
+</tr>
+<tr>
+<td>トランスポート</td>
+<td>プラットフォームRelay（SDR／EOS）またはPhotonクラウド</td>
+<td>実測で弱いネットワークが基準に届くまではKCPに触れない</td>
+</tr>
+<tr>
+<td>音声</td>
+<td>ネットワークスタックと絡めて選定。空間減衰は必須</td>
+<td>—</td>
+</tr>
+<tr>
+<td>キャラクターパイプライン</td>
+<td>Blender＋簡略スケルトン＋プロシージャル／物理アニメーション</td>
+<td>—</td>
+</tr>
+<tr>
+<td>背景パイプライン</td>
+<td>モジュラーキット＋パレットアトラス＋プロシージャル組み立て</td>
+<td>手作りマップは「看板ステージ」に残す</td>
+</tr>
+<tr>
+<td>アンチチート</td>
+<td>行わない</td>
+<td>ランキング公開時にサーバー側検証を追加</td>
+</tr>
+</tbody>
+</table>
+<p>最後に、覚書としての反面リストを残す。ひとつひとつが実際のチームが踏んだ落とし穴である。<strong>3人協力ゲームのために分散型MMOフレームワークをデプロイするな。予防的にKCPトランスポート層を自前開発するな。Photonの無料枠でゲームの運命を賭けるな。物理サンドボックスにフレーム同期をするな。Discordにゲーム内音声を代行させるな。10万CCUのコスト試算を一度もやらずにCCU課金の方式を選ぶな。</strong></p>
+<p>フレンズロップゲームというジャンルの魅力的な点は、「技術は楽しさに奉仕する」という言葉をきわめて具体的にするというところにある。技術的な決定はひとつひとつ、最終的にはプレイヤーの笑い声の中で検証されうる。オンライン接続の失敗というコストは友人の流出であり、同期の災難という代償は名場面が事故に変わることであり、サーバー請求書の重さは二人の小さなチームの肩に直接のしかかる。選定の目標は、決して技術の先進性ではなく、<strong>四人が無事に同じ部屋に接続し、そして音声チャンネルで同時に叫んだり狂ったように笑ったりできるようにすること</strong>である。この目標に奉仕できないすべての技術は、余計な技術である。</p>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

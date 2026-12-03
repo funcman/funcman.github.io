@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="MMC3의 IRQ 인터럽트" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ko/mmc3_irqs.html" />
+					<link rel="alternate" hreflang="ko" href="../ko/mmc3_irqs.html">
+					<link rel="alternate" hreflang="en" href="../en/mmc3_irqs.html">
+					<link rel="alternate" hreflang="ja" href="../ja/mmc3_irqs.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/mmc3_irqs.html">
+					<link rel="alternate" hreflang="zh-CN" href="../mmc3_irqs.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>MMC3의 IRQ 인터럽트 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ko/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="../mmc3_irqs.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/mmc3_irqs.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/mmc3_irqs.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/mmc3_irqs.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/mmc3_irqs.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">MMC3의 IRQ 인터럽트</h1>
+	<time class="post-date" datetime="2023-01-11">2023년 01월 11일</time>
+	<p><a href="http://bobrost.com/nes/files/mmc3irqs.txt">원문</a> 저자: Allan Blomquist</p>
+<p>iNES Mapper #4(MMC3)는 PPU를 프레임 사이마다 바꿔서 NES 게임의 <strong>분할 화면 스크롤</strong> 같은 "특수 효과"를 구현할 수 있는 편리한 방법을 제공한다. PPU 하드웨어에 쓰기 좋은 타이밍을 골라 <code>Sprite-0 Hits</code>를 폴링하는 대신 IRQ를 쓰면, CPU가 한 프레임 안에 일을 끝낼 수 있고 <code>Sprite-0 Hits</code> 플래그를 확인하느라 시간을 낭비하지 않아도 된다. MMC3에는 IRQ 트리거를 위해 MMC3가 마련한 4개의 레지스터가 있다:</p>
+<p><code>$C000</code> - <strong>IRQ 카운터</strong> - Mapper가 이 값으로 카운트다운하여 IRQ를 트리거한다. 스캔라인이 하나 지날 때마다 값이 1씩 줄어들고, 0이 되면 IRQ가 트리거된다.</p>
+<blockquote>
+<p><strong>주의:</strong> 배경과 스프라이트가 활성화되어 있어야(<code>$2001</code>의 <code>D3</code>, <code>D4</code>) 카운트다운이 진행된다.</p>
+</blockquote>
+<p><code>$C001</code> - <strong>IRQ 카운트 래치</strong> - 원하는 값, 즉 카운트다운에 쓸 값을 여기에 쓴다. 실제 <code>IRQ计数寄存器</code>에 직접 값을 쓰는 것이 아니다.</p>
+<p><code>$E000</code> - <strong>IRQ 비활성화/확인 레지스터</strong> - 여기에 아무 값이나 쓰면 IRQ 트리거를 비활성화할 수 있고, 동시에 <code>IRQ计数器锁存器</code>의 값을 실제 <code>IRQ计数器</code>에 복사한다. 한 번 IRQ를 확인하면 인터럽트가 반드시 발생할 것이 보장된다.</p>
+<p><code>$E001</code> - <strong>IRQ 시작기</strong> - 여기에 아무 값이나 쓰면 IRQ 트리거가 활성화된다.</p>
+<p>따라서 대부분의 상용 게임은 이 레지스터들을 다음과 같이 사용한다:</p>
+<p>IRQ를 설정하고 싶을 때:(NMI/vblank 프로그램 안에 넣는다)</p>
+<ol>
+<li><code>$E000</code>에 써서 현재 보류 중인 인터럽트를 모두 확인한다</li>
+<li><code>$C000</code>과 <code>$C001</code>에 기다릴 스캔라인 수를 쓴다</li>
+<li>다시 <code>$E000</code>에 써서 카운트다운 값을 고정한다</li>
+<li><code>$E001</code>에 써서 <code>IRQ计数器</code>를 활성화한다</li>
+</ol>
+<p>IRQ가 발생하면:(IRQ 프로그램 안에서)</p>
+<ol>
+<li><code>$E000</code>에 써서 IRQ를 확인하고 <code>IRQ计数器</code>를 비활성화한다</li>
+</ol>
+<p>게임에서 MMC3의 IRQ를 사용하기 전에, 꼭 설정해야 할 몇 가지가 있다. <strong>첫째</strong>, ROM 끝부분의 인터럽트 벡터 테이블에 있는 IRQ 벡터를 설정해서, IRQ가 발생했을 때 호출되기를 원하는 코드를 가리키게 해야 한다. IRQ 벡터의 위치는 $FFFE로, NMI 벡터와 RESET 벡터의 오른쪽에 있다. IRQ 인터럽트가 트리거되면 CPU는 16비트 주소 $FFFE로 점프하고, CPU 플래그는 자동으로 저장되었다가 IRQ 프로그램이 반환될 때 자동으로 복원된다. 하지만 CPU 레지스터는 저장되지 않으므로, IRQ 프로그램이 끝날 때 원래대로 복구되도록 해야 한다(시작할 때 AXY 레지스터를 스택에 넣고, 끝날 때 YXA 순서로 꺼낸다. 순서에 주의).</p>
+<p><strong>둘째</strong>로 해야 할 일은, MMC3의 IRQ를 사용하려면 NES에서 발생하는 다른 IRQ 인터럽트를 막아야 한다는 것이다. NES에는 "프레임 카운터"가 있어서, 기본적으로 매 프레임이 끝날 때마다 NMI와 아주 비슷한 IRQ 인터럽트를 발생시킨다. 이를 비활성화하지 않으면 IRQ 코드가 원하는 것보다 더 많이 실행되어 게임을 망쳐버린다. 프레임 카운터의 IRQ 인터럽트를 비활성화하려면 프로그램 시작 부분에서 <code>$40</code>을 <code>$4017</code>에 쓰기만 하면 된다.</p>
+<p><strong>마지막으로</strong>, IRQ를 사용하려면 NES의 CPU에게 이 인터럽트들을 실제로 확인하고 있다고 알려줘야 한다. 무시하고 있는 게 아니라. 기본적으로는 이런 IRQ가 활성화되어 있기 때문이다(그래서 단순한 게임에서는 프레임 카운터의 IRQ가 발생해도 걱정할 필요가 없다. CPU가 실제로 무시하기 때문이다). 반드시 "CLI" 명령으로 CPU의 인터럽트 비활성 플래그를 클리어해야 한다. 어떤 시점에 다시 비활성화하고 싶다면 "SEI"를 쓴다.</p>
+<p>아래는 nbasic에서 MMC3 IRQ 인터럽트를 사용하는 최소 예제이다. <code>Sprite-0-Hits</code>로 위치를 판정하지 않고도, 하나의 IRQ 인터럽트로 화면 절반의 배경색을 바꾼다.</p>
+<blockquote>
+<p><strong>주의:</strong> MMC3 IRQ의 타이밍은 대부분의 에뮬레이터가 제대로 구현하지 못하는 부분이다(예를 들어 카운트다운 값 X가 스캔라인 X-1이나 X+1에서 실제로 IRQ 인터럽트를 트리거할 수 있다. 이는 쓰는 에뮬레이터에 따라 다르다). IRQ를 쓴다면 여러 에뮬레이터에서 게임을 여러 번 테스트해 보기 바란다.</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><span class="c1">;//nesasm文件头</span>
+<span class="nf">asm</span>
+<span class="w">    </span><span class="na">.inesprg</span><span class="w"> </span><span class="mi">1</span><span class="w">              </span><span class="c1">;//1个PRG段</span>
+<span class="w">    </span><span class="na">.ineschr</span><span class="w"> </span><span class="mi">0</span><span class="w">              </span><span class="c1">;//0个CHR段</span>
+<span class="w">    </span><span class="na">.inesmir</span><span class="w"> </span><span class="mi">0</span><span class="w">              </span><span class="c1">;//镜像类型0</span>
+<span class="w">    </span><span class="na">.inesmap</span><span class="w"> </span><span class="mi">4</span><span class="w">              </span><span class="c1">;//内存使用mapper 4 (MMC3)</span>
+<span class="w">    </span><span class="na">.org</span><span class="w"> </span><span class="no">$C000</span>
+<span class="w">    </span><span class="na">.bank</span><span class="w"> </span><span class="mi">0</span>
+<span class="nf">endasm</span>
+
+<span class="nl">start:</span>
+
+<span class="w">    </span><span class="nf">gosub</span><span class="w"> </span><span class="no">vwait</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2000</span><span class="w"> </span><span class="no">$80</span><span class="w">           </span><span class="c1">;// 打开NMI</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2001</span><span class="w"> </span><span class="no">$08</span><span class="w">           </span><span class="c1">;// 打开BG使MMC3能够计数</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$4017</span><span class="w"> </span><span class="no">$40</span><span class="w">           </span><span class="c1">;// 禁用帧计数器IRQ</span>
+<span class="nf">asm</span>
+<span class="w">    </span><span class="nf">cli</span><span class="w">                     </span><span class="c1">;// 启用IRQ处理过程</span>
+<span class="nf">endasm</span>
+
+<span class="nl">gameloop:</span>
+<span class="w">    </span><span class="nf">goto</span><span class="w"> </span><span class="no">gameloop</span>
+
+<span class="c1">;// NMI程序</span>
+<span class="nl">nmi:</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$3F</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$00</span><span class="w">           </span><span class="c1">;// 设置背景色为红色</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2007</span><span class="w"> </span><span class="no">$06</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$E000</span><span class="w"> </span><span class="no">$01</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$C000</span><span class="w"> </span><span class="no">$78</span><span class="w">           </span><span class="c1">;// 设置MMC3让IRQ中断发生在</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$C001</span><span class="w"> </span><span class="no">$78</span><span class="w">           </span><span class="c1">;// 120条扫描线之后</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$E000</span><span class="w"> </span><span class="no">$01</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$E001</span><span class="w"> </span><span class="no">$01</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$00</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$00</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2001</span><span class="w"> </span><span class="no">$08</span><span class="w">           </span><span class="c1">;// 打开BG使MMC3能够计数</span>
+
+<span class="w">    </span><span class="nf">resume</span>
+
+<span class="c1">;// IRQ程序</span>
+<span class="nl">irq:</span>
+
+<span class="nf">asm</span>
+<span class="w">    </span><span class="nf">pha</span>
+<span class="w">    </span><span class="nf">txa</span>
+<span class="w">    </span><span class="nf">pha</span><span class="w">                     </span><span class="c1">;// 保存寄存器A,X和Y。你必须这么做，因为</span>
+<span class="w">    </span><span class="nf">tya</span><span class="w">                     </span><span class="c1">;// IRQ中断了你的主线程代码。改变你的</span>
+<span class="w">    </span><span class="nf">pha</span><span class="w">                     </span><span class="c1">;// 寄存器值，对主线程来说，这是可是</span>
+<span class="w">                            </span><span class="c1">;// 不太好的...</span>
+<span class="nf">endasm</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2001</span><span class="w"> </span><span class="no">$00</span><span class="w">           </span><span class="c1">;// 强制关闭背景，迫使愚蠢的模拟器意识到我在改变背景色</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$3F</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$00</span><span class="w">           </span><span class="c1">;// 设置背景色为绿色</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2007</span><span class="w"> </span><span class="no">$0A</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$E000</span><span class="w"> </span><span class="no">$01</span><span class="w">           </span><span class="c1">;// 确认IRQ并禁止进一步产生IRQ</span>
+
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$00</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">$2006</span><span class="w"> </span><span class="no">$00</span>
+
+<span class="nf">asm</span>
+<span class="w">    </span><span class="nf">pla</span>
+<span class="w">    </span><span class="nf">tay</span><span class="w">                     </span><span class="c1">;// 取回你的寄存器值</span>
+<span class="w">    </span><span class="nf">pla</span>
+<span class="w">    </span><span class="nf">tax</span>
+<span class="w">    </span><span class="nf">pla</span>
+<span class="nf">endasm</span>
+
+<span class="w">    </span><span class="nf">resume</span>
+
+
+<span class="c1">;//等待屏幕刷新</span>
+<span class="nl">vwait:</span>
+<span class="w">    </span><span class="nf">asm</span>
+<span class="w">        </span><span class="nf">lda</span><span class="w"> </span><span class="no">$2002</span>
+<span class="w">        </span><span class="nf">bpl</span><span class="w"> </span><span class="no">vwait</span><span class="w">           </span><span class="c1">;//等待回溯开始</span>
+<span class="w">    </span><span class="nl">vwait_1:</span>
+<span class="w">        </span><span class="nf">lda</span><span class="w"> </span><span class="no">$2002</span>
+<span class="w">        </span><span class="nf">bmi</span><span class="w"> </span><span class="no">vwait_1</span><span class="w">         </span><span class="c1">;//等待回溯结束</span>
+<span class="w">    </span><span class="nf">endasm</span>
+<span class="w">    </span><span class="nf">return</span>
+
+<span class="c1">;//文件脚部</span>
+<span class="nf">asm</span>
+<span class="w">    </span><span class="c1">;//跳转表指向NMI，Reset和IRQ开始位置</span>
+<span class="w">    </span><span class="na">.bank</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="na">.org</span><span class="w"> </span><span class="no">$fffa</span>
+<span class="w">    </span><span class="na">.dw</span><span class="w"> </span><span class="no">nmi</span><span class="p">,</span><span class="w"> </span><span class="no">start</span><span class="p">,</span><span class="w"> </span><span class="no">irq</span>
+<span class="nf">endasm</span>
+</code></pre></div>
+</div>
+		</div>
+	</body>
+</html>

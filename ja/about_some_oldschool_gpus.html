@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="いくつかの初期グラフィック/ビデオチップの情報を集めた" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/about_some_oldschool_gpus.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/about_some_oldschool_gpus.html">
+					<link rel="alternate" hreflang="ko" href="../ko/about_some_oldschool_gpus.html">
+					<link rel="alternate" hreflang="en" href="../en/about_some_oldschool_gpus.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_some_oldschool_gpus.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_some_oldschool_gpus.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>いくつかの初期グラフィック/ビデオチップの情報を集めた · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../about_some_oldschool_gpus.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_some_oldschool_gpus.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/about_some_oldschool_gpus.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/about_some_oldschool_gpus.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_some_oldschool_gpus.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">いくつかの初期グラフィック/ビデオチップの情報を集めた</h1>
+	<time class="post-date" datetime="2023-01-16">2023年01月16日</time>
+	<p>現代のコンピュータシステムは、デスクトップでもノートでも携帯電話でもゲーム機でも、基本的に画像出力のための専用グラフィックチップを備えています。今日、私たちはこのようなグラフィックチップを一般的にGPU（Graphic Processing Unit）、すなわちグラフィック処理ユニットと呼びます。</p>
+<p>コントローラとして使われるMCUシステムを除き、一般的な汎用コンピュータシステムにはCPUが含まれています。PCではGPUはグラフィックカード上に存在します。一方、携帯電話などのシステムでは、GPUはSoC（System on a Chip）の一部としてメインチップ上に存在します。</p>
+<p>コンピュータの発展初期には、画像出力のための専用チップはなく、初期のコンピュータシステムには画像出力すらないものもありました。その後、コンピュータが次第に個人に使われるようになり、画像出力が重要になってきました。そこで専用チップが生まれました。</p>
+<p>この記事では、私が集めた初期のグラフィック/ビデオチップの情報を記録し列挙します。今後、順次更新していきます。</p>
+<p>初期のグラフィック/ビデオチップには統一された名称がなかったので、一覧にします：</p>
+<table>
+<thead>
+<tr>
+<th>略称</th>
+<th>正式名称</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRTC</td>
+<td>Cathode Ray Tube (CRT) Controller</td>
+<td></td>
+</tr>
+<tr>
+<td>GDC</td>
+<td>Graph Display Controller</td>
+<td></td>
+</tr>
+<tr>
+<td>GSP</td>
+<td>Graphics System Processor</td>
+<td>TMS34010</td>
+</tr>
+<tr>
+<td>GDP</td>
+<td>Graphics Display Processor</td>
+<td></td>
+</tr>
+<tr>
+<td>PPU</td>
+<td>Picture Processing Unit</td>
+<td>ニンテンドー<a href="https://en.wikipedia.org/wiki/Nintendo_Entertainment_System" title="ニンテンドーファミコン">ファミコン</a>、<a href="https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System" title="スーパーファミコン">スーパーファミコン</a></td>
+</tr>
+<tr>
+<td>VDC</td>
+<td>Video Display Controller</td>
+<td></td>
+</tr>
+<tr>
+<td>VDG</td>
+<td>Video Display Generator</td>
+<td><code>Generator</code>という語は<code>Controller</code>とほぼ同じ意味</td>
+</tr>
+<tr>
+<td>VDP</td>
+<td>Video Display Processor</td>
+<td>セガ<a href="https://en.wikipedia.org/wiki/Master_System" title="セガMark3">Mark3</a>、<a href="https://en.wikipedia.org/wiki/Sega_Genesis" title="セガMD">MD</a>、<a href="https://en.wikipedia.org/wiki/MSX" title="MSXコンピュータ">MSX</a>コンピュータ</td>
+</tr>
+<tr>
+<td>VIA</td>
+<td>Television Interface Adaptor</td>
+<td>アタリ2600</td>
+</tr>
+<tr>
+<td>VIC</td>
+<td>Video Interface Chip</td>
+<td>MOS社</td>
+</tr>
+</tbody>
+</table>
+<p>具体的なグラフィック/ビデオチップを一覧にします：</p>
+<table>
+<thead>
+<tr>
+<th>型番</th>
+<th>メーカー</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6560</td>
+<td>MOS</td>
+<td>6502と同時期のビデオインターフェースチップ、すなわちVIC、および6561</td>
+</tr>
+<tr>
+<td>6567</td>
+<td>MOS</td>
+<td>6566、8562、8564ともにVIC-IIに属し、<a href="https://en.wikipedia.org/wiki/Commodore_64" title="Commdore 64">C64</a>が使用</td>
+</tr>
+<tr>
+<td>CDP1861</td>
+<td>RCA（アメリカン・ラジオ・コーポレーション）</td>
+<td>1970年代半ばの製品で、しばしばRCA1802マイクロプロセッサと組み合わせて使用</td>
+</tr>
+<tr>
+<td>EF9345</td>
+<td>STマイクロエレクトロニクス</td>
+<td></td>
+</tr>
+<tr>
+<td>SN76489</td>
+<td>テキサス・インスツルメンツ</td>
+<td>セガMark3ではヤマハ製のSN76489を使用</td>
+</tr>
+<tr>
+<td>TMS34010</td>
+<td>テキサス・インスツルメンツ</td>
+<td>チップ内にCPUもあり、主にアーケード用</td>
+</tr>
+<tr>
+<td>TMS9918</td>
+<td>テキサス・インスツルメンツ</td>
+<td><a href="https://en.wikipedia.org/wiki/TI-99/4A" title="TI-99/4A">TI-99/4A</a>、<a href="https://en.wikipedia.org/wiki/MSX" title="MSXコンピュータ">MSX</a>第1世代</td>
+</tr>
+<tr>
+<td>MC6845</td>
+<td>モトローラ</td>
+<td><a href="https://en.wikipedia.org/wiki/Home_computer" title="ここでの“家庭用コンピュータ”は、英語では“Home Computer”です。1970年代後半に登場し、1980年代に全盛を迎えたパーソナルコンピュータを特に対象としています。これらは多くの場合、8ビットマイクロプロセッサを使い、キーボードと本体が一体で、テレビをディスプレイに使いました。中国で対応する概念は“コンピュータ学習機（电脑学习机）”です。有名なものにアップル2、C64、TRS-80などがあります。">家庭用コンピュータ</a>でZ80や6502と組み合わせて使われることが多い。例：<a href="https://en.wikipedia.org/wiki/Apple_II" title="アップル2">Apple II</a>、<a href="https://en.wikipedia.org/wiki/BBC_Micro" title="BBC Micro">BBC Micro</a></td>
+</tr>
+<tr>
+<td>MC6847</td>
+<td>モトローラ</td>
+<td></td>
+</tr>
+<tr>
+<td>V9938</td>
+<td>ヤマハ</td>
+<td><a href="https://en.wikipedia.org/wiki/MSX" title="MSXコンピュータ">MSX</a>2コンピュータ向け</td>
+</tr>
+<tr>
+<td>V9958</td>
+<td>ヤマハ</td>
+<td><a href="https://en.wikipedia.org/wiki/MSX" title="MSXコンピュータ">MSX</a>2+コンピュータ向け</td>
+</tr>
+<tr>
+<td>µPD7220</td>
+<td>NEC</td>
+<td>NECの<a href="https://en.wikipedia.org/wiki/PC-98" title="NEC PC-98">PC-98</a></td>
+</tr>
+</tbody>
+</table>
+<p>この情報を集めたのは、今後ノスタルジックな<a href="https://en.wikipedia.org/wiki/Home_computer" title="ここでの“家庭用コンピュータ”は、英語では“Home Computer”です。1970年代後半に登場し、1980年代に全盛を迎えたパーソナルコンピュータを特に対象としています。これらは多くの場合、8ビットマイクロプロセッサを使い、キーボードと本体が一体で、テレビをディスプレイに使いました。中国で対応する概念は“コンピュータ学習機（电脑学习机）”です。有名なものにアップル2、C64、TRS-80などがあります。">家庭用コンピュータ</a>を自作する準備のためです。</p>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="연속적인 벡터, 이산적인 기호" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ko/continuous_vectors_and_discrete_symbols.html" />
+					<link rel="alternate" hreflang="ko" href="../ko/continuous_vectors_and_discrete_symbols.html">
+					<link rel="alternate" hreflang="zh-CN" href="../continuous_vectors_and_discrete_symbols.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/continuous_vectors_and_discrete_symbols.html">
+					<link rel="alternate" hreflang="en" href="../en/continuous_vectors_and_discrete_symbols.html">
+					<link rel="alternate" hreflang="ja" href="../ja/continuous_vectors_and_discrete_symbols.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>연속적인 벡터, 이산적인 기호 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ko/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="../continuous_vectors_and_discrete_symbols.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/continuous_vectors_and_discrete_symbols.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/continuous_vectors_and_discrete_symbols.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/continuous_vectors_and_discrete_symbols.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/continuous_vectors_and_discrete_symbols.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">연속적인 벡터, 이산적인 기호</h1>
+	<time class="post-date" datetime="2026-09-06">2026년 09월 06일</time>
+	<p>‘퍼지 논리’라는 말에 대한 내 최초의 인상은 초등학교 시절 본 한 편의 다큐멘터리에서 왔다. 구체적으로 무엇을 다뤘는지는 이미 다 잊었지만, 텔레비전에서 ‘좀 덥다’, ‘거의’ 같은 일상적인 표현을 0과 1 사이의 곡선으로 그려 보였던 것만 기억난다. 그때는 신기했다. 기계가 반드시 흑과 백으로만 나뉠 필요는 없고, 언어에 포함된 애매모호한 부분도 처리할 수 있다는 것을.</p>
+<p>이후 대학 1학년 때 게임 AI 책을 읽으며 신경망과 퍼셉트론과 다시 마주쳤다. 그 무렵 게임 AI 책에서는 신경망과 유한 상태 기계, 행동 트리를 나란히 설명하곤 했는데, 퍼셉트론은 마치 책에서 갈라져 나온 길처럼 보였다. 규칙을 하나씩 작성하는 대신, 데이터로 가중치를 조정하는 것이다. 그때는 깊이 파고들지 않았고, 며칠 전 <a href="./about_perceptron.html">퍼셉트론</a>을 쓰면서야 비로소 그 기하학적 의미와 훈련 과정을 다시 훑어보았다.</p>
+<p>지식 그래프가 내 시야에 들어온 것은 더 늦었다. 작년에 대규모 언어 모델의 환각을 완화하는 방법을 연구하면서, 나는 그것을 되짚어 확인할 수 있는 외부 지식 토대로 여겼다. 모델은 매개변수 속 불안정한 기억만으로 답을 이어 나가서는 안 되고, 적어도 답변을 명확한 개체, 관계, 출처, 시간 위에 고정할 수 있어야 한다. 올해 Palantir의 온톨로지를 연구하면서 인식이 한층 깊어졌다. 그것이 관심을 갖는 것은 더 이상 ‘저장소에 어떤 사실이 담겨 있는가’가 아니라, 조직이 데이터 속의 객체·속성·관계를 현실의 권한·프로세스·행동에 어떻게 연결하는가 하는 점이다. 지식 표현이 의사 결정에 가까워지면, 문제는 단순히 답이 맞느냐 틀리냐가 아니라 누가 무엇을 근거로 무엇을 했는지, 잘못이 생기면 어떻게 추적할 것인지까지 포함한다.</p>
+<p>이렇게 정리해 보면, 퍼셉트론과 지식 그래프가 마침 두 가지 세계관에 대응한다는 것을 알 수 있다. 퍼셉트론 글을 쓸 때 내 손에 있던 것은 항상 연속적인 양이었다. 픽셀은 부동소수점이고, 가중치는 부동소수점이고, 가중합은 부동소수점이며, 경사 하강은 연속적인 오차 곡면에서 내리막 방향을 찾는 것이다. 마지막에 계단 함수를 한 번 거쳐 0 또는 1만 출력한다 해도, 퍼셉트론 배 속의 계산은 처음부터 끝까지 연속적이다.</p>
+<p>지식 그래프에는 <span class="math">\(0.847\)</span> 같은 것은 없고, 이런 삼원조로 이루어진다:</p>
+<div class="math">$$\langle \text{姚明},\ \text{效力于},\ \text{火箭队}\rangle$$</div>
+<p>변이 있으면 있는 것이고, 없으면 없는 것이다. 이것이 퍼셉트론과 가장 두드러진 차이인데, 한쪽이 ‘신경망’이라 불리고 다른 쪽이 ‘그래프’라 불린다는 점이 아니라, <strong>한쪽이 주로 연속 공간에서 작동하고 다른 쪽이 우선 이산적인 기호 구조라는 점에 있다.</strong></p>
+<p>이 말은 단순하게 들리지만, 더 파고들면 여러 문제가 이어진다. 퍼지 논리는 어느 쪽에 속할까? 대규모 언어 모델이 읽는 것은 분명 이산적인 토큰인데, 그 배 속은 어째서 온통 벡터뿐일까? 지식 그래프 임베딩은 기호가 ‘학습’하도록 만드는 것일까, 아니면 계산 속에서 기호가 원래 가진 구조를 녹여 버리는 것일까? 그리고 AI가 아주 매끄러운 문장을 생성하는 것과 진실한 말을 한마디 하는 것 사이에는 대체 무엇이 다른 걸까?</p>
+<h2>퍼셉트론: 차이를 연속적인 방향으로 사상하기</h2>
+<p>퍼셉트론의 핵심 수식은 아주 짧다:</p>
+<div class="math">$$z = \mathbf{w}^\top\mathbf{x}+b$$</div>
+<p>한 장의 이미지에서 <span class="math">\(\mathbf{x}\)</span>는 긴 픽셀의 나열이고, <span class="math">\(\mathbf{w}\)</span>는 긴 가중치의 나열이며, <span class="math">\(z\)</span>는 하나의 실수다. 훈련이란 <span class="math">\(\mathbf{w}\)</span>와 <span class="math">\(b\)</span>를 계속 수정해서, 서로 다른 범주의 샘플이 초평면의 양쪽에 놓이게 만드는 것이다.</p>
+<p>가장 곱씹어볼 만한 것은 ‘최종적으로 두 범주로 나눈다’가 아니라 중간에 있는 이 <span class="math">\(z\)</span>다. 이것에게는 ‘고양이인가 아닌가’ 같은 읽을 수 있는 의미는 없고, 단지 어떤 방향으로 투영된 샘플의 수치일 뿐이다. 두 샘플은 아주 닮을 수도 있고 어느 정도만 닮을 수도 있다. 가중치는 0.1에서 0.1001로 부드럽게 바뀔 수 있고, 오차는 조금씩 낮아질 수 있다. 이 시스템 전체는 세계의 차이가 정량화될 수 있고, 보간될 수 있고, 부분적으로 수정될 수 있다고 전제한다. 바로 이것이 신경망의 재주다.</p>
+<p>‘7을 7할, 1을 3할쯤 닮은’ 픽셀의 집합처럼, 이런 정도의 차이는 사람이 명확한 규칙으로 요약하기 어렵지만, 네트워크는 고차원 공간에서 데이터로부터 직접 방향을 찾아낸다. 대신 그것이 ‘이건 7이다’라고 말할 때, 모델 안에는 ‘윗쪽 가로선과 오른쪽 세로선 때문에’라고 직접 읽을 수 있는 규칙이 없다. 가중치와 활성값은 있지만, 이것들은 통상적인 의미에서 사람이 이해할 수 있는 이유는 아니다.</p>
+<p>그래서 신경망을 단순히 ‘블랙박스’라고 부르는 것도 그리 정확하지 않다. 내부 구조가 없는 것은 아니고, 내부 구조의 기본 단위가 사람이 직접 해석할 수 있는 명제가 아니라 연속적인 수치 관계라는 점이 다를 뿐이다.</p>
+<h2>지식 그래프: 노드, 관계, 명제로 세계를 표현하기</h2>
+<p>지식 그래프는 다른 길을 간다. 우선 세계에서 개체와 관계를 나눌 수 있다고 가정하고, 사실을 그래프의 변으로 기록한다:</p>
+<div class="math">$$\langle \text{北京},\ \text{是首都},\ \text{中国}\rangle$$</div>
+<p>이런 표현에서 추론은 구조를 따라 전개된다. ‘갑의 아버지는 을이고, 을의 아버지는 병이다’라는 사실에 ‘아버지의 아버지는 할아버지’라는 규칙을 얹으면, 갑과 병의 관계를 끌어낼 수 있다. 각 단계는 명확하다. 어떤 사실을 썼고, 어떤 규칙을 적용했으며, 어떤 결론을 얻었는지. 이것이 환각 완화에 관여할 수 있는 이유이기도 하다. 그것은 답이 참임을 아무 근거 없이 보장할 수는 없지만, ‘모델이 그렇게 말한다’를 점검 가능한 질문의 집합으로 다시 쓸 수 있다. 어떤 개체를 가리키는가? 관계가 존재하는가? 증거는 어디에서 왔는가? 어떤 시간 범위에서 성립하는가?</p>
+<p>하지만 그래프는 현실을 그대로 데이터베이스에 옮겨 담는 것이 아니다. 개체를 어떻게 나눌지, 관계에 어떤 이름을 붙일지, 같은 사람·기기·주문이 시스템을 넘어서면 여전히 같은 객체로 간주되는지 같은 것은 모두 온톨로지 설계가 반드시 결정해야 하는 사항이다. Palantir의 온톨로지를 연구하면서 깊은 인상을 받은 것은, 이런 선택을 한층 더 업무 객체와 실행 가능한 조치에 연결한다는 점이었다. ‘객체’란 단순히 표 안의 한 줄 데이터가 아니라, 권한·프로세스·행동의 맥락 속에서 사용될 수 있어야 한다. 그것이 철학적 의미의 온톨로지와 반드시 같을 필요는 없지만, 한 가지를 상기시킨다. 세계를 그래프로 정리하는 이 방식은 결코 중립적이지 않고, 시스템이 무엇을 식별할 수 있으며 누가 무엇을 하도록 허용할 것인가를 형성한다는 점이다.</p>
+<p>이것이 기호 시스템의 강점이다. <strong>이산적이라고 해서 조잡한 것이 아니라, 오히려 정밀하게 조합할 수 있다는 뜻이다.</strong> ‘아버지’, ‘할아버지’, ‘수도이다’는 재사용 가능한 단위다. 문법과 규칙이 남아 있는 한, 본 적 없는 명제도 조합해 낼 수 있다. 수학 증명, 프로그래밍 언어, 데이터베이스 질의가 모두 이런 능력에 기댄다.</p>
+<p>하지만 이산적 표현에도 약점이 있다. 이름과 경계에 너무 민감하다는 점이다. 그래프 안에는 ‘베이징(北京)’이라 적혀 있는데 사용자가 ‘디두(帝都)’라고 입력하면, 추가 지식이 없을 때 이것들은 그냥 서로 다른 두 문자열이다. 그리고 ‘수도 비슷한 곳’ 같은 자리는 그래프 안에 애초에 존재하지 않는다. 현실의 별칭, 오류, 맥락 변화는 모두 이런 표현을 괴롭힌다.</p>
+<p>이 약점은 사실 비트겐슈타인이 이미 긁어본 곳이다. 그는 《철학 연구》에서 두 가지 유명한 말을 남겼다. 하나는 ‘한 단어의 의미는 그 언어 안에서의 사용에 있다’는 것으로, ‘디두’가 ‘베이징’인 이유는 문자열 일치 때문이 아니라 그 단어를 쓰는 언어 공동체의 관례 때문이라는 것이다. 다른 하나는 ‘가족 유사성’으로, 그는 여러 가지 ‘게임’을 탐구한 뒤 그것들 사이에 공통된 본질은 없고 겹겹이 교차하는 유사성만 있다는 것을 발견했다. 즉 <strong>일상의 많은 개념은 본래 날카로운 경계를 갖고 있지 않다</strong>는 것이다. 그래프가 모든 개념에 명확한 이름과 정의를 요구한다는 것은, 경계가 흐릿한 세계에 이산적인 옷을 억지로 입히는 것과 같으므로 괴로운 것은 당연하다.</p>
+<p>여기에서 흔히 빠지는 혼동을 하나 짚고 넘어갈 필요가 있다. 토큰이 이산적이라고 해서 그것이 곧 철학적이거나 논리적 의미의 ‘기호’인 것은 아니다. 대규모 언어 모델의 토큰은 물론 이산적인 번호이지만, 번호 자체가 안정된 지시 대상성을 보장하지도, 추론 가능성을 보장하지도, 현실의 객체에 대응된다는 것을 보장하지도 않는다. 토큰은 컴퓨터가 텍스트를 나누는 단위이고, 기호는 적어도 식별 가능하고 조합 가능하며 검증 가능한 구조 안에 놓여야 비로소 말할 수 있는 것이다. 둘 다 ‘불연속’이라는 이유만으로 동일시해서는 안 된다.</p>
+<h2>퍼지 논리: 기호의 절충 형태가 아니다</h2>
+<p>퍼지 논리는 양쪽 사이에 끼어 특히 오해되기 쉽다.</p>
+<p>불 논리에서 ‘온도가 높다’는 참이거나 거짓이지만, 퍼지 논리는 소속도를 허용한다. 예를 들어 30°C가 ‘고온’에 소속하는 정도가 0.5이고 35°C는 0.8이다. 그 뒤 규칙을 쓸 수 있다:</p>
+<blockquote>
+<p>만약 온도가 높고 습도가 크다면, 선풍기는 빠르게 돌아야 한다.</p>
+</blockquote>
+<p>언뜻 보면 퍼지 논리가 기호를 연속화한 것 같다. 하지만 더 정확한 표현은 이렇다. 그것은 ‘온도가 높다’, ‘습도가 크다’, ‘선풍기가 빠르다’ 같은 읽을 수 있는 개념과 규칙을 그대로 유지하면서, 개념의 경계를 딱딱한 전환에서 부드러운 전이로 바꿨을 뿐이다. 소속 함수를 어떻게 그릴지, 규칙을 어떻게 쓸지는 그래도 꺼내어 검토하고 수정할 수 있다.</p>
+<p>입력이 하나뿐인 선풍기 컨트롤러를 보면 더 구체적이다. 23.5°C가 ‘차가움’, ‘쾌적함’, ‘더움’ 세 집합에 동시에 소속하는 정도가 각각 <span class="math">\(0\)</span>, <span class="math">\(0.75\)</span>, <span class="math">\(0\)</span>라고 하자. ‘쾌적함’ 규칙은 <span class="math">\(0.75\)</span>의 강도로 활성화된다. Mamdani 추론은 ‘선풍기 회전 속도는 50%와 같다’라고 직접 말하지 않고, 먼저 ‘중간 속도’의 소속 함수를 <span class="math">\(0.75\)</span> 지점에서 잘라내듯 평탄하게 만든다. 활성화된 모든 규칙의 출력을 점별로 최댓값을 취한 뒤, 무게중심법으로 정확한 제어량을 구한다. 이 예시의 최종 계산 결과는 50%지만, 요체는 우연히 대칭인 이 숫자가 아니라 중간 과정이 숨겨져 있지 않다는 데 있다.</p>
+<p><img alt="입력 온도가 23.5°C일 때 퍼지화, Mamdani 규칙 절단, 집약, 무게중심법 반퍼지화의 전체 과정" src="./images/fuzzy-logic-demo.png"></p>
+<p>아래 의사 코드는 전체 과정을 요약한다. 먼저 온도가 ‘차가움, 쾌적함, 더움’ 세 집합에 소속하는 정도를 계산하고, 각 <code>IF...THEN...</code> 규칙이 전건의 정도로 후건을 제한한다. 그 뒤 각 규칙의 출력을 합치고, 마지막으로 합성 곡선에서 무게중심을 취한다. 이렇게 얻는 것은 몇 개의 하드코딩된 단계가 아니라 연속적으로 변하는 회전 속도다.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">triangle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">peak</span><span class="p">,</span> <span class="n">right</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="n">left</span> <span class="ow">or</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="n">right</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">0.0</span>
+    <span class="k">if</span> <span class="n">x</span> <span class="o">==</span> <span class="n">peak</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mf">1.0</span>
+    <span class="k">return</span> <span class="p">((</span><span class="n">x</span> <span class="o">-</span> <span class="n">left</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">peak</span> <span class="o">-</span> <span class="n">left</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">peak</span> <span class="k">else</span> <span class="p">(</span><span class="n">right</span> <span class="o">-</span> <span class="n">x</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">right</span> <span class="o">-</span> <span class="n">peak</span><span class="p">))</span>
+
+<span class="n">RULES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;冷&quot;</span><span class="p">:</span> <span class="s2">&quot;慢&quot;</span><span class="p">,</span> <span class="s2">&quot;舒适&quot;</span><span class="p">:</span> <span class="s2">&quot;中&quot;</span><span class="p">,</span> <span class="s2">&quot;热&quot;</span><span class="p">:</span> <span class="s2">&quot;快&quot;</span><span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">infer_fan_speed</span><span class="p">(</span><span class="n">temperature</span><span class="p">):</span>
+    <span class="n">degree</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;冷&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="mf">18.0</span> <span class="o">-</span> <span class="n">temperature</span><span class="p">)</span> <span class="o">/</span> <span class="mf">18.0</span><span class="p">)),</span>
+        <span class="s2">&quot;舒适&quot;</span><span class="p">:</span> <span class="n">triangle</span><span class="p">(</span><span class="n">temperature</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">,</span> <span class="mf">22.0</span><span class="p">,</span> <span class="mf">28.0</span><span class="p">),</span>
+        <span class="s2">&quot;热&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">temperature</span> <span class="o">-</span> <span class="mf">25.0</span><span class="p">)</span> <span class="o">/</span> <span class="mf">15.0</span><span class="p">)),</span>
+    <span class="p">}</span>
+    <span class="n">speeds</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">/</span> <span class="mi">10</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1001</span><span class="p">)]</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">speed</span> <span class="ow">in</span> <span class="n">speeds</span><span class="p">:</span>
+        <span class="n">speed_set</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">&quot;慢&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="mf">40.0</span> <span class="o">-</span> <span class="n">speed</span><span class="p">)</span> <span class="o">/</span> <span class="mf">40.0</span><span class="p">)),</span>
+            <span class="s2">&quot;中&quot;</span><span class="p">:</span> <span class="n">triangle</span><span class="p">(</span><span class="n">speed</span><span class="p">,</span> <span class="mf">30.0</span><span class="p">,</span> <span class="mf">50.0</span><span class="p">,</span> <span class="mf">70.0</span><span class="p">),</span>
+            <span class="s2">&quot;快&quot;</span><span class="p">:</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="n">speed</span> <span class="o">-</span> <span class="mf">60.0</span><span class="p">)</span> <span class="o">/</span> <span class="mf">40.0</span><span class="p">)),</span>
+        <span class="p">}</span>
+        <span class="n">output</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">degree</span><span class="p">[</span><span class="n">before</span><span class="p">],</span> <span class="n">speed_set</span><span class="p">[</span><span class="n">after</span><span class="p">])</span>
+                          <span class="k">for</span> <span class="n">before</span><span class="p">,</span> <span class="n">after</span> <span class="ow">in</span> <span class="n">RULES</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">speed</span> <span class="o">*</span> <span class="n">mu</span> <span class="k">for</span> <span class="n">speed</span><span class="p">,</span> <span class="n">mu</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">speeds</span><span class="p">,</span> <span class="n">output</span><span class="p">))</span> <span class="o">/</span> <span class="nb">sum</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">infer_fan_speed</span><span class="p">(</span><span class="mf">23.5</span><span class="p">)</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>  <span class="c1"># 50.0%</span>
+</code></pre></div>
+
+<p>그래서 그것은 신경망처럼 지식을 가중치 속에 숨기지도 않고, 지식 그래프의 모든 문제를 해결하지도 못한다. 그것이 다루는 것은 또 다른 종류의 불확실성이다. <strong>사실이 성립하는지 아닌지 모르는 것이 아니라, 일상 개념에 본래 명확한 경계가 없다는 것이다.</strong> 30°C가 고온인가 하는 문제는 ‘베이징이 중국의 수도인가’ 하는 문제와 같은 종류가 아니다. 전자에는 약속, 상황, 정도가 필요하고, 후자에는 주로 사실의 출처와 시간 범위가 필요하다.</p>
+<p>이 구분은 미세하지만 유용하다. 우리는 모든 ‘불확실함’을 거의 다 확률이라고 부르는 습관이 있어 오히려 문제를 섞어 버린다. 적어도 한 가지는 먼저 물을 수 있다. 이것은 개념 경계의 모호함인가, 데이터 잡음이 낳은 통계적 불확실성인가, 아니면 사실 자체가 아직 입증되지 않은 것인가? 각기에 어울리는 도구는 다르다.</p>
+<p>이것이 오늘날 퍼지 논리를 범용 AI의 중심 의제로 삼는 사람이 거의 없는 이유이기도 하다. 시각, 언어, 추천 같은 작업에는 흔히 방대한 데이터가 있고, 종단 간으로 훈련된 신경망이 그것으로부터 특징과 규칙을 더 배우기 쉽다. 퍼지 시스템의 소속 함수와 규칙은 사람이 설계하고 유지 보수해야 한다. 하지만 데이터가 적고, 규칙을 조작자에게 분명히 설명해야 하며, 제어기가 부드러운 전이를 필요로 하는 자리에서는 여전히 유효하다. 그것은 대규모 언어 모델과 범용 지능의 주도권을 다투려는 것이 아니라, 영역 경험을 실행 가능하고 점검 가능한 제어 논리로 옮겨 적는 방식이다.</p>
+<h2>기호를 벡터로 사상하기: 다리인가, 대가인가?</h2>
+<p>오늘날 가장 흔한 절충안은 이산 구조를 연속적인 벡터로 사상하는 것이다.</p>
+<p>지식 그래프 임베딩은 개체와 관계에 벡터를 학습시키고, 언어 모델은 토큰을 임베딩으로 바꾸며, 검색 증강 생성(RAG)은 먼저 외부 문서를 검색한 뒤 생성 모델이 언어를 구성한다. 이렇게 하는 것은 실용적이다. 연속 공간은 유사함을 찾고, 빠진 부분을 메우고, 잡음을 견디는 데 능하며, 이산적인 문서·데이터베이스·그래프는 출처와 제약을 제공할 수 있다.</p>
+<p>하지만 ‘융합’이라는 말은 너무 쉽게 해서 대가를 가리기 쉽다. ‘베이징’, ‘수도’, ‘중국’을 세 개의 부동소수점으로 바꾸면, 기계는 유사성을 계산하기 정말 쉬워지지만, 더 이상 본래의 이산 관계를 자연스럽게 보존하지는 못한다. 벡터 거리가 가까운 것은 의미가 비슷하기 때문일 수도 있고, 단지 훈련 코퍼스에서 함께 자주 등장했기 때문일 수도 있다. 그것은 그래프 안의 변처럼 거기 놓여 있는 것만으로 확인할 수 있는 사실이 아니다.</p>
+<p>그래서 나는 이제 이런 기술을 통일이 아니라 번역으로 보려 한다. 기호에서 벡터로 번역하면 학습 가능성과 오류 허용을 얻고, 벡터에서 읽을 수 있는 텍스트나 규칙으로 다시 번역하면 설명과 검증을 얻는다. 번역이 충실한지는 ‘모델이 똑똑해 보인다’로 판단할 수 없고, 결국 구체적인 과제로 돌아가야 한다.</p>
+<p>예를 들어 검색·추천에서 ‘뜻이 비슷하다’는 대개 정확히 원하는 것이다. 하지만 의료 진단, 법률 조항, 재무 수치에서의 ‘비슷하다’는 큰 사고를 낳을 수 있다. 벡터 공간이 연속적이라고 해서 모든 문제를 그 안에 밀어 넣을 수는 없다.</p>
+<h2>김관도가 제기한 문제: 매끄럽기만 한 것이 왜 부족한가</h2>
+<p>위에서 말한 것은 아직 AI의 기술 언어일 뿐이다. 김관도(金觀濤)의 최근 저작 《사라진 진실》과 《진실과 가상》을 읽으면서, 나는 더 피하기 어려운 문제와 마주쳤다. <strong>기호의 나열이 비록 완전히 이해할 수 있다고 해서, 도대체 왜 그것이 진실인 것일까?</strong></p>
+<p>나는 여기서 김 선생의 ‘진실성 철학’에 대해 완전한 결론을 대신 내리고 싶지 않다. 그 체계는 반드시 원서를 직접 읽어야 하는데, 몇 단락의 이차적 요약으로는 과도하게 단순화하거나 심지어 비뚤어뜨리기 쉽기 때문이다. 다만 그중 한 단서를 AI와 함께 놓고 보면 분명 시사하는 바가 있다. 기호 체계, 경험, 주체의 참여는 그 어느 것도 다른 것으로 쉽게 환원되지 않는다는 점이다.</p>
+<p>수학 공식은 비교적 닫힌 규칙 안에서 검증할 수 있고, 실험의 결론은 반복 가능한 조작과 관찰을 필요로 하며, 자연 언어의 한 문장은 화자, 상황, 약속, 행동, 책임까지 얽힌다. 그것들은 모두 기호를 쓰지만, 같은 종류의 ‘진실’은 아니다.</p>
+<p>이것은 대규모 언어 모델의 핵심적인 경계를 보여 준다. 모델은 ‘사실처럼 보이는’ 문장을 이어 작성하는 일을 극히 잘한다. 그것이 배우는 것이 바로 인간이 텍스트 속에서 낱말, 개념, 논증을 어떻게 잇는지이기 때문이다. 하지만 그것에게는 고유한 실험 장치가 없고, 말을 하면서 스스로 책임질 필요도 없으며, 한마디 잘못 말했다고 자동으로 현실의 피드백 교정을 받지도 않는다. 그것이 존재하지 않는 논문을 인용할 수 있는 것은 거짓말을 하고 싶어서가 아니라, ‘그럴듯한 인용처럼 보이는 문장’이 ‘멈추고 모른다고 인정하는 것’보다 생성 확률상 훨씬 더 쉽게 나올 수 있기 때문이다.</p>
+<p>이것은 AI의 출력이 필연적으로 진실이 아니라는 말이 아니다. 검색, 데이터베이스, 도구 호출, 사람의 검토를 결합하면 출력은 지탱할 수 있다. 다만 그런 진실은 ‘언어 모델이 문장을 매끄럽게 썼다’에서 오는 것이 아니라, 그것이 외부 세계와 맺은 검증 사슬에서 온다. 자료는 어디에서 왔고, 버전은 무엇이며, 누가 재검토할 수 있고, 틀리면 어떻게 고칠 것인지.</p>
+<p>반드시 비유를 빌리자면 이렇게 말하겠다. 모델은 강 양쪽을 잇는 다리 그 자체가 아니라, 기껏해야 벽돌 쌓기를 잘하는 노동자일 뿐이다. 벽돌을 예쁘게 쌓았다고 해서 다리가 실제로 통한다는 뜻은 아니다.</p>
+<h2>맨 처음의 말로 돌아가서</h2>
+<p>‘기호는 불연속적이다’라는 말은, 이제 좀 더 완전하게 말할 수 있다:</p>
+<ul>
+<li>기호의 이산성은, 그것을 정확하게 인용하고, 조합하고, 추론하고, 검증할 수 있게 한다.</li>
+<li>벡터의 연속성은, 유사와 점진, 잡음을 표현하고 데이터로부터 배울 수 있게 한다.</li>
+<li>퍼지 논리는, 어떤 개념의 경계가 본래부터 한 칼로 딱 끊기는 것이 아니라는 점을 상기시켜 준다.</li>
+<li>진짜 문제는 앞의 셋보다 한 겹 더 있다. 이러한 표현들이 궁극적으로 현실의 행동, 관찰, 책임에 의해 어떻게 구속되는가 하는 점이다.</li>
+</ul>
+<p>나는 이것이 ‘기호주의와 연결주의 중 누가 이길 것인가’라는 물음보다 의미가 있다고 생각한다. 인간의 뇌와 사회는 결코 한 가지 표현만 선택하지 않아 왔다. 우리는 주소 한 군데, 정리 하나, 계약서 한 벌은 분명히 밝혀야 하면서도, 얼굴, 말투, 좀 어색한 경향은 감각으로 알아보아야 한다. AI도 마찬가지다. 정말 어려운 것은 벡터가 기호를 대체하거나 규칙이 데이터를 대체하도록 만드는 일이 아니라, 언제 반드시 연속적이어야 하고, 언제 반드시 이산적이어야 하며, 언제 멈추어 현실로 돌아가 검증해야 하는지를 아는 것이다.</p>
+<p><strong>참고 자료</strong></p>
+<ul>
+<li>Frank Rosenblatt, <em>The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain</em>, 1958</li>
+<li>Lotfi A. Zadeh, <em>Fuzzy Sets</em>, 1965</li>
+<li>김관도, 《사라진 진실》; 《진실과 가상》</li>
+<li>루트비히 비트겐슈타인, 《철학 연구》</li>
+<li>Stuart Russell, Peter Norvig, 《인공지능: 현대적 접근》(지식 표현, 논리 추론, 기계 학습 관련 장)</li>
+<li>Palantir 문서, <em>Ontology</em>(업무 객체, 관계, 행동에 관한 제품적 온톨로지 모델)</li>
+</ul>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="초기 그래픽/비디오 칩 정보 수집" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ko/about_some_oldschool_gpus.html" />
+					<link rel="alternate" hreflang="ko" href="../ko/about_some_oldschool_gpus.html">
+					<link rel="alternate" hreflang="en" href="../en/about_some_oldschool_gpus.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_some_oldschool_gpus.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_some_oldschool_gpus.html">
+					<link rel="alternate" hreflang="ja" href="../ja/about_some_oldschool_gpus.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>초기 그래픽/비디오 칩 정보 수집 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ko/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="../about_some_oldschool_gpus.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_some_oldschool_gpus.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/about_some_oldschool_gpus.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/about_some_oldschool_gpus.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_some_oldschool_gpus.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">초기 그래픽/비디오 칩 정보 수집</h1>
+	<time class="post-date" datetime="2023-01-16">2023년 01월 16일</time>
+	<p>현대 컴퓨터 시스템은 데스크톱이든 노트북, 휴대폰, 게임기든 기본적으로 이미지 출력을 위한 전용 그래픽 칩을 갖추고 있습니다. 오늘날 우리는 이러한 그래픽 칩을 일반적으로 GPU(Graphic Processing Unit), 즉 그래픽 처리 장치라고 부릅니다.</p>
+<p>컨트롤러로 사용되는 MCU 시스템을 제외하고, 일반적인 범용 컴퓨터 시스템에는 모두 CPU가 포함되어 있습니다. PC에서는 GPU가 그래픽 카드에 존재합니다. 반면 휴대폰 같은 시스템에서는 GPU가 SoC(System on a Chip)의 일부로서 메인 칩에 존재합니다.</p>
+<p>컴퓨터 발전의 초기에는 이미지 출력을 위한 전용 칩이 없었고, 초기 컴퓨터 시스템에는 이미지 출력조차 없는 경우도 있었습니다. 이후 컴퓨터가 점점 개인에게 사용되면서 이미지 출력이 중요해졌습니다. 그래서 전용 칩이 생겨났습니다.</p>
+<p>이 글에서는 제가 수집한 초기 그래픽/비디오 칩 정보를 기록하고 열거합니다. 이후 계속 업데이트하겠습니다.</p>
+<p>초기 그래픽/비디오 칩에는 통일된 명칭이 없었기 때문에 목록으로 정리해 보겠습니다:</p>
+<table>
+<thead>
+<tr>
+<th>약어</th>
+<th>전체 이름</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRTC</td>
+<td>Cathode Ray Tube (CRT) Controller</td>
+<td></td>
+</tr>
+<tr>
+<td>GDC</td>
+<td>Graph Display Controller</td>
+<td></td>
+</tr>
+<tr>
+<td>GSP</td>
+<td>Graphics System Processor</td>
+<td>TMS34010</td>
+</tr>
+<tr>
+<td>GDP</td>
+<td>Graphics Display Processor</td>
+<td></td>
+</tr>
+<tr>
+<td>PPU</td>
+<td>Picture Processing Unit</td>
+<td>닌텐도 <a href="https://en.wikipedia.org/wiki/Nintendo_Entertainment_System" title="닌텐도 패미컴">패미컴</a>, <a href="https://en.wikipedia.org/wiki/Super_Nintendo_Entertainment_System" title="슈퍼 패미컴">슈퍼 패미컴</a></td>
+</tr>
+<tr>
+<td>VDC</td>
+<td>Video Display Controller</td>
+<td></td>
+</tr>
+<tr>
+<td>VDG</td>
+<td>Video Display Generator</td>
+<td><code>Generator</code>라는 단어는 <code>Controller</code>와 거의 같은 뜻</td>
+</tr>
+<tr>
+<td>VDP</td>
+<td>Video Display Processor</td>
+<td>세가 <a href="https://en.wikipedia.org/wiki/Master_System" title="세가 Mark3">Mark3</a>, <a href="https://en.wikipedia.org/wiki/Sega_Genesis" title="세가 MD">MD</a>, <a href="https://en.wikipedia.org/wiki/MSX" title="MSX 컴퓨터">MSX</a> 컴퓨터</td>
+</tr>
+<tr>
+<td>VIA</td>
+<td>Television Interface Adaptor</td>
+<td>아타리 2600</td>
+</tr>
+<tr>
+<td>VIC</td>
+<td>Video Interface Chip</td>
+<td>MOS사</td>
+</tr>
+</tbody>
+</table>
+<p>구체적인 그래픽/비디오 칩을 목록으로 정리하면 다음과 같습니다:</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>제조사</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6560</td>
+<td>MOS</td>
+<td>6502와 같은 시기의 비디오 인터페이스 칩, 즉 VIC 및 6561</td>
+</tr>
+<tr>
+<td>6567</td>
+<td>MOS</td>
+<td>6566, 8562, 8564와 함께 VIC-II에 속하며, <a href="https://en.wikipedia.org/wiki/Commodore_64" title="Commdore 64">C64</a>에서 사용</td>
+</tr>
+<tr>
+<td>CDP1861</td>
+<td>RCA(미국 라디오 회사)</td>
+<td>1970년대 중반 제품으로, 주로 RCA1802 마이크로프로세서와 함께 사용</td>
+</tr>
+<tr>
+<td>EF9345</td>
+<td>ST마이크로일렉트로닉스</td>
+<td></td>
+</tr>
+<tr>
+<td>SN76489</td>
+<td>텍사스 인스트루먼츠</td>
+<td>세가 Mark3에서 야마하가 생산한 SN76489를 사용</td>
+</tr>
+<tr>
+<td>TMS34010</td>
+<td>텍사스 인스트루먼츠</td>
+<td>칩 안에 CPU도 있으며, 주로 아케이드용</td>
+</tr>
+<tr>
+<td>TMS9918</td>
+<td>텍사스 인스트루먼츠</td>
+<td><a href="https://en.wikipedia.org/wiki/TI-99/4A" title="TI-99/4A">TI-99/4A</a>, <a href="https://en.wikipedia.org/wiki/MSX" title="MSX 컴퓨터">MSX</a> 1세대</td>
+</tr>
+<tr>
+<td>MC6845</td>
+<td>모토로라</td>
+<td>주로 Z80, 6502와 <a href="https://en.wikipedia.org/wiki/Home_computer" title="여기서 “가정용 컴퓨터”는 영어로 “Home Computer”입니다. 1970년대 말에 등장해 1980년대에 크게 유행한 개인용 컴퓨터를 특별히 가리킵니다. 이들은 주로 8비트 마이크로프로세서를 사용하고, 키보드와 본체가 일체형이며, 텔레비전을 디스플레이로 사용했습니다. 중국에서 이에 대응하는 개념은 “컴퓨터 학습기(电脑学习机)”입니다. 유명한 것으로는 애플 2, C64, TRS-80 등이 있습니다.">가정용 컴퓨터</a>에서 조합해 사용. 예: <a href="https://en.wikipedia.org/wiki/Apple_II" title="애플 2">Apple II</a>, <a href="https://en.wikipedia.org/wiki/BBC_Micro" title="BBC Micro">BBC Micro</a></td>
+</tr>
+<tr>
+<td>MC6847</td>
+<td>모토로라</td>
+<td></td>
+</tr>
+<tr>
+<td>V9938</td>
+<td>야마하</td>
+<td><a href="https://en.wikipedia.org/wiki/MSX" title="MSX 컴퓨터">MSX</a>2 컴퓨터에 사용</td>
+</tr>
+<tr>
+<td>V9958</td>
+<td>야마하</td>
+<td><a href="https://en.wikipedia.org/wiki/MSX" title="MSX 컴퓨터">MSX</a>2+ 컴퓨터에 사용</td>
+</tr>
+<tr>
+<td>µPD7220</td>
+<td>NEC</td>
+<td>NEC의 <a href="https://en.wikipedia.org/wiki/PC-98" title="NEC PC-98">PC-98</a></td>
+</tr>
+</tbody>
+</table>
+<p>이 정보를 수집한 주된 목적은 이후 자작 레트로풍 <a href="https://en.wikipedia.org/wiki/Home_computer" title="여기서 “가정용 컴퓨터”는 영어로 “Home Computer”입니다. 1970년대 말에 등장해 1980년대에 크게 유행한 개인용 컴퓨터를 특별히 가리킵니다. 이들은 주로 8비트 마이크로프로세서를 사용하고, 키보드와 본체가 일체형이며, 텔레비전을 디스플레이로 사용했습니다. 중국에서 이에 대응하는 개념은 “컴퓨터 학습기(电脑学习机)”입니다. 유명한 것으로는 애플 2, C64, TRS-80 등이 있습니다.">가정용 컴퓨터</a>를 준비하기 위함입니다.</p>
+</div>
+		</div>
+	</body>
+</html>

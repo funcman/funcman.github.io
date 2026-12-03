@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="アイソメトリック（Isometric）ゲーム開発チュートリアル" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/isometric_game_development_tutorial.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/isometric_game_development_tutorial.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/isometric_game_development_tutorial.html">
+					<link rel="alternate" hreflang="zh-CN" href="../isometric_game_development_tutorial.html">
+					<link rel="alternate" hreflang="ko" href="../ko/isometric_game_development_tutorial.html">
+					<link rel="alternate" hreflang="en" href="../en/isometric_game_development_tutorial.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>アイソメトリック（Isometric）ゲーム開発チュートリアル · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../isometric_game_development_tutorial.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/isometric_game_development_tutorial.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/isometric_game_development_tutorial.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/isometric_game_development_tutorial.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/isometric_game_development_tutorial.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">アイソメトリック（Isometric）ゲーム開発チュートリアル</h1>
+	<time class="post-date" datetime="2026-09-04">2026年09月04日</time>
+	<p>アイソメトリック（Isometric）は、ゲーム史上もっとも生命力のあるビジュアル方案のひとつです。『SimCity』から『Age of Empires』、『Diablo』へ、そして2000年頃の中国製2Dオンラインゲームの波へ。こうした「斜め45度見下ろし」の画面が、ひとつの時代を支えました。私は早年、このような2.5Dオンラインゲームのクライアント開発に何本か参加し、その後、現代エンジンの同種システムも研究しました。そこで見つけたのは、この問題の2つの世代の答えが、ちょうど非常に優れた学習パスを構成しているということでした。<strong>同じ問題が、「ソフトウェアラスタライズしかない」制約と「現代エンジンがある」制約という2つの条件の下で、全く異なるが同じく精巧な、2組のアーキテクチャへと進化する</strong>ということです。</p>
+<p>このチュートリアルでは、このパスを最後まで一度に踏破します。座標系から始まり、マップ描画、そしてこの種のゲームの真の技術の核心である遮蔽ソートを経て、最後に経路探索と性能エンジニアリングへと収束します。文中のコードはすべて例示的なC++の疑似コードで、そのままコンパイルできることより構造を表すことを重視します。</p>
+<h2>0. まず概念を整理する：実は「本物」の等距離投影ではない</h2>
+<p>学術的に定義するisometric projection（等軸測投影）は、3つの座標軸がお互いに120°のなす角を持ち、俯角が約35.26°、菱形タイルの縦横比が√3:1 ≈ 1.73:1であることを要求します。ところがゲームで実際に使われるのは、ほとんどが<strong>2:1 dimetric（二軸測）</strong>です。菱形の横は縦の2倍、等価な俯角はatan(0.5) ≈ 26.57°です。</p>
+<p>なぜゲーム業界が総出で2:1を選んだのか。ピクセルのためです。2:1の斜辺はピクセルグリッドの上でちょうど「横2ドット、縦1ドット」の完璧な階段になり、線がきれいです。一方√3:1は無理数の比率で、描くと全部ギザギザになります。ですから業界で「Isometricゲーム」と言えば、既定が2:1 dimetricであり、本記事もこの慣例に従います。</p>
+<p>この種のゲームの核心的な矛盾はたったひとことです。<strong>2D描画パイプラインには深度バッファ（Z-buffer）がなく、画面上で誰が誰を隠すかは、完全に描画順序で決まる</strong>、ということです。先に描いたものは後に描いたものに隠されます。これが「画家アルゴリズム」（Painter's Algorithm）です。ですから「各オブジェクトを何番目に描くか」がエンジン全体の題眼となり、本記事の分量の半分がそれを巡って展開されます。</p>
+<h2>1. 座標系：すべての出発点</h2>
+<p>アイソメトリックゲームには最低3つの座標系が存在し、初心者がいちばん迷子になりやすいのがここです：</p>
+<ul>
+<li><strong>論理タイル座標 (x, y)</strong>：ゲームロジックの世界。経路探索、衝突、セーブはすべてこの座標系で行われ、単位は「タイル」。</li>
+<li><strong>画面ピクセル座標 (screenX, screenY)</strong>：ビットマップと表示の世界、単位はピクセル。</li>
+<li><strong>ビューポート座標</strong>：画面座標からカメラ原点を引いたもので、前者の平行移動にすぎません。</li>
+</ul>
+<p>論理タイルから画面ピクセルへの変換は、すべてのチュートリアルの第一ページです：</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 一个逻辑格投影到屏幕上是一个 64×32 的菱形（2:1）</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">TILE_W</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">;</span><span class="w">   </span><span class="c1">// 菱形宽</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">TILE_H</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span><span class="w">   </span><span class="c1">// 菱形高</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">WorldToScreen</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sx</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sy</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">sx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">TILE_W</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">   </span><span class="c1">// (x - y) * 32</span>
+<span class="w">    </span><span class="n">sy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">TILE_H</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">   </span><span class="c1">// (x + y) * 16</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">ScreenToWorld</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">sx</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">sy</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">sx</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sy</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="c1">// 整数运算，落地时向下取整</span>
+<span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">sy</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">sx</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">32</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>幾何学的な直感は簡単です。ワールドX軸は画面上で<strong>右下</strong>を指し、ワールドY軸は<strong>左下</strong>を指します。2つの方向にそれぞれ1歩ずつ進むと、画面Yは菱形1個分の高さだけ下がります。ですから画面上には自然な秩序が生まれます。<strong>screenYが大きいほど画面の下にあり、観察者に近い</strong>、ということです。この一文を覚えてください。後続のすべてのソートアルゴリズムの地基になります。</p>
+<p><img alt="アイソメトリックグリッドと座標変換：ワールドX軸は画面右下を、ワールドY軸は左下を指し、論理タイル1つは64×32の菱形に投影される" src="./images/iso-grid-coords.png"></p>
+<p>マウスピッキングは逆向きの問題です。プレイヤーがあるピクセルをクリックしたら、どのタイルをクリックしたのかを知る必要があります。まず<code>ScreenToWorld</code>で候補タイルを得て、<strong>点-菱形判定</strong>で誤差を補正します。菱形の4つのコーナー領域は隣接タイルに属するからです：</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 判断点 (px, py) 在菱形 (cx, cy) 内的哪个区域</span>
+<span class="c1">// 利用 2:1 斜率：|dx| / 32 + |dy| / 16 &lt;= 1 即在菱形内</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">PointInDiamond</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">py</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cy</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">abs</span><span class="p">(</span><span class="n">px</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cx</span><span class="p">),</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">abs</span><span class="p">(</span><span class="n">py</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cy</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">TILE_H</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">TILE_W</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">TILE_W</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">TILE_H</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3>認識を覆すことができる観察</h3>
+<p>上の変換式は、教科書ならどこでも扱います。しかし商業用PCオンラインゲームには、もっと急進的なやり方があります。<strong>投影を、実行時にまったく行わない</strong>のです。マップ全体をアートパイプラインで3Dソフトウェアによりアイソメトリック視点に沿って1枚の2Dビットマップに焼き上げておき、実行時にはたったひとつのことを行います。そのビットマップをカメラ原点ぶんだけずらしてブロック転送するのです：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">Map::Draw</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// m_Bitmap 是离线烘焙好的整张地图；m_CamX/m_CamY 是相机原点</span>
+<span class="w">    </span><span class="n">Blit</span><span class="p">(</span><span class="o">-</span><span class="n">m_CamX</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">m_CamY</span><span class="p">,</span><span class="w"> </span><span class="n">m_Bitmap</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>このやり方は「3Dレンダリング」の問題を「2Dピクセル合成」の問題に次元削減します。実行時には投影の数学がまったくなく、<strong>ビットマップ座標 = 画面座標</strong>で、すべてのシステム（マスク、経路探索、オブジェクトソート）が同じ整数ピクセル座標を共有するため、相互参照は変換ゼロです。代償はメモリとアートパイプラインの複雑さで、引き換えに得るのは実行時の極めて単純で安定した挙動です。この「オフラインで複雑さを背負い、オンラインで性能を背負う」発想は、記事全体を貫きます。</p>
+<h2>2. マップを描く：タイル単位からマップ全体の焼き上げまで</h2>
+<p>入門レベルのアイソメトリックマップは、二重ループでタイルを1枚ずつ描くもので、重要なテクニックをひとつ使います。<strong>スタッガー（staggered）配置</strong>です：</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">rows</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">row</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">cols</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">col</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 奇数行横向错开半格，纵向每行下移 1/4 格</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">sx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">TILE_W</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">row</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">TILE_W</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">sy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">TILE_H</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">        </span><span class="n">DrawSprite</span><span class="p">(</span><span class="n">tileSprite</span><span class="p">[</span><span class="n">map</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">col</span><span class="p">]],</span><span class="w"> </span><span class="n">sx</span><span class="p">,</span><span class="w"> </span><span class="n">sy</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>タイル単位方式は柔軟で（実行時にタイルを替えたりエディタを作ったりできます）、しかし商業MMOの多くは別の道を選びます。<strong>アートが3Dソフトウェアでシーン全体を組み、厳密に整合したカメラでそれをビットマップに焼き上げる</strong>、というものです。このカメラのパラメータがパイプライン全体の魂です：</p>
+<table>
+<thead>
+<tr>
+<th>パラメータ</th>
+<th>値</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>投影方式</td>
+<td>正射（Orthographic）</td>
+<td>透視歪みを消し、近くも遠くも同じ大きさに</td>
+</tr>
+<tr>
+<td>方位角</td>
+<td>45°</td>
+<td>タイルのコーナー1つを真正面から見る</td>
+</tr>
+<tr>
+<td>仰角</td>
+<td>atan(0.5) ≈ 26.57°</td>
+<td>2:1 dimetricの比率を強制</td>
+</tr>
+<tr>
+<td>ピクセル比率</td>
+<td>ワールド単位1 = ピクセル1</td>
+<td>焼いたビットマップを実行時に一切スケールしない</td>
+</tr>
+</tbody>
+</table>
+<p>同じシーンは通常2つの産物を焼きます。<strong>メインビットマップ</strong>（美しい画面）と<strong>遮蔽マスク</strong>（高さのあるもの —— 壁、家屋、木 —— ごとのアルファシルエット＋ビットマップ内での外接矩形）。マスクの外接矩形のコーナーはタイルグリッドにスナップさせ、実行時にタイル単位でインデックスしやすくします。このマスクデータは第5節の主役なので、まずその存在を覚えておいてください。</p>
+<p>実行時はそれゆえ退屈なほど素朴です。カメラスクロールは<code>(camX, camY)</code>という2つの整数を変えるだけで、描画はマップ全体を一度ブロック転送するだけです。本当の複雑さはすべてオフラインパイプラインへ追い出されました。</p>
+<h2>3. 画家アルゴリズムとYソート：80%の場面はひと手で足りる</h2>
+<p>マップを描き終えると、動的オブジェクトが登場します。プレイヤー、NPC、ドロップアイテム、魔法エフェクト。これらには深度バッファがなく、唯一の武器は描画順序です。<strong>遠いものから近い順に描き、近いものが遠いものを覆う</strong>というものです。</p>
+<p>第1節の観察（screenYが大きい＝近い）のおかげで、もっとも単純なソートは足元のYで並べることです：</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Obj</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w">          </span><span class="c1">// 脚底点（位图像素坐标）</span>
+<span class="w">    </span><span class="n">Sprite</span><span class="o">*</span><span class="w"> </span><span class="n">sprite</span><span class="p">;</span><span class="w">    </span><span class="c1">// 绘制时以脚底点为锚，向上画</span>
+<span class="p">};</span>
+
+<span class="c1">// 每帧：按脚底 Y 升序排序，依次绘制</span>
+<span class="n">std</span><span class="o">::</span><span class="n">sort</span><span class="p">(</span><span class="n">objs</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">objs</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span>
+<span class="w">          </span><span class="p">[](</span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="o">-&gt;</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="p">});</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">objs</span><span class="p">)</span><span class="w"> </span><span class="n">DrawSprite</span><span class="p">(</span><span class="n">o</span><span class="o">-&gt;</span><span class="n">sprite</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">);</span>
+</code></pre></div>
+
+<p>もしオブジェクトが論理タイル座標を持つなら、等価な書き方は<code>depth = x + y</code>です（まさに<code>screenY = (x+y)×16</code>の単調性です）。多くのチュートリアルはここで終わり、実務でもたしかに約8割の事象をカバーします。しかし開発者は、それがどの3つの場合に破綻するかを必ず把握しておく必要があります：</p>
+<p><img alt="Yソートが破綻する3つの古典的な場面：同じYにぴったり立つ、背の高い個体の樹冠、垂直スタッキング" src="./images/iso-sort-failures.png"></p>
+<ol>
+<li><strong>同じY、異なるX</strong>：2人のキャラが同じ列にぴったり立ち、足元Yがほぼ等しくなると、Yソートでは前後を決められず、どちらが後から描かれるかは完全に運任せになり、フレーム間を行ったり来たり点滅することがあります。</li>
+<li><strong>背の高い個体</strong>：木1本の足元はキャラより遠い（Yが小さい）のに、高い樹冠は画面上でキャラの位置を越えます。足元Yでソートすると木が先、キャラが後で描かれ、キャラの頭が樹冠を覆います。視覚的にキャラが樹冠の「前」から押し出されたように見えます。</li>
+<li><strong>垂直スタッキング</strong>：同じタイルに箱3個が重なっていて、Yが完全に同じなので、Z次元の参加が必須です。</li>
+</ol>
+<p>残りの章は、この3つの問題に対する2世代のエンジニアの異なる回答です。</p>
+<h2>4. まずビジネスルールをジオメトリから切り離す</h2>
+<p>幾何学的な精密判定に入る前に、ベテランエンジニアはまずひとつ問います。<strong>本当にすべての遮蔽関係をジオメトリが決めるべきなのか？</strong></p>
+<p>答えはノーです。オンラインゲームには、ビジネスで決まった鉄則があります。死体は必ずすべての生者の足元に横たわらねばならず、ドロップアイテムは死体の上に置かれつつ生者に踏まれ、魔法エフェクトはいつもいちばん上に浮いていなければならない、といった類です。この種のルールはジオメトリとは無関係で、ジオメトリソートにそれらを「たまたま」満たさせるのは危険です。</p>
+<p>解法は素朴かつ効果的です。<strong>バケット事前分類</strong>。描画収集段階でビジネスタイプごとにバケットへ分け、バケットとバケットの間は絶対的な画家順序で、幾何学ソートはバケット内でのみ発生します：</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">DrawQueue</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">List</span><span class="w"> </span><span class="n">m_DieList</span><span class="p">;</span><span class="w">   </span><span class="c1">// 尸体（躺平的）</span>
+<span class="w">    </span><span class="n">List</span><span class="w"> </span><span class="n">m_ItmList</span><span class="p">;</span><span class="w">   </span><span class="c1">// 地面物品</span>
+<span class="w">    </span><span class="n">List</span><span class="w"> </span><span class="n">m_ObjList</span><span class="p">;</span><span class="w">   </span><span class="c1">// 活物：NPC / 玩家 / 特效</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Collect</span><span class="p">(</span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">o</span><span class="o">-&gt;</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">DEAD</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">frame</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">FALL_FRAMES</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">InsertSorted</span><span class="p">(</span><span class="n">m_DieList</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">);</span><span class="w">      </span><span class="c1">// 死透了：平躺的尸体</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">o</span><span class="o">-&gt;</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ITEM</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">InsertSorted</span><span class="p">(</span><span class="n">m_ItmList</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">);</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">InsertSorted</span><span class="p">(</span><span class="n">m_ObjList</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">);</span><span class="w">          </span><span class="c1">// 其余都是&quot;站着的&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Flush</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">                           </span><span class="c1">// 提交：严格按 尸体→物品→活物</span>
+<span class="w">        </span><span class="n">DrawList</span><span class="p">(</span><span class="n">m_DieList</span><span class="p">);</span>
+<span class="w">        </span><span class="n">DrawList</span><span class="p">(</span><span class="n">m_ItmList</span><span class="p">);</span>
+<span class="w">        </span><span class="n">DrawList</span><span class="p">(</span><span class="n">m_ObjList</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>最初の判定の<code>frame &gt;= FALL_FRAMES</code>に注目してください。キャラの死亡アニメーションの<strong>倒れる過程</strong>（最初の数フレーム）はまだ「立っている」もので、生者とともに幾何学ソートに参加すべきです。再生し終え、完全に平らに倒れるそのフレーム以降で、ようやく死体バケットへ沈みます。一行のコードで「瀕死」と「死体」という2つの視覚的実体を分離しているのです。こういうディテールは、「死体が生者を覆う」という無数のバグをデバッグした対価です。</p>
+<p>バケット内のソートにはどのアルゴリズムを使うのか。答えは案外かもしれません。<strong>挿入ソート</strong>です。理由は教科書的な計算量ではなく、一連の具体的なエンジニアリングの事実です：</p>
+<ul>
+<li>隣接する2フレームの間でオブジェクト位置の変化はきわめて小さく（キャラはフレームごとに数ピクセル動く）、ソート対象列は<strong>ほぼ整列</strong>している。これがまさに挿入ソートの償却O(N)になる場面です。</li>
+<li>可視オブジェクトはビューポートカリング後、通常100〜200個しかないためNが小さすぎて、複雑なアルゴリズムの定数を回収できません。</li>
+<li>バケットを双方向リストで持つと、<code>InsertBefore</code>がO(1)で、キャッシュフレンドリで、コード量も最小です。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">InsertSorted</span><span class="p">(</span><span class="n">List</span><span class="o">&amp;</span><span class="w"> </span><span class="n">list</span><span class="p">,</span><span class="w"> </span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Node</span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">list</span><span class="p">.</span><span class="n">head</span><span class="p">;</span><span class="w"> </span><span class="n">p</span><span class="p">;</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Compare</span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// 找到第一个&quot;不比 o 远&quot;的位置</span>
+<span class="w">            </span><span class="n">list</span><span class="p">.</span><span class="n">InsertBefore</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">o</span><span class="p">);</span>
+<span class="w">            </span><span class="k">return</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">list</span><span class="p">.</span><span class="n">AddTail</span><span class="p">(</span><span class="n">o</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>収集-コミットの全過程は<strong>いかなるフレーム間状態も保持しません</strong>。毎フレーム、バケット分けをやり直し、ソートをやり直し、描き終えたら捨てます。オブジェクト数がビューポートに制約される前提の下で、この「ステートレス」がもたらすのは絶対的な頑健性です。増分ソートでよくある「あるフレームで更新を忘れて恒久的に破綻する」ことは起こり得ません。</p>
+<h2>5. 近距離の仲裁：静的マスク方式（PCオンラインゲーム時代の答え）</h2>
+<p>さて、硬い骨を扱います。同じバケット内で2つのオブジェクトがぴたりと隣接したとき、Yソートが効かないならどうするか。</p>
+<h3>二段階比較：遠いものは近道、近いものだけ精算</h3>
+<p>ひとつ目の洞察は、<strong>圧倒的多数のオブジェクトペアは精密判定をまったく必要としない</strong>、ということです。第1節を思い出してください。論理タイル1つは画面上で64×32の菱形です。2つのオブジェクトの足元Yの差が64を超える（垂直に菱形2個分以上）か、Xの差が128を超えるなら、それらの菱形凸包は画面上で<strong>重なりようがありません</strong>。このときは単純なYソートが必ず正しいです：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">Compare</span><span class="p">(</span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="o">-&gt;</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="o">-&gt;</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 快路径：离得够远，Y 说了算</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dy</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">64</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">-64</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">128</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">dx</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">-128</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">dy</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 慢路径：近邻冲突，请&quot;裁判&quot;仲裁（下文）</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Mask</span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">QueryMasksNear</span><span class="p">(</span><span class="n">a</span><span class="o">-&gt;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">-&gt;</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">BODY_OFFSET</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">c1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">quad</span><span class="p">.</span><span class="n">Classify</span><span class="p">(</span><span class="n">a</span><span class="o">-&gt;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">);</span><span class="w">   </span><span class="c1">// a 相对掩码：前/内/后</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">quad</span><span class="p">.</span><span class="n">Classify</span><span class="p">(</span><span class="n">b</span><span class="o">-&gt;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">);</span><span class="w">   </span><span class="c1">// b 相对掩码：前/内/后</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c1</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span><span class="w">       </span><span class="c1">// a 在掩码之后且屏幕更低 → a 实际更远</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">c2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">dy</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="o">+</span><span class="mi">1</span><span class="p">;</span><span class="w">       </span><span class="c1">// a 在掩码之前且屏幕更高 → a 实际更近</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">dy</span><span class="p">;</span><span class="w">   </span><span class="c1">// 没有掩码命中，退回 Y 排序</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>この構造が保証するのは、<strong>98%の比較がO(1)の高速パスを通り、きわめて少数の近傍衝突だけがマスク仲裁に入る</strong>、ということです。幾何学的精密性とソート性能を両立します。</p>
+<h3>審判はどこから来るか：事前焼きの菱形外接フレーム</h3>
+<p>仲裁には「第三者的な基準物」が必要です。それは第2節の焼き上げパイプラインが産出する<strong>静的マスク</strong>です。高さのあるもの（壁、家屋、大木）ごとに、焼き上げ時に2つのデータが生成されます。ピクセル単位のアルファシルエット、そして<strong>2:1菱形外接フレーム</strong> —— 外接矩形の対角線から逆算します：</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Quad</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Point</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span><span class="w">   </span><span class="c1">// 固定顺序：上、左、下、右</span>
+
+<span class="w">    </span><span class="c1">// 只给外接矩形的对角线 (x1,y1)-(x2,y2)，强制反算出 2:1 菱形</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Make</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y1</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y1</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">W</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">      </span><span class="c1">// 左右顶点相对上下对角线的水平外扩</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">W</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">      </span><span class="c1">// 垂直外扩，保持 2:1 斜率</span>
+<span class="w">        </span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">y1</span><span class="p">};</span><span class="w">              </span><span class="c1">// 上</span>
+<span class="w">        </span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">x1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">y1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">};</span><span class="w">      </span><span class="c1">// 左</span>
+<span class="w">        </span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">x2</span><span class="p">,</span><span class="w"> </span><span class="n">y2</span><span class="p">};</span><span class="w">              </span><span class="c1">// 下</span>
+<span class="w">        </span><span class="n">v</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">x2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">y2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">};</span><span class="w">      </span><span class="c1">// 右</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>なぜ矩形ではなく菱形で外接するのか。アイソメトリックの世界では「前／後」の境界線自体がすでに斜めだからです。2:1菱形の4本の辺はちょうどワールド座標の2つの軸方向とそろい、それで「前／内／後」の3区画に分けると、幾何学的な意味がいちばんきれいです：</p>
+<p><img alt="点-菱形の前後判定：外接ボックスで粗判定し高速化、4辺の外積符号で精密判定、前(0)/内(1)/後(2)を返す" src="./images/iso-quad-compare.png"></p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 返回 0=前方（屏幕下方，会遮挡别人）1=内部 2=后方（屏幕上方）</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">Quad::Classify</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">py</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">py</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">              </span><span class="c1">// 包围盒粗判：上面</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">py</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">].</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">              </span><span class="c1">// 下面</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">px</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">x</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">px</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">3</span><span class="p">].</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">       </span><span class="c1">// 左右两侧：看斜边再定</span>
+<span class="w">        </span><span class="c1">// …… 同样用叉积符号判断</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// 包围盒内：对四条边各做一次叉积符号测试</span>
+<span class="w">    </span><span class="c1">// 叉积 &gt; 0 表示点在这条边的&quot;外侧后方/前方&quot;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Cross</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="n">py</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="c1">// 上边外侧 → 后</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Cross</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="n">py</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// 左边外侧 → 前</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Cross</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="n">py</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// 下边外侧 → 前</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Cross</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">px</span><span class="p">,</span><span class="w"> </span><span class="n">py</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="c1">// 右边外侧 → 后</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">                                       </span><span class="c1">// 内部</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>すると仲裁ロジックは当然の帰結として出てきます。A、Bという2つの近傍オブジェクトの足元Yがほぼ等しいとき、同じ壁に対する菱形でどちらがより「後」かを観ます。<code>Compare</code>の<code>(c1, c2, dy)</code>三つ組判定が本質的に問うのは、<strong>マスクが両者の間に挟まるとき、どちらがそれによって隠されるべきか</strong>、ということです。</p>
+<p>2つのエンジニアリングのディテールを単独で述べる価値があります：</p>
+<ol>
+<li><strong>マスクをタイル単位でバケットインデックス化</strong>。マスクの外接矩形を32×32グリッドにスナップしたあと、マップに<code>桶[格W × 格H]</code>配列を作り、各タイルにそれを覆うマスクのリストをぶら下げます。照会時は<code>x/32, y/32</code>で一度に位置を特定し、O(1)で候補を得られます。タイルあたり通常0〜2個のマスクしかありません。</li>
+<li><strong>照会点を身長ひとつぶん上げる</strong>。キャラの足元は地上にありますが、壁の遮蔽は<strong>身体の高さ</strong>あたりで起こります。ですからマスクを照会する際、足元Yを使わず<code>y - 身長オフセット</code>（例：50ピクセル ≈ タイル1個＋身長の半分）で照会点をキャラの胴体位置まで引き上げます。そここそが「背後の列のタイル」であり、遮蔽関係がいちばん敏感な場所です。このオフセットをハードコードするのがもっとも一般的なやり方で、代償として巨獣や幼児の体型ではずれます。凝ったやり方では身長をオブジェクトデータに保存します。</li>
+</ol>
+<h3>仕上げ：ピクセル単位の遮蔽補正</h3>
+<p>ソートが解決するのは「誰が先に描かれるか」ですが、別の残留問題があります。キャラが壁の後ろに立っているとき、ソートがどれほど正しくても、キャラのスプライト全体が壁面のピクセルの上に乗ってしまいます（壁はマップビットマップに焼かれ、キャラは後に描かれるからです）。やり方は、<strong>キャラを描き終えたあと、同じマスクでもう一度補正する</strong>、というものです。キャラのスプライトが覆うタイル範囲を計算し、「キャラの前」にあるマスクのピクセルを再度ブロック転送して、はみ出た下半身を消します。</p>
+<p><img alt="遮蔽補正：ソートが大枠の関係を保証し、マスクピクセルがキャラの下半身を再度覆う" src="./images/iso-mask-fix.png"></p>
+<p>ここの美しさに注目してください。<strong>ソート仲裁に使うのも菱形外接フレーム、ピクセル補正に使うのもそれ</strong>です。同じ幾何学的オブジェクトを使い、まずオブジェクト単位で粗く判定し、次にピクセル単位で精密に補正するので、両箇所の結論は自然に一致します。「ソートは壁の後ろと言うのに、補正は壁の前へ消す」という自己矛盾は起こり得ません。</p>
+<p>最後のピースは<strong>ビューポートカリングの前倒し</strong>です。オブジェクトがバケットに入る前に、<code>足元 ± 安全余裕</code>（約100ピクセル。「足元は画面外なのに上半身が画面内」という背の高い個体への気配り）で画面外のオブジェクトを除外します。カリングはバケットに入る前にのみ発生し、<strong>バケット内では絶対に再カリングしない</strong>、という点に注意してください。遮蔽判定は、AがBの存在を知っていることを要求するからです。たとえB自身は描かれないとしても。</p>
+<h2>6. 現代エンジンのもうひとつの道：依存グラフとトポロジカルソート</h2>
+<p>時間を現代エンジン時代まで早送りします。制約が変わりました。オブジェクトはもはや「スプライト1枚＋足元1点」ではなく、完全な3次元外接ボックス（AABB）を持つ実体です。描画パイプラインはZ値による自動ソートをサポートし、CPUも数桁高速になっています。同じソート問題が、全く別の解法へと進化しました。<strong>「誰が誰を隠すか」を有向依存グラフとしてモデル化し、「どの層に描くか」を明示的な深度割り当てとしてモデル化する</strong>、というものです。</p>
+<h3>第一段階：2つの物体のどちらが前に描かれるか —— 貫通深度と支配軸</h3>
+<p>判定の入力は2組のワールド座標AABB（最小コーナー＋サイズ）です。考え方は2層に分かれます：</p>
+<ol>
+<li><strong>ソートが必要か？</strong> 2つのAABBがX/Y平面で投影が重なり、かつZ方向の高さも重なるときのみ、遮蔽が生じえます。</li>
+<li><strong>どちらが前か？</strong> 3つの軸それぞれでの「貫通深度」を計算します。両者をずらすのに必要な距離がいちばん短い軸こそが<strong>支配軸</strong>（両者が「いちばん分離しにくい」方向）です。支配軸において、相手にもっと多く侵入している側を前に描きます。</li>
+</ol>
+<p><img alt="AABBの支配軸判定：X方向にずらすのがいちばん楽なので、Xが支配軸" src="./images/iso-aabb-dominant-axis.png"></p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 返回 true 表示 &quot;b 应画在 a 前面&quot;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">Depends</span><span class="p">(</span><span class="n">Vec3</span><span class="w"> </span><span class="n">aMin</span><span class="p">,</span><span class="w"> </span><span class="n">Vec3</span><span class="w"> </span><span class="n">aSize</span><span class="p">,</span><span class="w"> </span><span class="n">Vec3</span><span class="w"> </span><span class="n">bMin</span><span class="p">,</span><span class="w"> </span><span class="n">Vec3</span><span class="w"> </span><span class="n">bSize</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Vec3</span><span class="w"> </span><span class="n">aMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aMin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">aSize</span><span class="p">,</span><span class="w"> </span><span class="n">bMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bMin</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bSize</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 高度不交叠（一个在另一个正上方且足够高）→ 无遮挡关系</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">overlapZ</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">bMax</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">aMin</span><span class="p">.</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">aMax</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">bMin</span><span class="p">.</span><span class="n">z</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">overlapXY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">aMax</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">bMin</span><span class="p">.</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">aMax</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">bMin</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">overlapZ</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">overlapXY</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 三个轴上的互相侵入量</span>
+<span class="w">    </span><span class="n">Vec3</span><span class="w"> </span><span class="n">dA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">aMax</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">bMin</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">aMax</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">bMin</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">bMax</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">aMin</span><span class="p">.</span><span class="n">z</span><span class="p">};</span>
+<span class="w">    </span><span class="n">Vec3</span><span class="w"> </span><span class="n">dB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">bMax</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">aMin</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">bMax</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">aMin</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">aMax</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">bMin</span><span class="p">.</span><span class="n">z</span><span class="p">};</span>
+
+<span class="w">    </span><span class="c1">// 沿各轴错开所需的最小距离；越小越&quot;难舍难分&quot;</span>
+<span class="w">    </span><span class="n">Vec3</span><span class="w"> </span><span class="n">dP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aSize</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bSize</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Abs</span><span class="p">(</span><span class="n">dB</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">dA</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dP</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">dP</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">dP</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">dP</span><span class="p">.</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">dA</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dB</span><span class="p">.</span><span class="n">x</span><span class="p">;</span><span class="w">  </span><span class="c1">// X 主导</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dP</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">dP</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">dP</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">dP</span><span class="p">.</span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">dA</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dB</span><span class="p">.</span><span class="n">y</span><span class="p">;</span><span class="w">  </span><span class="c1">// Y 主导</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">dA</span><span class="p">.</span><span class="n">z</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dB</span><span class="p">.</span><span class="n">z</span><span class="p">;</span><span class="w">                                    </span><span class="c1">// Z 主导（垂直堆叠）</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>この判定が自然に解決するのは、第3節の3つの破綻場面です。垂直スタッキングはZ軸の支配軸が処理し、背の高い個体はAABBが実際の高さを持つため自動的に正しくなり、同じYにぴったりのオブジェクトはXまたはYの支配軸が優劣を決めます。一度の判定でO(1)です。</p>
+<h3>第二段階：ペアごとの関係から大域的順序へ —— トポロジカルソート</h3>
+<p>重なるオブジェクトペアごとに依存辺を1本作ります（「AがBに依存」＝Bを先に描く）。シーン全体の遮蔽関係が有向グラフを構成します。それを線形の描画順序へ変えるには、深さ優先走査を使います：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="nf">Place</span><span class="p">(</span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">o</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">startDepth</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">o</span><span class="o">-&gt;</span><span class="n">placed</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">startDepth</span><span class="p">;</span><span class="w">    </span><span class="c1">// 防重入，顺带破环</span>
+<span class="w">    </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">placed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Obj</span><span class="o">*</span><span class="w"> </span><span class="n">dep</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">depends</span><span class="p">)</span><span class="w">          </span><span class="c1">// 先递归安置所有&quot;比我远&quot;的</span>
+<span class="w">        </span><span class="n">startDepth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Place</span><span class="p">(</span><span class="n">dep</span><span class="p">,</span><span class="w"> </span><span class="n">startDepth</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">startDepth</span><span class="p">;</span><span class="w">                   </span><span class="c1">// 给 o 分配独占的深度层</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">startDepth</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">o</span><span class="o">-&gt;</span><span class="n">zExtent</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">STEP</span><span class="p">;</span><span class="w"> </span><span class="c1">// 下一个对象从&quot;我的顶&quot;开始</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>3つの設計ポイント：</p>
+<ul>
+<li><strong><code>placed</code>フラグは一石二鳥</strong>：DFSの訪問フラグであると同時に、依存辺が偶然サイクルをなしたとき（境界ジオメトリでは双方向の判定が両方成り立つことがあります）先着順でサイクルを断ち、無限ループになりません。</li>
+<li><strong>独占Z区間</strong>：各オブジェクトに<code>[startDepth, startDepth + extent + STEP)</code>という誰も使わない深度区間を割り当てます。これは素晴らしい性質をもたらします。フレーム間の走査順序が変わってZ値が違っても、<strong>区間が重なり合わない ⇒ 画面の遮蔽関係は不変 ⇒ 絶対に点滅しない</strong>。安定性は「安定ソートアルゴリズム」に頼るのではなく、ジオメトリ的に元々重なり得ないことによって保証されます。</li>
+<li>割り当てたZはオブジェクトの描画座標に直接書き込まれ、エンジンの標準パイプラインが自然にZ順に描くようにします。アルゴリズムと描画は完全に分離されます。</li>
+</ul>
+<h3>第三段階：無駄をしない —— 空間インデックスとダーティフラグ</h3>
+<p>ペアごとの判定はO(N²)で、画面に数百個のオブジェクトがあると受け入れられません。ペアになる2つの道具：</p>
+<ul>
+<li><strong>クアッドツリー空間インデックス</strong>：オブジェクトの画面外接ボックスでインデックスを作り、各オブジェクトは隣接ノードの候補とのみ依存判定を行うので、総計算量はO(N·K)まで下がります。Kは平均隣接数（典型的な場面で5〜20）です。木は増分移動をサポートし（<code>MoveItem</code>：境界を越えなければ外接ボックスだけ更新）、ノードとエントリはオブジェクトプールで再利用するため、定常状態でGCはゼロです。</li>
+<li><strong>ダーティフラグ（dirty flag）</strong>：オブジェクトの移動・スケール・ビューポート出入りのときだけ汚します。毎フレーム、汚れたオブジェクトの依存辺だけ再構築します。<strong>もしフレーム全体で誰も汚れていなければ、トポロジカルソートはまるごとスキップ</strong>します。静止シーンのソートコストはゼロです。</li>
+</ul>
+<h3>2世代の方案比較</h3>
+<table>
+<thead>
+<tr>
+<th>次元</th>
+<th>PCオンラインゲーム方式（第5節）</th>
+<th>現代方式（第6節）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>オブジェクトモデル</td>
+<td>足元の整数2つ</td>
+<td>完全な3D AABB</td>
+</tr>
+<tr>
+<td>基準物</td>
+<td>事前焼きの静的マスク（菱形）</td>
+<td>オブジェクト同士の相互判定</td>
+</tr>
+<tr>
+<td>大域的順序</td>
+<td>バケット＋挿入ソート</td>
+<td>依存グラフ＋DFSトポロジカルソート</td>
+</tr>
+<tr>
+<td>深度表現</td>
+<td>暗黙的（描画順序そのもの）</td>
+<td>明示的（独占Z区間）</td>
+</tr>
+<tr>
+<td>静的オーバーヘッド</td>
+<td>毎フレーム全量再ソート</td>
+<td>ダーティフラグ、静止時ゼロ</td>
+</tr>
+<tr>
+<td>隣接の発見</td>
+<td>32×32タイルバケットインデックス</td>
+<td>クアッドツリー</td>
+</tr>
+<tr>
+<td>得意分野</td>
+<td>同種スプライトの大量処理、ソフトウェアラスタライズ</td>
+<td>2D/3D混在、垂直スタッキング、動的シーン</td>
+</tr>
+<tr>
+<td>苦手分野</td>
+<td>動的オブジェクト同士の遮蔽はマスク頼み</td>
+<td>回転物体の画面AABBは過小評価になる</td>
+</tr>
+</tbody>
+</table>
+<p>優劣ではなく、制約が違うだけです。一方はCPU演算をひとつずつ節約してソフトウェアラスタライズのブロック転送に食わせ、一方は堂々とグラフを作り、走査し、浮動小数点深度を割り当てられます。<strong>制約がアーキテクチャをいかに形作るかを理解することが、どれかひとつのアルゴリズムを記憶することより重要です。</strong></p>
+<h2>7. 移動と経路探索：菱形グリッドを使うな</h2>
+<p>反直感的な結論です。<strong>アイソメトリックゲームの経路探索グリッドは菱形ではなく、矩形のサブグリッドです。</strong></p>
+<p>菱形は視覚概念であってグリッド概念ではありません。きれいな「隣接」の定義がなく（辺隣接？点隣接？）、経路探索を書こうとするとあちこち気持ち悪いのです。実務のやり方は、64×32の菱形1つをさらに2×2 = 4つの<strong>16×8の矩形サブグリッド</strong>へ細分し、経路探索をこのごく普通な矩形グリッドの上で標準的な8近傍展開で行うことです：</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 子格粒度：宽 = 格宽/2，高 = 格高/4</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">SUB_W</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">SUB_H</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+
+<span class="c1">// 8 邻 BFS / A*：就是最普通的矩形网格寻路</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">DIRS</span><span class="p">[</span><span class="mi">8</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">{</span><span class="mi">-1</span><span class="p">,</span><span class="mi">0</span><span class="p">},{</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">},{</span><span class="mi">0</span><span class="p">,</span><span class="mi">-1</span><span class="p">},{</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">},</span><span class="w">      </span><span class="c1">// 四邻</span>
+<span class="w">    </span><span class="p">{</span><span class="mi">-1</span><span class="p">,</span><span class="mi">-1</span><span class="p">},{</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">},{</span><span class="mi">1</span><span class="p">,</span><span class="mi">-1</span><span class="p">},{</span><span class="mi">-1</span><span class="p">,</span><span class="mi">-1</span><span class="p">}</span><span class="w">    </span><span class="c1">// 四对角</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p><img alt="菱形と経路探索サブグリッド：視覚的には64×32菱形、論理的には16×8矩形グリッド" src="./images/iso-pathfinding-grid.png"></p>
+<p>16×8という2:1の比率はでたらめに選んだものではありません。サブグリッドが画面上でちょうどアイソメトリック空間の視覚形状に密着し（菱形1つにちょうど4つの位置が入る）、同時に矩形グリッドのすべての便益を保ちます —— 配列インデックスが直接マッピングされ、8近傍展開は軸平行オフセットで、斜め移動コストの算出が容易です。</p>
+<p>さらに盗む価値のあるデータ設計。<strong>障害物マップと経路探索の距離場が同じメモリを共有</strong>します。両者の粒度が完全に同じで（どちらも16×8サブグリッド、同じサイズの配列）、経路探索時は障害物マップの上で直接BFSして距離を書き、バックトラック時に読み出します。冗長さはゼロ、整合性は自動的に成立します。「障害物を更新したのに経路探索キャッシュの更新を忘れた」ということは永遠に起こりません。</p>
+<h2>8. 発展的話題速覧</h2>
+<p><strong>高さと地形の起伏。</strong> タイルごとにz座標を付すと、描画位置を<code>z × 層間隔</code>だけ上へオフセットし、深度式はそれに応じて<code>depth = x + y + z</code>になります。古い方式では、これはマスクの「身長オフセット」と多層マップビットマップとして現れ、新しい方式ではZがもともとAABBの1軸なので、ただでできます。</p>
+<p><strong>性能チェックリスト。</strong> 投入産出順：①ビューポートカリングは常に先頭、これは桁レベル最適化です。②ソートのデータ構造はリスト＋挿入ソートにし、フレーム間のコヒーレンスを利用。③空間インデックス（タイルバケットかクアッドツリー）で隣接発見をO(N·K)に。④ダーティフラグで静止シーンをゼロコストに。⑤オブジェクトプールでフレームごとの割り当てを撲滅。</p>
+<p><strong>罠チェックリスト（すべて本物のバグの墓標です）：</strong></p>
+<ul>
+<li>比較子が狭義の全順序を満たさなくても構いません —— 挿入ソートは推移性に依存しません。ただし<strong>それを<code>std::sort</code>に入れてはいけません</strong>。後者は矛盾した比較子に遭遇すると未定義動作になります。</li>
+<li>依存グラフのサイクルはジオメトリ的な必然であってバグではないので、サイクル切断戦略（先着順）を前もって設計すべきです。</li>
+<li>回転した物体について、4つのコーナーを投影して画面AABBを求めると過小評価になります。8コーナーを使うか、ときどき起こるカリングミスを受け入れるか。</li>
+<li>ビジネス的な重なり（死体/アイテム/エフェクト）を、ジオメトリソートに「ついで」に処理させてはいけません。</li>
+<li>画面座標投影でAABBを求めるとき、アイソメトリック変換では矩形の極値点が必ずしもコーナーにはありません。これはカリングと依存判定がともに嵌る落とし穴です。</li>
+</ul>
+<h2>結語</h2>
+<p>アイソメトリックゲームの技術スタックは、本質的にひとつの問いに答えるものです。<strong>いかに決定的な2Dの手段で、3D空間の遮蔽秩序をシミュレートするか。</strong></p>
+<p>このチュートリアルで歩んだパスはこうです。座標系が「Yすなわち深度」の地基を定め → 事前焼きが投影を実行時から追い出し → 画家アルゴリズム＋Yソートがほとんどの問題を解決し → バケット分類がビジネスルールをジオメトリから剥がし → 静的マスクが近距離の衝突を仲裁し → 現代方式が依存グラフとトポロジカルソートで問題を一般化し → 経路探索は矩形グリッドへ回帰する。</p>
+<p>今日アイソメトリックゲームを作るなら、エンジンのYSortやsortingOrderだけで80%の要求を解決できるかもしれません。しかし、キャラがモデルを貫き、オブジェクトが点滅し、ソートが破綻するその日が来たとき、このチュートリアルが知らしめてくれることを願います。足元の一寸の土地もすべて、2世代のエンジニアが実際に足を踏み入れた落とし穴を埋め立てたものであるということを。</p>
+</div>
+		</div>
+	</body>
+</html>

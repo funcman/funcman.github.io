@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="포인터가 NULL인지 판정해야 하는 시점" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ko/when_should_determine_whether_a-pointer_is_null.html" />
+					<link rel="alternate" hreflang="ko" href="../ko/when_should_determine_whether_a-pointer_is_null.html">
+					<link rel="alternate" hreflang="zh-CN" href="../when_should_determine_whether_a-pointer_is_null.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/when_should_determine_whether_a-pointer_is_null.html">
+					<link rel="alternate" hreflang="ja" href="../ja/when_should_determine_whether_a-pointer_is_null.html">
+					<link rel="alternate" hreflang="en" href="../en/when_should_determine_whether_a-pointer_is_null.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>포인터가 NULL인지 판정해야 하는 시점 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ko/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="../when_should_determine_whether_a-pointer_is_null.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/when_should_determine_whether_a-pointer_is_null.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/when_should_determine_whether_a-pointer_is_null.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/when_should_determine_whether_a-pointer_is_null.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/when_should_determine_whether_a-pointer_is_null.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">포인터가 NULL인지 판정해야 하는 시점</h1>
+	<time class="post-date" datetime="2007-10-12">2007년 10월 12일</time>
+	<p>오늘 한 블로그 글 <a href="http://fsfoundry.org/codefreak/2007/09/16/a-couple-of-things-about-pointer-to-null/">《NULL 포인터 두세 가지 이야기》</a>를 봤는데, 글에서 다루는 주제가 바로 이 글의 제목이고, 여기서는 원문에 대해 간단히 메모해 둡니다.</p>
+<p>글에서 다룬 문제는 우리가 평소에도 겪는 문제입니다. 포인터를 다루기 전에, 판정이 필요하지 않은 곳에서는 NULL 여부를 판정하고, 정작 판정이 필요한 곳에서는 당연히 했다고 생각하며 빠뜨리곤 합니다.</p>
+<p>예컨대: delete할 때는 NULL 포인터에 대해 문제없이 동작할 수 있건만, 불필요하게 <code>if(ptr!=NULL)</code> 판정을 덧붙입니다.
+또 다른 예: strlen을 호출할 때 인자로 NULL 포인터를 넘기면 프로그램 전체가 죽을 수 있는데도, 우리는 strlen이 알아서 NULL 포인터를 검사해서 NULL 인자를 받으면 return할 것이라고 생각합니다.</p>
+<p>또한 원문 댓글란에 있는 문답이, strlen처럼 포인터 인자를 받는 함수가 왜 <code>if(NULL==ptr)return;</code> 같은 처리를 하지 않는지를 합리적으로 설명합니다. 음, 효율을 위해서죠. 이렇게 하는 것은 C의 정신을 충분히 보여줍니다. 잘못된 인자에 대해, 함수의 반환을 검사하는 것이 호출 전에 인자를 검사하는 것보다 더 편할까요? 더구나 같은 인자가 여러 겹의 함수 호출을 통과할 때, 매번 함수 반환을 검사해야 한다면 얼마나 끔찍한 일인지 상상해 보세요. 함수를 호출하기 전에 미리 인자를 검사하는 편이 낫습니다. 사실 strlen 같은 함수도 함수 내부에서 인자 검사를 하지 않는 건 아닙니다. 다만 매우 합리적인 assert 단언 메커니즘을 사용할 뿐이죠. 기능도 만족시키면서 효율도 만족시키는 것입니다.</p>
+<p>앞으로 포인터를 다룰 때는 이런 점을 기억해 두세요~</p>
+</div>
+		</div>
+	</body>
+</html>

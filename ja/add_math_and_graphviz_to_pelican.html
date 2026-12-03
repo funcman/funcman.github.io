@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="Pelicanに数式と図の表示機能を追加する" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/add_math_and_graphviz_to_pelican.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/add_math_and_graphviz_to_pelican.html">
+					<link rel="alternate" hreflang="en" href="../en/add_math_and_graphviz_to_pelican.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/add_math_and_graphviz_to_pelican.html">
+					<link rel="alternate" hreflang="ko" href="../ko/add_math_and_graphviz_to_pelican.html">
+					<link rel="alternate" hreflang="zh-CN" href="../add_math_and_graphviz_to_pelican.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Pelicanに数式と図の表示機能を追加する · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../add_math_and_graphviz_to_pelican.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/add_math_and_graphviz_to_pelican.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/add_math_and_graphviz_to_pelican.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/add_math_and_graphviz_to_pelican.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/add_math_and_graphviz_to_pelican.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Pelicanに数式と図の表示機能を追加する</h1>
+	<time class="post-date" datetime="2026-05-15">2026年05月15日</time>
+	<p>AI時代、私は数学がこれからの学習や仕事においてとても重要だと思うので、Pelicanに数式表示機能を追加することにした。</p>
+<h2>MathJax 数式</h2>
+<h3>方式の選択</h3>
+<p>Pelicanで数式を表示するには、だいたい三つの実装方式がある。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">方式</th>
+<th style="text-align: left;">プラグイン</th>
+<th style="text-align: left;">手法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">KaTeX事前レンダリング</td>
+<td style="text-align: left;">pelican-katex</td>
+<td style="text-align: left;">生成時に数式をHTML/MathMLに変換</td>
+</tr>
+<tr>
+<td style="text-align: left;">MathJaxによるブラウザ描画</td>
+<td style="text-align: left;">pelican-render-math</td>
+<td style="text-align: left;">ブラウザがMathJax.jsを読み込み動的に描画</td>
+</tr>
+<tr>
+<td style="text-align: left;">LaTeXからSVGへ変換</td>
+<td style="text-align: left;">pelican-math-svg</td>
+<td style="text-align: left;">LaTeXを呼び出して数式をSVG画像にコンパイルしページに埋め込む</td>
+</tr>
+</tbody>
+</table>
+<p>比較してみたところ、二番目の<code>pelican-render-math</code>のほうが実装が比較的簡単で、Pelicanの既存の実行環境だけで動く。</p>
+<h3>インストールと設定</h3>
+<p><code>pip</code>でインストールする場合:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>pelican-render-math
+</code></pre></div>
+
+<p><code>uv</code>を使っているなら以下:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>add<span class="w"> </span>pelican-render-math
+</code></pre></div>
+
+<p>その後<code>pelicanconf.py</code>に追加する:</p>
+<div class="highlight"><pre><span></span><code><span class="n">PLUGINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;render_math&quot;</span><span class="p">]</span>
+<span class="n">MATH_JAX</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;align&quot;</span><span class="p">:</span> <span class="s2">&quot;center&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;auto_insert&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">&quot;process_escapes&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">&quot;latex_preview&quot;</span><span class="p">:</span> <span class="s2">&quot;TeX&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="s2">&quot;inherit&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;linebreak_automatic&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="s2">&quot;responsive&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">&quot;responsive_break&quot;</span><span class="p">:</span> <span class="mi">768</span><span class="p">,</span>
+    <span class="s2">&quot;process_summary&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3>各パラメータの注釈</h3>
+<ul>
+<li>
+<p><code>"align": "center"</code></p>
+<ul>
+<li>MathJaxの<code>displayAlign</code>設定に対応する。</li>
+<li>役割：ブロック数式（<code>$$...$$</code>）の水平方向の配置を制御する。</li>
+<li>取り得る値：<code>"left"</code>, <code>"center"</code>, <code>"right"</code>。ここでは中央寄せに設定している。</li>
+</ul>
+</li>
+<li>
+<p><code>"auto_insert": True</code></p>
+<ul>
+<li>役割：数式の描画が必要なページの<code>&lt;head&gt;</code>に、MathJaxのJavaScript参照と設定をプラグインが自動的に挿入するかどうか。</li>
+<li>効果：<ul>
+<li><code>True</code>にすると：テーマテンプレートを手動で修正する必要がなく、プラグインが記事に数式が含まれているか賢く判定し、数式のあるページでのみMathJaxを読み込む。</li>
+<li><code>False</code>にすると：テンプレートにMathJaxの読み込みコードを自分で追加する必要があり、リソース読み込みを完全に手動で制御したい場面に向いている。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><code>"process_escapes": True</code></p>
+<ul>
+<li>役割：有効にすると、MathJaxはまずMarkdownが生み出したHTML中のエスケープ文字を処理する。たとえばMarkdownは<code>\$</code>を<code>$</code>リテラルにエスケープするが、実際にはLaTeXコマンドを書きたいのかもしれない。</li>
+<li>代表的な影響：<ul>
+<li>Markdownで<code>\$x$</code>と書いたとき、このオプションを有効にすると最初に<code>\$</code>を<code>$</code>に戻し、インライン数式を正しく解釈する。</li>
+<li>無効のとき、<code>$</code>がMarkdownによってエスケープされて無効になり、数式が描画されないことがある。</li>
+</ul>
+</li>
+<li>推奨：<code>True</code>のままにしておくこと。特に記事の中で数式ではなくドル記号そのものを使いたいときは<code>\$</code>で区別できる。</li>
+</ul>
+</li>
+<li>
+<p><code>"latex_preview": "TeX"</code></p>
+<ul>
+<li>役割：MathJaxが数式を完全に描画して美しい式にする前に、ページに一時的に表示されるプレースホルダ内容のスタイル。</li>
+<li>取り得る値：<ul>
+<li><code>"TeX"</code>：描画完了まで元のLaTeXソース（例：<code>\frac{a}{b}</code>）を表示し、完了後に美しい数式に置き換わる。これによりページレイアウトの跳ね上がりを避けられ、読者にここに処理中の数式があることを知らせられる。</li>
+<li><code>"none"</code>：プレビューを一切表示せず、数式領域が一瞬空白になったりプレースホルダが表示されたりすることがある。</li>
+<li>他の値は無効になる可能性があり、プラグインは通常この二つのオプションだけを処理する。</li>
+</ul>
+</li>
+<li>効果：<code>"TeX"</code>に設定するとより良い視覚体験が得られる。</li>
+</ul>
+</li>
+<li>
+<p><code>"color": "inherit"</code></p>
+<ul>
+<li>役割：描画後の数式全体の色を設定する。</li>
+<li>説明：<code>"inherit"</code>は、数式の色がそれが属するHTML要素の前景色を継承することを意味する。つまり数式はウェブページの文字色に自動で合わせられ、本文が濃い灰色なら数式も濃い灰色になり、ダークモードでも自動的に色が変わる。</li>
+<li>具体的な色を設定した場合：<code>"black"</code>や<code>"#333"</code>のように設定すると、数式の色が固定され、もうテキストの色に追従しない。</li>
+</ul>
+</li>
+<li>
+<p><code>"linebreak_automatic": False</code></p>
+<ul>
+<li>MathJaxの自動改行機能に対応する。</li>
+<li>役割：長すぎるブロック数式に行内での自動改行を許可するかどうかを制御する。</li>
+<li>効果：<ul>
+<li><code>False</code>：長い数式がコンテナ幅を超えると水平スクロールバーが現れ、数式は一行のまま保たれる。</li>
+<li><code>True</code>：数式が適切な演算子（<code>+</code>や<code>=</code>など）の位置で自動的に改行され、ページレイアウトを崩さないようにするが、数式の意味の直感性に影響を与えることがある。ここでは無効を選んでおり、これはたいてい数式を完全に表示したいという意図による。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><code>"responsive": True</code></p>
+<ul>
+<li>役割：MathJaxのレスポンシブ描画を有効にする。有効にすると、数式は画面またはコンテナ幅に応じて表示戦略（拡大・縮小や再配置など）を動的に調整し、画面の狭いモバイル端末で数式が途切れないようにする。</li>
+<li>依存：通常は<code>responsive_break</code>と組み合わせて使う。ビューポート幅が一定の値より小さくなると特別な処理が引き起こされる。</li>
+</ul>
+</li>
+<li>
+<p><code>"responsive_break": 768</code></p>
+<ul>
+<li>役割：レスポンシブ発火のブレークポイント幅（単位：ピクセル）を設定する。</li>
+<li>効果：ブラウザのビューポート幅が768px以下のとき、MathJaxは数式を狭い画面に合わせようとする（拡大・縮小や数式内部の改行許可などの戦略を用いる）。数値はテーマのモバイル対応方針に応じて調整できる。</li>
+<li>注意：このパラメータは<code>"responsive": True</code>のときのみ有効。</li>
+</ul>
+</li>
+<li>
+<p><code>"process_summary": True</code></p>
+<ul>
+<li>役割：記事の要約（記事一覧ページに表示される冒頭数行）でも数式を処理するかどうか。</li>
+<li>効果：<ul>
+<li><code>True</code>にすると：プラグインが要約中の<code>$...$</code>や<code>$$...$$</code>を解析し、一覧ページでも同様にMathJaxを挿入して描画する。これによりトップページやカテゴリページの要約に生のLaTeXコードが表示されなくなる。</li>
+<li><code>False</code>にすると：要約中の数式が処理されず、描画されていないコードがそのまま表示されることがあり、読書体験に影響する。<code>True</code>のままにしておくことを推奨する。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3>効果の例</h3>
+<p>さあ、効果を試してみよう：</p>
+<p>同じ行の数式：<span class="math">\(\dfrac{1}{1+x^2}\)</span></p>
+<p>コードは以下のとおり:</p>
+<div class="highlight"><pre><span></span><code>同一行数学公式：$\dfrac{1}{1+x^2}$
+</code></pre></div>
+
+<p>独立した行の複雑な数式：</p>
+<div class="math">$$
+\begin{pmatrix}
+a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\
+a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+a_{n1} &amp; a_{n2} &amp; \cdots &amp; a_{nn}
+\end{pmatrix}
+\begin{pmatrix}
+x_1 \\ x_2 \\ \vdots \\ x_n
+\end{pmatrix}
+=
+\lambda
+\begin{pmatrix}
+x_1 \\ x_2 \\ \vdots \\ x_n
+\end{pmatrix}
+$$</div>
+<p>コードは以下のとおり:</p>
+<div class="highlight"><pre><span></span><code>独立行复杂数学公式：
+
+$$
+\begin{pmatrix}
+a<span class="ge">_{11} &amp; a_</span>{12} &amp; \cdots &amp; a_{1n} \\
+a<span class="ge">_{21} &amp; a_</span>{22} &amp; \cdots &amp; a_{2n} \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+a<span class="ge">_{n1} &amp; a_</span>{n2} &amp; \cdots &amp; a_{nn}
+\end{pmatrix}
+\begin{pmatrix}
+x<span class="ge">_1 \\ x_</span>2 \\ \vdots \\ x_n
+<span class="gh">\end{pmatrix}</span>
+<span class="gh">=</span>
+\lambda
+\begin{pmatrix}
+x<span class="ge">_1 \\ x_</span>2 \\ \vdots \\ x_n
+\end{pmatrix}
+$$
+</code></pre></div>
+
+<h2>Graphviz 図</h2>
+<p>数式に加えて、Graphvizの図機能も追加した。私も重要だと思ったからだ。</p>
+<h3>Graphvizプログラムのインストール</h3>
+<p>まずGraphvizプログラム自体をインストールする必要がある。</p>
+<ul>
+<li>Windows</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">scoop</span> <span class="n">install</span> <span class="n">graphviz</span>
+</code></pre></div>
+
+<ul>
+<li>macOS</li>
+</ul>
+<div class="highlight"><pre><span></span><code>brew<span class="w"> </span>install<span class="w"> </span>graphviz
+</code></pre></div>
+
+<ul>
+<li>Linux</li>
+</ul>
+<div class="highlight"><pre><span></span><code>apt<span class="w"> </span>install<span class="w"> </span>graphviz
+</code></pre></div>
+
+<h3>pelican-graphvizプラグインのインストール</h3>
+<p><code>pip</code>でインストールする場合:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>pelican-graphviz
+</code></pre></div>
+
+<p><code>uv</code>を使っているなら以下:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>add<span class="w"> </span>pelican-graphviz
+</code></pre></div>
+
+<p><code>pelicanconf.py</code>で変更:</p>
+<div class="highlight"><pre><span></span><code><span class="n">PLUGINS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;graphviz&quot;</span><span class="p">,</span> <span class="s2">&quot;render_math&quot;</span><span class="p">]</span>
+</code></pre></div>
+
+<h3>効果の例</h3>
+<p>かなり複雑な例：</p>
+<div class="graphviz"><img alt="finite_state_machine" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+DQo8IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iDQogImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+DQo8IS0tIEdlbmVyYXRlZCBieSBncmFwaHZpeiB2ZXJzaW9uIDE2LjEuMiAoMjAyNjExMjEuMDIxOCkNCiAtLT4NCjwhLS0gVGl0bGU6IGZpbml0ZV9zdGF0ZV9tYWNoaW5lIFBhZ2VzOiAxIC0tPg0KPHN2ZyB3aWR0aD0iNTU2cHQiIGhlaWdodD0iMjIxcHQiDQogdmlld0JveD0iMC4wMCAwLjAwIDU1Ni4wMCAyMjEuMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPg0KPGcgaWQ9ImdyYXBoMCIgY2xhc3M9ImdyYXBoIiB0cmFuc2Zvcm09InNjYWxlKDEgMSkgcm90YXRlKDApIHRyYW5zbGF0ZSg0IDIxNi42NCkiPg0KPHRpdGxlPmZpbml0ZV9zdGF0ZV9tYWNoaW5lPC90aXRsZT4NCjxwb2x5Z29uIGZpbGw9IndoaXRlIiBzdHJva2U9Im5vbmUiIHBvaW50cz0iLTQsNCAtNCwtMjE2LjY0IDU1MS45MSwtMjE2LjY0IDU1MS45MSw0IC00LDQiLz4NCjxnIGlkPSJjbHVzdDEiIGNsYXNzPSJjbHVzdGVyIj4NCjx0aXRsZT5jbHVzdGVyX2d1YXJkPC90aXRsZT4NCjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0icHVycGxlIiBzdHJva2UtZGFzaGFycmF5PSI1LDIiIHBvaW50cz0iMzY5LjE2LC04IDM2OS4xNiwtODAgNTM5LjkxLC04MCA1MzkuOTEsLTggMzY5LjE2LC04Ii8+DQo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI0NTQuNTMiIHk9Ii02Ni41IiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLHNlcmlmIiBmb250LXNpemU9IjEwLjAwIj7lrojmiqTmnaHku7bvvJrorqHmlbAgJmx0OyAzPC90ZXh0Pg0KPC9nPg0KPCEtLSBTMyAtLT4NCjxnIGlkPSJub2RlMSIgY2xhc3M9Im5vZGUiPg0KPHRpdGxlPlMzPC90aXRsZT4NCjxlbGxpcHNlIGZpbGw9ImxpZ2h0cGluayIgc3Ryb2tlPSJyZWQiIGN4PSIzMi4yMyIgY3k9Ii0xNDgiIHJ4PSIyMC42NCIgcnk9IjIwLjY0Ii8+DQo8ZWxsaXBzZSBmaWxsPSJub25lIiBzdHJva2U9InJlZCIgY3g9IjMyLjIzIiBjeT0iLTE0OCIgcng9IjI0LjY0IiByeT0iMjQuNjQiLz4NCjx0ZXh0IHhtbDpzcGFjZT0icHJlc2VydmUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjMyLjIzIiB5PSItMTQyLjk1IiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLHNlcmlmIiBmb250LXNpemU9IjE0LjAwIj5TMzwvdGV4dD4NCjwvZz4NCjwhLS0gUzIgLS0+DQo8ZyBpZD0ibm9kZTMiIGNsYXNzPSJub2RlIj4NCjx0aXRsZT5TMjwvdGl0bGU+DQo8ZWxsaXBzZSBmaWxsPSJsaWdodGdyZWVuIiBzdHJva2U9ImRhcmtncmVlbiIgY3g9IjIxNy4wMSIgY3k9Ii0xNDgiIHJ4PSIyMC42NCIgcnk9IjIwLjY0Ii8+DQo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIyMTcuMDEiIHk9Ii0xNDIuOTUiIGZvbnQtZmFtaWx5PSJUaW1lcyBOZXcgUm9tYW4sc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiPlMyPC90ZXh0Pg0KPC9nPg0KPCEtLSBTMyYjNDU7Jmd0O1MyIC0tPg0KPGcgaWQ9ImVkZ2U0IiBjbGFzcz0iZWRnZSI+DQo8dGl0bGU+UzMmIzQ1OyZndDtTMjwvdGl0bGU+DQo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9InJlZCIgZD0iTTU3LjEyLC0xNDhDODkuODEsLTE0OCAxNDguNTQsLTE0OCAxODQuNzEsLTE0OCIvPg0KPHBvbHlnb24gZmlsbD0icmVkIiBzdHJva2U9InJlZCIgcG9pbnRzPSIxODQuNTMsLTE1MS41IDE5NC41MywtMTQ4IDE4NC41MywtMTQ0LjUgMTg0LjUzLC0xNTEuNSIvPg0KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTI2LjYyIiB5PSItMTQ5Ljc1IiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLHNlcmlmIiBmb250LXNpemU9IjEwLjAwIj7mgaLlpI08L3RleHQ+DQo8L2c+DQo8IS0tIFMxIC0tPg0KPGcgaWQ9Im5vZGUyIiBjbGFzcz0ibm9kZSI+DQo8dGl0bGU+UzE8L3RpdGxlPg0KPGVsbGlwc2UgZmlsbD0ibGlnaHRibHVlIiBzdHJva2U9ImJsdWUiIGN4PSI0NTQuNTMiIGN5PSItMTkyIiByeD0iMjAuNjQiIHJ5PSIyMC42NCIvPg0KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iNDU0LjUzIiB5PSItMTg2Ljk1IiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLHNlcmlmIiBmb250LXNpemU9IjE0LjAwIj5TMTwvdGV4dD4NCjwvZz4NCjwhLS0gUzEmIzQ1OyZndDtTMiAtLT4NCjxnIGlkPSJlZGdlMSIgY2xhc3M9ImVkZ2UiPg0KPHRpdGxlPlMxJiM0NTsmZ3Q7UzI8L3RpdGxlPg0KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJibHVlIiBkPSJNNDM1LjQ4LC0xODMuNTZDNDEwLjc3LC0xNzIuNTIgMzY0Ljc0LC0xNTMuNzYgMzIzLjE2LC0xNDYuNzUgMzA5LjM1LC0xNDQuNDIgMzA1LjY2LC0xNDYuNjMgMjkxLjY2LC0xNDYuNzUgMjc3Ljc2LC0xNDYuODcgMjYyLjM4LC0xNDcuMTEgMjQ5LjI5LC0xNDcuMzUiLz4NCjxwb2x5Z29uIGZpbGw9ImJsdWUiIHN0cm9rZT0iYmx1ZSIgcG9pbnRzPSIyNDkuNDYsLTE0My44NSAyMzkuNTMsLTE0Ny41NCAyNDkuNiwtMTUwLjg1IDI0OS40NiwtMTQzLjg1Ii8+DQo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIzMDcuNDEiIHk9Ii0xNDguNSIgZm9udC1mYW1pbHk9IlRpbWVzIE5ldyBSb21hbixzZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+5byA5aeLPC90ZXh0Pg0KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMzg2LjE1IiB5PSItMTM3LjI1IiBmb250LWZhbWlseT0iVGltZXMgTmV3IFJvbWFuLHNlcmlmIiBmb250LXNpemU9IjEwLjAwIj7liqjkvZzvvJrph43nva7orqHmlbDlmag8L3RleHQ+DQo8L2c+DQo8IS0tIFMyJiM0NTsmZ3Q7UzMgLS0+DQo8ZyBpZD0iZWRnZTMiIGNsYXNzPSJlZGdlIj4NCjx0aXRsZT5TMiYjNDU7Jmd0O1MzPC90aXRsZT4NCjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0icmVkIiBkPSJNMjAwLjU3LC0xMzQuOTVDMTg2LjQ1LC0xMjMuOTQgMTY0LjQ2LC0xMDkgMTQyLjM3LC0xMDIuNzUgMTEzLjYxLC05NC42MiA4Mi4yNCwtMTEwLjQgNjAuNTQsLTEyNS41MSIvPg0KPHBvbHlnb24gZmlsbD0icmVkIiBzdHJva2U9InJlZCIgcG9pbnRzPSI1OC40OSwtMTIyLjY3IDUyLjUyLC0xMzEuNDEgNjIuNjQsLTEyOC4zMSA1OC40OSwtMTIyLjY3Ii8+DQo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxMjYuNjIiIHk9Ii0xMDQuNSIgZm9udC1mYW1pbHk9IlRpbWVzIE5ldyBSb21hbixzZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+6ZSZ6K+vPC90ZXh0Pg0KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iNjMiIHk9Ii05MS4wNCIgZm9udC1mYW1pbHk9IlRpbWVzIE5ldyBSb21hbixzZXJpZiIgZm9udC1zaXplPSIxMC4wMCI+5p2h5Lu277ya5aKe5Yqg6K6h5pWw5ZmoPC90ZXh0Pg0KPC9nPg0KPCEtLSBTMiYjNDU7Jmd0O1MxIC0tPg0KPGcgaWQ9ImVkZ2UyIiBjbGFzcz0iZWRnZSI+DQo8dGl0bGU+UzImIzQ1OyZndDtTMTwvdGl0bGU+DQo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9ImRhcmtncmVlbiIgZD0iTTIzNy42OSwtMTUxLjY4QzI3OC42NCwtMTU5LjMzIDM3My4zMywtMTc3LjAyIDQyMi41NSwtMTg2LjIxIi8+DQo8cG9seWdvbiBmaWxsPSJkYXJrZ3JlZW4iIHN0cm9rZT0iZGFya2dyZWVuIiBwb2ludHM9IjQyMS43OSwtMTg5LjYzIDQzMi4yNiwtMTg4LjAzIDQyMy4wNywtMTgyLjc1IDQyMS43OSwtMTg5LjYzIi8+DQo8dGV4dCB4bWw6c3BhY2U9InByZXNlcnZlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIzMDcuNDEiIHk9Ii0xNjkuMTIiIGZvbnQtZmFtaWx5PSJUaW1lcyBOZXcgUm9tYW4sc2VyaWYiIGZvbnQtc2l6ZT0iMTAuMDAiPuWBnOatojwvdGV4dD4NCjwvZz4NCjwhLS0gQzEgLS0+DQo8ZyBpZD0ibm9kZTQiIGNsYXNzPSJub2RlIj4NCjx0aXRsZT5DMTwvdGl0bGU+DQo8cG9seWdvbiBmaWxsPSJnb2xkIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjUzMS45MSwtNTIgMzc3LjE2LC01MiAzNzcuMTYsLTE2IDUzMS45MSwtMTYgNTMxLjkxLC01MiIvPg0KPHRleHQgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iNDU0LjUzIiB5PSItMzAuMTUiIGZvbnQtZmFtaWx5PSJUaW1lcyBOZXcgUm9tYW4sc2VyaWYiIGZvbnQtc2l6ZT0iOC4wMCI+6ZSZ6K+v6K6h5pWw5ZmoPC90ZXh0Pg0KPC9nPg0KPCEtLSBTMiYjNDU7Jmd0O0MxIC0tPg0KPGcgaWQ9ImVkZ2U1IiBjbGFzcz0iZWRnZSI+DQo8dGl0bGU+UzImIzQ1OyZndDtDMTwvdGl0bGU+DQo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9InB1cnBsZSIgc3Ryb2tlLWRhc2hhcnJheT0iMSw1IiBkPSJNMjM2LjEsLTEzOS4yNEMyNzQuMzQsLTEyMC43NCAzNjQuMDgsLTc3LjMgNDE1LjUyLC01Mi40Ii8+DQo8L2c+DQo8L2c+DQo8L3N2Zz4NCg=="></div>
+<p>効果を見てほしい。そのコードは以下のとおり:</p>
+<div class="highlight"><pre><span></span><code>一个比较复杂的例子：
+
+..graphviz dot
+digraph finite_state_machine {
+    rankdir=LR;
+    size=&quot;8,5&quot;;
+    fontsize=10;
+    ranksep=1.5;
+    nodesep=1.0;
+    overlap=false;
+    splines=true;
+    node [fontsize=14];
+    edge [fontsize=12];
+    node [shape = doublecircle]; S3 [color=red, style=filled, fillcolor=lightpink];
+    node [shape = circle];
+    S1 [color=blue, style=filled, fillcolor=lightblue];
+    S2 [color=darkgreen, style=filled, fillcolor=lightgreen];
+    subgraph cluster_guard {
+        label = &quot;守护条件：计数 &lt; 3&quot;;
+        style=dashed;
+        fontsize=10;
+        color=purple;
+        C1 [shape=box, label=&quot;错误计数器&quot;, style=filled, fillcolor=gold, fontsize=8];
+    }
+    S1 -&gt; S2 [ label = &quot;开始&quot;, xlabel=&quot;动作：重置计数器&quot;, fontsize=10, color=blue ];
+    S2 -&gt; S1 [ label = &quot;停止&quot;, fontsize=10, color=darkgreen ];
+    S2 -&gt; S3 [ label = &quot;错误&quot;, xlabel=&quot;条件：增加计数器&quot;, fontsize=10, color=red ];
+    S3 -&gt; S2 [ label = &quot;恢复&quot;, fontsize=10, color=red ];
+    S2 -&gt; C1 [style=dotted, arrowhead=none, color=purple];
+}
+</code></pre></div>
+
+<p><strong>注意</strong>：<code>..graphviz dot</code>のコードブロック内に空行を入れてはならない。</p>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

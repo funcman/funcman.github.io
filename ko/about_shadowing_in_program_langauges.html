@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="프로그래밍 언어의 변수 섀도잉(Shadowing)" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ko/about_shadowing_in_program_langauges.html" />
+					<link rel="alternate" hreflang="ko" href="../ko/about_shadowing_in_program_langauges.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/about_shadowing_in_program_langauges.html">
+					<link rel="alternate" hreflang="en" href="../en/about_shadowing_in_program_langauges.html">
+					<link rel="alternate" hreflang="ja" href="../ja/about_shadowing_in_program_langauges.html">
+					<link rel="alternate" hreflang="zh-CN" href="../about_shadowing_in_program_langauges.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>프로그래밍 언어의 변수 섀도잉(Shadowing) · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ko/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="../about_shadowing_in_program_langauges.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/about_shadowing_in_program_langauges.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/about_shadowing_in_program_langauges.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/about_shadowing_in_program_langauges.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/about_shadowing_in_program_langauges.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">프로그래밍 언어의 변수 섀도잉(Shadowing)</h1>
+	<time class="post-date" datetime="2026-08-01">2026년 08월 01일</time>
+	<p>프로그래밍 언어에서 <strong>섀도잉</strong>(Shadowing)이란 이런 상황을 말합니다. 안쪽 스코프에서 바깥쪽 스코프와 <strong>같은 이름</strong>의 식별자(변수, 함수, 매개변수 등)를 선언하면, 바깥쪽의 그 식별자가 현재 스코프 안에서 일시적으로 '보이지 않게' 됩니다.</p>
+<h2>핵심 메커니즘</h2>
+<div class="highlight"><pre><span></span><code>外层作用域:  let x = 10
+                ↓
+内层作用域:  let x = 20  ← 外层的x被遮蔽了
+                ↓
+           在内层访问x，得到的是20，而非10
+</code></pre></div>
+
+<p>주의할 점은 섀도잉은 <strong>오버라이딩이 아니</strong>라는 것입니다. 바깥쪽 변수 자체는 수정되지 않았고, 단지 일시적으로 '투명'해졌을 뿐입니다. 안쪽 스코프를 벗어나면 바깥 변수가 다시 보입니다.</p>
+<h2>대표적인 예제</h2>
+<h3>JavaScript</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;全局&quot;</span><span class="p">;</span>
+
+<span class="kd">function</span><span class="w"> </span><span class="nx">greet</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;局部&quot;</span><span class="p">;</span><span class="w">  </span><span class="c1">// 遮蔽了外层的name</span>
+<span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">name</span><span class="p">);</span><span class="w">   </span><span class="c1">// &quot;局部&quot;</span>
+<span class="p">}</span>
+
+<span class="nx">greet</span><span class="p">();</span>
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">name</span><span class="p">);</span><span class="w">       </span><span class="c1">// &quot;全局&quot;，外层完好无损</span>
+</code></pre></div>
+
+<h3>Python</h3>
+<div class="highlight"><pre><span></span><code><span class="n">x</span> <span class="o">=</span> <span class="mi">100</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">foo</span><span class="p">():</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="mi">200</span>      <span class="c1"># 这里创建了一个新的局部变量x，遮蔽了全局的x</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>     <span class="c1"># 200</span>
+
+<span class="n">foo</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>         <span class="c1"># 100</span>
+</code></pre></div>
+
+<blockquote>
+<p>여기서 주의할 점은, Python에서 <code>x = 200</code>처럼 쓰면 지역 변수가 생성된다는 것입니다. 하지만 <strong>단순히 읽기만</strong> 하는 경우 Python은 바깥 변수에 직접 접근을 허용합니다(LEGB 규칙). 수정과 참조를 모두 하고 싶다면 <code>global</code>이나 <code>nonlocal</code>을 사용해야 합니다.</p>
+</blockquote>
+<h3>Rust(섀도잉에 특히 우호적)</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="c1">// 合法！这里不是修改变量，而是创建了一个同名的新绑定</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="c1">// 再次遮蔽</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">&quot;{x}&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// 12</span>
+</code></pre></div>
+
+<p>Rust는 심지어 다른 타입의 값으로 섀도잉하는 것도 허용합니다.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">spaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;   &quot;</span><span class="p">;</span><span class="w">      </span><span class="c1">// &amp;str</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">spaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spaces</span><span class="p">.</span><span class="n">len</span><span class="p">();</span><span class="w"> </span><span class="c1">// usize，同名但不同类型</span>
+</code></pre></div>
+
+<h3>Java</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">class</span> <span class="nc">Example</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w">  </span><span class="c1">// 字段</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">method</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 参数遮蔽了字段</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">value</span><span class="p">);</span><span class="w">      </span><span class="c1">// 传入的参数值</span>
+<span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="na">value</span><span class="p">);</span><span class="w"> </span><span class="c1">// 10，用this突破遮蔽</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>섀도잉, 오버라이딩, 재정의</h2>
+<p>이 개념들은 헷갈리기 쉬우므로 비교해 보면 명확합니다.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">개념</th>
+<th style="text-align: left;">발생 상황</th>
+<th style="text-align: left;">본질</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">섀도잉(Shadowing)</td>
+<td style="text-align: left;">다른 스코프, 같은 이름의 변수/매개변수</td>
+<td style="text-align: left;">안쪽 식별자가 바깥 식별자를 숨김</td>
+</tr>
+<tr>
+<td style="text-align: left;">오버라이딩(Overriding)</td>
+<td style="text-align: left;">서브클래스가 슈퍼클래스 메서드를 다시 정의</td>
+<td style="text-align: left;">런타임 다형성, 슈퍼클래스 동작을 대체</td>
+</tr>
+<tr>
+<td style="text-align: left;">재정의(Redefinition)</td>
+<td style="text-align: left;">같은 스코프 안에서 반복 선언</td>
+<td style="text-align: left;">일반적으로 문법 오류(C/C++ 일부 상황 제외)</td>
+</tr>
+</tbody>
+</table>
+<h2>왜 섀도잉을 허용할까?</h2>
+<ol>
+<li>이름 오염을 피하기 위해. 안쪽 로직은 바깥쪽에서 어떤 이름을 썼는지 신경 쓸 필요가 없어서, <code>i</code>, <code>x</code>, <code>tmp</code>처럼 간결한 변수 이름을 안심하고 쓸 수 있습니다.</li>
+<li>타입 변환의 편의. 예를 들어 Rust에서 <code>let s = "text"; let s = s.len();</code>처럼 변수 이름을 바꾸지 않고 타입을 변환할 수 있습니다.</li>
+<li>함수 매개변수의 직관성. 메서드 매개변수와 필드가 같은 이름(<code>this.name = name</code>)을 가지는 것은 흔하고 가독성도 좋은 방식입니다.</li>
+</ol>
+<h2>잠재적 함정</h2>
+<h3>우발적 섀도잉으로 인한 버그</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Alice&quot;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span><span class="w">  </span><span class="c1">// 不小心遮蔽了，后续代码可能误以为外层的user变了</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3>클로저의 '고전적인 함정'(엄밀한 섀도잉은 아니지만 관련 있음)</h3>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">var</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">i</span><span class="p">),</span><span class="w"> </span><span class="mf">100</span><span class="p">);</span><span class="w">  </span><span class="c1">// 输出3, 3, 3</span>
+<span class="p">}</span>
+<span class="c1">// 用let替代var后，每次迭代有自己的块级作用域，避免了这个问题</span>
+</code></pre></div>
+
+<h3>과도하게 긴 섀도잉 사슬로 인한 혼란</h3>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4</span><span class="p">;</span>
+<span class="w">            </span><span class="c1">// 此时到底是哪个a？需要向上追溯多层，可读性极差</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>언어별 태도</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">언어</th>
+<th style="text-align: left;">섀도잉에 대한 태도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Rust</td>
+<td style="text-align: left;">장려, 관용구로 간주</td>
+</tr>
+<tr>
+<td style="text-align: left;">JavaScript/TypeScript</td>
+<td style="text-align: left;">지원, 블록 스코프(<code>let</code>/<code>const</code>) 도입 후 더 흔해짐</td>
+</tr>
+<tr>
+<td style="text-align: left;">Python</td>
+<td style="text-align: left;">함수 수준 섀도잉을 지원하지만 블록 스코프는 없음(<code>if</code>/<code>for</code> 내부 대입은 새 스코프를 만들지 않음)</td>
+</tr>
+<tr>
+<td style="text-align: left;">C/C++</td>
+<td style="text-align: left;">지원하지만 실수하기 쉬움(예: <code>if (int x = ...) { int x = ...; }</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Go</td>
+<td style="text-align: left;">지원하지만 커뮤니티에서는 신중한 사용을 권장</td>
+</tr>
+<tr>
+<td style="text-align: left;">Java</td>
+<td style="text-align: left;">지원(필드가 매개변수에 의해 섀도잉되는 경우가 흔함), 컴파일러가 사용하지 않는 섀도잉 변수를 경고</td>
+</tr>
+</tbody>
+</table>
+<h2>요약</h2>
+<p>섀도잉은 스코프 시스템의 자연스러운 산물이며, 그 자체로 나쁜 것이 아닙니다. 좋은 섀도잉은 코드를 간소화하고, 나쁜 섀도잉은 버그를 숨깁니다.</p>
+<p>그래서 핵심은 이것입니다. 섀도잉할 때 스코프 계층을 명확하게 유지하고 너무 깊게 중첩하지 않으며, 안팎의 같은 이름 변수에 동시에 접근해야 할 때는 언어가 제공하는 메커니즘으로 섀도잉을 돌파합니다. 예를 들어 <code>this.x</code>, <code>nonlocal</code>, <code>global</code> 등입니다. 또한 팀의 코드 규칙에서 '무의미한 섀도잉'을 제한할 수도 있습니다. 예를 들어 ESLint의 <code>no-shadow</code> 규칙처럼요.</p>
+</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="Orthodox C++" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/orthodox_cpp.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/orthodox_cpp.html">
+					<link rel="alternate" hreflang="en" href="../en/orthodox_cpp.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/orthodox_cpp.html">
+					<link rel="alternate" hreflang="zh-CN" href="../orthodox_cpp.html">
+					<link rel="alternate" hreflang="ko" href="../ko/orthodox_cpp.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Orthodox C++ · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../orthodox_cpp.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/orthodox_cpp.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/orthodox_cpp.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/orthodox_cpp.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/orthodox_cpp.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Orthodox C++</h1>
+	<time class="post-date" datetime="2021-12-17">2021年12月17日</time>
+	<p>本記事は <a href="https://gist.github.com/bkaradzic/2e39896bc7d8c34e042b">https://gist.github.com/bkaradzic/2e39896bc7d8c34e042b</a> の翻訳であり、原作者は <a href="https://twitter.com/bkaradzic">Бранимир Караџић</a> である。</p>
+<h2>Orthodox C++ とは何か？</h2>
+<p>Orthodox C++（時に <strong>C+</strong> と呼ばれる）は C++ の最小サブセットであり、C を改良しつつ、いわゆるモダン C++ にある不要なものをすべて避ける。それは<a href="https://stackoverflow.com/questions/3661237/what-is-modern-c">モダン C++</a> の前提とちょうど逆だ。</p>
+<h2>なぜモダン C++ を否定するのか？</h2>
+<p>1990 年代末、私たちも当時のモダン C++ の流行に乗る者で、最新の機能を使っていた。私たちは皆にその機能を使うべきだと語った。時が経つにつれ、いくつかの言語機能を使うことが実は大して必要でないと分かった。私たちが使ってきた機能（RTTI、例外、ストリームなど）が悪いものだと証明され、不要なコードの複雑さがかえって逆効果を生んでいるのは明らかだ。これがたわ言だと思うなら、あと数年待てばよい。その頃には<a href="http://archive.md/2016.05.17-214038/https://www.linkedin.com/pulse/why-i-dont-spend-time-modern-c-anymore-henrique-bucher-phd">あなたもモダン C++ を嫌うようになる</a>（LinkedIn のアーカイブ記事：『なぜ私はもうモダン C++ を研究する時間を使わないのか』）。</p>
+<p><img alt="一編の漫画" src="../images/modern-cpp-caricature.png"></p>
+<h2>なぜ Orthodox C++ を使うのか？</h2>
+<p>Orthodox C++ の制約に従って書かれたコードは、より理解しやすく、よりシンプルになり、より古いコンパイラでビルドできる。Orthodox C++ のサブセットで書かれたプロジェクトは、他の C++ プロジェクトに受け入れられやすい。Orthodox C++ が使うサブセットが、採用者の C++ サブセットの好みとあまり衝突しないからだ。</p>
+<h2>Orthodox C++ で書いた Hello World</h2>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;hello, world</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2>何を使うべきか？</h2>
+<ul>
+<li>C 風の C++ がよい出発点だ。コードがこれ以上の複雑さを必要としないなら、不要な C++ の複雑さを増やすな。一般的に、コードは C 言語に精通した人が読めるものでなければならない。</li>
+<li><a href="http://archive.md/2014.04.28-125041/http://www.boost.org/doc/libs/1_55_0/libs/geometry/doc/html/geometry/design.html">これ</a> をするな。Orthodox C++ の「設計原理」の終わりには、「とてもシンプルで、かつ使える。<strong>EOF</strong>」がすぐ続くべきだ。</li>
+<li><a href="https://web.archive.org/web/20190116034706/http://www.lighterra.com/papers/exceptionsharmful/">例外</a> を使うな。</li>
+</ul>
+<blockquote>
+<p>例外処理は、複雑なランタイムシステムの支えを必要とする唯一の C++ 言語機能であり、使わなくてもランタイムのコストを支払う唯一の C++ 機能でもある。多くの場合、例外はすべてのオブジェクトの構築、破棄、および try ブロックの入退出のときに、隠れたコードを余分に差し込み、コンパイラができる最適化をいつも大きく制限する。しかし C++ の例外はコンパイル時には実行されないので、いくつかのエラーのケースの処理を忘れたことさえ分からないことがある！スタイルの面では、エラー処理の例外は C のエラー返値コードスタイルと合わず、C++ のコードは必然的に下位の C ライブラリを呼ぶので、これはプログラミングスタイルの本物の分裂をもたらす。</p>
+</blockquote>
+<ul>
+<li>RTTI を使うな。</li>
+<li>C++ ランタイムで包まれた C ランタイムを使うな。たとえば <code>&lt;cstdio&gt;</code>、<code>&lt;cmath&gt;</code> などだ。C ランタイム（<code>&lt;stdio.h&gt;</code>、<code>&lt;math.h&gt;</code> など）を使わねばならない。</li>
+<li>ストリーム（<code>&lt;iostream&gt;</code>、<code>&lt;stringstream&gt;</code> など）を使うな。printf 風の関数で代わりにせよ。</li>
+<li>STL が割り当てるメモリは使うな。メモリ管理を気にしないなら別だが。詳しくは <a href="https://www.youtube.com/watch?v=LIb3L4vKZ7U">CppCon 2015：《std::allocator は割り当てに、std::vector はもだえに》（Andrei Alexandrescu）</a> の講演を見るとよい。</li>
+<li>学術的な自慰のためにメタプログラミングを過度に使うな。ほどほどに、必要なとき、コードの複雑さを下げられるときだけ使え。</li>
+<li>現在の標準 C++&lt;年&gt; で導入されたどんな機能にも警戒心を持ち、その機能が標準の次の反復で改善されるまで待つのがよい。たとえば、C++11 の「constexpr」は C++14 まで待って採用せよ（<a href="http://archive.md/2018.02.01-171248/https://twitter.com/lefticus/status/958931109009440768">Jason Turner</a> より、cppbestpractices.com の管理人）。</li>
+</ul>
+<h2>モダン C++&lt;年&gt; の機能を使ってもまだ安全か？</h2>
+<p>コンパイラや OS のディストリビューションなどが C++ 標準の採用に遅れるため、一般的に、新しい有用な言語機能をすぐに使い始めることはできない。一般的な指針はこうだ。今年が C++<em>年</em>+5 なら、C++<em>年</em> の機能を<strong>選択的に</strong>使い始めても安全である。たとえば、標準が C++11 で今年が 2016 年以上なら、基本的に安全だ。自分のコードをコンパイルするのに必要な標準が C++17 で、今年が 2016 年なら、明らかにあなたは「履歴書駆動開発」の方法論を実践している。オープンソースのプロジェクトをしているなら、それは他人が使えるものを作っていることではない。</p>
+<p><strong>更新</strong> 2019 年 1 月 14 日時点で、Orthodox C++ 委員会は C++14 の使用を承認した。</p>
+<h2>他に似た考えはあるか？</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Embedded_C%2B%2B">Embedded C++</a></li>
+<li><a href="http://archive.md/2016.08.07-162105/https://namandixit.github.io/blog/nominal-c++/">Nominal C++</a></li>
+<li><a href="http://archive.md/2016.08.07-162220/http://flohofwoe.blogspot.nl/2013/06/sane-c.html">Sane C++</a></li>
+<li><a href="http://archive.md/2017.03.19-055108/https://hacksoflife.blogspot.nl/2017/03/why-your-c-should-be-simple.html">なぜあなたの C++ はシンプルであるべきなのか</a></li>
+<li><a href="https://web.archive.org/web/20190227061553/https://c0de517e.blogspot.com/2019/02/c-its-not-you-its-me.html">C++、あなたのせいではない。私のせいだ。</a></li>
+<li><a href="https://www.youtube.com/watch?v=lTXHOOwfTAo">『C-mple を保て』 Alexander Radchenko 於シドニー C++ 集まり</a></li>
+<li><a href="https://web.archive.org/web/20200521234043/https://satish.net.in/20180302/">ある C++ の方言</a></li>
+</ul>
+<h2>コード例</h2>
+<ul>
+<li>C++ コンパイラを通るあらゆる C のソースコード</li>
+<li><a href="https://github.com/id-Software/DOOM-3-BFG">DOOM 3 BFG</a></li>
+<li><a href="https://github.com/qtproject">Qt</a>（RTTI なし、例外なしでビルドしたもの）</li>
+<li><a href="https://github.com/ocornut/imgui">dear imgui</a></li>
+<li><a href="https://github.com/bkaradzic/bgfx">bgfx</a></li>
+<li><a href="https://github.com/ConfettiFX/The-Forge">TheForge</a></li>
+<li><a href="https://github.com/floooh/oryol">Oryol</a></li>
+<li><a href="https://github.com/networknext/sdk">Network Next SDK</a></li>
+</ul>
+</div>
+		</div>
+	</body>
+</html>

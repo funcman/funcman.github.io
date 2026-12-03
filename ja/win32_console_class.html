@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="ひとつのWin32コンソールクラス" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ja/win32_console_class.html" />
+					<link rel="alternate" hreflang="ja" href="../ja/win32_console_class.html">
+					<link rel="alternate" hreflang="ko" href="../ko/win32_console_class.html">
+					<link rel="alternate" hreflang="zh-CN" href="../win32_console_class.html">
+					<link rel="alternate" hreflang="en" href="../en/win32_console_class.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/win32_console_class.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>ひとつのWin32コンソールクラス · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ja/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="../win32_console_class.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/win32_console_class.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/win32_console_class.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/win32_console_class.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/win32_console_class.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">ひとつのWin32コンソールクラス</h1>
+	<time class="post-date" datetime="2010-06-06">2010年06月06日</time>
+	<p>Win32プログラムを書くとき、特にゲームのようなリアルタイム性の高いプログラムでは、ブレークポイントデバッグが必ずしも最も適したデバッグ方法とは限りません。多くの場合、私たちはリアルタイムで出力されるデバッグ情報が見たいと思うものです。</p>
+<p>ひとつの方法は、VCのデバッグ関数OutputDebugString()を使って情報をVCデバッグコンソールに出力することです。もうひとつの方法は、Win32コンソールプロジェクトをベースにウィンドウプログラムを作成することです（エントリはWinMainではなくmain）。マクロでコンパイルを制御し、Debug版にはコンソールがあり、Release版にはコンソールがないようにできます。こんな感じです：</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// 一个简单的方法</span>
+<span class="cp">#ifndef _DEBUG</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">WINAPI</span><span class="w"> </span><span class="nf">WinMain</span><span class="p">(</span><span class="n">HINSTANCE</span><span class="w"> </span><span class="n">hInstance</span><span class="p">,</span><span class="w"> </span><span class="n">HINSTANCE</span><span class="w"> </span><span class="n">hPrevInstance</span><span class="p">,</span><span class="w"> </span><span class="n">LPSTR</span><span class="w"> </span><span class="n">lpCmdLine</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">nCmdShow</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="cp">#else</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="cp">#endif</span><span class="c1">//_DEBUG</span>
+</code></pre></div>
+
+<p>しかしこの方法は柔軟ではありません。ここではWin32 APIを直接使ってコンソールを得る方法を紹介します。すべてはコードの中にあります：</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// DbgCon.h</span>
+
+<span class="cp">#ifndef DBGCON_H</span>
+<span class="cp">#define DBGCON_H</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;windows.h&gt;</span><span class="c1">;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span><span class="c1">;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DbgCon</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">DbgCon</span><span class="p">();</span>
+<span class="w">    </span><span class="o">~</span><span class="n">DbgCon</span><span class="p">();</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w">    </span><span class="nf">Show</span><span class="p">();</span>
+<span class="w">    </span><span class="kt">void</span><span class="w">    </span><span class="nf">Hide</span><span class="p">();</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w">    </span><span class="nf">Top</span><span class="p">();</span>
+<span class="w">    </span><span class="kt">void</span><span class="w">    </span><span class="nf">NoTop</span><span class="p">();</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="n">HWND</span><span class="w">    </span><span class="n">HWnd_</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">FILE</span><span class="o">*</span><span class="w">   </span><span class="n">ConIn_</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">FILE</span><span class="o">*</span><span class="w">   </span><span class="n">ConOut_</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="cp">#endif</span><span class="c1">//DBGCON_H</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="c1">// DbgCon.cpp</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;DbgCon.h&quot;</span>
+
+<span class="n">DbgCon</span><span class="o">::</span><span class="n">DbgCon</span><span class="p">()</span>
+<span class="o">:</span><span class="w">   </span><span class="n">HWnd_</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="p">,</span><span class="w">   </span><span class="n">ConIn_</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="p">,</span><span class="w">   </span><span class="n">ConOut_</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 申请一个控制台</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="w"> </span><span class="n">AllocConsole</span><span class="p">()</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">HWnd_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetConsoleWindow</span><span class="p">();</span>
+<span class="w">        </span><span class="c1">// 把管道转入该控制台</span>
+<span class="w">        </span><span class="n">freopen_s</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ConIn_</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;CONIN$&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;r+t&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">stdin</span><span class="p">);</span>
+<span class="w">        </span><span class="n">freopen_s</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ConOut_</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;CONOUT$&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;w+t&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">stdout</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// 去掉控制台窗口上的关闭功能</span>
+<span class="w">        </span><span class="c1">//（控制台窗口上的关闭操作会关掉整个进程）</span>
+<span class="w">        </span><span class="n">HMENU</span><span class="w"> </span><span class="n">HMenu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetSystemMenu</span><span class="p">(</span><span class="n">HWnd_</span><span class="p">,</span><span class="w"> </span><span class="n">FALSE</span><span class="p">);</span>
+<span class="w">        </span><span class="n">RemoveMenu</span><span class="p">(</span><span class="n">HMenu</span><span class="p">,</span><span class="w"> </span><span class="n">SC_CLOSE</span><span class="p">,</span><span class="w"> </span><span class="n">MF_BYCOMMAND</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="n">DbgCon</span><span class="o">::~</span><span class="n">DbgCon</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">FreeConsole</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="w"> </span><span class="n">ConOut_</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">fclose</span><span class="p">(</span><span class="n">ConOut_</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="p">(</span><span class="w"> </span><span class="n">ConIn_</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">fclose</span><span class="p">(</span><span class="n">ConIn_</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">DbgCon</span><span class="o">::</span><span class="n">Show</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 显示控制台窗口（恢复到正常状态）</span>
+<span class="w">    </span><span class="n">ShowWindow</span><span class="p">(</span><span class="n">HWnd_</span><span class="p">,</span><span class="w"> </span><span class="n">SW_SHOWNORMAL</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">DbgCon</span><span class="o">::</span><span class="n">Hide</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 隐藏控制台窗口</span>
+<span class="w">    </span><span class="n">ShowWindow</span><span class="p">(</span><span class="n">HWnd_</span><span class="p">,</span><span class="w"> </span><span class="n">SW_HIDE</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">DbgCon</span><span class="o">::</span><span class="n">Top</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 置顶控制台窗口</span>
+<span class="w">    </span><span class="n">SetWindowPos</span><span class="p">(</span><span class="n">HWnd_</span><span class="p">,</span><span class="w"> </span><span class="n">HWND_TOPMOST</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SWP_NOMOVE</span><span class="o">||</span><span class="n">SWP_NOSIZE</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">DbgCon</span><span class="o">::</span><span class="n">NoTop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 取消置顶</span>
+<span class="w">    </span><span class="n">SetWindowPos</span><span class="p">(</span><span class="n">HWnd_</span><span class="p">,</span><span class="w"> </span><span class="n">HWND_NOTOPMOST</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">SWP_NOMOVE</span><span class="o">||</span><span class="n">SWP_NOSIZE</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+		</div>
+	</body>
+</html>

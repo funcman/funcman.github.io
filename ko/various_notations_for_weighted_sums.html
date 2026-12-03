@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="가중 합의 여러 가지 표기" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ko/various_notations_for_weighted_sums.html" />
+					<link rel="alternate" hreflang="ko" href="../ko/various_notations_for_weighted_sums.html">
+					<link rel="alternate" hreflang="ja" href="../ja/various_notations_for_weighted_sums.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/various_notations_for_weighted_sums.html">
+					<link rel="alternate" hreflang="en" href="../en/various_notations_for_weighted_sums.html">
+					<link rel="alternate" hreflang="zh-CN" href="../various_notations_for_weighted_sums.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>가중 합의 여러 가지 표기 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ko/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="../various_notations_for_weighted_sums.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/various_notations_for_weighted_sums.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/various_notations_for_weighted_sums.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/various_notations_for_weighted_sums.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/various_notations_for_weighted_sums.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">가중 합의 여러 가지 표기</h1>
+	<time class="post-date" datetime="2026-09-01">2026년 09월 01일</time>
+	<p>같은 "가중 합" 개념은 수학/물리/공학의 맥락에 따라 <strong>여러 가지 동등한 표현식</strong>을 가진다. 다음은 흔히 쓰이는 것들이다:</p>
+<h2>1. 합 기호(시그마 표기법, Sigma Notation)</h2>
+<div class="math">$$\sum_{i=1}^{n} w_i x_i$$</div>
+<p>가장 기본적인 형태로, 첨자가 1부터 <span class="math">\(n\)</span>까지 순회한다는 것을 명시적으로 쓴다.</p>
+<h2>2. 내적(점곱, Dot Product)</h2>
+<div class="math">$$\mathbf{w} \cdot \mathbf{x}$$</div>
+<p>이는 벡터 언어로, 간결하면서 기하학적 의미(두 벡터 사이의 각도 관계)를 강조한다.</p>
+<h2>3. 행렬 곱셈(Matrix Multiplication)</h2>
+<div class="math">$$\mathbf{w}^\top \mathbf{x}$$</div>
+<p>벡터를 열벡터로 볼 때, <span class="math">\(\mathbf{w}^\top\)</span>(전치)는 <span class="math">\(1 \times n\)</span> 행벡터이고 <span class="math">\(\mathbf{x}\)</span>는 <span class="math">\(n \times 1\)</span> 열벡터이며, 이들을 곱하면 <span class="math">\(1 \times 1\)</span> 스칼라가 된다.</p>
+<h2>4. 아인슈타인 합 규약(Einstein Summation Convention)</h2>
+<div class="math">$$w_i x_i$$</div>
+<p>물리학과 미분기하학에서 널리 사용된다. 규약: <strong>반복되는 첨자는 자동으로 합을 구한다</strong>. <span class="math">\(\sum\)</span> 기호를 쓸 필요가 없다.</p>
+<h2>5. 성분별 전개(Component-wise)</h2>
+<div class="math">$$w_1 x_1 + w_2 x_2 + \cdots + w_n x_n$$</div>
+<p>가장 직관적이고 완전히 전개되어 있어, 초보자가 각 항의 기여를 이해하기에 적합하다.</p>
+<h2>6. 지표/첨자 형식(Index Notation)</h2>
+<div class="math">$$[\mathbf{w}]_i [\mathbf{x}]_i$$</div>
+<p>이것이 벡터의 <span class="math">\(i\)</span>번째 성분을 곱한 뒤 합을 구한다는 점을 강조한다. 대괄호는 "<span class="math">\(i\)</span>번째 성분을 취한다"는 뜻이다.</p>
+<h2>7. 쌍대 쌍(Dual Pairing)</h2>
+<div class="math">$$\langle \mathbf{w}, \mathbf{x} \rangle$$</div>
+<p>함수해석학에서의 표기로, 선형 범함수(<span class="math">\(\mathbf{w}\)</span>)가 벡터(<span class="math">\(\mathbf{x}\)</span>)에 작용한 결과라는 점을 강조한다.</p>
+<h2>8. 내적 공간 표기(Inner Product Space)</h2>
+<div class="math">$$(\mathbf{w}, \mathbf{x})$$</div>
+<p>추상 벡터 공간에서의 표준 내적 기호로, 유클리드 공간에서의 점곱과 동등하다.</p>
+<h2>비교 정리</h2>
+<table>
+<thead>
+<tr>
+<th>표현식</th>
+<th>적용 분야</th>
+<th>특징</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math">\(\sum_{i=1}^{n} w_i x_i\)</span></td>
+<td>기초 수학, 교육</td>
+<td>가장 명시적이고 애매하지 않음</td>
+</tr>
+<tr>
+<td><span class="math">\(\mathbf{w} \cdot \mathbf{x}\)</span></td>
+<td>기하학, 물리학</td>
+<td>벡터의 각도를 강조</td>
+</tr>
+<tr>
+<td><span class="math">\(\mathbf{w}^\top \mathbf{x}\)</span></td>
+<td>기계학습, 선형대수학</td>
+<td>행렬 연산 사슬에 적합</td>
+</tr>
+<tr>
+<td><span class="math">\(w_i x_i\)</span>(아인슈타인)</td>
+<td>물리학, 텐서 해석학</td>
+<td>가장 간결하지만 규약에 익숙해야 함</td>
+</tr>
+<tr>
+<td><span class="math">\(w_1x_1 + w_2x_2 + \cdots\)</span></td>
+<td>입문 설명</td>
+<td>가장 직관적이고 추상적이지 않음</td>
+</tr>
+<tr>
+<td><span class="math">\(\langle \mathbf{w}, \mathbf{x} \rangle\)</span></td>
+<td>함수해석학</td>
+<td>가장 추상적이고 가장 일반적</td>
+</tr>
+</tbody>
+</table>
+<p><strong>핵심 결론</strong>: 이러한 표기들은 <strong>수학적으로 완전히 동등</strong>하며, 차이는 <strong>맥락과 관습</strong>에 있다. 기계학습에서 가장 흔한 것은 <strong><span class="math">\(\sum\)</span> 합 표현</strong>, <strong>내적</strong>, <strong>전치 행렬 곱셈</strong>의 세 가지다.</p>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

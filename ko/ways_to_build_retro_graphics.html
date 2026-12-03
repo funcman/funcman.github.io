@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="자작 레트로 기기의 그래픽 방안" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ko/ways_to_build_retro_graphics.html" />
+					<link rel="alternate" hreflang="ko" href="../ko/ways_to_build_retro_graphics.html">
+					<link rel="alternate" hreflang="zh-CN" href="../ways_to_build_retro_graphics.html">
+					<link rel="alternate" hreflang="en" href="../en/ways_to_build_retro_graphics.html">
+					<link rel="alternate" hreflang="ja" href="../ja/ways_to_build_retro_graphics.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/ways_to_build_retro_graphics.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>자작 레트로 기기의 그래픽 방안 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ko/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="../ways_to_build_retro_graphics.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/ways_to_build_retro_graphics.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/ways_to_build_retro_graphics.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/ways_to_build_retro_graphics.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/ways_to_build_retro_graphics.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">자작 레트로 기기의 그래픽 방안</h1>
+	<time class="post-date" datetime="2026-09-03">2026년 09월 03일</time>
+	<p><a href="../ko/about_some_oldschool_gpus.html" title="초기 그래픽/영상 칩 정보 모음">이전 글</a>은 초기 가정용 컴퓨터와 게임기의 그래픽/영상 칩을 수집·정리한 것이었고, 당시 목적은 자작 낭만 스타일 <a href="https://en.wikipedia.org/wiki/Home_computer" title="여기서 '가정용 컴퓨터'는 영어로 'Home Computer'입니다. 1970년대 말에 등장해 1980년대에 크게 유행한 개인용 컴퓨터를 가리킵니다.">가정용 컴퓨터</a>를 준비하는 것이었다. 몇 년 동안 자료를 계속 수집하며, 관심은 '역사적으로 어떤 칩이 있었나'에서 '오늘 실제로 손으로 만들 때, 그래픽 부분에 어떤 실행 가능한 노선이 있나'로 옮겨갔다. 이 글은 그 속편으로, 이 방안들을 기록한다.</p>
+<h2>1. 먼저 생각하자: PPU는 도대체 무엇을 하고 있나</h2>
+<p><a href="https://en.wikipedia.org/wiki/Nintendo_Entertainment_System" title="닌텐도 패미컴(红白机)">패미컴</a>의 PPU(2C02)를 예로 들면, 그 핵심 작업은 몇 가지 블록으로 나눌 수 있다.</p>
+<table>
+<thead>
+<tr>
+<th>모듈</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>타이밍 생성기</td>
+<td>341점×262 스캔라인(NTSC), 21.477MHz 클록, HBlank/VBlank 생성</td>
+</tr>
+<tr>
+<td>배경 렌더러</td>
+<td>8사이클마다 네임 테이블→어트리뷰트 테이블→패턴 테이블을 읽고, 시프트 레지스터로 픽셀을 직렬 출력</td>
+</tr>
+<tr>
+<td>스프라이트 렌더러</td>
+<td>스캔라인마다 OAM 항목 64개를 사전 스캔하고 최대 8개를 골라, 각각 시프트 레지스터를 유지</td>
+</tr>
+<tr>
+<td>픽셀 합성기</td>
+<td>배경/스프라이트 우선순위 중재, 32바이트 팔레트 RAM 조회</td>
+</tr>
+<tr>
+<td>CPU 인터페이스</td>
+<td>레지스터 8개(<span class="math">\(2000-\)</span>2007), 더블 바이트 래치, OAM DMA</td>
+</tr>
+</tbody>
+</table>
+<p>이 역할 분담을 이해하면, 뒤의 각 노선은 모두 '이 몇 블록을 어떤 수단으로 다시 구현하느냐'로 볼 수 있다.</p>
+<p><img alt="호환기(Famiclone) 메인보드: 가운데 두 개의 UMC(联华电子) 칩이 각각 복제된 CPU(UA6527P)와 PPU(UA6538)" src="./images/umc-famiclone-chipset.jpg"></p>
+<p>당시 PPU의 기능은 전체를 복제할 수 있을 만큼 단순했다. UMC(联华电子)의 UA6527P(2A03 CPU 복제)와 UA6538(2C02 PPU 복제)은 당시 무수한 패미컴 호환기의 표준 칩셋이었고, 위 그림은 호환기 메인보드로, 두 개의 UMC 칩이 가운데 있고 양옆에 현대(Hyundai) RAM 두 개가 있다. 훗날 이 복제 칩들은 단일 '소똥(COB) 패키지' NES-on-a-Chip으로 더 축소되었다. 이것도 오늘날 FPGA로 PPU를 재현하는 것이 완전히 현실적이라는 것을 옆에서 보여준다. (그림: Wikimedia Commons, Socram8888 촬영, CC BY 3.0)</p>
+<h2>2. 노선 1: FPGA로 PPU 재현</h2>
+<p>이것이 현재 가장 주류인 노선이다. <a href="https://github.com/MiSTer-devel/Main_MiSTer" title="MiSTer FPGA 레트로 컴퓨팅 프로젝트">MiSTer</a> 프로젝트의 NES, SNES, Genesis 코어는 본질적으로 모두 Verilog/VHDL로 당시 칩을 다시 작성한 것이다.</p>
+<p>FPGA로 NES PPU를 구현하는 핵심:</p>
+<ul>
+<li>클록은 21.477272MHz(NTSC 색 부반송파의 6배)</li>
+<li>배경 렌더링은 고전적인 4단 파이프라인: 네임 테이블 바이트→어트리뷰트 바이트→패턴 로우→패턴 하이, 8사이클마다 한 타일</li>
+<li>스크롤은 Loopy 레지스터(15비트 VRAM 주소)로 구현하고, 파인 X 스크롤은 별도 3비트</li>
+<li>스프라이트는 2단계: 스캔라인 간격에서 OAM 평가(64개 중 8개 선택), 가시 구역에서 스프라이트별 시프트 출력</li>
+<li>팔레트 조회 후 직접 RGB로 변환하여 VGA/HDMI를 출력하고, NTSC 복합 영상을 시뮬레이션할 필요 없음</li>
+</ul>
+<p>흔한 함정: 스프라이트 0 히트의 사이클 단위 타이밍, 팔레트 미러링($3F10이 $3F00으로 미러링), 비-VBlank 기간에 $2007을 읽으면 버퍼 값이 반환됨. NES 게임은 PPU의 사이클 단위 동작에 매우 민감해서, 조잡한 구현은 화면이 켜지지만 게임이 제대로 돌아가지 않는다.</p>
+<p>FPGA 노선의 천장은 낡은 칩 재현에 그치지 않는다. 뒤의 아홉 번째 절에서 FPGA GPU를 현대 수준으로 만든 프로젝트를 다룰 것이다.</p>
+<h2>3. 노선 2: 이산 로직+Blitter — GameTank의 답</h2>
+<p><a href="https://gametank.zone/" title="GameTank: 74 시리즈 로직 칩으로 만든 오픈소스 8비트 게임기">GameTank</a>은 전혀 다른 발상을 제공한다. <strong>PPU를 만들지 않고, 프레임 버퍼와 Blitter를 만든다.</strong></p>
+<p><img alt="GameTank 본체에 카트리지를 꽂고 컨트롤러를 연결해 RCA로 CRT TV에 부팅 화면을 표시" src="./images/gametank-with-crt.jpg"></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>구성</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>W65C02S @ 3.5MHz</td>
+</tr>
+<tr>
+<td>프레임 버퍼</td>
+<td>128×128, 픽셀당 1바이트, 더블 버퍼링, 32KB 듀얼 포트 SRAM 공유</td>
+</tr>
+<tr>
+<td>그래픽 가속</td>
+<td>Blitter 하드웨어 복사 엔진, 3.5MB/s, 투명색과 플립 지원</td>
+</tr>
+<tr>
+<td>그래픽 소스</td>
+<td>512KB RAM에 스프라이트/타일 데이터 저장</td>
+</tr>
+<tr>
+<td>출력</td>
+<td>NTSC 복합 영상, 200색 팔레트 하드코딩</td>
+</tr>
+<tr>
+<td>오디오</td>
+<td>두 번째 W65C02S @ 14MHz + 4KB RAM + DAC</td>
+</tr>
+<tr>
+<td>로직 구현</td>
+<td>74 시리즈 스루홀 칩 전부, FPGA 없음, MCU 없음</td>
+</tr>
+</tbody>
+</table>
+<p>그 설계 철학은 이렇다. 해상도가 충분히 작으면(128×128은 16KB에 불과) 매 프레임 배경을 완전히 다시 그리는 비용이 낮고, 한 개의 고속 Blitter로 전통 PPU의 배경 타일 디코더와 스프라이트 평가기를 대체할 수 있다. 하드웨어가 크게 단순해지는 대신 CPU가 적극적으로 다시 그리기를 구성해야 하며, NES처럼 레지스터만 설정해 두면 되는 게 아니다.</p>
+<p>이 구조는 NES보다 Atari Lynx에 더 가깝다. 장점은 모든 칩을 Digi-Key, Mouser에서 새 스루홀 부품으로 살 수 있고, 전체 기기를 순수 수작업으로 납땜할 수 있다는 점이다.</p>
+<h2>4. 노선 3: 현대의 '기성 PPU' — Bridgetek EVE</h2>
+<p>'칩이 판매 중이고, 기능이 PPU와 비슷하지만 훨씬 강력한' 방안을 원한다면, 현재 유일하게 부합하는 상품 칩은 Bridgetek(FTDI)의 EVE 시리즈(Embedded Video Engine)다.</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>세대</th>
+<th>해상도</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FT810-FT813</td>
+<td>EVE2</td>
+<td>800×600</td>
+<td>LCSC(立创)·Mouser에서 판매</td>
+</tr>
+<tr>
+<td>BT815/BT816</td>
+<td>EVE3</td>
+<td>800×600</td>
+<td>ASTC 텍스처 압축, 외부 NOR Flash 추가</td>
+</tr>
+<tr>
+<td>BT817/BT818</td>
+<td>EVE4</td>
+<td>1280×800</td>
+<td>AEC-Q100 차량용 등급</td>
+</tr>
+</tbody>
+</table>
+<p>EVE는 <strong>디스플레이 리스트(Display List) 아키텍처</strong>다. MCU가 SPI로 고급 명령('X, Y에 핸들 3의 비트맵을 그려라')을 보내면, 칩 내부에서 렌더링, 합성, 타이밍 생성, 출력을 자동으로 완료하고, 주 MCU는 픽셀을 전혀 건드리지 않는다. 이념상 'CPU가 OAM을 쓰고 PPU가 자동 렌더링'과 매우 비슷하되 규모가 수십 배 크고, 오디오 PWM 출력과 터치 스크린 제어도 덧붙어 있다. 주의할 실제 제약 몇 가지: 디스플레이 리스트는 2048항목 상한(FT81x)이 있고, 베어 칩은 QFP 패키지라 수작업 납땜이 어렵고, 일반인이 사는 건 화면 모듈(Riverdi, New Haven 등, $30-80)이며, EVE는 3.3V 소자라 5V의 6502 시스템에 연결하려면 레벨 변환이 필요하다.</p>
+<p>이 '약한 주 MCU + SPI + 전용 그래픽 엔진' 패턴은 종이 위의 구상이 아니다. 양산급 선례가 있다. James Bowman의 <a href="https://excamera.com/sphinx/gameduino2/" title="Gameduino 2: FT800 그래픽 확장 보드, James Bowman">Gameduino 2/3</a>은 FT800/FT810에 Arduino(ATmega328 @ 16MHz)를 결합한 것으로, Kickstarter에서 3세대를 양산했고, 주 MCU 성능은 W65C02S와 같은 규모다. Bowman은 <a href="http://excamera.com/files/gd2book_v0.pdf" title="The Gameduino 2: Tutorial, Reference and Cookbook, 저자 공식 사이트 무료 PDF">《The Gameduino 2: Tutorial, Reference and Cookbook》</a>도 써서 EVE의 디스플레이 리스트 프로그래밍을 체계적으로 설명했고, 저자 공식 사이트에서 무료 PDF를 볼 수 있다.</p>
+<p><img alt="Gameduino 2: FT800 디스플레이 확장 보드가 Arduino 위에 얹혀 예제 프로그램을 실행" src="./images/gameduino2-shield.jpg"></p>
+<p><img alt="《The Gameduino 2: Tutorial, Reference and Cookbook》 표지, 네 개의 Gameduino 화면으로 제목을 만들어냄" src="./images/gameduino2-book-cover.jpg"></p>
+<p>공정하게 말해, 6502와 EVE 두 동아리는 현재 별로 교차하지 않는다. EVE 생태계는 거의 전부 Arduino/ESP32/STM32 같은 현대 MCU에 있고, 6502+EVE의 공개 완성 프로젝트는 찾지 못했다. 하지만 6502 쪽에서 65C22 VIA로 SPI를 소프트웨어 시뮬레이션(SD 카드 연결)하는 것은 자작 기기 커뮤니티의 표준 작업이고, 두 반쪽은 각각 성숙해서 합치는 데 원리적 장애물이 없다.</p>
+<p>W65C02S와 함께 게임기를 만들 때 유일한 장벽은 6502에 SPI 컨트롤러가 없다는 점이고, 해결책은 세 가지다.</p>
+<ol>
+<li>65C22 VIA 소프트웨어 SPI 시뮬레이션: 약 50-200Kbps, 프로토타입 가용, 수백 바이트짜리 디스플레이 리스트가 한 프레임에 간신히 30fps</li>
+<li>저가 CPLD 하나로 6502의 I/O 공간에 SPI 브리지 매핑: 1-4Mbps, CPU 부담 거의 0, <strong>추천</strong></li>
+<li>W65C816S 또는 FPGA 버스 브리지로 QSPI: 과도한 설계</li>
+</ol>
+<p>전형적인 레트로 게임 장면(배경 레이어+스프라이트 20개+UI 텍스트)은 프레임당 디스플레이 리스트가 약 500바이트이고, SPI가 1Mbps 이상이면 전혀 부담되지 않는다. 이 노선의 개발 난이도는 FPGA와 이산 로직보다 훨씬 낮다 — 6502+EVE는 아직 아무도 밟아보지 않았지만, Gameduino 3세대 양산 제품이 밑천을 이루는 아키텍처 패턴이 있으므로, 나는 신인이 가장 도전해 볼 만한 조합이라 생각한다.</p>
+<h2>5. 노선 4: 중고 VDP</h2>
+<p>정말 '진짜 VDP'를 쓰고 싶다면 중고 부품을 구할 수밖에 없다. 성능, 문서, 입수 가능성을 종합하면 순위는 다음과 같다.</p>
+<table>
+<thead>
+<tr>
+<th>칩</th>
+<th>사용처</th>
+<th>평가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yamaha V9958</td>
+<td><a href="https://en.wikipedia.org/wiki/MSX" title="MSX 컴퓨터">MSX</a>2+/Turbo R</td>
+<td><strong>최선</strong>. 8비트 시대 가장 강력한 양산 VDP 중 하나, 512×424, 하드웨어 스크롤, 19268색 YJK 모드, 스캔라인당 스프라이트 깜빡임 제한 없음. 공식 데이터시트 있음</td>
+</tr>
+<tr>
+<td>Yamaha V9938</td>
+<td>MSX2</td>
+<td>V9958의 전세대, 중고 부품이 더 많고 저렴, YJK와 수평 스크롤 없음</td>
+</tr>
+<tr>
+<td>TI TMS9918A</td>
+<td>TI-99/4A, ColecoVision, MSX1</td>
+<td>VDP의 시조지만 거의 모든 지표가 NES PPU보다 약함(16색, 라인당 스프라이트 4개). 교육용</td>
+</tr>
+<tr>
+<td>Sega 315-5313</td>
+<td><a href="https://en.wikipedia.org/wiki/Sega_Genesis" title="세가 MD">MD</a></td>
+<td>성능은 강하지만 공식 문서 없음, QFP 탈착 납땜 어려움, 68000급 버스 타이밍 요구, DIY 위험 큼</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Yamaha V9938 칩(©1984, ASCII/MSX 실크)" src="./images/yamaha-v9938.png"></p>
+<p><img alt="Yamaha V9958 칩(©1988)" src="./images/yamaha-v9958.png"></p>
+<p>V9958/V9938은 표준 병렬 버스 주변 장치로, 6502가 레지스터를 직접 읽고 쓸 수 있어 SPI 브리지가 필요 없다. 이들은 VRAM을 내장하지 않아 44256/41464 같은 DRAM을 외장해야 한다. 살 때는 서브보드에 납땜된 채로 된 중고 부품을 사는 것이 베어 칩보다 다루기 편리하다. 이 노선의 실현 가능성에도 실물 선례가 있다. 누군가 C64용 완전한 <a href="https://github.com/vossi1/c64-v9958-card" title="c64-v9958-card: C64용 Yamaha V9958 오픈 그래픽 카드">V9958 그래픽 카드</a>(오픈 하드웨어, 확장 슬롯에 꽂아 바로 사용)를 만들었고, RC2014 커뮤니티에도 기성의 V99x8 비디오 모듈 키트가 있다.</p>
+<h2>6. 왜 아케이드 칩은 만지지 말아야 하나</h2>
+<p>아케이드는 다른 길을 간다. <strong>범용 VDP가 없고, 전부 커스텀 ASIC이다.</strong></p>
+<ul>
+<li>Capcom CPS1의 Ricoh CPS-A-01: 문서 없음, 고장률 높음, 커뮤니티는 오늘날까지 FPGA로 역설계 재구축 중</li>
+<li>Sega System 16의 YM7101: 본질적으로 MD VDP의 아케이드 강화판이지만, 중고 부품은 거의 멸종</li>
+<li>SNK Neo Geo의 LSPC2-A2+PRO-B0 칩셋: 가장 급진적인 설계 — <strong>하드웨어 배경 레이어가 없고, 모든 화면(배경 포함)이 전부 수직 스프라이트 띠로 이루어짐</strong>, 4개의 라인 버퍼로 깜빡임 없는 고밀도 출력을 실현, 스프라이트 380개, 동시 4096색. 이념은 놀랍지만, 전체 칩셋은 전용 VRAM/ROM 체계에 의존해서 따로 떼어내어 단독 사용할 수 없다.</li>
+</ul>
+<p>커스텀 ASIC은 데이터시트가 없고, 타이밍이 복잡하고, 핀이 많으며, 고장 나도 대체 부품을 살 곳이 없으므로, 개인 DIY는 만지지 말아야 한다.</p>
+<h2>7. 갈림길: 2D 스프라이트를 사각형으로 구부리다 — 세가 새턴의 3D</h2>
+<p>'2D 하드웨어로 3D를 어떻게 땜질하나'를 꼽으라면 <a href="https://en.wikipedia.org/wiki/Sega_Saturn" title="세가 새턴">새턴</a>이 가장 따로 다룰 만한 사례다. 그 VDP1은 <strong>아예 삼각형을 그리지 않는다</strong>. '왜곡 스프라이트'(Distorted Sprite)를 그린다. 텍스처 맵의 2D 스프라이트를 임의의 네 점으로 둘러싸인 사각형으로 왜곡하는 것이다. 새턴 게임의 모든 '폴리곤'은 이런 사각형 스프라이트다. 기하 부분(변환, 조명, 정렬)은 전부 듀얼 SH-2 소프트웨어가 담당하고, VDP1은 채우기만 한다.</p>
+<p><img alt="《VR 파이터 Remix》 캐릭터의 와이어프레임 모델, 모델이 완전히 사각형으로 이루어진 것을 분명히 볼 수 있음" src="./images/saturn-vf-quads.png"></p>
+<p><img alt="같은 장면의 최종 렌더링 결과: 사각형에 텍스처를 입히면 정상적인 3D 화면" src="./images/saturn-vf-final.png"></p>
+<p>위 두 그림은 같은 예(《VR 파이터 Remix》, 1995)다. 텍스처를 빼면 캐릭터 모델이 완전히 사각형으로 이루어져 있고, VDP1이 텍스처를 각 사각형에 왜곡시켜 붙인 뒤, VDP2가 그린 2D 배경 레이어를 더하면 아래의 최종 화면이 된다. (스크린샷은 <a href="https://www.copetti.org/writings/consoles/sega-saturn/" title="Sega Saturn Architecture - A Practical Analysis, Rodrigo Copetti">copetti.org의 새턴 아키텍처 분석</a>)</p>
+<p>이 아키텍처는 연쇄 반응을 가져온다.</p>
+<ul>
+<li><strong>Z 버퍼가 없음</strong>, 가림 관계는 CPU 정렬(화가 알고리즘)에 의지하므로 복잡한 장면에서 오류가 나기 쉬움</li>
+<li><strong>사각형이 동일 평면이 아니면 왜곡됨</strong>, 그래서 모델러는 의도적으로 모델을 규칙적으로 쪼개야 함</li>
+<li><strong>하드웨어 크리핑이 없음</strong>, 버텍스가 화면 밖으로 나가면 스프라이트가 잘못 늘어나므로 소프트웨어 사전 크리핑이 필요</li>
+<li><strong>반투명을 잘 못 함</strong>, 많은 게임이 체크 무늬 메시로 반투명을 흉내 냄</li>
+</ul>
+<p>아이러니한 것은, 세가 자사 아케이드(Model 1/2)가 진짜 폴리곤 하드웨어를 썼는데, 가정용 기기에서는 오히려 스프라이트 왜곡 노선으로 퇴행했다는 점이다. 이것이 새턴의 3D 표현력이 PS1에 진 구조적 원인 중 하나다.</p>
+<p>비슷한 '2D 하드웨어로 3D' 노선을 간 것들:</p>
+<table>
+<thead>
+<tr>
+<th>플랫폼</th>
+<th>수법</th>
+<th>비고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3DO</td>
+<td>CEL 엔진으로 사각형 Cel을 그림, 역시 삼각형 없음, Z 버퍼 없음</td>
+<td>새턴과 가장 가까운 발상</td>
+</tr>
+<tr>
+<td>Sega 32X</td>
+<td>프레임 버퍼 + 듀얼 SH-2 소프트웨어 렌더링</td>
+<td>하드웨어는 그림만 출력, 3D는 전부 CPU</td>
+</tr>
+<tr>
+<td>Super Scaler 아케이드</td>
+<td>다수의 스프라이트를 하드웨어 확대/회전하여 원근을 시뮬레이션</td>
+<td>《Space Harrier》, 《Out Run》, 의사(疑似) 3D의 선구</td>
+</tr>
+<tr>
+<td>SNES Mode 7</td>
+<td>단일 배경 레이어에 아핀 변환(회전/확대/원근)</td>
+<td>《F-Zero》, 《마리오 카트》의 지면</td>
+</tr>
+<tr>
+<td>GBA 아핀 레이어</td>
+<td>Mode 7의 정통 후계, 스캔라인마다 행렬 변경 가능</td>
+<td>아래 열 번째 절 참조</td>
+</tr>
+<tr>
+<td>Neo Geo</td>
+<td>모든 스프라이트로 배경을 구성</td>
+<td>앞 절 참조, 3D는 하지 않지만 이념이 같은 뿌리</td>
+</tr>
+</tbody>
+</table>
+<p>공통점은 이것이다. <strong>하드웨어는 2D 프리미티브(스프라이트, 배경 레이어)만 제공하고, 제3의 차원은 소프트웨어나 플레이어의 뇌 보충에 의존한다.</strong> PS1의 'GTE가 기하를 계산하고 GPU가 삼각형을 그림' 조합이 등장한 뒤 이 갈림길은 종결되었다 — 진짜 폴리곤 래스터화기가 가정용 기기로 들어갈 수 있을 만큼 저렴해지자, 왜곡 스프라이트는 존재 이유를 잃었다.</p>
+<h2>8. CPU 조합: 6502, 68000, SuperH</h2>
+<p>그래픽 방안이 정해지면, 주 CPU 선택에도 몇 가지 흥미로운 단서가 있다.</p>
+<p><strong>6502와 68000은 같은 문에서 나온 두 극단이다.</strong> 6502의 아버지 Chuck Peddle은 Motorola 6800 프로젝트의 핵심 멤버였고, 저가 노선 주창이 좌절되자 MOS로 떠나 더 적은 트랜지스터로 10배 싼 6502를 만들었다. 68000은 Motorola가 고급 시장에 대응한 것이다. 16개의 32비트 레지스터, 직교 명령어 세트, "가장 RISC 닮은 CISC"라 놀림받았지만, 실제로는 CISC다(가변 길이 명령어, 마이크로코드, 메모리-메모리 연산 모두 갖춤). 둘은 거의 경쟁하지 않고, 오히려 같은 기기에서 자주 짝을 이뤘다. Commodore 64는 6510을, Amiga는 68000에 6502 계열을 키보드 제어용으로 함께 썼다.</p>
+<p><strong>SuperH는 순수 일본 혈통이다.</strong> 히타치가 1992년 자체 개발한 32비트 RISC로, 최대 특징은 16비트 고정 길이 명령어가 가져오는 높은 코드 밀도다. SH-2(<a href="https://en.wikipedia.org/wiki/Sega_Saturn" title="세가 새턴">새턴</a> 듀얼코어 28.6MHz), SH-4(<a href="https://en.wikipedia.org/wiki/Dreamcast" title="세가 Dreamcast">Dreamcast</a> 200MHz, 128비트 FPU 1.4GFLOPS)가 두 차례 게임기 정상에 올랐고, SH-5의 64비트 시도가 실패한 뒤 르네사스에 흡수되어 자동차 MCU의 주력이 되었고, 최근에는 오픈소스 소프트 코어 J-Core의 형태로 새 생명을 얻었다. Dreamcast의 SH-4는 부동소수점이 충분히 강력해서, SEGA는 CPU에 T&amp;L을 소프트웨어로 처리하고 PowerVR2는 타일 래스터화만 맡겼다. 이는 다시금 그 법칙을 확인한다. <strong>기하 처리(T&amp;L)는 CPU에 맡길 수 있지만, 픽셀 채우기에는 반드시 전용 하드웨어가 필요하다.</strong> 새턴과 DC가 그랬고, Voodoo도 그랬으며, GBA의 아핀 레이어도 그랬다.</p>
+<p><strong>68k는 오늘날에도 살아 있지만, 이미 유산 상태다.</strong> 데스크톱 라인 68020→68060은 90년대 중반 PowerPC에 졌고, 임베디드 라인은 살아남았다. Palm Pilot의 DragonBall, 지금도 NXP가 납품하는 ColdFire(신규 고객에게는 사실상 비추천). 더 활발한 것은 FPGA 소프트 코어(TG68, FX68K, MiSTer의 Amiga/Genesis 코어 하부 구조가 바로 그것)와 Apollo Team의 68080. Amiga의 Vampire 가속 카드에 실린 그 슈퍼스칼라, AMMX SIMD 확장을 갖춘 '현대 68k'는, 'Motorola가 포기하지 않았더라면'이라는 패럴렐 월드의 답이다.</p>
+<h2>9. 현대 FPGA GPU의 기준: FuryGpu</h2>
+<p>FPGA 노선의 천장 사례는 <a href="https://furygpu.com/" title="FuryGpu: 개인이 만든 FPGA PCIe 외장 그래픽 카드">FuryGpu</a>다. 한 사람이 4년 가까이 걸려 Xilinx Zynq UltraScale+(Kria SoM) 위에서 제로부터 PCIe 외장 그래픽 카드를 만들었고, Quake를 구동할 수 있다.</p>
+<p><img alt="FuryGpu 실물 그래픽 카드, 중앙은 팬 달린 Kria SoM, 금 손가락은 PCIe 인터페이스, 브래킷에는 HDMI과 DP 출력 단자" src="./images/furygpu-card.jpg"></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>사양</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>아키텍처</td>
+<td>고정 기능 Tile-Based 래스터화기, 프로그래머블 셰이더 없음</td>
+</tr>
+<tr>
+<td>클록</td>
+<td>480MHz</td>
+</tr>
+<tr>
+<td>래스터화기</td>
+<td>병렬 Rasterizer 4개, 2×2 Quad</td>
+</tr>
+<tr>
+<td>텍스처</td>
+<td>Rasterizer당 텍스처 유닛 1개, 이중 선형(리니어), Mipmap; 4-way set associative 512KB 텍스처 캐시</td>
+</tr>
+<tr>
+<td>호스트 인터페이스</td>
+<td>PCIe + 자체 작성 Windows WDDM 커널 드라이버</td>
+</tr>
+<tr>
+<td>API</td>
+<td>사유 FuryGL, 명시적 명령 버퍼/큐 제출, Vulkan형 셸 + 고정 기능 커널</td>
+</tr>
+</tbody>
+</table>
+<p>기록할 만한 판단 몇 가지:</p>
+<p><img alt="Diamond Monster 3D, 즉 3dfx Voodoo Graphics(Voodoo 1) 가속 카드, 왼쪽 위에 상징적인 VGA 패스스루 케이블" src="./images/voodoo1-diamond-monster3d.jpg"></p>
+<ul>
+<li><strong>그것은 '슈퍼 Voodoo 1'의 정신적 후계작이다.</strong> 둘 다 고정 기능, 셰이더 없음, CPU 소프트 T&amp;L + GPU 하드 래스터화의 분업이다. FuryGpu는 fp32 프런트엔드, Tile-Based 아키텍처, 현대적 캐시 설계로 FPGA 효율 열세를 보완했고, Quake 프레임률은 Voodoo 1과 같은 규모다.</li>
+<li><strong>WDDM 드라이버를 갖고 있지만 Windows 데스크톱을 표시하지 못한다.</strong> DWM 데스크톱 합성은 Direct3D 프로그래머블 파이프라인에 의존하는데, 고정 기능 GPU는 만족시키지 못한다. WDDM 드라이버는 하드웨어에 '합법적 신분'을 부여할 뿐이다. 흥미롭게도 Linux에서는 오히려 쉽다. 최소 DRM/KMS 드라이버를 작성해 dumb buffer를 노출하면 GNOME이 자동으로 llvmpipe 소프트 렌더링 데스크톱으로 후퇴하고, FuryGpu는 스캔 아웃풋용으로만 쓰인다.</li>
+<li><strong>하드웨어 T&amp;L을 추가하기는 어렵고 필요도 없다.</strong> 하드웨어 T&amp;L은 1999년 GeForce 256에서야 등장했다(덧붙여, 3dfx 전 라인업과 Glide는 하드웨어 T&amp;L이 단 한 번도 없었고, OpenGL 규격도 하드웨어 T&amp;L을 강제하지 않으며, 소프트/하드 구현은 애플리케이션에 투명하다). FuryGpu의 DSP 리소스는 이미 빠듯하고, 목표 게임도 CPU 소프트 T&amp;L 시대의 작품이라 추가하면 낭비일 뿐이다.</li>
+<li><strong>현대 공정으로 칩을 만들어도 불가능하지는 않다.</strong> Voodoo 1은 500nm/약 100만 트랜지스터인데, SkyWater 130nm 오픈소스 PDK로 MPW를 밟으면 면적이 2mm² 미만이고, 후원 채널을 통하면 현금 비용이 몇백 달러까지 낮아질 수 있다 — 진짜 장벽은 테이프아웃 비용이 아니라 RTL 설계와 검증이다. 개인적으로 궁금해서 국내 MPW 가격도 물어봤다. IC 교육 채널에 부속된 MPW 서비스 견적은 위안화로 십수만~이십만 위안 수준이었고, 다른 일부 폐기 직전 공정의 테이프아웃 견적은 8-10만 위안으로, SkyWater 후원 채널보다 비싸지만, 첨단 공정에서 수백만 위안 단위인 마스크 비용과 비교하면 여전히 적은 금액이다. 이것도 FuryGpu가 장래 오픈소스화했을 때 가장 흥미로운 커뮤니티 방향 중 하나다.</li>
+</ul>
+<p><img alt="FuryGpu 실기로 Quake를 실행한 화면, 왼쪽 아래에 프레임 소요 시간 16.54ms(약 60fps), 오른쪽 위에는 하드웨어 내부 디버그 카운터" src="./images/furygpu-quake.jpg"></p>
+<h2>10. 또 다른 참조계: 집적화</h2>
+<p>휴대 기기는 '독립 VDP가 없지만 기능이 더 강한' 사례를 제공한다. <a href="https://en.wikipedia.org/wiki/Game_Boy_Advance" title="Game Boy Advance">GBA</a>는 LCD 컨트롤러를 SoC에 직접 넣고 ARM7과 메모리 버스를 공유한다. 6가지 디스플레이 모드(Mode 0-2는 타일 모드, 최대 배경 4레이어, 그중 2레이어에 아핀 변환; Mode 3-5는 프레임 버퍼 비트맵 모드), 하드웨어 스프라이트 128개, 알파 블렌딩/밝기 증감/윈도우 크리핑 효과에, HBlank DMA로 스캔라인마다 레지스터를 변경할 수 있어 Mode 7식 의사 3D도 만들 수 있다. 픽셀 합성은 여전히 순수 하드웨어 회로이고, DMA는 오직 전송과 레지스터 갱신만 담당한다.</p>
+<p>PC 쪽은 '2D 가속이 멈추지 않고 흡수되었다'다. DirectDraw 시대의 하드웨어 Blitter(BitBLT, 컬러 키, 페이지 플립)는 2000년대 이후 통합 셰이더 아키텍처에 흡수되었다. 오늘날의 2D 인터페이스는 모두 '두 개의 삼각형에 텍스처를 붙이는' 작업을 3D 파이프라인에 제로 비용으로 맡기고, 그 위에 DWM 데스크톱 합성, 독립적인 비디오 코덱 엔진, 비동기 Copy Engine이 얹혀 있다. 당시 독립적이던 2D 하드웨어 능력은 사라지지 않았고, 그저 눈에 보이지 않는 곳으로 들어갔을 뿐이다.</p>
+<h2>11. 결론: 어떻게 고를까</h2>
+<table>
+<thead>
+<tr>
+<th>노선</th>
+<th>하드웨어 복잡도</th>
+<th>개발 난이도</th>
+<th>정서 점수</th>
+<th>어떤 사람에게</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FPGA로 PPU 재현</td>
+<td>중간</td>
+<td>높음(사이클 단위 타이밍)</td>
+<td>★★★★★</td>
+<td>특정 옛 기기를 정확히 재현하고 싶은 사람</td>
+</tr>
+<tr>
+<td>이산 로직+Blitter(GameTank식)</td>
+<td>높음(수십 개의 74 칩)</td>
+<td>중간</td>
+<td>★★★★★</td>
+<td>순수 수작업으로 한 대 만들고 싶은 사람</td>
+</tr>
+<tr>
+<td>W65C02S + Bridgetek EVE</td>
+<td>낮음</td>
+<td>낮음</td>
+<td>★★★</td>
+<td>빨리 플레이 가능한 기기를 만들고 싶은 사람</td>
+</tr>
+<tr>
+<td>6502 + 중고 V9958</td>
+<td>중간</td>
+<td>중간 이상(DRAM 타이밍)</td>
+<td>★★★★</td>
+<td>진짜 VDP의 맛을 원하는 사람</td>
+</tr>
+<tr>
+<td>FPGA 자체 GPU(FuryGpu식)</td>
+<td>낮음(Kria 한 장)</td>
+<td>극히 높음(연 단위)</td>
+<td>★★★★★</td>
+<td>개인 프로젝트의 천장에 도전하고 싶은 사람</td>
+</tr>
+</tbody>
+</table>
+<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
+    var align = "left",
+        indent = "0em",
+        linebreak = "false";
+
+    if (true) {
+        align = (screen.width < 768) ? "left" : align;
+        indent = (screen.width < 768) ? "0em" : indent;
+        linebreak = (screen.width < 768) ? 'true' : linebreak;
+    }
+
+    var mathjaxscript = document.createElement('script');
+    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
+    mathjaxscript.type = 'text/javascript';
+    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
+
+    var configscript = document.createElement('script');
+    configscript.type = 'text/x-mathjax-config';
+    configscript[(window.opera ? "innerHTML" : "text")] =
+        "MathJax.Hub.Config({" +
+        "    config: ['MMLorHTML.js']," +
+        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
+        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
+        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
+        "    displayAlign: '"+ align +"'," +
+        "    displayIndent: '"+ indent +"'," +
+        "    showMathMenu: true," +
+        "    messageStyle: 'normal'," +
+        "    tex2jax: { " +
+        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
+        "        displayMath: [ ['$$','$$'] ]," +
+        "        processEscapes: true," +
+        "        preview: 'TeX'," +
+        "    }, " +
+        "    'HTML-CSS': { " +
+        "        availableFonts: ['STIX', 'TeX']," +
+        "        preferredFont: 'STIX'," +
+        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
+        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
+        "    }, " +
+        "}); " +
+        "if ('default' !== 'default') {" +
+            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
+                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
+                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
+                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
+                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
+                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
+            "});" +
+        "}";
+
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
+    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
+}
+</script>
+</div>
+		</div>
+	</body>
+</html>

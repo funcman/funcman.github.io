@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="Unity ShaderLab 개인 학습 노트" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="../ko/unity_shader_lab_note.html" />
+					<link rel="alternate" hreflang="ko" href="../ko/unity_shader_lab_note.html">
+					<link rel="alternate" hreflang="ja" href="../ja/unity_shader_lab_note.html">
+					<link rel="alternate" hreflang="zh-CN" href="../unity_shader_lab_note.html">
+					<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/unity_shader_lab_note.html">
+					<link rel="alternate" hreflang="en" href="../en/unity_shader_lab_note.html">
+		<meta property="og:image" content="../images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Unity ShaderLab 개인 학습 노트 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="../theme/css/poole.css" />
+		<link rel="stylesheet" href="../theme/css/hyde.css" />
+		<link rel="stylesheet" href="../theme/css/syntax.css" />
+		<script defer src="../theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+
+		<!-- Analytics -->
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="../ko/">
+					<img class="profile-picture" src="../images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="../unity_shader_lab_note.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/unity_shader_lab_note.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/unity_shader_lab_note.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/unity_shader_lab_note.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/unity_shader_lab_note.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+		</nav>
+	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Unity ShaderLab 개인 학습 노트</h1>
+	<time class="post-date" datetime="2021-12-21">2021년 12월 21일</time>
+	<p>최근 Unity의 셰이더 지식을 복습하고 있다.</p>
+<p>여기에서는 주로 개인이 ShaderLab에서 접한 몇 가지 중요한 내용을 기록한다.</p>
+<p>이 글은 이번 복습을 마칠 때까지 계속 기록해 나갈 것이다.</p>
+<h2>ShaderLab의 기본 구조</h2>
+<p>ShaderLab은 Cg(HLSL) 기반이지만 Cg와 동일하지는 않다. 그 위에 또 한 벌의 것을 추가한 것으로, Shader보다 상위에 있는 것이다.</p>
+<p>어느 정도 ShaderLab 코드는 Unity의 머티리얼과 같은 것으로 볼 수 있다. 전체를 담고 있으며, 개념적으로는 HLSL 기반의 D3D Effects와 비슷하다.</p>
+<div class="highlight"><pre><span></span><code><span class="n">Shader</span><span class="w"> </span><span class="s">&quot;ShaderName&quot;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Properties</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 属性</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">SubShader</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Pass</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 具体的Shader程序</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Pass</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 有时会用到多个Pass</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">SubShader</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 因为硬件的差异，有的旧硬件不支持某些Shader</span>
+<span class="w">        </span><span class="c1">// 可能需要提供多个子Shader供Unity选择</span>
+<span class="w">        </span><span class="c1">// Unity会选择第一个能运行的子Shader</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// 当所有子Shader都不能运行时</span>
+<span class="w">    </span><span class="c1">// 提供一个应急方案，双引号里是Shader名称</span>
+<span class="w">    </span><span class="c1">// 或者关掉这个功能</span>
+<span class="w">    </span><span class="c1">// 代码是：Fallback off</span>
+<span class="w">    </span><span class="n">Fallback</span><span class="w"> </span><span class="s">&quot;Diffuse&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>여기에서 Fallback에는 숨겨진 영향이 하나 있다. Unity가 그림자를 프리컴퓨트할 때 SubShader 안에서 관련 Pass를 찾고, 못 찾으면 Fallback이 제공하는 것을 사용한다.</p>
+<h2>Properties 속성 설정</h2>
+<p>Shader를 한 조의 기능, 혹은 넓은 의미의 함수로 본다면, Properties는 Shader가 GPU에 실행을 맡길 때 함께 전달되는 파라미터다.</p>
+<div class="highlight"><pre><span></span><code><span class="p">...</span>
+
+<span class="n">Properies</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 形式：</span>
+<span class="w">    </span><span class="c1">// Name(&quot;DisplayName&quot;, PropertyType) = DefaultValue</span>
+<span class="w">    </span><span class="c1">// 例如：</span>
+<span class="w">    </span><span class="n">_pos</span><span class="p">(</span><span class="s">&quot;Position&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Vector</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="p">...</span>
+</code></pre></div>
+
+<p>여기서 <code>_pos</code>는 뒤의 Shader 코드에서 ‘변수명’으로 사용할 수 있다.</p>
+<p>PropertyType는 <code>Int</code>, <code>Float</code>, <code>Range(min,max)</code>, <code>Color</code>, <code>Vector</code>, <code>2D</code>, <code>Cube</code>, <code>3D</code> 타입을 지원하며, 이 중 뒤의 3가지가 텍스처 타입이다.</p>
+<p>텍스처 타입은 이렇게 쓸 수 있다: <code>_tex("Texture", 2D) = "white"{}</code> — 기본 텍스처를 지정한다. <code>"white"</code>는 기본 텍스처 이름이다.</p>
+<p>코드 속성은 Unity 머티리얼 속성 설정 패널에 대응한다.</p>
+<h2>SubShader의 일반적 구조</h2>
+<div class="highlight"><pre><span></span><code><span class="p">...</span>
+
+<span class="n">SubShader</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">    </span><span class="c1">// 不一定要有</span>
+<span class="w">    </span><span class="n">Tags</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 标签块</span>
+<span class="w">        </span><span class="c1">// 键值对形式</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// 不一定要有</span>
+<span class="w">    </span><span class="n">RenderSetup</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 状态设置块</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Pass</span><span class="w"> </span><span class="p">{</span>
+
+<span class="w">        </span><span class="c1">// Pass的名字，不一定要给</span>
+<span class="w">        </span><span class="n">Name</span><span class="w"> </span><span class="s">&quot;Pass1&quot;</span>
+
+<span class="w">        </span><span class="c1">// Pass的Tags</span>
+<span class="w">        </span><span class="c1">// 注意和和SubRender的不一样</span>
+
+<span class="w">        </span><span class="c1">// 也可以有Pass自己的RenderSetup</span>
+
+<span class="w">        </span><span class="c1">// CGPROGAM/ENDCG 表示该块是Cg代码</span>
+<span class="w">        </span><span class="c1">// GLSLPROGAM/ENDGLSL 表示该块是glsl代码</span>
+<span class="w">        </span><span class="c1">// 但是不推荐使用glsl，因为Unity能够将Cg交叉编译给glsl，反之不能</span>
+<span class="w">        </span><span class="n">CGPROGRAM</span>
+
+<span class="w">        </span><span class="c1">// 指定具体的功能函数入口</span>
+<span class="w">        </span><span class="cp">#pragma vertex      vert</span>
+<span class="w">        </span><span class="cp">#pragma fragment    frag</span>
+
+<span class="w">        </span><span class="n">float4</span><span class="w"> </span><span class="n">vert</span><span class="p">(</span><span class="n">float4</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">POSITION</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">SV_POSITION</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">mul</span><span class="p">(</span><span class="n">UNITY_MATRIX_MVP</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">fixed4</span><span class="w"> </span><span class="n">frag</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">SV_Target</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">fixed4</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="n">ENDCG</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="p">...</span>
+</code></pre></div>
+
+<p>Tags와 RenderSetup은 뒤에서 기록한다.</p>
+<p>사실 ShaderLab은 고정 렌더링 파이프라인도 지원하지만, 이제 비프로그래머블 파이프라인인 하드웨어는 거의 남아 있지 않으므로 기록하지 않는다.</p>
+<h2>RenderSetup 렌더링 상태 설정</h2>
+<p>자주 쓰는 상태표:</p>
+<table>
+<thead>
+<tr>
+<th>상태명</th>
+<th>설정 항목</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cull</td>
+<td>Back, Front, Off</td>
+<td>컬링 모드: 뒷면, 앞면, 끔</td>
+</tr>
+<tr>
+<td>ZTest</td>
+<td>Less, Greater, LEqual, GEqual, Equal, NotEqual, Always</td>
+<td>깊이 테스트: &lt;, &gt;, &lt;=, &gt;=, ==, !=, 항상</td>
+</tr>
+<tr>
+<td>ZWrit</td>
+<td>On, Off</td>
+<td>깊이 쓰기 스위치</td>
+</tr>
+<tr>
+<td>Blend</td>
+<td>원본 모드, 대상 모드</td>
+<td>혼합 모드를 켜고 설정</td>
+</tr>
+</tbody>
+</table>
+</div>
+		</div>
+	</body>
+</html>
