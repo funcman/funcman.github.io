@@ -10,8 +10,8 @@
 			<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다." />
 			<meta property="og:title" content="funcman's blog" />
 			<meta property="og:type" content="website" />
-			<meta property="og:url" content=".." />
-		<meta property="og:image" content="../images/avatar.png" />
+			<meta property="og:url" content="https://funcman.me" />
+		<meta property="og:image" content="https://funcman.me/images/avatar.png" />
 
 		<!-- Enable responsiveness on mobile devices-->
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
@@ -22,15 +22,19 @@
 		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
 		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
 
-		<link rel="stylesheet" href="../theme/css/poole.css" />
-		<link rel="stylesheet" href="../theme/css/hyde.css" />
-		<link rel="stylesheet" href="../theme/css/syntax.css" />
-		<script defer src="../theme/js/language.js"></script>
+		<link rel="stylesheet" href="https://funcman.me/theme/css/poole.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/hyde.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/syntax.css" />
+		<script defer src="https://funcman.me/theme/js/language.js"></script>
 			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
 
 		<!-- Feeds -->
+<link href="https://funcman.me/ko/rss.xml" type="application/atom+xml" rel="alternate" title="funcman's blog Atom Feed (ko)" />
 
 		<!-- Analytics -->
+<!-- GoatCounter analytics -->
+<script data-goatcounter="https://funcman.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 	</head>
 
 	<body class="theme-base-0e">
@@ -39,17 +43,17 @@
 		<div class="sidebar-about">
 
 			<h1>
-				<a href="../ko/">
-					<img class="profile-picture" src="../images/avatar.png">
+				<a href="https://funcman.me/ko/">
+					<img class="profile-picture" src="https://funcman.me/images/avatar.png">
 					funcman's blog
 				</a>
 			</h1>
 			<nav class="sidebar-languages" aria-label="언어">
-					<a data-language="zh-CN" href="../" lang="zh-CN" hreflang="zh-CN">简体</a>
-<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="../zh-hant/" lang="zh-CN" hreflang="zh-Hant">繁体</a>
-<span aria-hidden="true"> | </span>					<a data-language="ko" href="../ko/index5.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
-<span aria-hidden="true"> | </span>					<a data-language="ja" href="../ja/" lang="ja" hreflang="ja">日本語</a>
-<span aria-hidden="true"> | </span>					<a data-language="en" href="../en/" lang="en" hreflang="en">English</a>
+					<a data-language="zh-CN" href="https://funcman.me/" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="https://funcman.me/zh-hant/" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="https://funcman.me/ko/index5.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="https://funcman.me/ja/" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="https://funcman.me/en/" lang="en" hreflang="en">English</a>
 			</nav>
 			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
 			<p></p>
@@ -67,46 +71,49 @@
 					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
 						<i class="fa-brands fa-itch-io"></i>
 					</a>
+			<a class="sidebar-social-item" href="https://funcman.me/ko/rss.xml" aria-label="RSS">
+				<i class="fa-solid fa-rss"></i>
+			</a>
 		</nav>
 	</div>
 </div>		<div class="content container">
 	<div class="posts">
 			<div class="post">
-				<h1 class="post-title" href="../ko/data_hiding_in_c.html">
-					<a href="../ko/data_hiding_in_c.html">C 언어의 데이터 은닉 캡슐화</a>
+				<h1 class="post-title" href="https://funcman.me/ko/data_hiding_in_c.html">
+					<a href="https://funcman.me/ko/data_hiding_in_c.html">C 언어의 데이터 은닉 캡슐화</a>
 				</h1>
 				<time class="post-date" datetime="2010-05-16">2010년 05월 16일</time>
 				<p>C 언어에서 불완전한 타입(typedef struct Demo* Demo)을 이용해 데이터 은닉과 인터페이스 캡슐화를 구현하는 기법을 보여 준다. 헤더 파일은 포인터 타입과 함수 인터페이스만 노출하고, 구현 세부 사항은 컴파일 단위 안에 완전히 숨긴다.</p>
-				<a class="read-more" href="../ko/data_hiding_in_c.html">더 읽기 »</a>
+				<a class="read-more" href="https://funcman.me/ko/data_hiding_in_c.html">더 읽기 »</a>
 			</div>
 			<div class="post">
-				<h1 class="post-title" href="../ko/review_of_4851_by_ai_weiwei.html">
-					<a href="../ko/review_of_4851_by_ai_weiwei.html">아이웨이웨이 작품 《4851》 감상문</a>
+				<h1 class="post-title" href="https://funcman.me/ko/review_of_4851_by_ai_weiwei.html">
+					<a href="https://funcman.me/ko/review_of_4851_by_ai_weiwei.html">아이웨이웨이 작품 《4851》 감상문</a>
 				</h1>
 				<time class="post-date" datetime="2010-01-10">2010년 01월 10일</time>
 				<p>아이웨이웨이 작품 《4851》 감상문. 87분이라는 상영 시간은 하나의 촉매처럼, 관객의 시청 방식 그 자체가 작품의 일부이며, 5·12에 대한 사고를 이성과 감성 양쪽에서 동시에 촉발할 수 있다고 본다.</p>
-				<a class="read-more" href="../ko/review_of_4851_by_ai_weiwei.html">더 읽기 »</a>
+				<a class="read-more" href="https://funcman.me/ko/review_of_4851_by_ai_weiwei.html">더 읽기 »</a>
 			</div>
 			<div class="post">
-				<h1 class="post-title" href="../ko/logic_of_animal_protectionism.html">
-					<a href="../ko/logic_of_animal_protectionism.html">동물 보호의 논리──《더 코브》의 정치적 올바름에 관한 소론</a>
+				<h1 class="post-title" href="https://funcman.me/ko/logic_of_animal_protectionism.html">
+					<a href="https://funcman.me/ko/logic_of_animal_protectionism.html">동물 보호의 논리──《더 코브》의 정치적 올바름에 관한 소론</a>
 				</h1>
 				<time class="post-date" datetime="2009-12-21">2009년 12월 21일</time>
 				<p>공리주의의 관점에서 동물 보호주의의 합리성을 논증한다. 사람과 성정이 가까운 동물을 보호하는 것은 인도적 감정을 수호하는 일이고, 야생 동물을 보호하는 것은 지구 생태계를 유지하는 일이며, 둘 다 궁극적으로는 인간 자신의 이익에 봉사한다. 또한 다큐멘터리로서의 《더 코브》가 성숙한 방식으로 사안을 다루었음을 평가한다.</p>
-				<a class="read-more" href="../ko/logic_of_animal_protectionism.html">더 읽기 »</a>
+				<a class="read-more" href="https://funcman.me/ko/logic_of_animal_protectionism.html">더 읽기 »</a>
 			</div>
 			<div class="post">
-				<h1 class="post-title" href="../ko/when_should_determine_whether_a-pointer_is_null.html">
-					<a href="../ko/when_should_determine_whether_a-pointer_is_null.html">포인터가 NULL인지 판정해야 하는 시점</a>
+				<h1 class="post-title" href="https://funcman.me/ko/when_should_determine_whether_a-pointer_is_null.html">
+					<a href="https://funcman.me/ko/when_should_determine_whether_a-pointer_is_null.html">포인터가 NULL인지 판정해야 하는 시점</a>
 				</h1>
 				<time class="post-date" datetime="2007-10-12">2007년 10월 12일</time>
 				<p>C/C++ 포인터 연산에서 NULL 판정의 시점을 따집니다. delete는 NULL에 대해 안전하므로 판정이 필요 없지만, strlen 같은 함수는 NULL을 받으면 크래시가 나므로 호출 전에 검사해야 합니다. 인자 검증은 앞쪽에 두고, 함수 내부에서는 assert로 효율을 잡습니다.</p>
-				<a class="read-more" href="../ko/when_should_determine_whether_a-pointer_is_null.html">더 읽기 »</a>
+				<a class="read-more" href="https://funcman.me/ko/when_should_determine_whether_a-pointer_is_null.html">더 읽기 »</a>
 			</div>
 	</div>
 	<div class="pagination">
 
-		<span class="pagination-item older"><a href="../ko/index4.html">최신 글</a></span>
+		<span class="pagination-item older"><a href="https://funcman.me/ko/index4.html">최신 글</a></span>
 
 		<span class="pagination-item newer">이전 글</span>
 	</div>
