@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-hant" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+<title id="title">只按 Y 排序的三種例外</title>
+<rect width="960" height="480" fill="#fff"/>
+<g font-family="Arial, Microsoft JhengHei, Yu Gothic, Malgun Gothic, sans-serif" fill="#1e293b">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs><text x="480" y="36" text-anchor="middle" font-size="25" fill="#1e293b">只按 Y 排序的三種例外</text>
+<text x="172" y="94" text-anchor="middle" font-size="19" fill="#1e293b">同 Y 並排站立</text>
+<path d="M172.00,199.00 L288.00,260.00 L172.00,321.00 L56.00,260.00 Z" fill="#e6effa" stroke="#46628c" stroke-width="3"/>
+<path d="M172.00,199.00 L288.00,260.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M172.00,199.00 L56.00,260.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M143.00,214.25 L259.00,275.25" stroke="#8395b3" stroke-width="1"/>
+<path d="M201.00,214.25 L85.00,275.25" stroke="#8395b3" stroke-width="1"/>
+<path d="M114.00,229.50 L230.00,290.50" stroke="#8395b3" stroke-width="1"/>
+<path d="M230.00,229.50 L114.00,290.50" stroke="#8395b3" stroke-width="1"/>
+<path d="M85.00,244.75 L201.00,305.75" stroke="#8395b3" stroke-width="1"/>
+<path d="M259.00,244.75 L143.00,305.75" stroke="#8395b3" stroke-width="1"/>
+<path d="M56.00,260.00 L172.00,321.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M288.00,260.00 L172.00,321.00" stroke="#8395b3" stroke-width="1"/>
+<text x="172" y="375" text-anchor="middle" font-size="16" fill="#1e293b">腳點深度相同</text>
+<text x="480" y="94" text-anchor="middle" font-size="19" fill="#1e293b">高物體的樹冠</text>
+<path d="M480.00,199.00 L596.00,260.00 L480.00,321.00 L364.00,260.00 Z" fill="#e6effa" stroke="#46628c" stroke-width="3"/>
+<path d="M480.00,199.00 L596.00,260.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M480.00,199.00 L364.00,260.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M451.00,214.25 L567.00,275.25" stroke="#8395b3" stroke-width="1"/>
+<path d="M509.00,214.25 L393.00,275.25" stroke="#8395b3" stroke-width="1"/>
+<path d="M422.00,229.50 L538.00,290.50" stroke="#8395b3" stroke-width="1"/>
+<path d="M538.00,229.50 L422.00,290.50" stroke="#8395b3" stroke-width="1"/>
+<path d="M393.00,244.75 L509.00,305.75" stroke="#8395b3" stroke-width="1"/>
+<path d="M567.00,244.75 L451.00,305.75" stroke="#8395b3" stroke-width="1"/>
+<path d="M364.00,260.00 L480.00,321.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M596.00,260.00 L480.00,321.00" stroke="#8395b3" stroke-width="1"/>
+<text x="480" y="375" text-anchor="middle" font-size="16" fill="#1e293b">只看腳點會漏掉樹冠</text>
+<text x="788" y="94" text-anchor="middle" font-size="19" fill="#1e293b">垂直堆疊</text>
+<path d="M788.00,199.00 L904.00,260.00 L788.00,321.00 L672.00,260.00 Z" fill="#e6effa" stroke="#46628c" stroke-width="3"/>
+<path d="M788.00,199.00 L904.00,260.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M788.00,199.00 L672.00,260.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M759.00,214.25 L875.00,275.25" stroke="#8395b3" stroke-width="1"/>
+<path d="M817.00,214.25 L701.00,275.25" stroke="#8395b3" stroke-width="1"/>
+<path d="M730.00,229.50 L846.00,290.50" stroke="#8395b3" stroke-width="1"/>
+<path d="M846.00,229.50 L730.00,290.50" stroke="#8395b3" stroke-width="1"/>
+<path d="M701.00,244.75 L817.00,305.75" stroke="#8395b3" stroke-width="1"/>
+<path d="M875.00,244.75 L759.00,305.75" stroke="#8395b3" stroke-width="1"/>
+<path d="M672.00,260.00 L788.00,321.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M904.00,260.00 L788.00,321.00" stroke="#8395b3" stroke-width="1"/>
+<text x="788" y="375" text-anchor="middle" font-size="16" fill="#1e293b">同一格上有不同高度</text>
+<rect x="138" y="207" width="24" height="42" fill="#91c8f1" stroke="#465d78" stroke-width="2"/><circle cx="150" cy="197" r="10" fill="#91c8f1" stroke="#465d78" stroke-width="2"/><rect x="181" y="207" width="24" height="42" fill="#f4a8a8" stroke="#465d78" stroke-width="2"/><circle cx="193" cy="197" r="10" fill="#f4a8a8" stroke="#465d78" stroke-width="2"/><rect x="458" y="181" width="15" height="91" fill="#82654e" stroke="none" stroke-width="2"/><circle cx="466" cy="182" r="46" fill="#699844" stroke="none" stroke-width="2"/><rect x="507" y="238" width="24" height="42" fill="#91c8f1" stroke="#465d78" stroke-width="2"/><circle cx="519" cy="228" r="10" fill="#91c8f1" stroke="#465d78" stroke-width="2"/><rect x="758" y="262" width="60" height="30" fill="#d0d9e4" stroke="#64748b" stroke-width="2"/><text x="846" y="283" text-anchor="middle" font-size="15" fill="#1e293b">z = 0</text>
+<rect x="758" y="231" width="60" height="30" fill="#d0d9e4" stroke="#64748b" stroke-width="2"/><text x="846" y="252" text-anchor="middle" font-size="15" fill="#1e293b">z = 1</text>
+<rect x="758" y="200" width="60" height="30" fill="#d0d9e4" stroke="#64748b" stroke-width="2"/><text x="846" y="221" text-anchor="middle" font-size="15" fill="#1e293b">z = 2</text>
+
+</g>
+</svg>

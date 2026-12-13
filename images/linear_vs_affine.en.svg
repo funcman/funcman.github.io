@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+<title id="title">Linear and affine functions</title>
+<rect width="960" height="480" fill="#fff"/>
+<g font-family="Arial, Microsoft JhengHei, Yu Gothic, Malgun Gothic, sans-serif" fill="#1e293b">
+<text x="480" y="35" text-anchor="middle" font-size="25" fill="#1e293b">Linear and affine functions</text>
+<rect x="82" y="65" width="820" height="315" fill="#f0f3f8"/>
+<path d="M82.00,65.00 L82.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="82.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">-1</text>
+<path d="M246.00,65.00 L246.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="246.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">0</text>
+<path d="M410.00,65.00 L410.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="410.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">1</text>
+<path d="M574.00,65.00 L574.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="574.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">2</text>
+<path d="M738.00,65.00 L738.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="738.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">3</text>
+<path d="M902.00,65.00 L902.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="902.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">4</text>
+<path d="M82.00,380.00 L902.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="385.0" text-anchor="end" font-size="14" fill="#1e293b">-2</text>
+<path d="M82.00,327.50 L902.00,327.50" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="332.5" text-anchor="end" font-size="14" fill="#1e293b">0</text>
+<path d="M82.00,275.00 L902.00,275.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="280.0" text-anchor="end" font-size="14" fill="#1e293b">2</text>
+<path d="M82.00,222.50 L902.00,222.50" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="227.5" text-anchor="end" font-size="14" fill="#1e293b">4</text>
+<path d="M82.00,170.00 L902.00,170.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="175.0" text-anchor="end" font-size="14" fill="#1e293b">6</text>
+<path d="M82.00,117.50 L902.00,117.50" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="122.5" text-anchor="end" font-size="14" fill="#1e293b">8</text>
+<path d="M82.00,65.00 L902.00,65.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="70.0" text-anchor="end" font-size="14" fill="#1e293b">10</text>
+<path d="M82.00,327.50 L902.00,327.50" stroke="#94a3b8" stroke-width="2"/>
+<path d="M246.00,380.00 L246.00,65.00" stroke="#94a3b8" stroke-width="2"/>
+<path d="M82.00,380.00 L902.00,117.50" stroke="#162338" stroke-width="3"/>
+<path d="M82.00,340.62 L902.00,78.12" stroke="#c94048" stroke-width="3" stroke-dasharray="7 6"/>
+<circle cx="246.00" cy="327.50" r="5.5" fill="#162338"/>
+<circle cx="246.00" cy="288.12" r="5.5" fill="#c94048"/>
+<text x="112" y="91" text-anchor="start" font-size="17" fill="#1e293b">f(x) = 2x  ·  Linear: passes through the origin</text>
+<text x="112" y="119" text-anchor="start" font-size="17" fill="#a52b36">g(x) = 2x + 1.5  ·  Affine: intercept of 1.5</text>
+<text x="490" y="443" text-anchor="middle" font-size="19" fill="#1e293b">A linear function satisfies homogeneity and additivity</text>
+
+</g>
+</svg>

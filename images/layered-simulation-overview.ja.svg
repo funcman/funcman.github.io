@@ -1,0 +1,38 @@
+<svg xml:lang="ja" xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+    <title id="title">三層のワールドシミュレーション</title>
+    <desc id="desc">キャラクター層から集団層、世界層へ進むほど、精度は下がり対象範囲は広がる。</desc>
+    <defs>
+        <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f7f2e8" />
+            <stop offset="1" stop-color="#e8dcc4" />
+        </linearGradient>
+        <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#5b4630" flood-opacity="0.18" />
+        </filter>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L9,3 z" fill="#73563a" />
+        </marker>
+    </defs>
+    <rect width="960" height="560" rx="18" fill="url(#background)" />
+    <text x="480" y="48" text-anchor="middle" font-family="Yu Gothic, sans-serif" font-size="26" font-weight="700" fill="#2d241b">同じ世界を異なる解像度で計算する</text>
+    <g filter="url(#shadow)">
+        <rect x="80" y="105" width="800" height="350" rx="28" fill="#e6cf9f" stroke="#9a713e" stroke-width="2" />
+        <rect x="205" y="155" width="550" height="250" rx="25" fill="#d8b36d" stroke="#815b2f" stroke-width="2" />
+        <rect x="330" y="205" width="300" height="150" rx="22" fill="#b85c38" stroke="#76351f" stroke-width="2" />
+    </g>
+    <g font-family="Yu Gothic, sans-serif" text-anchor="middle">
+        <text x="480" y="245" font-size="25" font-weight="700" fill="#ffffff">キャラクター層</text>
+        <text x="480" y="280" font-size="17" fill="#fff7ee">人物・所持品・負傷・関係・戦術</text>
+        <text x="480" y="312" font-size="15" fill="#ffe7d7">高頻度の更新と厳密な因果関係</text>
+
+        <text x="480" y="182" font-size="22" font-weight="700" fill="#3b2a19">集団層</text>
+        <text x="480" y="390" font-size="16" fill="#3b2a19">都市・軍隊・隊商・人口分布・食料・士気</text>
+
+        <text x="480" y="136" font-size="22" font-weight="700" fill="#3b2a19">世界層</text>
+        <text x="480" y="442" font-size="16" fill="#3b2a19">地方・勢力・税・移住・外交・戦況の推移</text>
+    </g>
+    <path d="M180 495 L395 495" stroke="#73563a" stroke-width="3" marker-end="url(#arrow)" />
+    <text x="180" y="525" font-family="Yu Gothic, sans-serif" font-size="16" fill="#4b3825">対象範囲が広がる</text>
+    <path d="M780 495 L565 495" stroke="#73563a" stroke-width="3" marker-end="url(#arrow)" />
+    <text x="680" y="525" font-family="Yu Gothic, sans-serif" font-size="16" fill="#4b3825">シミュレーション精度が上がる</text>
+</svg>

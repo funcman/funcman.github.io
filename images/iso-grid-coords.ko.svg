@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+<title id="title">등각 격자와 월드 좌표</title>
+<rect width="960" height="480" fill="#fff"/>
+<g font-family="Arial, Microsoft JhengHei, Yu Gothic, Malgun Gothic, sans-serif" fill="#1e293b">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs><text x="480" y="36" text-anchor="middle" font-size="25" fill="#1e293b">등각 격자와 월드 좌표</text>
+<path d="M415.00,96.00 L711.00,240.00 L415.00,384.00 L119.00,240.00 Z" fill="#e6effa" stroke="#46628c" stroke-width="3"/>
+<path d="M415.00,96.00 L710.98,240.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M415.00,96.00 L119.02,240.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M365.67,120.00 L661.65,264.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M464.33,120.00 L168.35,264.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M316.34,144.00 L612.32,288.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M513.66,144.00 L217.68,288.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M267.01,168.00 L562.99,312.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M562.99,168.00 L267.01,312.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M217.68,192.00 L513.66,336.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M612.32,192.00 L316.34,336.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M168.35,216.00 L464.33,360.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M661.65,216.00 L365.67,360.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M119.02,240.00 L415.00,384.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M710.98,240.00 L415.00,384.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M415.00,96.00 L464.00,120.00 L415.00,144.00 L366.00,120.00 Z" fill="#f9d068" stroke="#46628c" stroke-width="3"/>
+<text x="415" y="124" text-anchor="middle" font-size="15" fill="#1e293b">(0, 0)</text>
+<path d="M433,121 L592,197" stroke="#b33e45" stroke-width="2.5" marker-end="url(#arrow)"/><text x="638" y="204" text-anchor="middle" font-size="18" fill="#b33e45">월드 X</text>
+<path d="M396,121 L234,197" stroke="#2563a0" stroke-width="2.5" marker-end="url(#arrow)"/><text x="187" y="204" text-anchor="middle" font-size="18" fill="#1e293b">월드 Y</text>
+<text x="410" y="282" text-anchor="middle" font-size="17" fill="#1e293b">화면 아래쪽일수록 앞에 그려짐</text>
+<path d="M787.00,254.00 L859.00,290.00 L787.00,326.00 L715.00,290.00 Z" fill="#e6effa" stroke="#46628c" stroke-width="3"/>
+<text x="787" y="236" text-anchor="middle" font-size="17" fill="#1e293b">너비 64</text>
+<text x="889" y="295" text-anchor="middle" font-size="17" fill="#1e293b">높이 32</text>
+<text x="780" y="382" text-anchor="middle" font-size="17" fill="#1e293b">screenX = (x − y) × 32</text>
+<text x="780" y="411" text-anchor="middle" font-size="17" fill="#1e293b">screenY = (x + y) × 16</text>
+
+</g>
+</svg>

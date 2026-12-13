@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+<title id="title">点とひし形の前後判定</title>
+<rect width="960" height="480" fill="#fff"/>
+<g font-family="Arial, Microsoft JhengHei, Yu Gothic, Malgun Gothic, sans-serif" fill="#1e293b">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs><text x="480" y="36" text-anchor="middle" font-size="25" fill="#1e293b">点とひし形の前後判定</text>
+<text x="480" y="76" text-anchor="middle" font-size="19" fill="#1e293b">外接矩形で絞り、四辺との外積の符号を調べる</text>
+<rect x="170" y="103" width="620" height="97" fill="#fae6e8" stroke="none" stroke-width="2"/><rect x="170" y="322" width="620" height="100" fill="#dff8ea" stroke="none" stroke-width="2"/><path d="M480.00,195.00 L633.00,257.00 L480.00,319.00 L327.00,257.00 Z" fill="#e6effa" stroke="#46628c" stroke-width="3"/>
+<text x="480" y="263" text-anchor="middle" font-size="20" fill="#1e293b">内側 → 1</text>
+<text x="480" y="186" text-anchor="middle" font-size="16" fill="#1e293b">上</text>
+<text x="300" y="261" text-anchor="middle" font-size="16" fill="#1e293b">左</text>
+<text x="661" y="261" text-anchor="middle" font-size="16" fill="#1e293b">右</text>
+<text x="480" y="338" text-anchor="middle" font-size="16" fill="#1e293b">下</text>
+<text x="480" y="138" text-anchor="middle" font-size="20" fill="#a52b36">奥：先に描画 → 2</text>
+<text x="480" y="387" text-anchor="middle" font-size="20" fill="#20724e">手前：後に描画 → 0</text>
+<circle cx="265.00" cy="165.00" r="5.5" fill="#c94048"/>
+<text x="275" y="155" text-anchor="start" font-size="14" fill="#1e293b">P1 → 2</text>
+<circle cx="560.00" cy="258.00" r="5.5" fill="#c94048"/>
+<text x="570" y="248" text-anchor="start" font-size="14" fill="#1e293b">P2 → 1</text>
+<circle cx="682.00" cy="365.00" r="5.5" fill="#c94048"/>
+<text x="692" y="355" text-anchor="start" font-size="14" fill="#1e293b">P3 → 0</text>
+
+</g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+<title id="title">경제 보도에서 말하는 전환점</title>
+<rect width="960" height="480" fill="#fff"/>
+<g font-family="Arial, Microsoft JhengHei, Yu Gothic, Malgun Gothic, sans-serif" fill="#1e293b">
+<text x="480" y="35" text-anchor="middle" font-size="25" fill="#1e293b">경제 보도에서 말하는 전환점</text>
+<rect x="82" y="65" width="820" height="315" fill="#f0f3f8"/>
+<path d="M82.00,65.00 L82.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="82.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">0</text>
+<path d="M246.00,65.00 L246.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="246.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">2</text>
+<path d="M410.00,65.00 L410.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="410.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">4</text>
+<path d="M574.00,65.00 L574.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="574.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">6</text>
+<path d="M738.00,65.00 L738.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="738.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">8</text>
+<path d="M902.00,65.00 L902.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="902.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">10</text>
+<path d="M82.00,352.37 L902.00,352.37" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="357.36842105263156" text-anchor="end" font-size="14" fill="#1e293b">100</text>
+<path d="M82.00,297.11 L902.00,297.11" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="302.10526315789474" text-anchor="end" font-size="14" fill="#1e293b">110</text>
+<path d="M82.00,241.84 L902.00,241.84" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="246.8421052631579" text-anchor="end" font-size="14" fill="#1e293b">120</text>
+<path d="M82.00,186.58 L902.00,186.58" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="191.57894736842104" text-anchor="end" font-size="14" fill="#1e293b">130</text>
+<path d="M82.00,131.32 L902.00,131.32" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="136.31578947368422" text-anchor="end" font-size="14" fill="#1e293b">140</text>
+<path d="M82.00,76.05 L902.00,76.05" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="81.05263157894734" text-anchor="end" font-size="14" fill="#1e293b">150</text>
+<path d="M82.00,353.68 L90.20,345.56 L98.40,337.59 L106.60,329.75 L114.80,322.07 L123.00,314.52 L131.20,307.12 L139.40,299.87 L147.60,292.76 L155.80,285.79 L164.00,278.96 L172.20,272.28 L180.40,265.74 L188.60,259.35 L196.80,253.10 L205.00,246.99 L213.20,241.03 L221.40,235.21 L229.60,229.53 L237.80,224.00 L246.00,218.61 L254.20,213.37 L262.40,208.27 L270.60,203.31 L278.80,198.50 L287.00,193.83 L295.20,189.30 L303.40,184.92 L311.60,180.68 L319.80,176.59 L328.00,172.64 L336.20,168.83 L344.40,165.16 L352.60,161.64 L360.80,158.27 L369.00,155.03 L377.20,151.95 L385.40,149.00 L393.60,146.20 L401.80,143.54 L410.00,141.03 L418.20,138.65 L426.40,136.43 L434.60,134.34 L442.80,132.40 L451.00,130.61 L459.20,128.96 L467.40,127.45 L475.60,126.08 L483.80,124.86 L492.00,123.78 L500.20,122.85 L508.40,122.06 L516.60,121.41 L524.80,120.91 L533.00,120.55 L541.20,120.34 L549.40,120.26 L557.60,120.34 L565.80,120.55 L574.00,120.91 L582.20,121.41 L590.40,122.06 L598.60,122.85 L606.80,123.78 L615.00,124.86 L623.20,126.08 L631.40,127.45 L639.60,128.96 L647.80,130.61 L656.00,132.40 L664.20,134.34 L672.40,136.43 L680.60,138.65 L688.80,141.03 L697.00,143.54 L705.20,146.20 L713.40,149.00 L721.60,151.95 L729.80,155.03 L738.00,158.27 L746.20,161.64 L754.40,165.16 L762.60,168.83 L770.80,172.64 L779.00,176.59 L787.20,180.68 L795.40,184.92 L803.60,189.30 L811.80,193.83 L820.00,198.50 L828.20,203.31 L836.40,208.27 L844.60,213.37 L852.80,218.61 L861.00,224.00 L869.20,229.53 L877.40,235.21 L885.60,241.03 L893.80,246.99 L902.00,253.10" fill="none" stroke="#162338" stroke-width="3"/>
+<circle cx="549.40" cy="120.26" r="5.5" fill="#c94048"/>
+<path d="M340.00,100.00 L549.40,120.26" stroke="#c94048" stroke-width="2"/>
+<text x="245" y="92" text-anchor="middle" font-size="18" fill="#a52b36">정점: 상승에서 하락으로</text>
+<text x="490" y="426" text-anchor="middle" font-size="19" fill="#1e293b">시간</text>
+<text x="91" y="59" text-anchor="start" font-size="15" fill="#1e293b">주택 가격 지수</text>
+<text x="490" y="456" text-anchor="middle" font-size="19" fill="#1e293b">변곡점이 아닌 극댓점</text>
+
+</g>
+</svg>

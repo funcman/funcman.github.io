@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+<title id="title">AABB 주축: 분리에 필요한 이동량 비교</title>
+<rect width="960" height="480" fill="#fff"/>
+<g font-family="Arial, Microsoft JhengHei, Yu Gothic, Malgun Gothic, sans-serif" fill="#1e293b">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs><text x="480" y="36" text-anchor="middle" font-size="25" fill="#1e293b">AABB 주축: 분리에 필요한 이동량 비교</text>
+<rect x="268" y="165" width="310" height="170" fill="#cee4fd" stroke="#5487c0" stroke-width="2"/><rect x="445" y="101" width="300" height="170" fill="#f7c3c3aa" stroke="#b44d54" stroke-width="2"/><text x="318" y="305" text-anchor="middle" font-size="28" fill="#1e293b">A</text>
+<text x="698" y="141" text-anchor="middle" font-size="28" fill="#1e293b">B</text>
+<path d="M445,370 L578,370" stroke="#28715c" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M578,370 L445,370" stroke="#28715c" stroke-width="2.5" marker-end="url(#arrow)"/><text x="509" y="399" text-anchor="middle" font-size="18" fill="#1e293b">X 겹침: 1.4</text>
+<path d="M235,165 L235,271" stroke="#28715c" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M235,271 L235,165" stroke="#28715c" stroke-width="2.5" marker-end="url(#arrow)"/><text x="225" y="223" text-anchor="end" font-size="17" fill="#1e293b">Y 겹침: 1.6</text>
+<text x="480" y="446" text-anchor="middle" font-size="19" fill="#1e293b">X 방향 분리 이동량이 더 작으므로 X가 주축</text>
+
+</g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-hant" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+<title id="title">數學的反曲點：彎曲方向改變</title>
+<rect width="960" height="480" fill="#fff"/>
+<g font-family="Arial, Microsoft JhengHei, Yu Gothic, Malgun Gothic, sans-serif" fill="#1e293b">
+<text x="480" y="35" text-anchor="middle" font-size="25" fill="#1e293b">數學的反曲點：彎曲方向改變</text>
+<text x="799" y="33" text-anchor="middle" font-size="18" fill="#1e293b">f(x) = x³ + 3x</text>
+<rect x="82" y="65" width="820" height="315" fill="#f0f3f8"/>
+<path d="M82.00,65.00 L82.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="82.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">-2</text>
+<path d="M287.00,65.00 L287.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="287.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">-1</text>
+<path d="M492.00,65.00 L492.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="492.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">0</text>
+<path d="M697.00,65.00 L697.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="697.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">1</text>
+<path d="M902.00,65.00 L902.00,380.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="902.0" y="402" text-anchor="middle" font-size="14" fill="#1e293b">2</text>
+<path d="M82.00,335.00 L902.00,335.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="340.0" text-anchor="end" font-size="14" fill="#1e293b">-10</text>
+<path d="M82.00,278.75 L902.00,278.75" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="283.75" text-anchor="end" font-size="14" fill="#1e293b">-5</text>
+<path d="M82.00,222.50 L902.00,222.50" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="227.5" text-anchor="end" font-size="14" fill="#1e293b">0</text>
+<path d="M82.00,166.25 L902.00,166.25" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="171.25" text-anchor="end" font-size="14" fill="#1e293b">5</text>
+<path d="M82.00,110.00 L902.00,110.00" stroke="#d7dee9" stroke-width="1"/>
+<text x="70" y="115.0" text-anchor="end" font-size="14" fill="#1e293b">10</text>
+<path d="M82.00,222.50 L902.00,222.50" stroke="#94a3b8" stroke-width="2"/>
+<path d="M492.00,380.00 L492.00,65.00" stroke="#94a3b8" stroke-width="2"/>
+<path d="M82.00,290.00 L902.00,155.00" stroke="#a96017" stroke-width="2" stroke-dasharray="7 6"/>
+<path d="M82.00,380.00 L90.20,373.36 L98.40,366.93 L106.60,360.70 L114.80,354.68 L123.00,348.86 L131.20,343.23 L139.40,337.80 L147.60,332.54 L155.80,327.47 L164.00,322.58 L172.20,317.86 L180.40,313.31 L188.60,308.92 L196.80,304.69 L205.00,300.62 L213.20,296.70 L221.40,292.92 L229.60,289.29 L237.80,285.80 L246.00,282.44 L254.20,279.21 L262.40,276.11 L270.60,273.12 L278.80,270.25 L287.00,267.50 L295.20,264.85 L303.40,262.31 L311.60,259.87 L319.80,257.52 L328.00,255.26 L336.20,253.09 L344.40,251.00 L352.60,248.99 L360.80,247.05 L369.00,245.18 L377.20,243.38 L385.40,241.63 L393.60,239.94 L401.80,238.31 L410.00,236.72 L418.20,235.17 L426.40,233.67 L434.60,232.20 L442.80,230.76 L451.00,229.34 L459.20,227.95 L467.40,226.57 L475.60,225.21 L483.80,223.85 L492.00,222.50 L500.20,221.15 L508.40,219.79 L516.60,218.43 L524.80,217.05 L533.00,215.66 L541.20,214.24 L549.40,212.80 L557.60,211.33 L565.80,209.83 L574.00,208.28 L582.20,206.69 L590.40,205.06 L598.60,203.37 L606.80,201.62 L615.00,199.82 L623.20,197.95 L631.40,196.01 L639.60,194.00 L647.80,191.91 L656.00,189.74 L664.20,187.48 L672.40,185.13 L680.60,182.69 L688.80,180.15 L697.00,177.50 L705.20,174.75 L713.40,171.88 L721.60,168.89 L729.80,165.79 L738.00,162.56 L746.20,159.20 L754.40,155.71 L762.60,152.08 L770.80,148.30 L779.00,144.38 L787.20,140.31 L795.40,136.08 L803.60,131.69 L811.80,127.14 L820.00,122.42 L828.20,117.53 L836.40,112.46 L844.60,107.20 L852.80,101.77 L861.00,96.14 L869.20,90.32 L877.40,84.30 L885.60,78.07 L893.80,71.64 L902.00,65.00" fill="none" stroke="#162338" stroke-width="3"/>
+<circle cx="492.00" cy="222.50" r="5.5" fill="#c94048"/>
+<text x="235" y="308" text-anchor="middle" font-size="17" fill="#1e293b">凹向下：上升減慢</text>
+<text x="708" y="119" text-anchor="middle" font-size="17" fill="#1e293b">凹向上：上升加快</text>
+<text x="350" y="168" text-anchor="middle" font-size="18" fill="#a52b36">反曲點：二階導數變號</text>
+<path d="M364.00,178.00 L492.00,222.50" stroke="#c94048" stroke-width="2"/>
+<text x="490" y="443" text-anchor="middle" font-size="18" fill="#8d4b15">切線斜率為正，整條曲線都在上升</text>
+
+</g>
+</svg>

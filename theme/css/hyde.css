@@ -34,6 +34,11 @@
 html {
   font-family: "PT Sans", Helvetica, Arial, sans-serif;
 }
+
+/* Show taxonomy navigation on desktop only, preserving the mobile layout. */
+.sidebar-taxonomy {
+    display: none;
+}
 @media (min-width: 68em) {
   html {
     font-size: 14px;
@@ -294,4 +299,136 @@ a.sidebar-social-item.active:focus {
 .theme-base-0f .content a,
 .theme-base-0f .related-posts li a:hover {
   color: #8f5536;
+}
+
+/* Adapt the desktop layout to the viewport while keeping content left-aligned. */
+@media (min-width: 68em) {
+    html {
+        font-size: clamp(16px, calc(14px + 0.2vw), 20px);
+    }
+
+    body {
+        --sidebar-width: clamp(260px, 20vw, 360px);
+        --desktop-gutter: clamp(24px, 2vw, 64px);
+    }
+
+    .sidebar {
+        width: var(--sidebar-width);
+        padding: 40px 20px 28px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        font-size: 14px;
+    }
+
+    .sidebar-sticky {
+        position: static;
+        max-width: none;
+        padding: 0;
+    }
+
+    .sidebar-about h1 {
+        font-size: 32px;
+    }
+
+    .sidebar-about .profile-picture {
+        max-width: 80px;
+    }
+
+    .sidebar-about .lead {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .sidebar-languages {
+        margin: 12px 0 16px;
+        font-size: 14px;
+    }
+
+    .sidebar-social {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .sidebar-social-item {
+        margin: 0;
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .sidebar-taxonomy {
+        display: block;
+        max-width: 205px;
+        margin: 40px auto 0;
+    }
+
+    .sidebar-taxonomy h2 {
+        margin: 24px 0 12px;
+        color: #fff;
+        font-size: 18px;
+    }
+
+    .sidebar-categories ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .sidebar-categories a {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 12px;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .taxonomy-count {
+        opacity: 0.8;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .tag-cloud {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: baseline;
+        gap: 6px 10px;
+        line-height: 1.5;
+    }
+
+    .tag-cloud a {
+        max-width: 100%;
+        font-size: calc(12px + 12px * var(--tag-weight));
+        overflow-wrap: anywhere;
+    }
+
+    .sidebar-taxonomy [aria-current="page"] {
+        font-weight: bold;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .content.container {
+        width: calc((100% - var(--sidebar-width) - 2 * var(--desktop-gutter)) * 0.88);
+        max-width: none;
+        margin-left: calc(var(--sidebar-width) + var(--desktop-gutter));
+        margin-right: 0;
+        padding: 40px 0;
+        overflow-wrap: anywhere;
+        line-height: 1.7;
+    }
+
+    .content pre {
+        overflow-x: auto;
+        white-space: pre;
+        word-break: normal;
+        overflow-wrap: normal;
+    }
+
+    .content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        font-size: 0.85em;
+    }
 }

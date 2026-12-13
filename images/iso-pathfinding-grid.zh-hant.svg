@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-hant" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+<title id="title">畫面菱形與尋路子格</title>
+<rect width="960" height="480" fill="#fff"/>
+<g font-family="Arial, Microsoft JhengHei, Yu Gothic, Malgun Gothic, sans-serif" fill="#1e293b">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs><text x="480" y="36" text-anchor="middle" font-size="25" fill="#1e293b">畫面菱形與尋路子格</text>
+<text x="240" y="101" text-anchor="middle" font-size="19" fill="#1e293b">畫面上的等距菱形</text>
+<text x="712" y="101" text-anchor="middle" font-size="19" fill="#1e293b">邏輯尋路網格</text>
+<path d="M240.00,165.00 L390.00,240.00 L240.00,315.00 L90.00,240.00 Z" fill="#e6effa" stroke="#46628c" stroke-width="3"/>
+<path d="M240.00,165.00 L390.00,240.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M240.00,165.00 L90.00,240.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M165.00,202.50 L315.00,277.50" stroke="#8395b3" stroke-width="1"/>
+<path d="M315.00,202.50 L165.00,277.50" stroke="#8395b3" stroke-width="1"/>
+<path d="M90.00,240.00 L240.00,315.00" stroke="#8395b3" stroke-width="1"/>
+<path d="M390.00,240.00 L240.00,315.00" stroke="#8395b3" stroke-width="1"/>
+<text x="240" y="209" text-anchor="middle" font-size="16" fill="#1e293b">16 × 8</text>
+<text x="164" y="247" text-anchor="middle" font-size="16" fill="#1e293b">16 × 8</text>
+<text x="314" y="247" text-anchor="middle" font-size="16" fill="#1e293b">16 × 8</text>
+<text x="240" y="284" text-anchor="middle" font-size="16" fill="#1e293b">16 × 8</text>
+<path d="M590.00,123.00 L590.00,358.00" stroke="#95a3b8" stroke-width="1"/>
+<path d="M590.00,123.00 L825.00,123.00" stroke="#95a3b8" stroke-width="1"/>
+<path d="M637.00,123.00 L637.00,358.00" stroke="#95a3b8" stroke-width="1"/>
+<path d="M590.00,170.00 L825.00,170.00" stroke="#95a3b8" stroke-width="1"/>
+<path d="M684.00,123.00 L684.00,358.00" stroke="#95a3b8" stroke-width="1"/>
+<path d="M590.00,217.00 L825.00,217.00" stroke="#95a3b8" stroke-width="1"/>
+<path d="M731.00,123.00 L731.00,358.00" stroke="#95a3b8" stroke-width="1"/>
+<path d="M590.00,264.00 L825.00,264.00" stroke="#95a3b8" stroke-width="1"/>
+<path d="M778.00,123.00 L778.00,358.00" stroke="#95a3b8" stroke-width="1"/>
+<path d="M590.00,311.00 L825.00,311.00" stroke="#95a3b8" stroke-width="1"/>
+<path d="M825.00,123.00 L825.00,358.00" stroke="#95a3b8" stroke-width="1"/>
+<path d="M590.00,358.00 L825.00,358.00" stroke="#95a3b8" stroke-width="1"/>
+<rect x="684" y="217" width="47" height="47" fill="#f5c66a" stroke="#b2711e" stroke-width="2"/><path d="M707,240 L707,195" stroke="#b44d54" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M707,240 L752,195" stroke="#b44d54" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M707,240 L752,240" stroke="#b44d54" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M707,240 L752,285" stroke="#b44d54" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M707,240 L707,285" stroke="#b44d54" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M707,240 L662,285" stroke="#b44d54" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M707,240 L662,240" stroke="#b44d54" stroke-width="2.5" marker-end="url(#arrow)"/><path d="M707,240 L662,195" stroke="#b44d54" stroke-width="2.5" marker-end="url(#arrow)"/><text x="240" y="414" text-anchor="middle" font-size="17" fill="#1e293b">64 × 32 菱形由 2 × 2 個子格組成</text>
+<text x="712" y="414" text-anchor="middle" font-size="17" fill="#1e293b">矩形網格可用 8 鄰域尋路</text>
+
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-hant" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title">
+<title id="title">以遮罩修正局部遮擋</title>
+<rect width="960" height="480" fill="#fff"/>
+<g font-family="Arial, Microsoft JhengHei, Yu Gothic, Malgun Gothic, sans-serif" fill="#1e293b">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs><text x="480" y="36" text-anchor="middle" font-size="25" fill="#1e293b">以遮罩修正局部遮擋</text>
+<text x="243" y="105" text-anchor="middle" font-size="18" fill="#1e293b">步驟 1：先畫角色，再畫地塊</text>
+<path d="M243.00,217.00 L380.00,285.00 L243.00,353.00 L106.00,285.00 Z" fill="#dae6f0" stroke="#46628c" stroke-width="3"/>
+<rect x="231" y="222" width="24" height="42" fill="#91c8f1" stroke="#465d78" stroke-width="2"/><circle cx="243" cy="212" r="10" fill="#91c8f1" stroke="#465d78" stroke-width="2"/><path d="M243.00,217.00 L380.00,285.00 L243.00,353.00 L106.00,285.00 Z" fill="#9aa7b9" stroke="#46628c" stroke-width="3"/>
+<text x="243" y="404" text-anchor="middle" font-size="17" fill="#1e293b">角色下半身被完整地塊蓋住</text>
+<text x="719" y="105" text-anchor="middle" font-size="18" fill="#1e293b">步驟 2：用遮罩重畫</text>
+<path d="M719.00,217.00 L856.00,285.00 L719.00,353.00 L582.00,285.00 Z" fill="#dae6f0" stroke="#46628c" stroke-width="3"/>
+<rect x="707" y="222" width="24" height="42" fill="#91c8f1" stroke="#465d78" stroke-width="2"/><circle cx="719" cy="212" r="10" fill="#91c8f1" stroke="#465d78" stroke-width="2"/><path d="M582.00,285.00 L719.00,310.00 L856.00,285.00 L719.00,353.00 Z" fill="#b3d7bd" stroke="#4b7c66" stroke-width="3"/>
+<text x="719" y="404" text-anchor="middle" font-size="17" fill="#1e293b">只保留應該遮住角色的像素</text>
+
+</g>
+</svg>
