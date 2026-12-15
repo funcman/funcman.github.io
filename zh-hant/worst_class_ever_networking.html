@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="從《我帶過的最差一屆》看友盡遊戲的網路選型" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://funcman.me/zh-hant/worst_class_ever_networking.html" />
+				<link rel="alternate" hreflang="zh-CN" href="https://funcman.me/category/gamedev.html">
+				<link rel="alternate" hreflang="zh-Hant" href="https://funcman.me/zh-hant/category/gamedev.html">
+				<link rel="alternate" hreflang="ko" href="https://funcman.me/ko/category/gamedev.html">
+				<link rel="alternate" hreflang="ja" href="https://funcman.me/ja/category/gamedev.html">
+				<link rel="alternate" hreflang="en" href="https://funcman.me/en/category/gamedev.html">
+		<meta property="og:image" content="https://funcman.me/images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>從《我帶過的最差一屆》看友盡遊戲的網路選型 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="https://funcman.me/theme/css/poole.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/hyde.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/syntax.css" />
+		<script defer src="https://funcman.me/theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+<link href="https://funcman.me/zh-hant/rss.xml" type="application/atom+xml" rel="alternate" title="funcman's blog Atom Feed (zh-Hant)" />
+
+		<!-- Analytics -->
+<!-- GoatCounter analytics -->
+<script data-goatcounter="https://funcman.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="https://funcman.me/zh-hant/">
+					<img class="profile-picture" src="https://funcman.me/images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="https://funcman.me/worst_class_ever_networking.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="https://funcman.me/zh-hant/worst_class_ever_networking.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="https://funcman.me/ko/worst_class_ever_networking.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="https://funcman.me/ja/worst_class_ever_networking.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="https://funcman.me/en/worst_class_ever_networking.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+			<a class="sidebar-social-item" href="https://funcman.me/zh-hant/rss.xml" aria-label="RSS">
+				<i class="fa-solid fa-rss"></i>
+			</a>
+		</nav>
+<div class="sidebar-taxonomy">
+    <nav class="sidebar-categories" aria-labelledby="sidebar-categories-title">
+        <h2 id="sidebar-categories-title">分類</h2>
+        <ul>
+                <li>
+                    <a href="https://funcman.me/zh-hant/category/coding.html">
+                        <span>coding</span>
+                        <span class="taxonomy-count">11</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/zh-hant/category/gamedev.html" aria-current="page">
+                        <span>gamedev</span>
+                        <span class="taxonomy-count">18</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/zh-hant/category/mathematics.html">
+                        <span>mathematics</span>
+                        <span class="taxonomy-count">6</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/zh-hant/category/others.html">
+                        <span>others</span>
+                        <span class="taxonomy-count">10</span>
+                    </a>
+                </li>
+        </ul>
+    </nav>
+    <nav class="sidebar-tags" aria-labelledby="sidebar-tags-title">
+        <h2 id="sidebar-tags-title">標籤</h2>
+        <div class="tag-cloud">
+                <a href="https://funcman.me/zh-hant/tag/25d.html" style="--tag-weight: 0.0" title="2.5D (1)">2.5D</a>
+                <a href="https://funcman.me/zh-hant/tag/2dyin-qing.html" style="--tag-weight: 0.0" title="2D引擎 (1)">2D引擎</a>
+                <a href="https://funcman.me/zh-hant/tag/68000.html" style="--tag-weight: 0.0" title="68000 (1)">68000</a>
+                <a href="https://funcman.me/zh-hant/tag/blitter.html" style="--tag-weight: 0.143" title="Blitter (2)">Blitter</a>
+                <a href="https://funcman.me/zh-hant/tag/c.html" style="--tag-weight: 0.857" title="C++ (7)">C++</a>
+                <a href="https://funcman.me/zh-hant/tag/ch34x.html" style="--tag-weight: 0.0" title="CH34x (1)">CH34x</a>
+                <a href="https://funcman.me/zh-hant/tag/cpm.html" style="--tag-weight: 0.0" title="CP/M (1)">CP/M</a>
+                <a href="https://funcman.me/zh-hant/tag/cpu.html" style="--tag-weight: 0.0" title="CPU (1)">CPU</a>
+                <a href="https://funcman.me/zh-hant/tag/crtc.html" style="--tag-weight: 0.0" title="CRTC (1)">CRTC</a>
+                <a href="https://funcman.me/zh-hant/tag/debug.html" style="--tag-weight: 0.143" title="Debug (2)">Debug</a>
+                <a href="https://funcman.me/zh-hant/tag/directdraw.html" style="--tag-weight: 0.0" title="DirectDraw (1)">DirectDraw</a>
+                <a href="https://funcman.me/zh-hant/tag/docker.html" style="--tag-weight: 0.0" title="Docker (1)">Docker</a>
+                <a href="https://funcman.me/zh-hant/tag/dos.html" style="--tag-weight: 0.0" title="DOS (1)">DOS</a>
+                <a href="https://funcman.me/zh-hant/tag/fc.html" style="--tag-weight: 0.286" title="FC (3)">FC</a>
+                <a href="https://funcman.me/zh-hant/tag/fpga.html" style="--tag-weight: 0.0" title="FPGA (1)">FPGA</a>
+                <a href="https://funcman.me/zh-hant/tag/friendslop.html" style="--tag-weight: 0.143" title="Friendslop (2)">Friendslop</a>
+                <a href="https://funcman.me/zh-hant/tag/git.html" style="--tag-weight: 0.0" title="Git (1)">Git</a>
+                <a href="https://funcman.me/zh-hant/tag/gitlab.html" style="--tag-weight: 0.0" title="GitLab (1)">GitLab</a>
+                <a href="https://funcman.me/zh-hant/tag/gpu.html" style="--tag-weight: 0.143" title="GPU (2)">GPU</a>
+                <a href="https://funcman.me/zh-hant/tag/healthkit.html" style="--tag-weight: 0.0" title="HealthKit (1)">HealthKit</a>
+                <a href="https://funcman.me/zh-hant/tag/irq.html" style="--tag-weight: 0.0" title="IRQ (1)">IRQ</a>
+                <a href="https://funcman.me/zh-hant/tag/isometric.html" style="--tag-weight: 0.0" title="Isometric (1)">Isometric</a>
+                <a href="https://funcman.me/zh-hant/tag/jekyll.html" style="--tag-weight: 0.0" title="Jekyll (1)">Jekyll</a>
+                <a href="https://funcman.me/zh-hant/tag/linux.html" style="--tag-weight: 0.0" title="Linux (1)">Linux</a>
+                <a href="https://funcman.me/zh-hant/tag/llm.html" style="--tag-weight: 0.0" title="LLM (1)">LLM</a>
+                <a href="https://funcman.me/zh-hant/tag/mapper.html" style="--tag-weight: 0.143" title="Mapper (2)">Mapper</a>
+                <a href="https://funcman.me/zh-hant/tag/md.html" style="--tag-weight: 0.0" title="MD (1)">MD</a>
+                <a href="https://funcman.me/zh-hant/tag/mirror.html" style="--tag-weight: 0.0" title="Mirror (1)">Mirror</a>
+                <a href="https://funcman.me/zh-hant/tag/mmc3.html" style="--tag-weight: 0.143" title="MMC3 (2)">MMC3</a>
+                <a href="https://funcman.me/zh-hant/tag/nakama.html" style="--tag-weight: 0.0" title="Nakama (1)">Nakama</a>
+                <a href="https://funcman.me/zh-hant/tag/nes.html" style="--tag-weight: 0.286" title="NES (3)">NES</a>
+                <a href="https://funcman.me/zh-hant/tag/octree.html" style="--tag-weight: 0.0" title="Octree (1)">Octree</a>
+                <a href="https://funcman.me/zh-hant/tag/osx-el-capitan.html" style="--tag-weight: 0.0" title="OSX El Capitan (1)">OSX El Capitan</a>
+                <a href="https://funcman.me/zh-hant/tag/p2p.html" style="--tag-weight: 0.0" title="P2P (1)">P2P</a>
+                <a href="https://funcman.me/zh-hant/tag/pelican.html" style="--tag-weight: 0.143" title="Pelican (2)">Pelican</a>
+                <a href="https://funcman.me/zh-hant/tag/photon.html" style="--tag-weight: 0.143" title="Photon (2)">Photon</a>
+                <a href="https://funcman.me/zh-hant/tag/ppu.html" style="--tag-weight: 0.143" title="PPU (2)">PPU</a>
+                <a href="https://funcman.me/zh-hant/tag/rle.html" style="--tag-weight: 0.0" title="RLE (1)">RLE</a>
+                <a href="https://funcman.me/zh-hant/tag/ruby.html" style="--tag-weight: 0.0" title="Ruby (1)">Ruby</a>
+                <a href="https://funcman.me/zh-hant/tag/shaderlab.html" style="--tag-weight: 0.0" title="ShaderLab (1)">ShaderLab</a>
+                <a href="https://funcman.me/zh-hant/tag/steamworks.html" style="--tag-weight: 0.143" title="Steamworks (2)">Steamworks</a>
+                <a href="https://funcman.me/zh-hant/tag/stl.html" style="--tag-weight: 0.0" title="STL (1)">STL</a>
+                <a href="https://funcman.me/zh-hant/tag/unity.html" style="--tag-weight: 0.143" title="Unity (2)">Unity</a>
+                <a href="https://funcman.me/zh-hant/tag/uos.html" style="--tag-weight: 0.0" title="UOS (1)">UOS</a>
+                <a href="https://funcman.me/zh-hant/tag/vdp.html" style="--tag-weight: 0.143" title="VDP (2)">VDP</a>
+                <a href="https://funcman.me/zh-hant/tag/win32.html" style="--tag-weight: 0.0" title="Win32 (1)">Win32</a>
+                <a href="https://funcman.me/zh-hant/tag/windows.html" style="--tag-weight: 0.286" title="Windows (3)">Windows</a>
+                <a href="https://funcman.me/zh-hant/tag/san-guo.html" style="--tag-weight: 0.0" title="三國 (1)">三國</a>
+                <a href="https://funcman.me/zh-hant/tag/zhong-hua-xue-xi-ji.html" style="--tag-weight: 0.0" title="中華學習機 (1)">中華學習機</a>
+                <a href="https://funcman.me/zh-hant/tag/chuan-lie-bu.html" style="--tag-weight: 0.0" title="串列埠 (1)">串列埠</a>
+                <a href="https://funcman.me/zh-hant/tag/ren-gong-zhi-hui.html" style="--tag-weight: 0.429" title="人工智慧 (4)">人工智慧</a>
+                <a href="https://funcman.me/zh-hant/tag/ren-ji-xie-zuo.html" style="--tag-weight: 0.0" title="人機協作 (1)">人機協作</a>
+                <a href="https://funcman.me/zh-hant/tag/jie-mian.html" style="--tag-weight: 0.0" title="介面 (1)">介面</a>
+                <a href="https://funcman.me/zh-hant/tag/tu-han-shi.html" style="--tag-weight: 0.0" title="凸函式 (1)">凸函式</a>
+                <a href="https://funcman.me/zh-hant/tag/dong-wu-bao-hu.html" style="--tag-weight: 0.0" title="動物保護 (1)">動物保護</a>
+                <a href="https://funcman.me/zh-hant/tag/you-jin-you-xi.html" style="--tag-weight: 0.143" title="友盡遊戲 (2)">友盡遊戲</a>
+                <a href="https://funcman.me/zh-hant/tag/he-fei.html" style="--tag-weight: 0.0" title="合肥 (1)">合肥</a>
+                <a href="https://funcman.me/zh-hant/tag/shang-ye-ce-lue.html" style="--tag-weight: 0.0" title="商業策略 (1)">商業策略</a>
+                <a href="https://funcman.me/zh-hant/tag/guo-chan-you-xi.html" style="--tag-weight: 0.143" title="國產遊戲 (2)">國產遊戲</a>
+                <a href="https://funcman.me/zh-hant/tag/da-zhong-ruan-ti.html" style="--tag-weight: 0.0" title="大眾軟體 (1)">大眾軟體</a>
+                <a href="https://funcman.me/zh-hant/tag/da-yu-yan-mo-xing.html" style="--tag-weight: 0.0" title="大語言模型 (1)">大語言模型</a>
+                <a href="https://funcman.me/zh-hant/tag/tian-dao.html" style="--tag-weight: 0.0" title="天道 (1)">天道</a>
+                <a href="https://funcman.me/zh-hant/tag/xue-xi.html" style="--tag-weight: 0.0" title="學習 (1)">學習</a>
+                <a href="https://funcman.me/zh-hant/tag/xue-xi-ji.html" style="--tag-weight: 0.0" title="學習機 (1)">學習機</a>
+                <a href="https://funcman.me/zh-hant/tag/an-zhuang.html" style="--tag-weight: 0.0" title="安裝 (1)">安裝</a>
+                <a href="https://funcman.me/zh-hant/tag/rong-qi.html" style="--tag-weight: 0.0" title="容器 (1)">容器</a>
+                <a href="https://funcman.me/zh-hant/tag/feng-zhuang.html" style="--tag-weight: 0.0" title="封裝 (1)">封裝</a>
+                <a href="https://funcman.me/zh-hant/tag/xun-lu.html" style="--tag-weight: 0.0" title="尋路 (1)">尋路</a>
+                <a href="https://funcman.me/zh-hant/tag/jiu-ye.html" style="--tag-weight: 0.0" title="就業 (1)">就業</a>
+                <a href="https://funcman.me/zh-hant/tag/fu-gu.html" style="--tag-weight: 0.0" title="復古 (1)">復古</a>
+                <a href="https://funcman.me/zh-hant/tag/gan-zhi-ji.html" style="--tag-weight: 0.143" title="感知機 (2)">感知機</a>
+                <a href="https://funcman.me/zh-hant/tag/ji-shu-huan-xiang.html" style="--tag-weight: 0.0" title="技術幻想 (1)">技術幻想</a>
+                <a href="https://funcman.me/zh-hant/tag/ji-shu-yu-she-hui.html" style="--tag-weight: 0.0" title="技術與社會 (1)">技術與社會</a>
+                <a href="https://funcman.me/zh-hant/tag/ji-shu-xuan-xing.html" style="--tag-weight: 0.0" title="技術選型 (1)">技術選型</a>
+                <a href="https://funcman.me/zh-hant/tag/guai-dian.html" style="--tag-weight: 0.0" title="拐點 (1)">拐點</a>
+                <a href="https://funcman.me/zh-hant/tag/zhi-biao.html" style="--tag-weight: 0.0" title="指標 (1)">指標</a>
+                <a href="https://funcman.me/zh-hant/tag/kong-zhi-tai.html" style="--tag-weight: 0.0" title="控制檯 (1)">控制檯</a>
+                <a href="https://funcman.me/zh-hant/tag/zheng-zhi-zheng-que.html" style="--tag-weight: 0.0" title="政治正確 (1)">政治正確</a>
+                <a href="https://funcman.me/zh-hant/tag/shu-xue.html" style="--tag-weight: 0.857" title="數學 (7)">數學</a>
+                <a href="https://funcman.me/zh-hant/tag/shu-xue-shu-yu.html" style="--tag-weight: 0.0" title="數學術語 (1)">數學術語</a>
+                <a href="https://funcman.me/zh-hant/tag/shu-xue-yu-yan.html" style="--tag-weight: 0.0" title="數學語言 (1)">數學語言</a>
+                <a href="https://funcman.me/zh-hant/tag/xing-ji-zheng-ba.html" style="--tag-weight: 0.0" title="星際爭霸 (1)">星際爭霸</a>
+                <a href="https://funcman.me/zh-hant/tag/jing-pian.html" style="--tag-weight: 0.286" title="晶片 (3)">晶片</a>
+                <a href="https://funcman.me/zh-hant/tag/zui-jia-hua.html" style="--tag-weight: 0.0" title="最佳化 (1)">最佳化</a>
+                <a href="https://funcman.me/zh-hant/tag/you-li-shu.html" style="--tag-weight: 0.0" title="有理數 (1)">有理數</a>
+                <a href="https://funcman.me/zh-hant/tag/mo-ni.html" style="--tag-weight: 0.0" title="模擬 (1)">模擬</a>
+                <a href="https://funcman.me/zh-hant/tag/ji-qi-xue-xi.html" style="--tag-weight: 0.0" title="機器學習 (1)">機器學習</a>
+                <a href="https://funcman.me/zh-hant/tag/qiu-he-gong-shi.html" style="--tag-weight: 0.0" title="求和公式 (1)">求和公式</a>
+                <a href="https://funcman.me/zh-hant/tag/shen-du-pai-xu.html" style="--tag-weight: 0.0" title="深度排序 (1)">深度排序</a>
+                <a href="https://funcman.me/zh-hant/tag/han-hua.html" style="--tag-weight: 0.0" title="漢化 (1)">漢化</a>
+                <a href="https://funcman.me/zh-hant/tag/du-li-you-xi.html" style="--tag-weight: 0.286" title="獨立遊戲 (3)">獨立遊戲</a>
+                <a href="https://funcman.me/zh-hant/tag/sheng-huo.html" style="--tag-weight: 0.0" title="生活 (1)">生活</a>
+                <a href="https://funcman.me/zh-hant/tag/chan-ye-fen-xi.html" style="--tag-weight: 0.0" title="產業分析 (1)">產業分析</a>
+                <a href="https://funcman.me/zh-hant/tag/hua-jia-yan-suan-fa.html" style="--tag-weight: 0.0" title="畫家演算法 (1)">畫家演算法</a>
+                <a href="https://funcman.me/zh-hant/tag/shui-mian.html" style="--tag-weight: 0.0" title="睡眠 (1)">睡眠</a>
+                <a href="https://funcman.me/zh-hant/tag/zhi-shi-tu-pu.html" style="--tag-weight: 0.0" title="知識圖譜 (1)">知識圖譜</a>
+                <a href="https://funcman.me/zh-hant/tag/ai-ren-yao-sai.html" style="--tag-weight: 0.0" title="矮人要塞 (1)">矮人要塞</a>
+                <a href="https://funcman.me/zh-hant/tag/shen-jing-wang-lu.html" style="--tag-weight: 0.143" title="神經網路 (2)">神經網路</a>
+                <a href="https://funcman.me/zh-hant/tag/cheng-shi-she-ji-huan-jing.html" style="--tag-weight: 0.143" title="程式設計環境 (2)">程式設計環境</a>
+                <a href="https://funcman.me/zh-hant/tag/cheng-shi-she-ji-feng-ge.html" style="--tag-weight: 0.0" title="程式設計風格 (1)">程式設計風格</a>
+                <a href="https://funcman.me/zh-hant/tag/cheng-shi-yu-yan.html" style="--tag-weight: 0.0" title="程式語言 (1)">程式語言</a>
+                <a href="https://funcman.me/zh-hant/tag/fu-hao-zhu-yi.html" style="--tag-weight: 0.0" title="符號主義 (1)">符號主義</a>
+                <a href="https://funcman.me/zh-hant/tag/bi-ji.html" style="--tag-weight: 0.429" title="筆記 (4)">筆記</a>
+                <a href="https://funcman.me/zh-hant/tag/ji-lu-pian.html" style="--tag-weight: 0.0" title="紀錄片 (1)">紀錄片</a>
+                <a href="https://funcman.me/zh-hant/tag/hong-bai-ji.html" style="--tag-weight: 0.286" title="紅白機 (3)">紅白機</a>
+                <a href="https://funcman.me/zh-hant/tag/wang-lu-jia-gou.html" style="--tag-weight: 0.143" title="網路架構 (2)">網路架構</a>
+                <a href="https://funcman.me/zh-hant/tag/xian-xing-dai-shu.html" style="--tag-weight: 0.0" title="線性代數 (1)">線性代數</a>
+                <a href="https://funcman.me/zh-hant/tag/kao-zheng.html" style="--tag-weight: 0.0" title="考證 (1)">考證</a>
+                <a href="https://funcman.me/zh-hant/tag/zhi-ye.html" style="--tag-weight: 0.0" title="職業 (1)">職業</a>
+                <a href="https://funcman.me/zh-hant/tag/bei-dan-ci.html" style="--tag-weight: 0.0" title="背單詞 (1)">背單詞</a>
+                <a href="https://funcman.me/zh-hant/tag/ai-wei-wei.html" style="--tag-weight: 0.0" title="艾未未 (1)">艾未未</a>
+                <a href="https://funcman.me/zh-hant/tag/ying-yu.html" style="--tag-weight: 0.0" title="英語 (1)">英語</a>
+                <a href="https://funcman.me/zh-hant/tag/yi-shu.html" style="--tag-weight: 0.0" title="藝術 (1)">藝術</a>
+                <a href="https://funcman.me/zh-hant/tag/pin-guo-jian-kang.html" style="--tag-weight: 0.0" title="蘋果健康 (1)">蘋果健康</a>
+                <a href="https://funcman.me/zh-hant/tag/xie-shi.html" style="--tag-weight: 0.0" title="血獅 (1)">血獅</a>
+                <a href="https://funcman.me/zh-hant/tag/ji-yi-ti-guan-li.html" style="--tag-weight: 0.0" title="記憶體管理 (1)">記憶體管理</a>
+                <a href="https://funcman.me/zh-hant/tag/diao-se-pan.html" style="--tag-weight: 0.0" title="調色盤 (1)">調色盤</a>
+                <a href="https://funcman.me/zh-hant/tag/you-xi-shi.html" style="--tag-weight: 0.143" title="遊戲史 (2)">遊戲史</a>
+                <a href="https://funcman.me/zh-hant/tag/you-xi-yin-qing.html" style="--tag-weight: 0.143" title="遊戲引擎 (2)">遊戲引擎</a>
+                <a href="https://funcman.me/zh-hant/tag/you-xi-xing-ye.html" style="--tag-weight: 0.143" title="遊戲行業 (2)">遊戲行業</a>
+                <a href="https://funcman.me/zh-hant/tag/you-xi-kai-fa.html" style="--tag-weight: 0.429" title="遊戲開發 (4)">遊戲開發</a>
+                <a href="https://funcman.me/zh-hant/tag/yao-yuan-de-jiu-shi-zhu.html" style="--tag-weight: 0.0" title="遙遠的救世主 (1)">遙遠的救世主</a>
+                <a href="https://funcman.me/zh-hant/tag/zhe-bi.html" style="--tag-weight: 0.0" title="遮蔽 (1)">遮蔽</a>
+                <a href="https://funcman.me/zh-hant/tag/bu-luo-ge.html" style="--tag-weight: 0.429" title="部落格 (4)">部落格</a>
+                <a href="https://funcman.me/zh-hant/tag/liang-ci.html" style="--tag-weight: 0.0" title="量詞 (1)">量詞</a>
+                <a href="https://funcman.me/zh-hant/tag/jin-rong.html" style="--tag-weight: 0.0" title="金融 (1)">金融</a>
+                <a href="https://funcman.me/zh-hant/tag/jin-guan-tao.html" style="--tag-weight: 0.0" title="金觀濤 (1)">金觀濤</a>
+                <a href="https://funcman.me/zh-hant/tag/sui-bi.html" style="--tag-weight: 1.0" title="隨筆 (8)">隨筆</a>
+                <a href="https://funcman.me/zh-hant/tag/dian-ying.html" style="--tag-weight: 0.0" title="電影 (1)">電影</a>
+                <a href="https://funcman.me/zh-hant/tag/mian-shi.html" style="--tag-weight: 0.0" title="面試 (1)">面試</a>
+                <a href="https://funcman.me/zh-hant/tag/yan-se-liang-hua.html" style="--tag-weight: 0.0" title="顏色量化 (1)">顏色量化</a>
+        </div>
+    </nav>
+</div>	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">從《我帶過的最差一屆》看友盡遊戲的網路選型</h1>
+	<time class="post-date" datetime="2026-12-11">2026年12月11日 星期五</time>
+	<p>快十年前，我們也用過 Photon。做的是個有點像 MOBA 的手遊。說得更準確一點，是個複雜些的 .io 遊戲，兩支小隊湊到一塊兒打近戰。</p>
+<p>我們當時想做影子追隨式的影格同步（Timewarp Lockstep）。Photon Server 自己搭，乾的活很簡單，收齊操作影格，再發給房裡的人。打起來以後，碰沒碰上，各臺手機自己算。</p>
+<p>有一陣子我們光查記憶體洩漏就查了很久。影格校驗工具寫到一半，負責的人也離開了。碰撞還得自己寫。不同手機平臺的浮點結果差一點，可能一臺算撞上了，另一臺算沒撞上。下一影格再從各自的位置往下算，差距就能越滾越大。我們得自己做一套基本的定點數碰撞，才能讓這些判定在各端算得一樣。</p>
+<p>這套方案最後沒做成。</p>
+<p>最近我又在一個完全不同的專案裡見到了 Photon 的名字。我和《我帶過的最差一屆》的開發者在同一座城市，最早是在 Godot Meetup @ Hefei 2026 的群裡知道他們。寫完<a href="./friendslop_game_tech_selection.html">《友盡遊戲的設計與技術選型》</a>之後，我想看看，同樣是小房間連線，一款讓老師從幾十名 NPC 裡找出真人學生的遊戲，會把這些工作交給誰。於是我裝了《我帶過的最差一屆》和頑核社更早的《胡鬧趕鴨》，想看看同一個團隊做合作和對抗遊戲時，連線方案有哪些異同。</p>
+<h2>對局在房主電腦上，還要擴充什麼？</h2>
+<p>《最差一屆》的試玩版上線後，連線很快遇到了容量問題。據遊戲葡萄報導，團隊最初準備的容量大約是同時線上一千多人，首日就被擠滿。他們提前準備了備用方案，第二天下午把容量提到了三萬人，之後仍有玩家遇到斷線和連不上的問題。10 月 16 日的 Demo 0.1.6 公告也確實提到了擴容，另外還修了進房後聽不到語音和進房失敗時錯誤碼不準確的問題。<a href="https://www.sohu.com/a/1101201110_204824">遊戲葡萄訪談</a> · <a href="https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=5175310&amp;count=50&amp;format=json">Steam 試玩版公告記錄</a></p>
+<p>也是在 10 月 16 日，SteamDB 收錄的 Demo Build 25981980 檔案變更裡，Photon Fusion 相關程式集被移除，Mirror 和 UOS Relay 相關元件被加入。這個時間點值得記下來。公告交代了當時正在處理的問題，檔案記錄給出了元件更替的線索。遷移原因、擴充的項目以及兩件事有沒有直接關係，公開資料裡都沒交代。我們當年用的則是自建 Photon Server，和這裡 Demo 包裡的 Fusion 是兩個產品，單憑 Photon 這個名字還原不了試玩版的架構。<a href="https://steamdb.info/patchnotes/25981980/">SteamDB 構建檔案變更</a></p>
+<p>到了正式版，我檢查的是 Windows Steam Build <code>27248509</code>。這個包裡的 <code>NetManager</code> 會在建房玩家的行程中啟動 Mirror 的伺服器端，<code>StudentNPCManager</code> 則把 NPC 生成和部分座位分配放在房主執行，再向其他玩家廣播相關狀態。於是前面說的擴容就有意思了：<strong>玩家房主可以承擔一局遊戲的邏輯，遊戲照樣需要後端容量。</strong> 房間列表有請求量，中繼有會話數和頻寬，語音也可能有自己的服務。報導裡的三萬人是團隊當時描述的容量，具體增加的是哪一項，仍得問開發者。</p>
+<h2>點了 Steam 邀請，包往哪兒發？</h2>
+<p>兩款正式版都是 Unity 2022.3 + Mono，用 Mirror 做網路訊息和狀態同步。下表裡的路徑來自建房、加入與傳輸初始化程式碼。它們說明這些版本實現了哪些路徑，實際一局選到哪條還得看執行情況。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>《胡鬧趕鴨》Build <code>23904456</code></th>
+<th>《我帶過的最差一屆》Build <code>27248509</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>區域網</td>
+<td>Mirror 的 KCP Transport</td>
+<td>Mirror 的 KCP Transport</td>
+</tr>
+<tr>
+<td>Steam 對局</td>
+<td>FizzySteamworks，啟用新版 Steam Networking，允許 Steam Relay</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>其他線上對局</td>
+<td>UOS Relay、Unity Gaming Services（UGS）Relay</td>
+<td>UOS Relay、Edgegap Relay</td>
+</tr>
+<tr>
+<td>房間與邀請</td>
+<td>Steam 好友大廳可以傳遞加入碼，走 UOS 或 UGS 時也有建立 Steam 大廳的路徑</td>
+<td>Steam 路徑有自己的大廳資料，UOS、Edgegap 各有建房和加入流程</td>
+</tr>
+</tbody>
+</table>
+<p>《胡鬧趕鴨》可以先在 UOS 建房，再把加入碼寫進 Steam 大廳。朋友點了 Steam 邀請，遊戲就去大廳取碼，拿著碼連 UOS。玩家這邊只點了一下，背後是 Steam 負責把朋友帶到門口，UOS 轉發對局資料，房主的電腦跑遊戲。<a href="https://partner.steamgames.com/doc/features/multiplayer">Steam 多人遊戲文件</a> · <a href="https://uos.unity.cn/docs/sync/relay-mirror.html">UOS 的 Mirror 接入文件</a></p>
+<p>《胡鬧趕鴨》還有一套協作選路。房主可以收集已經連進來的玩家對 Steam 和 UOS 的延遲樣本，第一輪沒選出合適線路時，再收集 UGS 的區域探測結果。程式碼實現了從 Steam 換到 UOS 或 UGS 的流程。房主通知客戶端新的房間資訊，隨後重建連線，其他玩家重新進房。Steam 的 V1.0.1 公告也確認多人介面增加了伺服器切換入口，公告沒有細說自動選路的觸發條件。<a href="https://steamcommunity.com/app/4181370/allnews/">《胡鬧趕鴨》Steam 更新公告</a></p>
+<p>《最差一屆》的 Edgegap 分支走的是另一種組合。先通過服務建立中繼會話，再由玩家房主啟動本機伺服器端，用 Edgegap 的 KCP 傳輸接過去，外面還有一層 DTLS。某些建房失敗的情況下，程式碼會嘗試切回 Steam 建立房間。這裡 Edgegap 提供的是中繼，執行教室邏輯的仍是玩家電腦。<a href="https://mirror-networking.gitbook.io/docs/manual/transports/edgegap-transports/edgegap-relay">Mirror 的 Edgegap Relay 文件</a></p>
+<p>這兩款遊戲讓我想把上一篇提到的「連線成功率」拆得更細一點。一個人能建房，朋友能靠邀請找到房，所有人都能連進去，進去以後還能順順當當地開一局，每一步都可能掉人。只看房主的測速結果，甚至看不出房裡最遠的朋友連得怎麼樣。《胡鬧趕鴨》收集多人的探測資料，至少把這個問題落實到了程式碼裡。至於切換之後是不是真的更順，需要讓兩端在不同網路下跑過才知道。</p>
+<p>換我做，我會先把幾個人坐在一起的面聯場景跑順，先看大家能不能方便地開房、進房，手感和節奏在這個條件下怎麼樣。線上也得同時考慮能不能連上、連上以後玩得順不順。新品節前如果只能優先測三項，我會選<strong>列表、進房、中繼</strong>。分別看高峰時房間列表刷不刷得出來、集中進房時有多少請求能成功，以及人進齊以後中繼的會話數和頻寬能不能撐住。</p>
+<h2>鴨子聽的是你，隊友聽的也是你</h2>
+<p>《胡鬧趕鴨》的麥克風走兩條鏈路。一條是玩家之間的通話，Dissonance 的 Mirror 介面卡把語音包交給 Mirror 的傳輸層，程式碼裡有可靠和不可靠兩個通道。另一條是玩法輸入。安裝包裡有 Vosk 和 Sherpa-ONNX 的識別路徑，也有獨立的聲音事件訊息。對趕鴨子來說，隊友能不能聽清你在說什麼，和遊戲能不能及時響應你發出的聲音，是兩件可以分別出問題的事。<a href="https://store.steampowered.com/app/4181370/Quack_Quack_Up/">《胡鬧趕鴨》Steam 商店頁</a> · <a href="https://placeholder-software.co.uk/Dissonance/docs/Basics/Choosing-A-Network.html">Dissonance 網路選型文件</a></p>
+<p>《最差一屆》的實現則會根據對局路徑選語音後端。檢查的正式版裡，<code>VoiceManager.PrepareSession</code> 對 UOS 房間選用遊密（YouMeTalk），使用房間和使用者標識建立語音會話，其餘分支選用 Dissonance。這樣，即使知道遊戲狀態走 UOS Relay，也得另查語音。正式版 V1.1.0 公告提到了語音傳輸、降噪和偶發無法通話的修復，具體哪一版開始這麼分流，還需要舊版本或開發者資料。<a href="https://steamcommunity.com/app/5175310/allnews/?l=schinese">《最差一屆》Steam 更新公告</a></p>
+<p>真只能保一個，我會先保喊得動鴨子。聽你喊了多大聲這件事，本機就能做，連線時發個事件或者結果就行。隊友聊天還有別的軟體能頂上。我自己做的話，也儘量讓玩家喊一嗓子就能玩。要是還得說對一句話，就得看玩家說什麼語言、識別出來沒有了。</p>
+<p>上一篇說過「TCP/WebSocket 都夠」。現在我會給這句話加上條件。對於節奏寬鬆的合作玩法，一條簡單可靠的傳輸可以先把遊戲做起來。可即時語音有自己的時限，連續位置更新也會迅速過時，抓捕結果和開局指令又需要可靠送達。應該按資料的性質選通道。接入現成 KCP Transport，和為了 KCP 去維護一套伺服器框架的分支，工程成本也完全不同。</p>
+<h2>粉筆打沒打中，誰說了算？</h2>
+<p>從訊息裡可以認出這套做法是<strong>狀態同步</strong>。玩家客戶端會提交角色身體和頭部的姿態，房主處理後再向其他客戶端轉發狀態。接收端應用的是位置、旋轉等資料。NPC 則由房主生成，身體和頭部的姿態還會按接收者的遠近分檔傳送。這裡能看到房主對 NPC 的權威，也能看到玩家客戶端有自己的區域性模擬。這和我們當年廣播操作影格、由各端用操作推進模擬的方式不同。</p>
+<p>今天再用 Unity 做那個 3D 近戰遊戲，我會走狀態同步。按下攻擊，本地先把揮刀動畫播了。到底打沒打中、打中以後人在哪兒，權威端算完再發下來。玩家按下去就能看到動作，幾臺手機也用不著把整場碰撞各算一遍。</p>
+<p>從趕鴨子換到師生對抗，同樣是幾個人一間房，網路表現開始影響玩家手裡有多少資訊。鴨群偶爾挪一下可能只是好笑，學生如果總在老師轉頭時多滑半步，就可能露餡。這裡說的是設計風險，我還沒有在本作裡實測到這種現象。更直接的驗證方法是交換房主和老師角色，雙方錄影對比同一個動作，再做一次房主退出和普通玩家退出。這樣才有機會看清，觀察到的差別來自玩法角色、房主時延，還是斷線後的狀態處理。V1.1.0 修過房主退出後其他玩家無法正常離房的問題，公告沒有說明原對局能否遷移。<a href="https://steamcommunity.com/app/5175310/allnews/?l=schinese">《最差一屆》V1.1.0 更新公告</a></p>
+<p>權威判定首先是為了讓大家認同同一個對局結果。至於反作弊本身，我會把投入集中在經濟系統。如果有貨幣、物品或持久獎勵，它們的發放和變更應由伺服器端校驗。局內玩法我不會往重反作弊上投太多。我預判 AI 輔助外掛會越來越普遍，對這類短局派對遊戲，我不太看好繼續加碼的收益。這是我自己的投入取捨，《最差一屆》具體做了哪些檢查，本文沒有實測。</p>
+<p>至於房主遷移，我願意讓大家重開一局。要把這節課接著上，新房主得接過教室裡幾十個 NPC、道具和當前規則狀態，交接到一半還可能再掉一個人。這點工期我寧願拿去修進房，讓大家趕緊開下一局。</p>
+<p>當年在我們那個專案裡，Photon Server 把影格發下去，最難的活還在每臺手機上。《最差一屆》把教室交給房主跑，試玩人一多，一樣得擴伺服器。下次有人問我選 Photon 還是 Mirror，我大概會先問他三個問題。誰算這一局？朋友怎麼進來？試玩的人一下子多了十倍，哪兒會先堵？</p>
+<p>本文的實現細節來自上述兩個 Windows 正式版的靜態檢查。預設線路、切換成功率、房主退出後的恢復行為和各線路的語音表現，尚未做雙機連線驗證。</p>
+</div>
+		</div>
+	</body>
+</html>

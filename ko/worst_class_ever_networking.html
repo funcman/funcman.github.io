@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="Worst Class Ever로 보는 프렌즈롭 게임의 네트워크 선택" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://funcman.me/ko/worst_class_ever_networking.html" />
+				<link rel="alternate" hreflang="zh-CN" href="https://funcman.me/category/gamedev.html">
+				<link rel="alternate" hreflang="zh-Hant" href="https://funcman.me/zh-hant/category/gamedev.html">
+				<link rel="alternate" hreflang="ko" href="https://funcman.me/ko/category/gamedev.html">
+				<link rel="alternate" hreflang="ja" href="https://funcman.me/ja/category/gamedev.html">
+				<link rel="alternate" hreflang="en" href="https://funcman.me/en/category/gamedev.html">
+		<meta property="og:image" content="https://funcman.me/images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>Worst Class Ever로 보는 프렌즈롭 게임의 네트워크 선택 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="https://funcman.me/theme/css/poole.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/hyde.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/syntax.css" />
+		<script defer src="https://funcman.me/theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+<link href="https://funcman.me/ko/rss.xml" type="application/atom+xml" rel="alternate" title="funcman's blog Atom Feed (ko)" />
+
+		<!-- Analytics -->
+<!-- GoatCounter analytics -->
+<script data-goatcounter="https://funcman.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="https://funcman.me/ko/">
+					<img class="profile-picture" src="https://funcman.me/images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="https://funcman.me/worst_class_ever_networking.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="https://funcman.me/zh-hant/worst_class_ever_networking.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="https://funcman.me/ko/worst_class_ever_networking.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="https://funcman.me/ja/worst_class_ever_networking.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="https://funcman.me/en/worst_class_ever_networking.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+			<a class="sidebar-social-item" href="https://funcman.me/ko/rss.xml" aria-label="RSS">
+				<i class="fa-solid fa-rss"></i>
+			</a>
+		</nav>
+<div class="sidebar-taxonomy">
+    <nav class="sidebar-categories" aria-labelledby="sidebar-categories-title">
+        <h2 id="sidebar-categories-title">카테고리</h2>
+        <ul>
+                <li>
+                    <a href="https://funcman.me/ko/category/coding.html">
+                        <span>coding</span>
+                        <span class="taxonomy-count">11</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/ko/category/gamedev.html" aria-current="page">
+                        <span>gamedev</span>
+                        <span class="taxonomy-count">18</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/ko/category/mathematics.html">
+                        <span>mathematics</span>
+                        <span class="taxonomy-count">6</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/ko/category/others.html">
+                        <span>others</span>
+                        <span class="taxonomy-count">10</span>
+                    </a>
+                </li>
+        </ul>
+    </nav>
+    <nav class="sidebar-tags" aria-labelledby="sidebar-tags-title">
+        <h2 id="sidebar-tags-title">태그</h2>
+        <div class="tag-cloud">
+                <a href="https://funcman.me/ko/tag/25d.html" style="--tag-weight: 0.0" title="2.5D (1)">2.5D</a>
+                <a href="https://funcman.me/ko/tag/2d-enjin.html" style="--tag-weight: 0.0" title="2D 엔진 (1)">2D 엔진</a>
+                <a href="https://funcman.me/ko/tag/68000.html" style="--tag-weight: 0.0" title="68000 (1)">68000</a>
+                <a href="https://funcman.me/ko/tag/apple-health.html" style="--tag-weight: 0.0" title="Apple Health (1)">Apple Health</a>
+                <a href="https://funcman.me/ko/tag/blitter.html" style="--tag-weight: 0.167" title="Blitter (2)">Blitter</a>
+                <a href="https://funcman.me/ko/tag/c.html" style="--tag-weight: 1.0" title="C++ (7)">C++</a>
+                <a href="https://funcman.me/ko/tag/ch34x.html" style="--tag-weight: 0.0" title="CH34x (1)">CH34x</a>
+                <a href="https://funcman.me/ko/tag/cpm.html" style="--tag-weight: 0.0" title="CP/M (1)">CP/M</a>
+                <a href="https://funcman.me/ko/tag/cpu.html" style="--tag-weight: 0.0" title="CPU (1)">CPU</a>
+                <a href="https://funcman.me/ko/tag/crtc.html" style="--tag-weight: 0.0" title="CRTC (1)">CRTC</a>
+                <a href="https://funcman.me/ko/tag/debug.html" style="--tag-weight: 0.0" title="Debug (1)">Debug</a>
+                <a href="https://funcman.me/ko/tag/directdraw.html" style="--tag-weight: 0.0" title="DirectDraw (1)">DirectDraw</a>
+                <a href="https://funcman.me/ko/tag/docker.html" style="--tag-weight: 0.0" title="Docker (1)">Docker</a>
+                <a href="https://funcman.me/ko/tag/dos.html" style="--tag-weight: 0.0" title="DOS (1)">DOS</a>
+                <a href="https://funcman.me/ko/tag/fc.html" style="--tag-weight: 0.333" title="FC (3)">FC</a>
+                <a href="https://funcman.me/ko/tag/fpga.html" style="--tag-weight: 0.0" title="FPGA (1)">FPGA</a>
+                <a href="https://funcman.me/ko/tag/friendslop.html" style="--tag-weight: 0.0" title="Friendslop (1)">Friendslop</a>
+                <a href="https://funcman.me/ko/tag/git.html" style="--tag-weight: 0.0" title="Git (1)">Git</a>
+                <a href="https://funcman.me/ko/tag/gitlab.html" style="--tag-weight: 0.0" title="GitLab (1)">GitLab</a>
+                <a href="https://funcman.me/ko/tag/gpu.html" style="--tag-weight: 0.167" title="GPU (2)">GPU</a>
+                <a href="https://funcman.me/ko/tag/healthkit.html" style="--tag-weight: 0.0" title="HealthKit (1)">HealthKit</a>
+                <a href="https://funcman.me/ko/tag/irq.html" style="--tag-weight: 0.0" title="IRQ (1)">IRQ</a>
+                <a href="https://funcman.me/ko/tag/isometric.html" style="--tag-weight: 0.0" title="Isometric (1)">Isometric</a>
+                <a href="https://funcman.me/ko/tag/jekyll.html" style="--tag-weight: 0.0" title="Jekyll (1)">Jekyll</a>
+                <a href="https://funcman.me/ko/tag/linux.html" style="--tag-weight: 0.0" title="Linux (1)">Linux</a>
+                <a href="https://funcman.me/ko/tag/mapper.html" style="--tag-weight: 0.167" title="Mapper (2)">Mapper</a>
+                <a href="https://funcman.me/ko/tag/md.html" style="--tag-weight: 0.0" title="MD (1)">MD</a>
+                <a href="https://funcman.me/ko/tag/mirror.html" style="--tag-weight: 0.0" title="Mirror (1)">Mirror</a>
+                <a href="https://funcman.me/ko/tag/mmc3.html" style="--tag-weight: 0.167" title="MMC3 (2)">MMC3</a>
+                <a href="https://funcman.me/ko/tag/nakama.html" style="--tag-weight: 0.0" title="Nakama (1)">Nakama</a>
+                <a href="https://funcman.me/ko/tag/nes.html" style="--tag-weight: 0.333" title="NES (3)">NES</a>
+                <a href="https://funcman.me/ko/tag/octree.html" style="--tag-weight: 0.0" title="Octree (1)">Octree</a>
+                <a href="https://funcman.me/ko/tag/osx-el-capitan.html" style="--tag-weight: 0.0" title="OSX El Capitan (1)">OSX El Capitan</a>
+                <a href="https://funcman.me/ko/tag/p2p.html" style="--tag-weight: 0.0" title="P2P (1)">P2P</a>
+                <a href="https://funcman.me/ko/tag/pelican.html" style="--tag-weight: 0.167" title="Pelican (2)">Pelican</a>
+                <a href="https://funcman.me/ko/tag/photon.html" style="--tag-weight: 0.167" title="Photon (2)">Photon</a>
+                <a href="https://funcman.me/ko/tag/ppu.html" style="--tag-weight: 0.167" title="PPU (2)">PPU</a>
+                <a href="https://funcman.me/ko/tag/rle.html" style="--tag-weight: 0.0" title="RLE (1)">RLE</a>
+                <a href="https://funcman.me/ko/tag/ruby.html" style="--tag-weight: 0.0" title="Ruby (1)">Ruby</a>
+                <a href="https://funcman.me/ko/tag/shaderlab.html" style="--tag-weight: 0.0" title="ShaderLab (1)">ShaderLab</a>
+                <a href="https://funcman.me/ko/tag/steamworks.html" style="--tag-weight: 0.167" title="Steamworks (2)">Steamworks</a>
+                <a href="https://funcman.me/ko/tag/stl.html" style="--tag-weight: 0.0" title="STL (1)">STL</a>
+                <a href="https://funcman.me/ko/tag/unity.html" style="--tag-weight: 0.167" title="Unity (2)">Unity</a>
+                <a href="https://funcman.me/ko/tag/uos.html" style="--tag-weight: 0.0" title="UOS (1)">UOS</a>
+                <a href="https://funcman.me/ko/tag/vdp.html" style="--tag-weight: 0.167" title="VDP (2)">VDP</a>
+                <a href="https://funcman.me/ko/tag/win32.html" style="--tag-weight: 0.0" title="Win32 (1)">Win32</a>
+                <a href="https://funcman.me/ko/tag/windows.html" style="--tag-weight: 0.333" title="Windows (3)">Windows</a>
+                <a href="https://funcman.me/ko/tag/geim-gaebal.html" style="--tag-weight: 0.5" title="게임 개발 (4)">게임 개발</a>
+                <a href="https://funcman.me/ko/tag/geim-eobgye.html" style="--tag-weight: 0.167" title="게임 업계 (2)">게임 업계</a>
+                <a href="https://funcman.me/ko/tag/geim-enjin.html" style="--tag-weight: 0.167" title="게임 엔진 (2)">게임 엔진</a>
+                <a href="https://funcman.me/ko/tag/geimsa.html" style="--tag-weight: 0.167" title="게임사 (2)">게임사</a>
+                <a href="https://funcman.me/ko/tag/goyong.html" style="--tag-weight: 0.0" title="고용 (1)">고용</a>
+                <a href="https://funcman.me/ko/tag/gojeung.html" style="--tag-weight: 0.0" title="고증 (1)">고증</a>
+                <a href="https://funcman.me/ko/tag/geumyung.html" style="--tag-weight: 0.0" title="금융 (1)">금융</a>
+                <a href="https://funcman.me/ko/tag/gisul-seontaeg.html" style="--tag-weight: 0.0" title="기술 선택 (1)">기술 선택</a>
+                <a href="https://funcman.me/ko/tag/gisul-pantaji.html" style="--tag-weight: 0.0" title="기술 판타지 (1)">기술 판타지</a>
+                <a href="https://funcman.me/ko/tag/gisulgwa-sahoe.html" style="--tag-weight: 0.0" title="기술과 사회 (1)">기술과 사회</a>
+                <a href="https://funcman.me/ko/tag/gihojuyi.html" style="--tag-weight: 0.0" title="기호주의 (1)">기호주의</a>
+                <a href="https://funcman.me/ko/tag/gil-cajgi.html" style="--tag-weight: 0.0" title="길 찾기 (1)">길 찾기</a>
+                <a href="https://funcman.me/ko/tag/gimgwando.html" style="--tag-weight: 0.0" title="김관도 (1)">김관도</a>
+                <a href="https://funcman.me/ko/tag/gipi-jeongryeol.html" style="--tag-weight: 0.0" title="깊이 정렬 (1)">깊이 정렬</a>
+                <a href="https://funcman.me/ko/tag/neteuweokeu-akitegceo.html" style="--tag-weight: 0.167" title="네트워크 아키텍처 (2)">네트워크 아키텍처</a>
+                <a href="https://funcman.me/ko/tag/noteu.html" style="--tag-weight: 0.5" title="노트 (4)">노트</a>
+                <a href="https://funcman.me/ko/tag/dakyumenteori.html" style="--tag-weight: 0.0" title="다큐멘터리 (1)">다큐멘터리</a>
+                <a href="https://funcman.me/ko/tag/daneo-amgi.html" style="--tag-weight: 0.0" title="단어 암기 (1)">단어 암기</a>
+                <a href="https://funcman.me/ko/tag/daegyumo-eoneo-model.html" style="--tag-weight: 0.167" title="대규모 언어 모델 (2)">대규모 언어 모델</a>
+                <a href="https://funcman.me/ko/tag/daejungsopeuteuweeo.html" style="--tag-weight: 0.0" title="대중소프트웨어 (1)">대중소프트웨어</a>
+                <a href="https://funcman.me/ko/tag/dongmul-boho.html" style="--tag-weight: 0.0" title="동물 보호 (1)">동물 보호</a>
+                <a href="https://funcman.me/ko/tag/deuweopeu-yosae.html" style="--tag-weight: 0.0" title="드워프 요새 (1)">드워프 요새</a>
+                <a href="https://funcman.me/ko/tag/dibeoging.html" style="--tag-weight: 0.0" title="디버깅 (1)">디버깅</a>
+                <a href="https://funcman.me/ko/tag/reteuro.html" style="--tag-weight: 0.0" title="레트로 (1)">레트로</a>
+                <a href="https://funcman.me/ko/tag/meosinreoning.html" style="--tag-weight: 0.0" title="머신러닝 (1)">머신러닝</a>
+                <a href="https://funcman.me/ko/tag/meon-guseju.html" style="--tag-weight: 0.0" title="먼 구세주 (1)">먼 구세주</a>
+                <a href="https://funcman.me/ko/tag/memori-gwanri.html" style="--tag-weight: 0.0" title="메모리 관리 (1)">메모리 관리</a>
+                <a href="https://funcman.me/ko/tag/myeonjeob.html" style="--tag-weight: 0.0" title="면접 (1)">면접</a>
+                <a href="https://funcman.me/ko/tag/byeongogjeom.html" style="--tag-weight: 0.0" title="변곡점 (1)">변곡점</a>
+                <a href="https://funcman.me/ko/tag/bolrog-hamsu.html" style="--tag-weight: 0.0" title="볼록 함수 (1)">볼록 함수</a>
+                <a href="https://funcman.me/ko/tag/beulrogeu.html" style="--tag-weight: 0.5" title="블로그 (4)">블로그</a>
+                <a href="https://funcman.me/ko/tag/bijeuniseu-jeonryag.html" style="--tag-weight: 0.0" title="비즈니스 전략 (1)">비즈니스 전략</a>
+                <a href="https://funcman.me/ko/tag/saneob-bunseog.html" style="--tag-weight: 0.0" title="산업 분석 (1)">산업 분석</a>
+                <a href="https://funcman.me/ko/tag/samgugji.html" style="--tag-weight: 0.0" title="삼국지 (1)">삼국지</a>
+                <a href="https://funcman.me/ko/tag/saegsang-yangjahwa.html" style="--tag-weight: 0.0" title="색상 양자화 (1)">색상 양자화</a>
+                <a href="https://funcman.me/ko/tag/saenghwal.html" style="--tag-weight: 0.0" title="생활 (1)">생활</a>
+                <a href="https://funcman.me/ko/tag/syaedoing.html" style="--tag-weight: 0.0" title="섀도잉 (1)">섀도잉</a>
+                <a href="https://funcman.me/ko/tag/seonhyeong-daesuhag.html" style="--tag-weight: 0.0" title="선형 대수학 (1)">선형 대수학</a>
+                <a href="https://funcman.me/ko/tag/seolci.html" style="--tag-weight: 0.0" title="설치 (1)">설치</a>
+                <a href="https://funcman.me/ko/tag/sumyeon.html" style="--tag-weight: 0.0" title="수면 (1)">수면</a>
+                <a href="https://funcman.me/ko/tag/supil.html" style="--tag-weight: 0.667" title="수필 (5)">수필</a>
+                <a href="https://funcman.me/ko/tag/suhag.html" style="--tag-weight: 1.0" title="수학 (7)">수학</a>
+                <a href="https://funcman.me/ko/tag/suhag-eoneo.html" style="--tag-weight: 0.0" title="수학 언어 (1)">수학 언어</a>
+                <a href="https://funcman.me/ko/tag/suhag-yongeo.html" style="--tag-weight: 0.0" title="수학 용어 (1)">수학 용어</a>
+                <a href="https://funcman.me/ko/tag/swieseuxie-shi.html" style="--tag-weight: 0.0" title="쉬에스(血狮) (1)">쉬에스(血狮)</a>
+                <a href="https://funcman.me/ko/tag/seutakeuraepeuteu.html" style="--tag-weight: 0.0" title="스타크래프트 (1)">스타크래프트</a>
+                <a href="https://funcman.me/ko/tag/sirieol.html" style="--tag-weight: 0.0" title="시리얼 (1)">시리얼</a>
+                <a href="https://funcman.me/ko/tag/simyulreisyeon.html" style="--tag-weight: 0.0" title="시뮬레이션 (1)">시뮬레이션</a>
+                <a href="https://funcman.me/ko/tag/singyeongmang.html" style="--tag-weight: 0.167" title="신경망 (2)">신경망</a>
+                <a href="https://funcman.me/ko/tag/aiweiwei.html" style="--tag-weight: 0.0" title="아이웨이웨이 (1)">아이웨이웨이</a>
+                <a href="https://funcman.me/ko/tag/yanghwasa.html" style="--tag-weight: 0.0" title="양화사 (1)">양화사</a>
+                <a href="https://funcman.me/ko/tag/esei.html" style="--tag-weight: 0.333" title="에세이 (3)">에세이</a>
+                <a href="https://funcman.me/ko/tag/yeongeo.html" style="--tag-weight: 0.0" title="영어 (1)">영어</a>
+                <a href="https://funcman.me/ko/tag/yeonghwa.html" style="--tag-weight: 0.0" title="영화 (1)">영화</a>
+                <a href="https://funcman.me/ko/tag/yesul.html" style="--tag-weight: 0.0" title="예술 (1)">예술</a>
+                <a href="https://funcman.me/ko/tag/yurisu.html" style="--tag-weight: 0.0" title="유리수 (1)">유리수</a>
+                <a href="https://funcman.me/ko/tag/ingan-ai-hyeobeob.html" style="--tag-weight: 0.0" title="인간-AI 협업 (1)">인간-AI 협업</a>
+                <a href="https://funcman.me/ko/tag/ingongjineung.html" style="--tag-weight: 0.5" title="인공지능 (4)">인공지능</a>
+                <a href="https://funcman.me/ko/tag/indi-geim.html" style="--tag-weight: 0.333" title="인디 게임 (3)">인디 게임</a>
+                <a href="https://funcman.me/ko/tag/inteopeiseu.html" style="--tag-weight: 0.0" title="인터페이스 (1)">인터페이스</a>
+                <a href="https://funcman.me/ko/tag/jeongcijeog-olbareum.html" style="--tag-weight: 0.0" title="정치적 올바름 (1)">정치적 올바름</a>
+                <a href="https://funcman.me/ko/tag/junggugsan-geim.html" style="--tag-weight: 0.167" title="중국산 게임 (2)">중국산 게임</a>
+                <a href="https://funcman.me/ko/tag/junggugeohwa.html" style="--tag-weight: 0.0" title="중국어화 (1)">중국어화</a>
+                <a href="https://funcman.me/ko/tag/junghwahagseubgi.html" style="--tag-weight: 0.0" title="중화학습기 (1)">중화학습기</a>
+                <a href="https://funcman.me/ko/tag/jisig-geuraepeu.html" style="--tag-weight: 0.0" title="지식 그래프 (1)">지식 그래프</a>
+                <a href="https://funcman.me/ko/tag/jigeob.html" style="--tag-weight: 0.0" title="직업 (1)">직업</a>
+                <a href="https://funcman.me/ko/tag/ceondo.html" style="--tag-weight: 0.0" title="천도 (1)">천도</a>
+                <a href="https://funcman.me/ko/tag/coejeoghwa.html" style="--tag-weight: 0.0" title="최적화 (1)">최적화</a>
+                <a href="https://funcman.me/ko/tag/cib.html" style="--tag-weight: 0.333" title="칩 (3)">칩</a>
+                <a href="https://funcman.me/ko/tag/kaebsyulhwa.html" style="--tag-weight: 0.0" title="캡슐화 (1)">캡슐화</a>
+                <a href="https://funcman.me/ko/tag/keonteineo.html" style="--tag-weight: 0.0" title="컨테이너 (1)">컨테이너</a>
+                <a href="https://funcman.me/ko/tag/konsol.html" style="--tag-weight: 0.0" title="콘솔 (1)">콘솔</a>
+                <a href="https://funcman.me/ko/tag/palreteu.html" style="--tag-weight: 0.0" title="팔레트 (1)">팔레트</a>
+                <a href="https://funcman.me/ko/tag/paemikeom.html" style="--tag-weight: 0.333" title="패미컴 (3)">패미컴</a>
+                <a href="https://funcman.me/ko/tag/peosebteuron.html" style="--tag-weight: 0.167" title="퍼셉트론 (2)">퍼셉트론</a>
+                <a href="https://funcman.me/ko/tag/pointeo.html" style="--tag-weight: 0.0" title="포인터 (1)">포인터</a>
+                <a href="https://funcman.me/ko/tag/peurenjeurob.html" style="--tag-weight: 0.167" title="프렌즈롭 (2)">프렌즈롭</a>
+                <a href="https://funcman.me/ko/tag/peurogeuraeming-seutail.html" style="--tag-weight: 0.0" title="프로그래밍 스타일 (1)">프로그래밍 스타일</a>
+                <a href="https://funcman.me/ko/tag/peurogeuraeming-eoneo.html" style="--tag-weight: 0.0" title="프로그래밍 언어 (1)">프로그래밍 언어</a>
+                <a href="https://funcman.me/ko/tag/peurogeuraeming-hwangyeong.html" style="--tag-weight: 0.167" title="프로그래밍 환경 (2)">프로그래밍 환경</a>
+                <a href="https://funcman.me/ko/tag/hagseub.html" style="--tag-weight: 0.0" title="학습 (1)">학습</a>
+                <a href="https://funcman.me/ko/tag/hagseubgi.html" style="--tag-weight: 0.0" title="학습기 (1)">학습기</a>
+                <a href="https://funcman.me/ko/tag/hab-gongsig.html" style="--tag-weight: 0.0" title="합 공식 (1)">합 공식</a>
+                <a href="https://funcman.me/ko/tag/heopei.html" style="--tag-weight: 0.0" title="허페이 (1)">허페이</a>
+                <a href="https://funcman.me/ko/tag/hwaga-algorijeum.html" style="--tag-weight: 0.0" title="화가 알고리즘 (1)">화가 알고리즘</a>
+        </div>
+    </nav>
+</div>	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">Worst Class Ever로 보는 프렌즈롭 게임의 네트워크 선택</h1>
+	<time class="post-date" datetime="2026-12-11">2026년 12월 11일</time>
+	<p>거의 10년 전, 우리도 Photon을 썼다. 얼핏 보면 MOBA 같은 모바일 게임이었다. 정확히는 조그만 두 팀이 모여 근접전을 벌이는, 조금 복잡한 .io 게임이었다.</p>
+<p>당시 만들고 싶었던 건 섀도 시뮬레이션이 뒤따라오는 방식의 프레임 동기화(Timewarp Lockstep)였다. Photon Server는 직접 띄웠다. 할 일은 단순했다. 입력 프레임을 모아서 방에 있는 모두에게 다시 보낸다. 싸움이 시작되면 뭐가 어디에 맞았는지는 각자 휴대폰에서 계산한다.</p>
+<p>한동안은 메모리 누수만 잡느라 시간을 한참 썼다. 프레임 검증 도구는 만들다 말았고, 담당자는 중간에 떠났다. 충돌 판정도 직접 짜야 했다. 모바일 플랫폼마다 부동소수점 계산 결과가 조금만 달라도 한 단말에서는 부딪혔는데 다른 단말에서는 그냥 지나갈 수 있다. 다음 프레임을 서로 다른 위치에서 계산하면 차이는 계속 벌어진다. 모든 단말에서 같은 판정을 내리려면 기본적인 고정소수점 충돌 판정을 직접 구현해야 했다.</p>
+<p>결국 이 방식은 완성하지 못했다.</p>
+<p>최근 전혀 다른 프로젝트에서 Photon이라는 이름을 다시 봤다. Worst Class Ever 개발진과 나는 같은 도시에 산다. 처음 알게 된 건 Godot Meetup @ Hefei 2026 단체 채팅방에서였다. <a href="./friendslop_game_tech_selection.html">프렌즈롭 게임의 설계와 기술 선택</a>을 쓰고 나니, 같은 소규모 멀티플레이라도 선생님이 수십 명의 NPC 사이에서 진짜 학생을 찾아내는 게임에서는 누가 어떤 일을 맡는지 궁금해졌다. 그래서 Worst Class Ever와 같은 팀인 Funcore Games가 먼저 만든 Quack Quack Up을 설치하고, 협동 게임과 대전 게임의 네트워크가 어떻게 다른지 살펴봤다.</p>
+<h2>방장 PC에서 게임이 돌아가는데, 뭘 증설해야 할까?</h2>
+<p>Worst Class Ever 체험판은 공개 직후 수용량 문제를 겪었다. 게임푸타오 보도에 따르면 처음 준비한 수용량은 동시 접속 천여 명이었고, 첫날 다 찼다. 미리 마련한 대안을 가동해 다음 날 오후까지 3만 명으로 늘렸지만, 여전히 접속이 끊기거나 아예 연결되지 않는 플레이어가 있었다. 10월 16일 체험판 0.1.6 공지에도 증설 내용이 있다. 입장 뒤 음성 채팅이 안 들리는 버그와 입장 실패 시 잘못된 오류 코드가 나오는 버그도 고쳤다. <a href="https://www.sohu.com/a/1101201110_204824">게임푸타오 인터뷰</a> · <a href="https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=5175310&amp;count=50&amp;format=json">Steam 체험판 공지 기록</a></p>
+<p>같은 10월 16일, SteamDB에 기록된 체험판 빌드 25981980의 파일 변경 내역에는 Photon Fusion 관련 어셈블리가 빠지고 Mirror와 UOS Relay 구성 요소가 들어왔다. 공지에서는 당시 무엇을 고치고 있었는지 읽을 수 있고, 파일 기록에서는 어떤 부품이 바뀌었는지 볼 수 있다. 왜 바꿨는지, 무엇을 증설했는지, 두 일이 직접 관련됐는지는 공개 자료로 알 수 없다. 우리가 직접 운영했던 Photon Server와 체험판에 들어 있던 Fusion도 서로 다른 제품이다. Photon이라는 이름만으로 체험판의 구조를 재구성할 수는 없다. <a href="https://steamdb.info/patchnotes/25981980/">SteamDB 빌드 파일 변경 내역</a></p>
+<p>정식 버전은 Windows Steam 빌드 <code>27248509</code>를 확인했다. 이 버전의 <code>NetManager</code>는 방을 만든 플레이어의 프로세스에서 Mirror 서버를 띄운다. <code>StudentNPCManager</code>는 방장 쪽에서 NPC를 생성하고 일부 좌석을 배정한 뒤 관련 상태를 다른 플레이어에게 보낸다. <strong>방장이 한 판의 로직을 맡아도 백엔드에는 수용량이 필요하다.</strong> 방 목록에는 요청이 쌓이고, 릴레이는 세션과 대역폭을 쓰고, 음성에는 별도 서비스가 붙을 수 있다. 기사 속 3만 명은 팀이 당시 설명한 수용량이다. 구체적으로 무엇을 늘렸는지는 개발진에게 물어봐야 한다.</p>
+<h2>Steam 초대를 누르면 패킷은 어디로 갈까?</h2>
+<p>두 정식 버전 모두 Unity 2022.3과 Mono를 쓰고, 네트워크 메시지와 상태 동기화에는 Mirror를 쓴다. 아래는 방 생성, 입장, 전송 초기화 코드에서 확인한 경로다. 실제 한 판에서 어느 경로를 타는지는 실행 조건에 따라 달라진다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Quack Quack Up 빌드 <code>23904456</code></th>
+<th>Worst Class Ever 빌드 <code>27248509</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LAN</td>
+<td>Mirror KCP Transport</td>
+<td>Mirror KCP Transport</td>
+</tr>
+<tr>
+<td>Steam 대전</td>
+<td>FizzySteamworks, 새 Steam Networking 활성화, Steam Relay 허용</td>
+<td>왼쪽과 같음</td>
+</tr>
+<tr>
+<td>그 외 온라인 경로</td>
+<td>UOS Relay, Unity Gaming Services(UGS) Relay</td>
+<td>UOS Relay, Edgegap Relay</td>
+</tr>
+<tr>
+<td>방과 초대</td>
+<td>Steam 친구 로비에서 입장 코드를 전달할 수 있다. UOS나 UGS를 쓰면서 Steam 로비를 만드는 경로도 있다.</td>
+<td>Steam 경로에는 자체 로비 데이터가 있고, UOS와 Edgegap에는 각각 방 생성과 입장 절차가 있다.</td>
+</tr>
+</tbody>
+</table>
+<p>Quack Quack Up에서는 UOS에 방을 만든 뒤 입장 코드를 Steam 로비에 넣을 수 있다. 친구가 Steam 초대를 누르면 게임은 로비에서 코드를 읽어 UOS에 접속한다. 친구는 한 번 눌렀을 뿐이다. 그 뒤에서는 Steam이 친구를 입구까지 데려오고, UOS가 게임 데이터를 중계하며, 방장 PC가 게임을 돌린다. <a href="https://partner.steamgames.com/doc/features/multiplayer">Steam 멀티플레이 문서</a> · <a href="https://uos.unity.cn/docs/sync/relay-mirror.html">UOS의 Mirror 연동 문서</a></p>
+<p>Quack Quack Up은 접속한 사람들의 측정값으로 경로를 고를 수도 있다. 방장이 이미 접속한 플레이어들에게서 Steam과 UOS의 지연 시간 표본을 모은다. 첫 비교에서 적절한 경로가 나오지 않으면 UGS의 리전별 측정 결과도 모은다. Steam에서 UOS나 UGS로 바꾸는 코드도 있다. 방장이 클라이언트에 새 방 정보를 보내고, 연결을 다시 맺고, 다른 플레이어들이 재입장한다. Steam V1.0.1 공지에서도 멀티플레이 화면에 서버 전환 메뉴가 추가됐다고 밝힌다. 자동 선택이 언제 발동하는지까지는 설명하지 않는다. <a href="https://steamcommunity.com/app/4181370/allnews/">Quack Quack Up Steam 업데이트</a></p>
+<p>Worst Class Ever의 Edgegap 경로는 조합이 다르다. 먼저 릴레이 세션을 만든 뒤 방장이 로컬 서버를 시작하고, DTLS로 감싼 Edgegap의 KCP 전송으로 연결한다. 일부 방 생성 실패에서는 Steam으로 바꿔 방을 다시 만들려고 한다. Edgegap은 패킷을 중계하고, 교실은 여전히 방장의 컴퓨터에서 돌아간다. <a href="https://mirror-networking.gitbook.io/docs/manual/transports/edgegap-transports/edgegap-relay">Mirror Edgegap Relay 문서</a></p>
+<p>전편에서 말한 ‘멀티플레이 성공률’을 좀 더 잘게 나눠 보고 싶어졌다. 누군가는 방을 만들어야 하고, 친구는 초대로 방을 찾아야 한다. 모두 연결되고 나면 한 판을 제대로 치를 수 있어야 한다. 어디서든 사람이 빠질 수 있다. 방장의 속도 측정만 봐서는 가장 멀리 있는 친구의 연결이 어떤지 알기 어렵다. Quack Quack Up은 적어도 여러 사람의 측정값을 모으는 데까지는 코드로 풀었다. 바꾼 경로가 실제로 더 쾌적한지는 서로 다른 네트워크에서 양쪽을 돌려 봐야 한다.</p>
+<p>나라면 먼저 몇 사람이 같은 자리에 앉아 하는 플레이부터 다듬겠다. 방을 쉽게 만들고 들어갈 수 있는지, 그 조건에서 조작감과 템포는 어떤지부터 본다. 온라인에서는 접속이 되는지와 접속 후 플레이가 매끄러운지도 함께 봐야 한다. Steam 넥스트 페스트 전에 세 가지만 먼저 시험한다면 <strong>방 목록, 입장, 릴레이</strong>를 고르겠다. 사람이 몰려도 목록이 뜨는지, 한꺼번에 들어갈 때 성공하는 요청이 얼마나 되는지, 다 들어오고 나서 릴레이의 세션 수와 대역폭이 버티는지를 본다.</p>
+<h2>오리도 내 말을 듣고, 팀원도 내 말을 듣는다</h2>
+<p>Quack Quack Up에서 마이크는 두 가지 일을 한다. 하나는 사람끼리 하는 통화다. Dissonance의 Mirror 어댑터가 음성 패킷을 Mirror의 전송 계층에 넘기고, 코드에는 신뢰성 채널과 비신뢰성 채널이 있다. 다른 하나는 게임 입력이다. 설치 파일에는 Vosk와 Sherpa-ONNX의 인식 경로, 별도의 소리 이벤트 메시지가 있다. 팀원에게 내 말이 들리는 것과 게임이 내 소리에 제때 반응하는 것은 따로 실패할 수 있다. <a href="https://store.steampowered.com/app/4181370/Quack_Quack_Up/">Quack Quack Up Steam 상점</a> · <a href="https://placeholder-software.co.uk/Dissonance/docs/Basics/Choosing-A-Network.html">Dissonance 네트워크 문서</a></p>
+<p>Worst Class Ever는 게임의 네트워크 경로에 따라 음성 백엔드를 고른다. 확인한 정식 빌드의 <code>VoiceManager.PrepareSession</code>은 UOS 방에 YouMeTalk를 선택하고 방과 사용자 식별자로 음성 세션을 만든다. 다른 분기에서는 Dissonance를 선택한다. 게임 상태가 UOS Relay를 탄다는 사실을 알아도 음성 경로는 별도로 확인해야 한다. V1.1.0 공지에는 음성 전송과 소음 억제 개선, 간헐적으로 통화가 안 되는 문제의 수정이 나온다. 언제부터 분리됐는지는 이전 빌드나 개발사 자료가 있어야 알 수 있다. <a href="https://steamcommunity.com/app/5175310/allnews/?l=schinese">Worst Class Ever Steam 업데이트</a></p>
+<p>하나만 살릴 수 있다면 소리를 질렀을 때 오리가 움직이는 쪽부터 살리겠다. 얼마나 크게 소리쳤는지는 내 기기에서 판별하고 멀티플레이에서는 이벤트나 결과만 보내면 된다. 팀원이랑 대화할 다른 프로그램도 있다. 나 같으면 소리 한 번 지르면 플레이할 수 있게 만들겠다. 특정 문장을 말해야 하면 플레이어가 무슨 언어를 쓰는지, 게임이 제대로 알아들었는지까지 신경 써야 한다.</p>
+<p>지난 글에서는 ‘TCP나 WebSocket이면 충분하다’고 했다. 지금이라면 조건을 붙이겠다. 느긋한 협동 게임은 단순하고 신뢰성 있는 전송으로 일단 만들 수 있다. 실시간 음성은 제때 도착해야 하고, 연속적인 위치 갱신은 금방 낡는다. 붙잡혔는지, 게임을 시작하라는 신호가 왔는지는 확실히 전달돼야 한다. 데이터에 맞춰 채널을 고르는 편이 좋다. 기존 KCP Transport를 붙이는 일과 KCP 때문에 서버 프레임워크를 포크해서 유지하는 일도 품이 많이 다르다.</p>
+<h2>분필이 맞았는지는 누가 정할까?</h2>
+<p>메시지를 보면 <strong>상태 동기화</strong>라는 걸 알 수 있다. 플레이어 클라이언트가 캐릭터의 몸과 머리 자세를 보낸다. 방장이 처리해서 다른 클라이언트에 전달하고, 받는 쪽은 위치나 회전 같은 값을 적용한다. NPC는 방장이 생성하며, 몸과 머리의 자세는 수신자와의 거리에 따라 전송 빈도를 달리한다. NPC의 권한은 방장에게 있고, 플레이어 클라이언트에도 일부 로컬 시뮬레이션이 있다. 예전 우리 프로젝트에서는 입력 프레임을 뿌리고 각 단말이 그 입력으로 시뮬레이션을 진행했다.</p>
+<p>지금 Unity로 그 3D 근접전 게임을 다시 만든다면 상태 동기화로 갈 거다. 공격 버튼을 누르면 내 화면에서는 일단 휘두르는 애니메이션부터 재생한다. 실제로 맞았는지, 그 뒤 각자 어디에 있는지는 권위 측에서 계산해 알려 준다. 버튼을 누르면 바로 움직이고, 여러 휴대폰이 매번 충돌 전체를 각자 계산할 필요도 없다.</p>
+<p>오리를 모는 협동 게임에서 선생님과 학생의 대전으로 옮겨 가면 네트워크에서 생긴 움직임이 단서가 될 수 있다. 오리 떼가 조금 미끄러지면 웃고 넘길 수도 있다. 선생님이 고개를 돌릴 때마다 학생이 반 발짝 더 미끄러지면 정체가 들킬 수도 있다. 어디까지나 설계상의 위험이고, 이 게임에서 실제로 확인한 현상은 아니다. 방장과 선생님 역할을 바꿔 같은 동작을 양쪽 영상에 담고, 방장과 일반 플레이어가 각각 나갔을 때를 비교해 보고 싶다. 그래야 역할, 방장 쪽 지연, 연결이 끊긴 뒤의 처리 중 어디서 차이가 나는지 볼 수 있다. V1.1.0은 방장이 나가면 남은 플레이어가 정상적으로 방을 나갈 수 없던 문제를 수정했다. 진행 중인 게임을 이어받을 수 있는지는 공지에 나오지 않는다. <a href="https://steamcommunity.com/app/5175310/allnews/?l=schinese">Worst Class Ever V1.1.0 공지</a></p>
+<p>권위 측에서 판정하는 첫째 이유는 모두가 같은 결과를 보게 하기 위해서다. 부정행위 방지에 시간을 쓴다면 나는 경제 시스템에 집중하겠다. 화폐나 아이템, 다음 판에도 남는 보상이 있다면 지급과 변경을 서버에서 검증해야 한다. 판 안에서 돌아가는 치트에 대응하느라 많은 시간을 들이지는 않겠다. AI를 활용한 치트가 더 흔해질 거라고 보고, 한 판이 짧은 파티 게임에 더 투자해서 얼마나 효과를 볼 수 있을지는 회의적이다. 내 시간을 어디에 쓸지에 관한 판단이고, Worst Class Ever가 실제로 어떤 검사를 하는지는 시험하지 않았다.</p>
+<p>방장 이전은 한 판 다시 시작하는 걸로 충분하다고 본다. 이 수업을 이어 가려면 새 방장이 교실에 있는 수십 명의 NPC와 아이템, 현재 규칙 상태를 넘겨받아야 한다. 넘기는 도중에 다른 사람이 또 나갈 수도 있다. 그 시간에 입장 문제를 고쳐서 다들 다음 판을 바로 시작할 수 있게 하고 싶다.</p>
+<p>예전 우리 프로젝트에서는 Photon Server가 프레임을 뿌린 뒤 가장 어려운 일이 휴대폰마다 남아 있었다. Worst Class Ever는 방장이 교실을 돌리지만 체험판에 사람이 몰리자 서버를 늘려야 했다. 다음에 누가 Photon과 Mirror 중 뭘 고를지 묻는다면 아마 세 가지부터 물을 거다. 이 판은 누가 계산하지? 친구는 어떻게 들어오지? 체험판에 사람이 열 배로 몰리면 어디부터 막히지?</p>
+<p>구현에 관한 내용은 위에 적은 두 Windows 정식 빌드를 정적으로 살펴본 결과다. 기본 경로, 전환 성공률, 방장이 나간 뒤의 복구, 경로별 음성 품질은 두 대로 실제 멀티플레이를 돌려 확인하지 않았다.</p>
+</div>
+		</div>
+	</body>
+</html>
