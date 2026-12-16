@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:description" content="게임 프로그래머입니다. 선려기연3, 수호전, Mi Fit, Mi Dong, 무한격전에 참여했습니다.">
+	<meta property="og:title" content="실제로 이동하는 것은 무엇인가 ― C++의 이동과 람다 캡처" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://funcman.me/ko/cpp_move_and_lambda.html" />
+				<link rel="alternate" hreflang="zh-CN" href="https://funcman.me/category/coding.html">
+				<link rel="alternate" hreflang="zh-Hant" href="https://funcman.me/zh-hant/category/coding.html">
+				<link rel="alternate" hreflang="ko" href="https://funcman.me/ko/category/coding.html">
+				<link rel="alternate" hreflang="ja" href="https://funcman.me/ja/category/coding.html">
+				<link rel="alternate" hreflang="en" href="https://funcman.me/en/category/coding.html">
+		<meta property="og:image" content="https://funcman.me/images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>실제로 이동하는 것은 무엇인가 ― C++의 이동과 람다 캡처 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="https://funcman.me/theme/css/poole.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/hyde.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/syntax.css" />
+		<script defer src="https://funcman.me/theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+<link href="https://funcman.me/ko/rss.xml" type="application/atom+xml" rel="alternate" title="funcman's blog Atom Feed (ko)" />
+
+		<!-- Analytics -->
+<!-- GoatCounter analytics -->
+<script data-goatcounter="https://funcman.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="https://funcman.me/ko/">
+					<img class="profile-picture" src="https://funcman.me/images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="언어">
+					<a data-language="zh-CN" href="https://funcman.me/cpp_move_and_lambda.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="https://funcman.me/zh-hant/cpp_move_and_lambda.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="https://funcman.me/ko/cpp_move_and_lambda.html" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="https://funcman.me/ja/cpp_move_and_lambda.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="https://funcman.me/en/cpp_move_and_lambda.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">게임 프로그래머입니다. <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>선려기연3</a>, <a href='http://sh.70yx.com'>수호전</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, <a href='https://www.taptap.com/app/143658'>무한격전</a>에 참여했습니다.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+			<a class="sidebar-social-item" href="https://funcman.me/ko/rss.xml" aria-label="RSS">
+				<i class="fa-solid fa-rss"></i>
+			</a>
+		</nav>
+<div class="sidebar-taxonomy">
+    <nav class="sidebar-categories" aria-labelledby="sidebar-categories-title">
+        <h2 id="sidebar-categories-title">카테고리</h2>
+        <ul>
+                <li>
+                    <a href="https://funcman.me/ko/category/coding.html" aria-current="page">
+                        <span>coding</span>
+                        <span class="taxonomy-count">12</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/ko/category/gamedev.html">
+                        <span>gamedev</span>
+                        <span class="taxonomy-count">18</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/ko/category/mathematics.html">
+                        <span>mathematics</span>
+                        <span class="taxonomy-count">6</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/ko/category/others.html">
+                        <span>others</span>
+                        <span class="taxonomy-count">10</span>
+                    </a>
+                </li>
+        </ul>
+    </nav>
+    <nav class="sidebar-tags" aria-labelledby="sidebar-tags-title">
+        <h2 id="sidebar-tags-title">태그</h2>
+        <div class="tag-cloud">
+                <a href="https://funcman.me/ko/tag/25d.html" style="--tag-weight: 0.0" title="2.5D (1)">2.5D</a>
+                <a href="https://funcman.me/ko/tag/2d-enjin.html" style="--tag-weight: 0.0" title="2D 엔진 (1)">2D 엔진</a>
+                <a href="https://funcman.me/ko/tag/68000.html" style="--tag-weight: 0.0" title="68000 (1)">68000</a>
+                <a href="https://funcman.me/ko/tag/apple-health.html" style="--tag-weight: 0.0" title="Apple Health (1)">Apple Health</a>
+                <a href="https://funcman.me/ko/tag/blitter.html" style="--tag-weight: 0.143" title="Blitter (2)">Blitter</a>
+                <a href="https://funcman.me/ko/tag/c.html" style="--tag-weight: 1.0" title="C++ (8)">C++</a>
+                <a href="https://funcman.me/ko/tag/ch34x.html" style="--tag-weight: 0.0" title="CH34x (1)">CH34x</a>
+                <a href="https://funcman.me/ko/tag/cpm.html" style="--tag-weight: 0.0" title="CP/M (1)">CP/M</a>
+                <a href="https://funcman.me/ko/tag/cpu.html" style="--tag-weight: 0.0" title="CPU (1)">CPU</a>
+                <a href="https://funcman.me/ko/tag/crtc.html" style="--tag-weight: 0.0" title="CRTC (1)">CRTC</a>
+                <a href="https://funcman.me/ko/tag/debug.html" style="--tag-weight: 0.0" title="Debug (1)">Debug</a>
+                <a href="https://funcman.me/ko/tag/directdraw.html" style="--tag-weight: 0.0" title="DirectDraw (1)">DirectDraw</a>
+                <a href="https://funcman.me/ko/tag/docker.html" style="--tag-weight: 0.0" title="Docker (1)">Docker</a>
+                <a href="https://funcman.me/ko/tag/dos.html" style="--tag-weight: 0.0" title="DOS (1)">DOS</a>
+                <a href="https://funcman.me/ko/tag/fc.html" style="--tag-weight: 0.286" title="FC (3)">FC</a>
+                <a href="https://funcman.me/ko/tag/fpga.html" style="--tag-weight: 0.0" title="FPGA (1)">FPGA</a>
+                <a href="https://funcman.me/ko/tag/friendslop.html" style="--tag-weight: 0.0" title="Friendslop (1)">Friendslop</a>
+                <a href="https://funcman.me/ko/tag/git.html" style="--tag-weight: 0.0" title="Git (1)">Git</a>
+                <a href="https://funcman.me/ko/tag/gitlab.html" style="--tag-weight: 0.0" title="GitLab (1)">GitLab</a>
+                <a href="https://funcman.me/ko/tag/gpu.html" style="--tag-weight: 0.143" title="GPU (2)">GPU</a>
+                <a href="https://funcman.me/ko/tag/healthkit.html" style="--tag-weight: 0.0" title="HealthKit (1)">HealthKit</a>
+                <a href="https://funcman.me/ko/tag/irq.html" style="--tag-weight: 0.0" title="IRQ (1)">IRQ</a>
+                <a href="https://funcman.me/ko/tag/isometric.html" style="--tag-weight: 0.0" title="Isometric (1)">Isometric</a>
+                <a href="https://funcman.me/ko/tag/jekyll.html" style="--tag-weight: 0.0" title="Jekyll (1)">Jekyll</a>
+                <a href="https://funcman.me/ko/tag/linux.html" style="--tag-weight: 0.0" title="Linux (1)">Linux</a>
+                <a href="https://funcman.me/ko/tag/mapper.html" style="--tag-weight: 0.143" title="Mapper (2)">Mapper</a>
+                <a href="https://funcman.me/ko/tag/md.html" style="--tag-weight: 0.0" title="MD (1)">MD</a>
+                <a href="https://funcman.me/ko/tag/mirror.html" style="--tag-weight: 0.0" title="Mirror (1)">Mirror</a>
+                <a href="https://funcman.me/ko/tag/mmc3.html" style="--tag-weight: 0.143" title="MMC3 (2)">MMC3</a>
+                <a href="https://funcman.me/ko/tag/nakama.html" style="--tag-weight: 0.0" title="Nakama (1)">Nakama</a>
+                <a href="https://funcman.me/ko/tag/nes.html" style="--tag-weight: 0.286" title="NES (3)">NES</a>
+                <a href="https://funcman.me/ko/tag/octree.html" style="--tag-weight: 0.0" title="Octree (1)">Octree</a>
+                <a href="https://funcman.me/ko/tag/osx-el-capitan.html" style="--tag-weight: 0.0" title="OSX El Capitan (1)">OSX El Capitan</a>
+                <a href="https://funcman.me/ko/tag/p2p.html" style="--tag-weight: 0.0" title="P2P (1)">P2P</a>
+                <a href="https://funcman.me/ko/tag/pelican.html" style="--tag-weight: 0.143" title="Pelican (2)">Pelican</a>
+                <a href="https://funcman.me/ko/tag/photon.html" style="--tag-weight: 0.143" title="Photon (2)">Photon</a>
+                <a href="https://funcman.me/ko/tag/ppu.html" style="--tag-weight: 0.143" title="PPU (2)">PPU</a>
+                <a href="https://funcman.me/ko/tag/rle.html" style="--tag-weight: 0.0" title="RLE (1)">RLE</a>
+                <a href="https://funcman.me/ko/tag/ruby.html" style="--tag-weight: 0.0" title="Ruby (1)">Ruby</a>
+                <a href="https://funcman.me/ko/tag/shaderlab.html" style="--tag-weight: 0.0" title="ShaderLab (1)">ShaderLab</a>
+                <a href="https://funcman.me/ko/tag/steamworks.html" style="--tag-weight: 0.143" title="Steamworks (2)">Steamworks</a>
+                <a href="https://funcman.me/ko/tag/stl.html" style="--tag-weight: 0.0" title="STL (1)">STL</a>
+                <a href="https://funcman.me/ko/tag/unity.html" style="--tag-weight: 0.143" title="Unity (2)">Unity</a>
+                <a href="https://funcman.me/ko/tag/uos.html" style="--tag-weight: 0.0" title="UOS (1)">UOS</a>
+                <a href="https://funcman.me/ko/tag/vdp.html" style="--tag-weight: 0.143" title="VDP (2)">VDP</a>
+                <a href="https://funcman.me/ko/tag/win32.html" style="--tag-weight: 0.0" title="Win32 (1)">Win32</a>
+                <a href="https://funcman.me/ko/tag/windows.html" style="--tag-weight: 0.286" title="Windows (3)">Windows</a>
+                <a href="https://funcman.me/ko/tag/geim-gaebal.html" style="--tag-weight: 0.429" title="게임 개발 (4)">게임 개발</a>
+                <a href="https://funcman.me/ko/tag/geim-eobgye.html" style="--tag-weight: 0.143" title="게임 업계 (2)">게임 업계</a>
+                <a href="https://funcman.me/ko/tag/geim-enjin.html" style="--tag-weight: 0.143" title="게임 엔진 (2)">게임 엔진</a>
+                <a href="https://funcman.me/ko/tag/geimsa.html" style="--tag-weight: 0.143" title="게임사 (2)">게임사</a>
+                <a href="https://funcman.me/ko/tag/goyong.html" style="--tag-weight: 0.0" title="고용 (1)">고용</a>
+                <a href="https://funcman.me/ko/tag/gojeung.html" style="--tag-weight: 0.0" title="고증 (1)">고증</a>
+                <a href="https://funcman.me/ko/tag/geumyung.html" style="--tag-weight: 0.0" title="금융 (1)">금융</a>
+                <a href="https://funcman.me/ko/tag/gisul-seontaeg.html" style="--tag-weight: 0.0" title="기술 선택 (1)">기술 선택</a>
+                <a href="https://funcman.me/ko/tag/gisul-pantaji.html" style="--tag-weight: 0.0" title="기술 판타지 (1)">기술 판타지</a>
+                <a href="https://funcman.me/ko/tag/gisulgwa-sahoe.html" style="--tag-weight: 0.0" title="기술과 사회 (1)">기술과 사회</a>
+                <a href="https://funcman.me/ko/tag/gihojuyi.html" style="--tag-weight: 0.0" title="기호주의 (1)">기호주의</a>
+                <a href="https://funcman.me/ko/tag/gil-cajgi.html" style="--tag-weight: 0.0" title="길 찾기 (1)">길 찾기</a>
+                <a href="https://funcman.me/ko/tag/gimgwando.html" style="--tag-weight: 0.0" title="김관도 (1)">김관도</a>
+                <a href="https://funcman.me/ko/tag/gipi-jeongryeol.html" style="--tag-weight: 0.0" title="깊이 정렬 (1)">깊이 정렬</a>
+                <a href="https://funcman.me/ko/tag/neteuweokeu-akitegceo.html" style="--tag-weight: 0.143" title="네트워크 아키텍처 (2)">네트워크 아키텍처</a>
+                <a href="https://funcman.me/ko/tag/noteu.html" style="--tag-weight: 0.429" title="노트 (4)">노트</a>
+                <a href="https://funcman.me/ko/tag/dakyumenteori.html" style="--tag-weight: 0.0" title="다큐멘터리 (1)">다큐멘터리</a>
+                <a href="https://funcman.me/ko/tag/daneo-amgi.html" style="--tag-weight: 0.0" title="단어 암기 (1)">단어 암기</a>
+                <a href="https://funcman.me/ko/tag/daegyumo-eoneo-model.html" style="--tag-weight: 0.143" title="대규모 언어 모델 (2)">대규모 언어 모델</a>
+                <a href="https://funcman.me/ko/tag/daejungsopeuteuweeo.html" style="--tag-weight: 0.0" title="대중소프트웨어 (1)">대중소프트웨어</a>
+                <a href="https://funcman.me/ko/tag/dongmul-boho.html" style="--tag-weight: 0.0" title="동물 보호 (1)">동물 보호</a>
+                <a href="https://funcman.me/ko/tag/deuweopeu-yosae.html" style="--tag-weight: 0.0" title="드워프 요새 (1)">드워프 요새</a>
+                <a href="https://funcman.me/ko/tag/dibeoging.html" style="--tag-weight: 0.0" title="디버깅 (1)">디버깅</a>
+                <a href="https://funcman.me/ko/tag/ramda.html" style="--tag-weight: 0.0" title="람다 (1)">람다</a>
+                <a href="https://funcman.me/ko/tag/reteuro.html" style="--tag-weight: 0.0" title="레트로 (1)">레트로</a>
+                <a href="https://funcman.me/ko/tag/meosinreoning.html" style="--tag-weight: 0.0" title="머신러닝 (1)">머신러닝</a>
+                <a href="https://funcman.me/ko/tag/meon-guseju.html" style="--tag-weight: 0.0" title="먼 구세주 (1)">먼 구세주</a>
+                <a href="https://funcman.me/ko/tag/memori-gwanri.html" style="--tag-weight: 0.0" title="메모리 관리 (1)">메모리 관리</a>
+                <a href="https://funcman.me/ko/tag/myeonjeob.html" style="--tag-weight: 0.0" title="면접 (1)">면접</a>
+                <a href="https://funcman.me/ko/tag/byeongogjeom.html" style="--tag-weight: 0.0" title="변곡점 (1)">변곡점</a>
+                <a href="https://funcman.me/ko/tag/bolrog-hamsu.html" style="--tag-weight: 0.0" title="볼록 함수 (1)">볼록 함수</a>
+                <a href="https://funcman.me/ko/tag/beulrogeu.html" style="--tag-weight: 0.429" title="블로그 (4)">블로그</a>
+                <a href="https://funcman.me/ko/tag/bijeuniseu-jeonryag.html" style="--tag-weight: 0.0" title="비즈니스 전략 (1)">비즈니스 전략</a>
+                <a href="https://funcman.me/ko/tag/saneob-bunseog.html" style="--tag-weight: 0.0" title="산업 분석 (1)">산업 분석</a>
+                <a href="https://funcman.me/ko/tag/samgugji.html" style="--tag-weight: 0.0" title="삼국지 (1)">삼국지</a>
+                <a href="https://funcman.me/ko/tag/saegsang-yangjahwa.html" style="--tag-weight: 0.0" title="색상 양자화 (1)">색상 양자화</a>
+                <a href="https://funcman.me/ko/tag/saenghwal.html" style="--tag-weight: 0.0" title="생활 (1)">생활</a>
+                <a href="https://funcman.me/ko/tag/syaedoing.html" style="--tag-weight: 0.0" title="섀도잉 (1)">섀도잉</a>
+                <a href="https://funcman.me/ko/tag/seonhyeong-daesuhag.html" style="--tag-weight: 0.0" title="선형 대수학 (1)">선형 대수학</a>
+                <a href="https://funcman.me/ko/tag/seolci.html" style="--tag-weight: 0.0" title="설치 (1)">설치</a>
+                <a href="https://funcman.me/ko/tag/soyugweon.html" style="--tag-weight: 0.0" title="소유권 (1)">소유권</a>
+                <a href="https://funcman.me/ko/tag/sumyeon.html" style="--tag-weight: 0.0" title="수면 (1)">수면</a>
+                <a href="https://funcman.me/ko/tag/supil.html" style="--tag-weight: 0.571" title="수필 (5)">수필</a>
+                <a href="https://funcman.me/ko/tag/suhag.html" style="--tag-weight: 0.857" title="수학 (7)">수학</a>
+                <a href="https://funcman.me/ko/tag/suhag-eoneo.html" style="--tag-weight: 0.0" title="수학 언어 (1)">수학 언어</a>
+                <a href="https://funcman.me/ko/tag/suhag-yongeo.html" style="--tag-weight: 0.0" title="수학 용어 (1)">수학 용어</a>
+                <a href="https://funcman.me/ko/tag/swieseuxie-shi.html" style="--tag-weight: 0.0" title="쉬에스(血狮) (1)">쉬에스(血狮)</a>
+                <a href="https://funcman.me/ko/tag/seutakeuraepeuteu.html" style="--tag-weight: 0.0" title="스타크래프트 (1)">스타크래프트</a>
+                <a href="https://funcman.me/ko/tag/sirieol.html" style="--tag-weight: 0.0" title="시리얼 (1)">시리얼</a>
+                <a href="https://funcman.me/ko/tag/simyulreisyeon.html" style="--tag-weight: 0.0" title="시뮬레이션 (1)">시뮬레이션</a>
+                <a href="https://funcman.me/ko/tag/singyeongmang.html" style="--tag-weight: 0.143" title="신경망 (2)">신경망</a>
+                <a href="https://funcman.me/ko/tag/aiweiwei.html" style="--tag-weight: 0.0" title="아이웨이웨이 (1)">아이웨이웨이</a>
+                <a href="https://funcman.me/ko/tag/yanghwasa.html" style="--tag-weight: 0.0" title="양화사 (1)">양화사</a>
+                <a href="https://funcman.me/ko/tag/esei.html" style="--tag-weight: 0.286" title="에세이 (3)">에세이</a>
+                <a href="https://funcman.me/ko/tag/yeongeo.html" style="--tag-weight: 0.0" title="영어 (1)">영어</a>
+                <a href="https://funcman.me/ko/tag/yeonghwa.html" style="--tag-weight: 0.0" title="영화 (1)">영화</a>
+                <a href="https://funcman.me/ko/tag/yesul.html" style="--tag-weight: 0.0" title="예술 (1)">예술</a>
+                <a href="https://funcman.me/ko/tag/uceuggabs-camjo.html" style="--tag-weight: 0.0" title="우측값 참조 (1)">우측값 참조</a>
+                <a href="https://funcman.me/ko/tag/yurisu.html" style="--tag-weight: 0.0" title="유리수 (1)">유리수</a>
+                <a href="https://funcman.me/ko/tag/idong-yimiron.html" style="--tag-weight: 0.0" title="이동 의미론 (1)">이동 의미론</a>
+                <a href="https://funcman.me/ko/tag/ingan-ai-hyeobeob.html" style="--tag-weight: 0.0" title="인간-AI 협업 (1)">인간-AI 협업</a>
+                <a href="https://funcman.me/ko/tag/ingongjineung.html" style="--tag-weight: 0.429" title="인공지능 (4)">인공지능</a>
+                <a href="https://funcman.me/ko/tag/indi-geim.html" style="--tag-weight: 0.286" title="인디 게임 (3)">인디 게임</a>
+                <a href="https://funcman.me/ko/tag/inteopeiseu.html" style="--tag-weight: 0.0" title="인터페이스 (1)">인터페이스</a>
+                <a href="https://funcman.me/ko/tag/jeongcijeog-olbareum.html" style="--tag-weight: 0.0" title="정치적 올바름 (1)">정치적 올바름</a>
+                <a href="https://funcman.me/ko/tag/junggugsan-geim.html" style="--tag-weight: 0.143" title="중국산 게임 (2)">중국산 게임</a>
+                <a href="https://funcman.me/ko/tag/junggugeohwa.html" style="--tag-weight: 0.0" title="중국어화 (1)">중국어화</a>
+                <a href="https://funcman.me/ko/tag/junghwahagseubgi.html" style="--tag-weight: 0.0" title="중화학습기 (1)">중화학습기</a>
+                <a href="https://funcman.me/ko/tag/jisig-geuraepeu.html" style="--tag-weight: 0.0" title="지식 그래프 (1)">지식 그래프</a>
+                <a href="https://funcman.me/ko/tag/jigeob.html" style="--tag-weight: 0.0" title="직업 (1)">직업</a>
+                <a href="https://funcman.me/ko/tag/ceondo.html" style="--tag-weight: 0.0" title="천도 (1)">천도</a>
+                <a href="https://funcman.me/ko/tag/coejeoghwa.html" style="--tag-weight: 0.0" title="최적화 (1)">최적화</a>
+                <a href="https://funcman.me/ko/tag/cib.html" style="--tag-weight: 0.286" title="칩 (3)">칩</a>
+                <a href="https://funcman.me/ko/tag/kaebsyulhwa.html" style="--tag-weight: 0.0" title="캡슐화 (1)">캡슐화</a>
+                <a href="https://funcman.me/ko/tag/kaebceo.html" style="--tag-weight: 0.0" title="캡처 (1)">캡처</a>
+                <a href="https://funcman.me/ko/tag/keonteineo.html" style="--tag-weight: 0.0" title="컨테이너 (1)">컨테이너</a>
+                <a href="https://funcman.me/ko/tag/konsol.html" style="--tag-weight: 0.0" title="콘솔 (1)">콘솔</a>
+                <a href="https://funcman.me/ko/tag/palreteu.html" style="--tag-weight: 0.0" title="팔레트 (1)">팔레트</a>
+                <a href="https://funcman.me/ko/tag/paemikeom.html" style="--tag-weight: 0.286" title="패미컴 (3)">패미컴</a>
+                <a href="https://funcman.me/ko/tag/peosebteuron.html" style="--tag-weight: 0.143" title="퍼셉트론 (2)">퍼셉트론</a>
+                <a href="https://funcman.me/ko/tag/pointeo.html" style="--tag-weight: 0.0" title="포인터 (1)">포인터</a>
+                <a href="https://funcman.me/ko/tag/peurenjeurob.html" style="--tag-weight: 0.143" title="프렌즈롭 (2)">프렌즈롭</a>
+                <a href="https://funcman.me/ko/tag/peurogeuraeming-seutail.html" style="--tag-weight: 0.0" title="프로그래밍 스타일 (1)">프로그래밍 스타일</a>
+                <a href="https://funcman.me/ko/tag/peurogeuraeming-eoneo.html" style="--tag-weight: 0.0" title="프로그래밍 언어 (1)">프로그래밍 언어</a>
+                <a href="https://funcman.me/ko/tag/peurogeuraeming-hwangyeong.html" style="--tag-weight: 0.143" title="프로그래밍 환경 (2)">프로그래밍 환경</a>
+                <a href="https://funcman.me/ko/tag/hagseub.html" style="--tag-weight: 0.0" title="학습 (1)">학습</a>
+                <a href="https://funcman.me/ko/tag/hagseubgi.html" style="--tag-weight: 0.0" title="학습기 (1)">학습기</a>
+                <a href="https://funcman.me/ko/tag/hab-gongsig.html" style="--tag-weight: 0.0" title="합 공식 (1)">합 공식</a>
+                <a href="https://funcman.me/ko/tag/heopei.html" style="--tag-weight: 0.0" title="허페이 (1)">허페이</a>
+                <a href="https://funcman.me/ko/tag/hwaga-algorijeum.html" style="--tag-weight: 0.0" title="화가 알고리즘 (1)">화가 알고리즘</a>
+        </div>
+    </nav>
+</div>	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">실제로 이동하는 것은 무엇인가 ― C++의 이동과 람다 캡처</h1>
+	<time class="post-date" datetime="2026-12-16">2026년 12월 16일</time>
+	<p>Rust가 처음 나왔을 때부터 소유권과 이동 의미론에 끌렸다. 가비지 컬렉션이 없는 언어가 컴파일 시점의 규칙만으로 메모리를 제대로 관리하고 동시 실행에서 데이터 경쟁까지 막는다는 사실은 당시 내게 꽤 큰 충격이었다. C++ 코드를 더 많이 쓰다 보니, 내가 그때부터 이 생각들을 적용할 곳을 찾고 있었다는 걸 깨달았다. C++에도 이동과 소유권이 있다. 그 뒤에 있는 메커니즘이 전혀 다를 뿐이다.</p>
+<p>내가 실제로 사용해 본 표준은 기껏해야 C++17이다. 표준은 C++11 이후 3년마다 개정되어 C++26까지 왔고, 콘셉트, 범위, 코루틴, 모듈이 차례로 들어왔다. 그런데 내가 평소에 작성하는 코드와 주변에서 보는 프로젝트는 대부분 C++17 전후에 머물러 있다. 더 최신 버전을 쓰는 경우는 드물다. 표준이 사용하는 사람보다 더 빠르게 달린다는 말이 C++에는 특히 잘 들어맞는다. 이른바 ‘모던 C++’의 여러 기능은 내게 일상적인 도구라기보다, 가끔 꺼내 쓰면서 그때마다 의미를 다시 확인하게 되는 도구다.</p>
+<p>나는 C++98로 일을 시작했기 때문에 옛 방식에도 애착이 있다. 중국의 초창기 C++ 프로그래머들도 대개 C++98로 시작했다. 당시에는 선택지가 별로 없었다. 장황한 반복자 코드, 직접 작성한 복사 제어, 원시 포인터와 <code>new</code> 및 <code>delete</code>의 조합은 실제 프로젝트에서 부딪치며 익힌 것들이다. 그 세대의 판단은 지금도 귀담아들을 만하다. 새 기능 중 상당수는 예전에 한밤중에 일어나 버그를 고치게 만들었던 문제를 해결한다. 옛 문제를 알아야 새 기능이 주는 이점도 보인다. 그래서 이 글은 C++98을 거쳐 온 한 사람의 시선으로 쓰고 싶다.</p>
+<p>내 프로젝트에는 마침 <code>std::move</code>, <code>unique_ptr</code>를 반환하는 팩터리 함수, <code>[&amp;]</code>가 붙은 람다, 검색에 실패하면 빈 <code>std::optional</code>을 반환하는 코드가 있다. 이건 내가 이런 종류의 프로젝트를 작성하는 방식이다. C++에는 늘 다양한 스타일이 있었고, 전통적인 방식으로 코드를 쓰는 사람이 많아도 이상할 것은 없다. 이 몇 가지 사례를 계기로 관련 기능을 정리해 보고 싶었다. 한 번은 누가 “여기서 <code>std::move</code>가 실제로 뭘 하는 거죠?”라고 물었다. 반사적으로 “소유권을 옮깁니다”라고 답하려 했지만, 무엇을 어떻게 옮기는지, 그러고 나면 원래 객체는 어떤 상태가 되는지까지 따져 보니 금방 답이 나오지 않았다.</p>
+<p>Meyers의 『Effective Modern C++』에는 한 가지 태도가 일관되게 흐른다. 기능을 쓰기 전에 무엇을 하고 비용은 얼마인지 파악하라는 것이다. 이 글도 어떤 문제를 해결하는지부터 살핀 뒤 사용법으로 넘어간다. 특히 C++과 Rust의 이동을 구분하고 싶다. 이름도 생김새도 비슷하지만 작동 방식은 근본적으로 다르다. 여기에 나오는 예제는 설명을 위해 내가 새로 작성한 것으로, 실제 프로젝트에서 가져온 코드는 아니다. 마흔두 항목까지는 못 쓰더라도, 내가 헷갈렸던 부분만큼은 분명히 해 두고 싶다.</p>
+<h2>1. Rust와 C++의 이동을 직관적으로 이해하기</h2>
+<p>커다란 픽셀 버퍼를 가진 이미지 클래스가 있다고 하자.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Image</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Image</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">h</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">w</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">h</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">uint8_t</span><span class="p">[</span><span class="n">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">])</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="n">Image</span><span class="p">(</span><span class="n">Image</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">uint8_t</span><span class="p">[</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">copy</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">,</span><span class="w"> </span><span class="n">pixels_</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="o">~</span><span class="n">Image</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">delete</span><span class="p">[]</span><span class="w"> </span><span class="n">pixels_</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">w_</span><span class="p">,</span><span class="w"> </span><span class="n">h_</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">pixels_</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>이 클래스에는 복사 생성자가 있다. 이제 이미지를 반환하는 함수를 하나 써 보자.</p>
+<div class="highlight"><pre><span></span><code><span class="n">Image</span><span class="w"> </span><span class="nf">makeImage</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Image</span><span class="w"> </span><span class="n">img</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">img</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>초기의 C++에서는 여기서 화면 하나에 해당하는 픽셀을 통째로 복사할 수도 있었다. 물론 컴파일러는 반환값 최적화(RVO, NRVO)로 이 복사를 대개 생략한다. 그래도 타입 자체에는 복사 의미론이 적용된다. <code>Image</code>를 담은 <code>vector</code>가 용량을 늘리거나 <code>Image b = a;</code>를 실행하면 깊은 복사가 실제로 일어난다. 이동 의미론은 원본 객체를 더 이상 쓰지 않는 상황을 다룬다. 바이트 하나까지 똑같이 복제할 이유가 있을까? 원본이 관리하던 버퍼를 그대로 넘겨받으면 된다.</p>
+<p>이동의 직관은 <strong>객체가 가진 자원을 복제하는 대신, 다른 객체에 소유권을 넘기는 것</strong>이다. 여기까지는 Rust와 C++이 같다. 언제 넘기느냐부터 달라진다.</p>
+<p>Rust에서는 값의 타입이 <code>Copy</code>가 아니면 이동이 기본이다. 값을 다른 변수에 대입하거나, 함수에 값으로 전달하거나, 컨테이너에 넣으면 이동하며, 기존 바인딩은 더 이상 사용할 수 없다.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">&quot;hello&quot;</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">                    </span><span class="c1">// 이동: a의 자원을 b가 넘겨받는다</span>
+<span class="c1">// println!(&quot;{}&quot;, a);         // 컴파일 오류: a를 더 이상 쓸 수 없다</span>
+</code></pre></div>
+
+<p>이 규칙은 컴파일 시점에 강제된다. <code>a</code>를 넘겨줬다는 사실을 잊고 다시 읽으려 하면 컴파일러가 막는다.</p>
+<p>C++에서는 일반적인 좌측값에서 복사가 기본이다. 이동을 선택할 수 있게 하려면 명시적으로 표시한다.</p>
+<div class="highlight"><pre><span></span><code><span class="n">Image</span><span class="w"> </span><span class="nf">a</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="n">Image</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w">       </span><span class="c1">// 이제 이동 생성자를 선택할 수 있다</span>
+</code></pre></div>
+
+<p>더 중요한 점은 <code>std::move(a)</code> 뒤에도 <code>a</code>가 객체로서 유효하다는 것이다. 아래의 이동 생성자가 실행되면 내용이 비워진다. 표준 라이브러리에서 이동 후 상태를 일반적으로 설명할 때 쓰는 말은 <strong>valid but unspecified state</strong>, 즉 유효하지만 구체적인 값이 지정되지 않은 상태다. 소멸시킬 수 있고 대입을 지원하는 타입이라면 새 값을 대입할 수 있다. 원래 픽셀이 남아 있다고 기대할 수는 없으며, 읽기 등 다른 연산도 각자의 전제 조건을 충족해야 한다.</p>
+<p>이는 소유권을 바라보는 방식의 차이다. Rust는 컴파일러가 규칙을 강제하므로 빌림 검사기와 함께 일하게 된다. C++은 결정권을 넘겨주는 대신, 이동한 원본을 다루다 생기는 실수도 직접 막아야 한다. Meyers는 『Effective Modern C++』의 항목 25에서 우측값 참조에는 <code>std::move</code>를, 전달 참조(책에서 말하는 보편 참조)에는 <code>std::forward</code>를 쓰라고 조언한다. 특히 뒤쪽을 놓치기 쉽다. <code>std::move</code>를 최적화 주문처럼 아무 데나 쓰면 계속 사용해야 할 객체를 너무 일찍 비워 버릴 수 있다.</p>
+<h2>2. std::move가 실제로 하는 일</h2>
+<p>처음 질문에 대한 답은 직관과 다르다. <code>std::move</code>는 <strong>그 자체로 아무것도 옮기지 않는다</strong>. 자원에는 손대지 않고 형 변환만 한다. 표준 라이브러리 구현은 대략 다음과 같다.</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">remove_reference</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">type</span><span class="o">&amp;&amp;</span>
+<span class="n">move</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">remove_reference</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">type</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>인수를 우측값 참조로 캐스팅한다. 이 캐스트 덕분에 이어지는 생성이나 대입에서 이동 오버로드를 선택할 수 있다. 실제로 자원을 옮기는 것은 이동 생성자와 이동 대입 연산자다. Meyers가 항목 23에서 설명하듯, 이동을 가능하게 하는 캐스트다.</p>
+<p>그렇다면 <code>std::move</code> 뒤에도 원래 객체가 남아 있는 건 당연하다. 내부 포인터를 가져가는 것은 그 뒤에 호출되는 이동 생성자다. <code>Image</code>에 이동 생성자를 추가해 보면 분명해진다.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Image</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Image</span><span class="p">(</span><span class="n">Image</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span><span class="w">       </span><span class="c1">// 원본을 비워 안전한 상태로 둔다</span>
+<span class="w">        </span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// ... 복사 생성자와 소멸자는 위와 같다</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>두 가지에 주목하자. 먼저 <code>other.pixels_</code>를 널로 바꿔서 이동 원본이 소멸될 때 <code>delete[] nullptr</code>가 안전하게 실행되도록 한다. 별도 규정이 없다면 표준 라이브러리 타입은 이동한 뒤에도 유효한 상태에 있어야 한다. 직접 작성하는 타입도 안전하게 소멸시키고 다시 대입할 수 있는 상태를 유지하는 편이 좋다. 다음은 <code>noexcept</code>다. <code>std::vector</code>가 용량을 늘릴 때, 예외를 던지지 않는 이동 생성자를 사용하면 강한 예외 안전성 보장을 유지할 수 있다. 이동이 예외를 던질 수 있고 복사가 가능한 타입이라면 복사로 돌아갈 수 있다. <code>noexcept</code> 하나를 빼먹으면 포인터 몇 개를 옮기는 일이 컨테이너 전체를 깊은 복사하는 일로 바뀔 수 있다. 5의 법칙(Rule of Five)에는 이동 대입 연산자도 포함된다. 예제는 생성 과정만 보여 준다. 실제 클래스를 작성할 때는 다섯 특수 멤버 함수를 각각 구현할지, <code>= default</code>로 둘지, <code>= delete</code>로 금지할지 정해야 한다.</p>
+<p><code>std::forward</code>는 <code>std::move</code>와 혼동하기 쉽다. 다음 템플릿을 보자.</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">wrap</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// 여기서 T&amp;&amp;는 전달 참조다</span>
+<span class="w">    </span><span class="n">consume</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">arg</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>x</code>가 좌측값인 <code>wrap(x)</code>처럼 <code>T</code>가 좌측값 참조로 추론되면 <code>std::forward&lt;T&gt;</code>는 좌측값 그대로 전달한다. <code>wrap(42)</code>처럼 <code>T</code>가 참조가 아닌 타입으로 추론되면 우측값으로 전달한다. 원래 값 범주를 보존하는 이 방식을 완벽 전달이라고 한다. 함수 템플릿에서 전달 참조를 알아보려면 Meyers의 항목 24처럼, 인수가 <code>T&amp;&amp;</code> 형식이고 <code>T</code>가 추론되는 템플릿 매개변수인지 보면 된다. <code>const T&amp;&amp;</code>나 <code>std::vector&lt;T&gt;&amp;&amp;</code>는 해당하지 않는다. Herb Sutter의 CppCon 강연 <em>Back to Basics: Move Semantics</em>에서는 이 메커니즘을 처음부터 설명한다.</p>
+<p>우측값 참조, <code>std::move</code>, <code>std::forward</code>, 이동 생성, 이동 대입은 모두 C++11에 함께 들어왔다. C++14와 C++17에서 세부 사항이 다듬어졌지만 핵심 의미는 그대로다.</p>
+<h2>3. unique_ptr와 팩터리로 소유권 표현하기</h2>
+<p>이동 의미론의 실용적인 쓰임새는 단독 소유권을 표현하는 것이다. C++11에 도입된 <code>std::unique_ptr</code>는 한 번에 하나의 포인터만 객체를 소유하도록 한다. 소유권을 넘기려면 <strong>이동해야 한다</strong>. 복사는 허용되지 않는다.</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="c1">// auto q = p;                      // 컴파일 오류: unique_ptr는 복사할 수 없다</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">p</span><span class="p">);</span><span class="w">              </span><span class="c1">// 소유권이 p에서 q로 넘어간다</span>
+</code></pre></div>
+
+<p><code>std::make_unique</code>는 C++14에 들어왔다. C++11이라면 <code>std::unique_ptr&lt;Image&gt;(new Image(...))</code>라고 써야 했다. 팩터리 함수를 쓰면 자원의 소유권이 누구에게 가는지 함수 시그니처에 표현할 수 있다. 그래픽스 프레임워크에서는 같은 추상화에 서로 다른 백엔드 구현이 있고, 실행 도중 어느 쪽을 만들지 결정하는 일이 흔하다.</p>
+<div class="highlight"><pre><span></span><code><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Format</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PNG</span><span class="p">,</span><span class="w"> </span><span class="n">JPEG</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Decoder</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">Decoder</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">Image</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">istream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">src</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Decoder</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createDecoder</span><span class="p">(</span><span class="n">Format</span><span class="w"> </span><span class="n">fmt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">fmt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">Format</span><span class="o">::</span><span class="no">PNG</span><span class="p">:</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">PngDecoder</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">Format</span><span class="o">::</span><span class="no">JPEG</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">JpegDecoder</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>반환 타입 <code>unique_ptr&lt;Decoder&gt;</code>은 호출자가 단독 소유권을 넘겨받고 해제는 자동으로 이루어진다는 뜻이다. <code>return std::make_unique&lt;PngDecoder&gt;()</code>가 가능한 것은 변환 이동 생성자가 임시 객체의 소유권을 <code>unique_ptr&lt;Decoder&gt;</code>에 넘기기 때문이다. C++17부터는 호출자가 <code>auto d = createDecoder(fmt);</code>라고 쓰는 것처럼 같은 타입의 prvalue로 초기화하는 단계에서 별도의 이동이 생략된다. 디코더를 소유한 <code>d</code>가 스코프를 벗어나면 디코더도 자동으로 소멸한다.</p>
+<p>Stroustrup이 『The C++ Programming Language』 제4판에서 거듭 강조한 RAII가 바로 이 방식이다. 자원의 수명을 지역 객체의 수명에 묶고, 생성할 때 획득하고 소멸할 때 해제한다. 프로그래머가 <code>delete</code>를 기억해 주길 바라는 방식보다 확실하다. C++ Core Guidelines도 소유권을 가진 원시 포인터를 피하고 자원 관리 타입을 쓰도록 권한다. 원시 포인터를 이리저리 넘기는 코드에서는 “결국 누가 해제하지?”라는 질문이 남는다. <code>unique_ptr</code>를 쓰면 타입이 그 질문에 답한다.</p>
+<p>그래픽스 API에서는 사용자 정의 삭제자도 자주 필요하다. 라이브러리가 만든 자원은 짝이 되는 해제 함수에 넘겨야 한다. 예를 들어 Vulkan 버퍼는 <code>vkDestroyBuffer</code>로 해제한다. 다음 코드는 사용자 정의 삭제자 패턴을 보여 준다.</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">del</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">device</span><span class="p">](</span><span class="n">VkBuffer</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">vkDestroyBuffer</span><span class="p">(</span><span class="n">device</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">);</span><span class="w"> </span><span class="p">};</span>
+<span class="k">using</span><span class="w"> </span><span class="n">BufferPtr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">VkBuffer</span><span class="p">,</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">del</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="n">BufferPtr</span><span class="w"> </span><span class="nf">wrapBuffer</span><span class="p">(</span><span class="n">VkBuffer</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">BufferPtr</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">del</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>기본 삭제자는 <code>delete</code>를 사용한다. 사용자 정의 삭제자를 쓰면 획득과 해제가 짝을 이루는 자원에도 같은 소유권 관리 방식을 적용할 수 있다. 위의 Vulkan 예제를 실제로 쓰려면 저장하는 포인터 타입을 핸들 타입에 맞춰야 한다. <code>VkBuffer</code> 자체가 포인터 타입인 경우 기본 타입인 <code>VkBuffer*</code>는 포인터가 한 단계 더 붙은 타입이다. 삭제자의 타입은 <code>unique_ptr</code> 타입의 일부다. 함수에서 인수로 받으려면 템플릿 인수를 전부 쓰거나 함수 자체를 템플릿으로 만들어야 한다. <code>shared_ptr</code>보다 조금 장황하지만, 별도의 제어 블록을 둘 필요는 없다.</p>
+<p><code>unique_ptr</code>는 삭제자를 값으로 저장한다. 예제의 삭제자도 <code>device</code> 핸들을 값으로 캡처한다. <code>[&amp;device]</code>라고 쓰고 삭제자가 참조 대상 변수보다 더 오래 살아남으면 댕글링 참조가 남는다. 다음 절에서 살펴볼 참조 캡처의 수명 문제가 삭제자 안에 숨어 있는 셈이다.</p>
+<h2>4. 람다와 캡처: 클로저가 빌리는 것과 소유하는 것</h2>
+<p>람다는 C++11에 도입됐다. 문법은 쉽지만, 캡처가 실제로 무슨 일을 하는지는 짚어 볼 만하다.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">128</span><span class="p">;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">filter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">threshold</span><span class="p">](</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+
+<p><code>[threshold]</code>는 값으로 캡처한다. 컴파일러가 만드는 클로저 타입은 대략 다음과 같다.</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">__Filter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span><span class="w">                       </span><span class="c1">// 캡처한 변수가 데이터 멤버가 된다</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">operator</span><span class="p">()(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>람다는 <strong>함수처럼 호출할 수 있는 객체</strong>를 만든다. 복사해서 캡처한 값은 객체의 일부가 된다. <code>[=]</code>는 사용하는 외부 변수를 값으로 복사하고, <code>[&amp;]</code>는 참조로 캡처한다. 값으로 캡처하면 복사 비용을 치른다. 참조 캡처는 복사를 피하지만, 클로저가 참조 대상보다 오래 살아남으면 댕글링 참조가 된다.</p>
+<p>문제가 자주 생기는 곳이 여기다. 겉보기에는 별문제 없어 보이는 예제를 보자.</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">Image</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">makeLoader</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="n">path</span><span class="p">);</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// 위험</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>[&amp;]</code>는 <code>path</code>를 참조로 캡처한다. <code>path</code>는 참조 매개변수이므로 반환된 클로저는 호출자의 문자열을 가리킨다. 클로저를 호출할 때 그 문자열이 이미 사라졌을 수 있다. 옛 메모리의 내용이 덮어써질 때까지 우연히 정상 작동하기도 해서 더 골치 아프다. Meyers는 『Effective Modern C++』의 항목 31에서 <code>[=]</code>와 <code>[&amp;]</code> 같은 기본 캡처 모드 대신 캡처할 변수를 하나씩 적으라고 권한다. 조금 번거롭지만 변수마다 값으로 받을지 참조로 받을지 생각하게 된다.</p>
+<p><code>path</code>를 값으로 캡처할 수는 있다. 하지만 1920×1080 이미지나 정점으로 가득 찬 <code>vector</code>를 복사하면 비용을 실제로 치러야 한다. <code>unique_ptr</code> 같은 이동 전용 타입은 복사 생성자가 없으므로 단순 값 캡처는 컴파일조차 되지 않는다. 여기서 이동과 람다가 만난다. C++14의 <strong>초기화 캡처</strong>(일반화된 람다 캡처)를 쓰면 캡처 목록에 초기화 식을 적을 수 있다.</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">Image</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">makeLoader</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span><span class="w"> </span><span class="p">{</span><span class="w">         </span><span class="c1">// C++14: 이동으로 캡처</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="n">path</span><span class="p">);</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>path = std::move(path)</code>의 왼쪽 이름은 클로저 안의 이름이고, 오른쪽 식은 매개변수에서 이동한다. 문자열 내용을 복사하거나 매개변수의 수명에 기대지 않고, 클로저가 자원을 넘겨받는다. Meyers는 항목 32에서 이동 전용 객체를 클로저에 넣거나 캡처 방식을 세밀하게 제어할 때 초기화 캡처를 권한다. 초기화 캡처를 쓰면 현재 객체의 일부 상태를 명시적으로 복사해 둘 수도 있다. C++17의 <code>[*this]</code>는 객체 전체를 복사해서 클로저에 담으므로 <code>this</code> 포인터만 캡처할 때의 수명 문제를 피할 수 있다.</p>
+<p>C++14에는 매개변수를 <code>auto</code>로 선언할 수 있는 제네릭 람다도 들어왔다.</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">adder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="n">adder</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">        </span><span class="c1">// int</span>
+<span class="n">adder</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">);</span><span class="w">    </span><span class="c1">// double</span>
+</code></pre></div>
+
+<p>호출 연산자가 템플릿이 되어, 실제 사용하는 인수 타입 조합마다 인스턴스화된다. C++17은 조건을 만족하는 람다에 암시적 <code>constexpr</code>을 적용하고 <code>[*this]</code> 캡처도 지원한다. C++20부터는 캡처 목록 뒤에 명시적인 템플릿 매개변수 목록을 쓸 수 있다. 편리한 문법으로 시작한 람다가 제법 큰 언어 기능으로 자란 셈이다.</p>
+<h2>5. std::function이 요구하는 복사 가능성</h2>
+<p>콜백은 함수 사이에서 오가지만, 각 람다의 타입은 이름이 없고 서로 다르다. 함수 시그니처에 그 타입 이름을 직접 쓸 수 없다. C++11의 <code>std::function</code>은 서로 다른 호출 가능 객체를 공통 인터페이스로 다룰 수 있게 한다.</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">Callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setOnProgress</span><span class="p">(</span><span class="n">Callback</span><span class="w"> </span><span class="n">cb</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">setOnProgress</span><span class="p">([](</span><span class="kt">int</span><span class="w"> </span><span class="n">percent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;%</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>이 메커니즘을 <strong>타입 소거</strong>라고 한다. 람다든, 함수 포인터든, 상태를 가진 함수 객체든, 같은 <code>std::function&lt;void(int)&gt;</code> 인터페이스 뒤에 저장되어 간접 호출된다. 힙 할당이 생길 수 있지만 작은 객체는 내부 저장 공간에 들어가는 경우가 많다. 간접 호출 때문에 인라이닝이 어려워질 수도 있다. 이벤트와 콜백이 많은 그래픽스 프레임워크에서는 통일된 인터페이스가 편리하고, 대부분의 경우 이 비용을 감수할 만하다. 프레임마다 또는 픽셀마다 거치는 핫 경로라면 비용을 따져 보고, 가능할 때 호출 가능 객체를 템플릿 매개변수로 직접 받는다.</p>
+<p>걸림돌은 <code>std::function</code>에 넣는 대상이 <strong>복사 생성 가능</strong>해야 한다는 점이다. 이동 전용 클로저를 다시 보자.</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">buf</span><span class="p">)]()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* buf를 사용해 작업한다 */</span><span class="w"> </span><span class="p">};</span>
+
+<span class="c1">// std::function&lt;void()&gt; f = std::move(task);   // 컴파일 오류</span>
+</code></pre></div>
+
+<p><code>task</code>는 <code>unique_ptr</code>를 캡처했으므로 클로저 전체가 이동 전용이 된다. <code>std::function</code>의 복사 요건을 충족하지 못해 컴파일되지 않는다. 이 래퍼는 저장한 대상을 복사할 수 있도록 설계되었다. 상태를 <code>shared_ptr</code>로 바꿔 소유권을 공유하거나, 콜백을 템플릿 매개변수로 받아 이동 전용 클로저를 직접 넘길 수 있다. C++23의 <code>std::move_only_function</code>은 이런 호출 가능 객체를 받기 위해 추가됐다.</p>
+<p><code>[&amp;]</code>에서 생기는 댕글링 참조는 <code>std::function</code>에서 특히 위험하다. 콜백은 나중에 실행하려고 저장해 두는 일이 많다. 함수가 이미 반환된 뒤에도 클로저만 살아남아 무효한 참조를 들고 있을 수 있다. 콜백이 데이터를 계속 써야 한다면 복사해서 들고 있게 하자.</p>
+<h2>6. 그 밖의 몇 가지 ‘새’ 기능</h2>
+<p>이동과 람다 외에도, 이제는 흔히 보는 기능이 어느 표준에 들어왔는지 정리해 두자.</p>
+<p>공통점은 의도를 코드에 나타낸다는 것이다. <code>optional</code>은 값이 없을 수 있음을 표현하고, 구조적 바인딩은 값을 구성하는 요소에 이름을 붙인다. <code>if constexpr</code>과 <code>string_view</code>는 각각 컴파일 시점 분기와 문자열 인수 전달에 도움을 준다.</p>
+<p>C++17의 <code>std::optional</code>은 값이 있을 수도, 없을 수도 있음을 표현한다. 예전에는 장치 정보를 찾는 함수가 원시 포인터를 반환하고 <code>nullptr</code>로 실패를 표시하거나, 불리언 반환값에 출력 매개변수를 따로 뒀다. 다음 예에서는 그 가능성을 타입에 드러낸다.</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">GpuInfo</span><span class="o">&gt;</span><span class="w"> </span><span class="n">queryPrimaryGpu</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="cm">/* 찾았으면 */</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">GpuInfo</span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">gpu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">queryPrimaryGpu</span><span class="p">();</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">gpu</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">use</span><span class="p">(</span><span class="o">*</span><span class="n">gpu</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>호출자는 반환 타입만 보고 값이 없을 수 있음을 알 수 있다. 안에 든 값을 쓰려면 명시적으로 꺼내야 하므로, “null을 반환할 수 있음”이라는 주석에 맡기는 것보다 의도가 잘 드러난다. Rust의 <code>Option&lt;T&gt;</code>와 목적은 같지만, C++에는 값의 부재를 전파하는 Rust의 <code>?</code> 같은 문법이 없어서 그 부분은 직접 작성한다.</p>
+<p>구조적 바인딩도 C++17 기능이다. 튜플과 구조체를 구성 요소로 분해할 수 있다.</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">score</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_pair</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="s">&quot;abc&quot;</span><span class="p">),</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span>
+</code></pre></div>
+
+<p><code>if constexpr</code> 역시 C++17에 도입되었다. 템플릿 안의 분기를 컴파일 시점에 선택할 수 있다.</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">describe</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_arithmetic_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="n">v</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w">                                   </span><span class="k">return</span><span class="w"> </span><span class="k">typeid</span><span class="p">(</span><span class="n">T</span><span class="p">).</span><span class="n">name</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>선택되지 않은 분기는 해당 특수화에서 인스턴스화되지 않으므로 제네릭 코드를 작성하기가 한결 수월하다. 역시 C++17의 <code>std::string_view</code>는 문자 데이터의 소유권이 없는 뷰다. 문자열을 전달할 때 복사를 줄여 준다. 원본 데이터가 사라진 뒤까지 뷰를 보관하면 댕글링 상태가 될 수 있다. 앞서 본 참조 캡처와 같은 종류의 수명 문제다.</p>
+<p>표준별로 정리하면 이동 의미론, 우측값 참조, <code>std::move</code>와 <code>std::forward</code>, 람다, <code>std::function</code>, <code>std::unique_ptr</code>는 <strong>C++11</strong>이다. 초기화 캡처, 제네릭 람다, <code>std::make_unique</code>는 <strong>C++14</strong>다. <code>std::optional</code>, 구조적 바인딩, <code>if constexpr</code>, <code>std::string_view</code>, <code>[*this]</code>는 <strong>C++17</strong>이다. 이 정도만 알아 두면 코드를 보고 필요한 최소 표준 버전을 가늠할 수 있다.</p>
+<h2>마치며</h2>
+<p>처음 질문으로 돌아가자. <code>std::move</code>는 식을 우측값으로 캐스팅해서 이동 생성자가 자원을 넘겨받을 수 있게 한다. 자원을 넘긴 뒤에도 원래 객체는 남아 있고, 그 안이 비워질 수 있다. Rust에서 이동한 바인딩을 다시 쓰려 하면 컴파일러가 막는다. C++에서는 프로그래머가 직접 관리한다. Rust는 안전성을 얻고, C++은 제어와 호환성을 중시한다. 이 차이를 이해하면 C++을 쓸 때 어디에 주의를 기울여야 할지 보인다.</p>
+<p>평소에는 이렇게 기억한다. 단독 소유 자원은 <code>unique_ptr</code>로 관리하고 소유권을 가진 원시 포인터는 피한다. 무언가 넘겨줄 때 <code>std::move</code>를 쓰고, 그 뒤에는 원래 값에 기대지 않는다. <code>unique_ptr</code>처럼 이동 뒤 비어 있음이 보장된 타입은 널 여부를 확인하거나 새 값을 대입해도 안전하다. 콜백에서 캡처하는 변수는 하나씩 써 준다. 큰 객체나 이동 전용 객체를 클로저에 넘길 때는 C++14의 초기화 캡처를 쓴다. <code>std::function</code>에는 복사 요건이 있고, 핫 경로에서는 간접 호출 등의 비용도 따져야 한다. 그 밖의 작은 기능은 어느 표준에 들어왔고 어떤 문제를 푸는지 알면 충분하다.</p>
+<p>이 글을 포함해 블로그는 이런 언어 세부 사항을 간접적으로 풀어 쓴다. 다음 책, 가이드라인, 강연은 내용을 체계적으로 설명한다.</p>
+<ul>
+<li>Scott Meyers, <em>Effective Modern C++: 42 Specific Ways to Improve Your Use of C++11 and C++14</em>, 2014. 항목 23~25는 이동과 전달 참조, 항목 31~32는 람다 캡처를 다룬다. 이 글의 판단 중 상당 부분은 여기에서 출발했다.</li>
+<li>Bjarne Stroustrup, <em>The C++ Programming Language</em>, 제4판, 2013. RAII, 소유권, 이동 의미론을 체계적으로 다룬다.</li>
+<li>Bjarne Stroustrup &amp; Herb Sutter(편), <em>C++ Core Guidelines</em>. C.20은 0의 법칙을, R.3은 원시 포인터를 다루는 원칙을 설명한다.</li>
+<li>Herb Sutter, <em>Back to Basics: Move Semantics</em>, CppCon 2019. 우측값 참조와 전달 참조를 기초부터 설명하는 강연이다.</li>
+<li>Steve Klabnik &amp; Carol Nichols, <em>The Rust Programming Language</em>, 4장 “Understanding Ownership”. Rust의 이동 및 빌림 규칙을 설명한다.</li>
+</ul>
+</div>
+		</div>
+	</body>
+</html>

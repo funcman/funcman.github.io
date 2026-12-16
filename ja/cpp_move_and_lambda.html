@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:description" content="ゲームプログラマーです。仙侣奇縁3、水滸伝、Mi Fit、Mi Dong、無限激戦に参加しました。">
+	<meta property="og:title" content="いったい何が移動するのか ― C++ のムーブとラムダキャプチャ" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://funcman.me/ja/cpp_move_and_lambda.html" />
+				<link rel="alternate" hreflang="zh-CN" href="https://funcman.me/category/coding.html">
+				<link rel="alternate" hreflang="zh-Hant" href="https://funcman.me/zh-hant/category/coding.html">
+				<link rel="alternate" hreflang="ko" href="https://funcman.me/ko/category/coding.html">
+				<link rel="alternate" hreflang="ja" href="https://funcman.me/ja/category/coding.html">
+				<link rel="alternate" hreflang="en" href="https://funcman.me/en/category/coding.html">
+		<meta property="og:image" content="https://funcman.me/images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>いったい何が移動するのか ― C++ のムーブとラムダキャプチャ · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="https://funcman.me/theme/css/poole.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/hyde.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/syntax.css" />
+		<script defer src="https://funcman.me/theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+<link href="https://funcman.me/ja/rss.xml" type="application/atom+xml" rel="alternate" title="funcman's blog Atom Feed (ja)" />
+
+		<!-- Analytics -->
+<!-- GoatCounter analytics -->
+<script data-goatcounter="https://funcman.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="https://funcman.me/ja/">
+					<img class="profile-picture" src="https://funcman.me/images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="言語">
+					<a data-language="zh-CN" href="https://funcman.me/cpp_move_and_lambda.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="https://funcman.me/zh-hant/cpp_move_and_lambda.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="https://funcman.me/ko/cpp_move_and_lambda.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="https://funcman.me/ja/cpp_move_and_lambda.html" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="https://funcman.me/en/cpp_move_and_lambda.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">ゲームプログラマーです。<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A0%E5%A5%87%E7%BC%983'>仙侣奇縁3</a>、<a href='http://sh.70yx.com'>水滸伝</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>、<a href='https://www.taptap.com/app/143658'>無限激戦</a>に参加しました。</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+			<a class="sidebar-social-item" href="https://funcman.me/ja/rss.xml" aria-label="RSS">
+				<i class="fa-solid fa-rss"></i>
+			</a>
+		</nav>
+<div class="sidebar-taxonomy">
+    <nav class="sidebar-categories" aria-labelledby="sidebar-categories-title">
+        <h2 id="sidebar-categories-title">カテゴリー</h2>
+        <ul>
+                <li>
+                    <a href="https://funcman.me/ja/category/coding.html" aria-current="page">
+                        <span>coding</span>
+                        <span class="taxonomy-count">12</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/ja/category/gamedev.html">
+                        <span>gamedev</span>
+                        <span class="taxonomy-count">18</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/ja/category/mathematics.html">
+                        <span>mathematics</span>
+                        <span class="taxonomy-count">6</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/ja/category/others.html">
+                        <span>others</span>
+                        <span class="taxonomy-count">10</span>
+                    </a>
+                </li>
+        </ul>
+    </nav>
+    <nav class="sidebar-tags" aria-labelledby="sidebar-tags-title">
+        <h2 id="sidebar-tags-title">タグ</h2>
+        <div class="tag-cloud">
+                <a href="https://funcman.me/ja/tag/25d.html" style="--tag-weight: 0.0" title="2.5D (1)">2.5D</a>
+                <a href="https://funcman.me/ja/tag/2denzin.html" style="--tag-weight: 0.0" title="2Dエンジン (1)">2Dエンジン</a>
+                <a href="https://funcman.me/ja/tag/68000.html" style="--tag-weight: 0.0" title="68000 (1)">68000</a>
+                <a href="https://funcman.me/ja/tag/apple-herusu.html" style="--tag-weight: 0.0" title="Apple ヘルス (1)">Apple ヘルス</a>
+                <a href="https://funcman.me/ja/tag/blitter.html" style="--tag-weight: 0.143" title="Blitter (2)">Blitter</a>
+                <a href="https://funcman.me/ja/tag/c.html" style="--tag-weight: 1.0" title="C++ (8)">C++</a>
+                <a href="https://funcman.me/ja/tag/ch34x.html" style="--tag-weight: 0.0" title="CH34x (1)">CH34x</a>
+                <a href="https://funcman.me/ja/tag/cpm.html" style="--tag-weight: 0.0" title="CP/M (1)">CP/M</a>
+                <a href="https://funcman.me/ja/tag/cpu.html" style="--tag-weight: 0.0" title="CPU (1)">CPU</a>
+                <a href="https://funcman.me/ja/tag/crtc.html" style="--tag-weight: 0.0" title="CRTC (1)">CRTC</a>
+                <a href="https://funcman.me/ja/tag/debug.html" style="--tag-weight: 0.0" title="Debug (1)">Debug</a>
+                <a href="https://funcman.me/ja/tag/directdraw.html" style="--tag-weight: 0.0" title="DirectDraw (1)">DirectDraw</a>
+                <a href="https://funcman.me/ja/tag/docker.html" style="--tag-weight: 0.0" title="Docker (1)">Docker</a>
+                <a href="https://funcman.me/ja/tag/dos.html" style="--tag-weight: 0.0" title="DOS (1)">DOS</a>
+                <a href="https://funcman.me/ja/tag/fc.html" style="--tag-weight: 0.286" title="FC (3)">FC</a>
+                <a href="https://funcman.me/ja/tag/fpga.html" style="--tag-weight: 0.0" title="FPGA (1)">FPGA</a>
+                <a href="https://funcman.me/ja/tag/friendslop.html" style="--tag-weight: 0.0" title="Friendslop (1)">Friendslop</a>
+                <a href="https://funcman.me/ja/tag/git.html" style="--tag-weight: 0.0" title="Git (1)">Git</a>
+                <a href="https://funcman.me/ja/tag/gitlab.html" style="--tag-weight: 0.0" title="GitLab (1)">GitLab</a>
+                <a href="https://funcman.me/ja/tag/gpu.html" style="--tag-weight: 0.143" title="GPU (2)">GPU</a>
+                <a href="https://funcman.me/ja/tag/healthkit.html" style="--tag-weight: 0.0" title="HealthKit (1)">HealthKit</a>
+                <a href="https://funcman.me/ja/tag/irq.html" style="--tag-weight: 0.0" title="IRQ (1)">IRQ</a>
+                <a href="https://funcman.me/ja/tag/isometric.html" style="--tag-weight: 0.0" title="Isometric (1)">Isometric</a>
+                <a href="https://funcman.me/ja/tag/jekyll.html" style="--tag-weight: 0.0" title="Jekyll (1)">Jekyll</a>
+                <a href="https://funcman.me/ja/tag/linux.html" style="--tag-weight: 0.0" title="Linux (1)">Linux</a>
+                <a href="https://funcman.me/ja/tag/mapper.html" style="--tag-weight: 0.0" title="Mapper (1)">Mapper</a>
+                <a href="https://funcman.me/ja/tag/md.html" style="--tag-weight: 0.0" title="MD (1)">MD</a>
+                <a href="https://funcman.me/ja/tag/mirror.html" style="--tag-weight: 0.0" title="Mirror (1)">Mirror</a>
+                <a href="https://funcman.me/ja/tag/mmc3.html" style="--tag-weight: 0.143" title="MMC3 (2)">MMC3</a>
+                <a href="https://funcman.me/ja/tag/nakama.html" style="--tag-weight: 0.0" title="Nakama (1)">Nakama</a>
+                <a href="https://funcman.me/ja/tag/nes.html" style="--tag-weight: 0.286" title="NES (3)">NES</a>
+                <a href="https://funcman.me/ja/tag/octree.html" style="--tag-weight: 0.0" title="Octree (1)">Octree</a>
+                <a href="https://funcman.me/ja/tag/osx-el-capitan.html" style="--tag-weight: 0.0" title="OSX El Capitan (1)">OSX El Capitan</a>
+                <a href="https://funcman.me/ja/tag/p2p.html" style="--tag-weight: 0.0" title="P2P (1)">P2P</a>
+                <a href="https://funcman.me/ja/tag/pelican.html" style="--tag-weight: 0.143" title="Pelican (2)">Pelican</a>
+                <a href="https://funcman.me/ja/tag/photon.html" style="--tag-weight: 0.143" title="Photon (2)">Photon</a>
+                <a href="https://funcman.me/ja/tag/ppu.html" style="--tag-weight: 0.143" title="PPU (2)">PPU</a>
+                <a href="https://funcman.me/ja/tag/rle.html" style="--tag-weight: 0.0" title="RLE (1)">RLE</a>
+                <a href="https://funcman.me/ja/tag/ruby.html" style="--tag-weight: 0.0" title="Ruby (1)">Ruby</a>
+                <a href="https://funcman.me/ja/tag/shaderlab.html" style="--tag-weight: 0.0" title="ShaderLab (1)">ShaderLab</a>
+                <a href="https://funcman.me/ja/tag/steamworks.html" style="--tag-weight: 0.143" title="Steamworks (2)">Steamworks</a>
+                <a href="https://funcman.me/ja/tag/stl.html" style="--tag-weight: 0.0" title="STL (1)">STL</a>
+                <a href="https://funcman.me/ja/tag/unity.html" style="--tag-weight: 0.143" title="Unity (2)">Unity</a>
+                <a href="https://funcman.me/ja/tag/uos.html" style="--tag-weight: 0.0" title="UOS (1)">UOS</a>
+                <a href="https://funcman.me/ja/tag/vdp.html" style="--tag-weight: 0.143" title="VDP (2)">VDP</a>
+                <a href="https://funcman.me/ja/tag/win32.html" style="--tag-weight: 0.0" title="Win32 (1)">Win32</a>
+                <a href="https://funcman.me/ja/tag/windows.html" style="--tag-weight: 0.286" title="Windows (3)">Windows</a>
+                <a href="https://funcman.me/ja/tag/aiueiuei.html" style="--tag-weight: 0.0" title="アイウェイウェイ (1)">アイウェイウェイ</a>
+                <a href="https://funcman.me/ja/tag/insuto-ru.html" style="--tag-weight: 0.0" title="インストール (1)">インストール</a>
+                <a href="https://funcman.me/ja/tag/inta-hue-su.html" style="--tag-weight: 0.0" title="インターフェース (1)">インターフェース</a>
+                <a href="https://funcman.me/ja/tag/indei-ge-mu.html" style="--tag-weight: 0.286" title="インディーゲーム (3)">インディーゲーム</a>
+                <a href="https://funcman.me/ja/tag/etsusei.html" style="--tag-weight: 1.0" title="エッセイ (8)">エッセイ</a>
+                <a href="https://funcman.me/ja/tag/kapuseruhua.html" style="--tag-weight: 0.0" title="カプセル化 (1)">カプセル化</a>
+                <a href="https://funcman.me/ja/tag/kiyapuchiya.html" style="--tag-weight: 0.0" title="キャプチャ (1)">キャプチャ</a>
+                <a href="https://funcman.me/ja/tag/ge-muenzin.html" style="--tag-weight: 0.143" title="ゲームエンジン (2)">ゲームエンジン</a>
+                <a href="https://funcman.me/ja/tag/ge-mushi.html" style="--tag-weight: 0.143" title="ゲーム史 (2)">ゲーム史</a>
+                <a href="https://funcman.me/ja/tag/ge-muye-jie.html" style="--tag-weight: 0.143" title="ゲーム業界 (2)">ゲーム業界</a>
+                <a href="https://funcman.me/ja/tag/ge-mukai-fa.html" style="--tag-weight: 0.429" title="ゲーム開発 (4)">ゲーム開発</a>
+                <a href="https://funcman.me/ja/tag/konso-ru.html" style="--tag-weight: 0.0" title="コンソール (1)">コンソール</a>
+                <a href="https://funcman.me/ja/tag/kontena.html" style="--tag-weight: 0.0" title="コンテナ (1)">コンテナ</a>
+                <a href="https://funcman.me/ja/tag/shimiyure-shiyon.html" style="--tag-weight: 0.0" title="シミュレーション (1)">シミュレーション</a>
+                <a href="https://funcman.me/ja/tag/shiyado-ingu.html" style="--tag-weight: 0.0" title="シャドーイング (1)">シャドーイング</a>
+                <a href="https://funcman.me/ja/tag/shiriaru.html" style="--tag-weight: 0.0" title="シリアル (1)">シリアル</a>
+                <a href="https://funcman.me/ja/tag/suta-kurahuto.html" style="--tag-weight: 0.0" title="スタークラフト (1)">スタークラフト</a>
+                <a href="https://funcman.me/ja/tag/chitsupu.html" style="--tag-weight: 0.286" title="チップ (3)">チップ</a>
+                <a href="https://funcman.me/ja/tag/debatsugu.html" style="--tag-weight: 0.0" title="デバッグ (1)">デバッグ</a>
+                <a href="https://funcman.me/ja/tag/dokiyumentari-.html" style="--tag-weight: 0.0" title="ドキュメンタリー (1)">ドキュメンタリー</a>
+                <a href="https://funcman.me/ja/tag/dowa-huo-toresu.html" style="--tag-weight: 0.0" title="ドワーフォートレス (1)">ドワーフォートレス</a>
+                <a href="https://funcman.me/ja/tag/niyu-rarunetsutowa-ku.html" style="--tag-weight: 0.143" title="ニューラルネットワーク (2)">ニューラルネットワーク</a>
+                <a href="https://funcman.me/ja/tag/netsutowa-kua-kitekuchiya.html" style="--tag-weight: 0.0" title="ネットワークアーキテクチャ (1)">ネットワークアーキテクチャ</a>
+                <a href="https://funcman.me/ja/tag/netsutowa-kushe-ji.html" style="--tag-weight: 0.0" title="ネットワーク設計 (1)">ネットワーク設計</a>
+                <a href="https://funcman.me/ja/tag/no-to.html" style="--tag-weight: 0.429" title="ノート (4)">ノート</a>
+                <a href="https://funcman.me/ja/tag/paretsuto.html" style="--tag-weight: 0.0" title="パレット (1)">パレット</a>
+                <a href="https://funcman.me/ja/tag/pa-seputoron.html" style="--tag-weight: 0.143" title="パーセプトロン (2)">パーセプトロン</a>
+                <a href="https://funcman.me/ja/tag/bizinesuzhan-lue.html" style="--tag-weight: 0.0" title="ビジネス戦略 (1)">ビジネス戦略</a>
+                <a href="https://funcman.me/ja/tag/huamikon.html" style="--tag-weight: 0.286" title="ファミコン (3)">ファミコン</a>
+                <a href="https://funcman.me/ja/tag/hurenzurotsupu.html" style="--tag-weight: 0.143" title="フレンズロップ (2)">フレンズロップ</a>
+                <a href="https://funcman.me/ja/tag/burogu.html" style="--tag-weight: 0.429" title="ブログ (4)">ブログ</a>
+                <a href="https://funcman.me/ja/tag/puroguramingusutairu.html" style="--tag-weight: 0.0" title="プログラミングスタイル (1)">プログラミングスタイル</a>
+                <a href="https://funcman.me/ja/tag/puroguraminguhuan-jing.html" style="--tag-weight: 0.143" title="プログラミング環境 (2)">プログラミング環境</a>
+                <a href="https://funcman.me/ja/tag/puroguraminguyan-yu.html" style="--tag-weight: 0.0" title="プログラミング言語 (1)">プログラミング言語</a>
+                <a href="https://funcman.me/ja/tag/pointa.html" style="--tag-weight: 0.0" title="ポインタ (1)">ポインタ</a>
+                <a href="https://funcman.me/ja/tag/matsupa-.html" style="--tag-weight: 0.0" title="マッパー (1)">マッパー</a>
+                <a href="https://funcman.me/ja/tag/mu-busemanteikusu.html" style="--tag-weight: 0.0" title="ムーブセマンティクス (1)">ムーブセマンティクス</a>
+                <a href="https://funcman.me/ja/tag/memoriguan-li.html" style="--tag-weight: 0.0" title="メモリ管理 (1)">メモリ管理</a>
+                <a href="https://funcman.me/ja/tag/ramuda.html" style="--tag-weight: 0.0" title="ラムダ (1)">ラムダ</a>
+                <a href="https://funcman.me/ja/tag/retoro.html" style="--tag-weight: 0.0" title="レトロ (1)">レトロ</a>
+                <a href="https://funcman.me/ja/tag/san-guo.html" style="--tag-weight: 0.0" title="三国 (1)">三国</a>
+                <a href="https://funcman.me/ja/tag/zhong-hua-xue-xi-ji.html" style="--tag-weight: 0.0" title="中華学習機 (1)">中華学習機</a>
+                <a href="https://funcman.me/ja/tag/ren-gong-zhi-neng.html" style="--tag-weight: 0.429" title="人工知能 (4)">人工知能</a>
+                <a href="https://funcman.me/ja/tag/ren-jian-toainoxie-ye.html" style="--tag-weight: 0.0" title="人間とAIの協業 (1)">人間とAIの協業</a>
+                <a href="https://funcman.me/ja/tag/tu-guan-shu.html" style="--tag-weight: 0.0" title="凸関数 (1)">凸関数</a>
+                <a href="https://funcman.me/ja/tag/dong-wu-bao-hu.html" style="--tag-weight: 0.0" title="動物保護 (1)">動物保護</a>
+                <a href="https://funcman.me/ja/tag/dan-yu-an-ji.html" style="--tag-weight: 0.0" title="単語暗記 (1)">単語暗記</a>
+                <a href="https://funcman.me/ja/tag/you-bian-zhi-can-zhao.html" style="--tag-weight: 0.0" title="右辺値参照 (1)">右辺値参照</a>
+                <a href="https://funcman.me/ja/tag/he-fei.html" style="--tag-weight: 0.0" title="合肥 (1)">合肥</a>
+                <a href="https://funcman.me/ja/tag/guo-chan-ge-mu.html" style="--tag-weight: 0.143" title="国産ゲーム (2)">国産ゲーム</a>
+                <a href="https://funcman.me/ja/tag/bian-qu-dian.html" style="--tag-weight: 0.0" title="変曲点 (1)">変曲点</a>
+                <a href="https://funcman.me/ja/tag/da-zhong-ruan-jian.html" style="--tag-weight: 0.0" title="大衆軟件 (1)">大衆軟件</a>
+                <a href="https://funcman.me/ja/tag/da-gui-mo-yan-yu-moderu.html" style="--tag-weight: 0.143" title="大規模言語モデル (2)">大規模言語モデル</a>
+                <a href="https://funcman.me/ja/tag/tian-dao.html" style="--tag-weight: 0.0" title="天道 (1)">天道</a>
+                <a href="https://funcman.me/ja/tag/xue-xi.html" style="--tag-weight: 0.0" title="学習 (1)">学習</a>
+                <a href="https://funcman.me/ja/tag/xue-xi-ji.html" style="--tag-weight: 0.0" title="学習機 (1)">学習機</a>
+                <a href="https://funcman.me/ja/tag/suo-you-quan.html" style="--tag-weight: 0.0" title="所有権 (1)">所有権</a>
+                <a href="https://funcman.me/ja/tag/ji-shu-toshe-hui.html" style="--tag-weight: 0.0" title="技術と社会 (1)">技術と社会</a>
+                <a href="https://funcman.me/ja/tag/ji-shu-de-huantazi-.html" style="--tag-weight: 0.0" title="技術的ファンタジー (1)">技術的ファンタジー</a>
+                <a href="https://funcman.me/ja/tag/ji-shu-xuan-ding.html" style="--tag-weight: 0.0" title="技術選定 (1)">技術選定</a>
+                <a href="https://funcman.me/ja/tag/zheng-zhi-de-zheng-que-xing.html" style="--tag-weight: 0.0" title="政治的正確性 (1)">政治的正確性</a>
+                <a href="https://funcman.me/ja/tag/shu-xue.html" style="--tag-weight: 0.857" title="数学 (7)">数学</a>
+                <a href="https://funcman.me/ja/tag/shu-xue-noyan-xie.html" style="--tag-weight: 0.0" title="数学の言葉 (1)">数学の言葉</a>
+                <a href="https://funcman.me/ja/tag/shu-xue-zhu-yu.html" style="--tag-weight: 0.0" title="数学术語 (1)">数学术語</a>
+                <a href="https://funcman.me/ja/tag/ying-hua.html" style="--tag-weight: 0.0" title="映画 (1)">映画</a>
+                <a href="https://funcman.me/ja/tag/zui-shi-hua.html" style="--tag-weight: 0.0" title="最適化 (1)">最適化</a>
+                <a href="https://funcman.me/ja/tag/you-li-shu.html" style="--tag-weight: 0.0" title="有理数 (1)">有理数</a>
+                <a href="https://funcman.me/ja/tag/ji-jie-xue-xi.html" style="--tag-weight: 0.0" title="機械学習 (1)">機械学習</a>
+                <a href="https://funcman.me/ja/tag/shen-du-so-to.html" style="--tag-weight: 0.0" title="深度ソート (1)">深度ソート</a>
+                <a href="https://funcman.me/ja/tag/han-hua.html" style="--tag-weight: 0.0" title="漢化 (1)">漢化</a>
+                <a href="https://funcman.me/ja/tag/sheng-huo.html" style="--tag-weight: 0.0" title="生活 (1)">生活</a>
+                <a href="https://funcman.me/ja/tag/chan-ye-fen-xi.html" style="--tag-weight: 0.0" title="産業分析 (1)">産業分析</a>
+                <a href="https://funcman.me/ja/tag/hua-jia-arugorizumu.html" style="--tag-weight: 0.0" title="画家アルゴリズム (1)">画家アルゴリズム</a>
+                <a href="https://funcman.me/ja/tag/shui-mian.html" style="--tag-weight: 0.0" title="睡眠 (1)">睡眠</a>
+                <a href="https://funcman.me/ja/tag/zhi-shi-gurahu.html" style="--tag-weight: 0.0" title="知識グラフ (1)">知識グラフ</a>
+                <a href="https://funcman.me/ja/tag/jing-lu-tan-suo.html" style="--tag-weight: 0.0" title="経路探索 (1)">経路探索</a>
+                <a href="https://funcman.me/ja/tag/zong-he-gong-shi.html" style="--tag-weight: 0.0" title="総和公式 (1)">総和公式</a>
+                <a href="https://funcman.me/ja/tag/xian-xing-dai-shu-xue.html" style="--tag-weight: 0.0" title="線形代数学 (1)">線形代数学</a>
+                <a href="https://funcman.me/ja/tag/kao-zheng.html" style="--tag-weight: 0.0" title="考証 (1)">考証</a>
+                <a href="https://funcman.me/ja/tag/zhi-ye.html" style="--tag-weight: 0.0" title="職業 (1)">職業</a>
+                <a href="https://funcman.me/ja/tag/se-liang-zi-hua.html" style="--tag-weight: 0.0" title="色量子化 (1)">色量子化</a>
+                <a href="https://funcman.me/ja/tag/yun-shu.html" style="--tag-weight: 0.0" title="芸術 (1)">芸術</a>
+                <a href="https://funcman.me/ja/tag/ying-yu.html" style="--tag-weight: 0.0" title="英語 (1)">英語</a>
+                <a href="https://funcman.me/ja/tag/xie-shi.html" style="--tag-weight: 0.0" title="血狮 (1)">血狮</a>
+                <a href="https://funcman.me/ja/tag/ji-hao-zhu-yi.html" style="--tag-weight: 0.0" title="記号主義 (1)">記号主義</a>
+                <a href="https://funcman.me/ja/tag/yao-kanarujiu-shi-zhu.html" style="--tag-weight: 0.0" title="遥かなる救世主 (1)">遥かなる救世主</a>
+                <a href="https://funcman.me/ja/tag/liang-hua-zi.html" style="--tag-weight: 0.0" title="量化子 (1)">量化子</a>
+                <a href="https://funcman.me/ja/tag/jin-rong.html" style="--tag-weight: 0.0" title="金融 (1)">金融</a>
+                <a href="https://funcman.me/ja/tag/jin-guan-tao.html" style="--tag-weight: 0.0" title="金観濤 (1)">金観濤</a>
+                <a href="https://funcman.me/ja/tag/gu-yong.html" style="--tag-weight: 0.0" title="雇用 (1)">雇用</a>
+                <a href="https://funcman.me/ja/tag/mian-jie.html" style="--tag-weight: 0.0" title="面接 (1)">面接</a>
+        </div>
+    </nav>
+</div>	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">いったい何が移動するのか ― C++ のムーブとラムダキャプチャ</h1>
+	<time class="post-date" datetime="2026-12-16">2026年12月16日</time>
+	<p>Rust が登場した頃、私はその所有権とムーブセマンティクスに惹かれた。ガベージコレクションのない言語が、コンパイル時のルールでメモリ管理をきちんと行い、並行処理でのデータ競合まで防ぐ。当時の私にはかなりの衝撃だった。C++ を書く機会が増えて、ようやくその関心の行き先が見えてきた。C++ にもムーブと所有権がある。ただし、背後にある仕組みはまるで違う。</p>
+<p>私が実際に使ったのは、せいぜい C++17 までだ。規格は C++11 から三年ごとに版を重ね、C++26 まで進んだ。コンセプト、レンジ、コルーチン、モジュールと、新機能は次々に入ってくる。それでも、自分が普段書くコードも身近なプロジェクトも、大半は C++17 前後で、それより先はあまり見かけない。規格は使う人より速く走る。C++ では特にそう感じる。「モダン C++」と呼ばれる書き方の多くは、私にとって毎日の道具というより、たまに出番が来て、そのたびに意味を確認する道具だ。</p>
+<p>私は C++98 から入ったので、古い書き方にも思い入れがある。中国の初期の C++ プログラマーの多くも C++98 で学んだ。当時は選択肢が少なく、冗長なイテレータ、手書きのコピー制御、生ポインタと <code>new</code>／<code>delete</code> の扱いは、実際のプロジェクトで身につけるものだった。あの世代の判断には今も耳を傾ける価値がある。新機能が解決するのは、かつて夜中に起きてバグを直す羽目になったような問題だ。昔の問題を知れば、新機能のありがたみが分かる。この記事も、C++98 を通ってきた一人の目線で書きたい。</p>
+<p>自分のプロジェクトには、<code>std::move</code>、<code>unique_ptr</code> を返すファクトリ、<code>[&amp;]</code> の付いたラムダ、見つからなければ空の <code>std::optional</code> を返す検索処理がある。これは私の手元のプロジェクトでの使い方だ。C++ には昔から多様な書き方があり、昔ながらのスタイルで書く人が多いのも自然なことだ。この数例をきっかけに関連する機能を整理したくなった。あるとき「この <code>std::move</code> は何をしているのか」と聞かれ、「所有権を移す」と答えかけた。ところが、何がどう移るのか、移った後で元のオブジェクトがどうなるのかまで考えると、すぐには言葉にできなかった。</p>
+<p>Meyers の『Effective Modern C++』を貫いているのは、機能を使う前に、何をするのかと何を支払うのかを理解しようという姿勢だ。この記事も、まず何を解決するのかを考え、それから使い方を見る。特に整理したいのは、C++ と Rust のムーブだ。名前も見た目も似ているが、動き方は根本から違う。コード例は説明用に書き直したもので、実際のプロジェクトから持ってきたものではない。四十二の項目には到底及ばないが、自分が引っかかったところを言葉にしてみたい。</p>
+<h2>1. Rust と C++ のムーブを直感から捉える</h2>
+<p>大きなピクセルバッファを持つ画像クラスを考える。</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Image</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Image</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">h</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">w</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">h</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">uint8_t</span><span class="p">[</span><span class="n">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">])</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="n">Image</span><span class="p">(</span><span class="n">Image</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">uint8_t</span><span class="p">[</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">copy</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">,</span><span class="w"> </span><span class="n">pixels_</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="o">~</span><span class="n">Image</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">delete</span><span class="p">[]</span><span class="w"> </span><span class="n">pixels_</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">w_</span><span class="p">,</span><span class="w"> </span><span class="n">h_</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">pixels_</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>このクラスにはコピーコンストラクタがある。画像を返す関数を書いてみよう。</p>
+<div class="highlight"><pre><span></span><code><span class="n">Image</span><span class="w"> </span><span class="nf">makeImage</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Image</span><span class="w"> </span><span class="n">img</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">img</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>初期の C++ では、ここで画面一枚分のピクセルをコピーする可能性があった。実際には戻り値最適化（RVO／NRVO）によって、多くの場合コピーは省略される。それでも型がコピーセマンティクスを持つことに変わりはない。<code>Image</code> を格納した <code>vector</code> の容量を増やしたり、<code>Image b = a;</code> と書いたりすれば、実際にディープコピーが起きる。もう使わないオブジェクトのために、バッファを一バイトずつ複製するくらいなら、元のバッファをそのまま引き継げばいい。ムーブセマンティクスが扱うのは、この場面だ。</p>
+<p>ムーブの直感は、<strong>オブジェクトが持つリソースを複製せず、別のオブジェクトに引き渡す</strong>ことだ。ここまでは Rust も C++ も同じだ。いつ引き渡すかで違いが出る。</p>
+<p>Rust では、値の型が <code>Copy</code> を実装していなければ、ムーブが既定の動作だ。別の変数に代入する、関数に値で渡す、コンテナに入れるといった操作でムーブが起き、元の束縛は使えなくなる。</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">&quot;hello&quot;</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">                    </span><span class="c1">// ムーブ。a のリソースは b に移る</span>
+<span class="c1">// println!(&quot;{}&quot;, a);         // コンパイルエラー。a はもう使えない</span>
+</code></pre></div>
+
+<p>これはコンパイル時に強制される。<code>a</code> を引き渡したことを忘れて読み出そうとすれば、コンパイラが止めてくれる。</p>
+<p>C++ では通常の左辺値からはコピーが選ばれる。ムーブを選べるようにするには、明示的に指定する。</p>
+<div class="highlight"><pre><span></span><code><span class="n">Image</span><span class="w"> </span><span class="nf">a</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="n">Image</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w">       </span><span class="c1">// ムーブコンストラクタが選ばれうる</span>
+</code></pre></div>
+
+<p>さらに大事なのは、<code>std::move(a)</code> の後も <code>a</code> がオブジェクトとして生きていることだ。後で示すムーブコンストラクタが呼ばれると、その中身は空になる。標準ライブラリのムーブ元について一般に使われる表現は、<strong>valid but unspecified state</strong>（有効だが未規定の状態）だ。破棄でき、代入をサポートする型なら値を代入し直せる。元のピクセルが残っているとは限らず、読み出しなどの操作も、それぞれの事前条件を満たす必要がある。</p>
+<p>これは所有権に対する考え方の違いだ。Rust は借用チェッカーを使い、コンパイラにルールを強制させる。C++ は判断をプログラマーに委ね、ムーブ元を利用する際の間違いも自分で防ぐことになる。『Effective Modern C++』の項目 25 で、Meyers は右辺値参照には <code>std::move</code>、転送参照（同書でいうユニバーサル参照）には <code>std::forward</code> を使うよう勧めている。忘れがちなのは後半だ。<code>std::move</code> を最適化のおまじないにすると、まだ使うオブジェクトを先に空にしてしまうことがある。</p>
+<h2>2. std::move の正体</h2>
+<p>最初の問いの答えは、直感に反している。<code>std::move</code> は<strong>それ自体では何も移動しない</strong>。リソースには触れず、型変換を行う。実装はおおむね次のようになる。</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">remove_reference</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">type</span><span class="o">&amp;&amp;</span>
+<span class="n">move</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">remove_reference</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">type</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>引数を右辺値参照へキャストする。そのキャストにより、続く構築や代入でムーブ版のオーバーロードを選べるようになる。実際にリソースを運ぶのはムーブコンストラクタやムーブ代入演算子だ。Meyers は項目 23 で、ムーブはキャストだと端的に説明している。</p>
+<p><code>std::move</code> 自体が何もしないなら、オブジェクトが残るのも不思議ではない。元のポインタを持っていくのは、後から呼ばれるムーブコンストラクタだ。<code>Image</code> にそれを加えると分かりやすい。</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Image</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Image</span><span class="p">(</span><span class="n">Image</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span><span class="w">       </span><span class="c1">// ムーブ元を空にして、安全な状態にする</span>
+<span class="w">        </span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// ... コピーコンストラクタとデストラクタは上と同じ</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>二つの点に注目したい。まず、<code>other.pixels_</code> をヌルにすることで、ムーブ元を破棄するときの <code>delete[] nullptr</code> が安全になる。標準ライブラリの型は、別途規定がない限り、ムーブ後も有効な状態を保つ。自作の型でも、少なくとも安全に破棄でき、代入し直せる状態を保つのがよい。もう一つは <code>noexcept</code> だ。<code>std::vector</code> は容量を増やす際、例外を投げないムーブなら強い例外保証を保ったまま使える。ムーブが例外を投げる可能性があり、コピーが可能な型なら、コピーを選べる。<code>noexcept</code> を一つ書き忘れると、ポインタを数本移すだけで済む処理が、コンテナ全体のディープコピーになりうる。なお、五つのルール（Rule of Five）にはムーブ代入も含まれる。例では構築だけを示したが、実際のクラスでは五つの特殊メンバ関数について、実装、<code>= default</code>、<code>= delete</code> のいずれが適切かを考える。</p>
+<p><code>std::forward</code> は <code>std::move</code> と混同されやすい。次のテンプレートを見てみよう。</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">wrap</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// ここでの T&amp;&amp; は転送参照</span>
+<span class="w">    </span><span class="n">consume</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">arg</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>左辺値 <code>x</code> を渡す <code>wrap(x)</code> のように、<code>T</code> が左辺値参照と推論されると、<code>std::forward&lt;T&gt;</code> は左辺値のまま渡す。<code>wrap(42)</code> のように <code>T</code> が非参照型と推論される場合は右辺値として渡す。元の値カテゴリを保つので、完全転送と呼ぶ。関数テンプレートの引数で転送参照を見分けるなら、Meyers の項目 24 のとおり、<code>T&amp;&amp;</code> の形で、その <code>T</code> が推論されるかを見る。<code>const T&amp;&amp;</code> や <code>std::vector&lt;T&gt;&amp;&amp;</code> は該当しない。Herb Sutter の CppCon 講演『Back to Basics: Move Semantics』では、この仕組みを最初からたどっている。</p>
+<p>右辺値参照、<code>std::move</code>、<code>std::forward</code>、ムーブ構築、ムーブ代入は、そろって C++11 に入った。C++14 と C++17 で細部に手が入っても、核となるセマンティクスは変わっていない。</p>
+<h2>3. unique_ptr とファクトリで所有権を表す</h2>
+<p>ムーブセマンティクスの実用的な使い道が、排他的な所有権の表現だ。C++11 に入った <code>std::unique_ptr</code> では、一つのオブジェクトの所有者は一つだけだ。所有権を渡すには<strong>ムーブする</strong>。コピーはできない。</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="c1">// auto q = p;                      // コンパイルエラー。unique_ptr はコピーできない</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">p</span><span class="p">);</span><span class="w">              </span><span class="c1">// 所有権が p から q に移る</span>
+</code></pre></div>
+
+<p><code>std::make_unique</code> は C++14 からだ。C++11 なら <code>std::unique_ptr&lt;Image&gt;(new Image(...))</code> と書く。ファクトリ関数を使うと、リソースの所有権が誰に渡るのかをシグネチャで表せる。グラフィックスフレームワークでは、同じ抽象に複数のバックエンド実装があり、実行時にどれを作るか決まることがよくある。</p>
+<div class="highlight"><pre><span></span><code><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Format</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PNG</span><span class="p">,</span><span class="w"> </span><span class="n">JPEG</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Decoder</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">Decoder</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">Image</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">istream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">src</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Decoder</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createDecoder</span><span class="p">(</span><span class="n">Format</span><span class="w"> </span><span class="n">fmt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">fmt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">Format</span><span class="o">::</span><span class="no">PNG</span><span class="p">:</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">PngDecoder</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">Format</span><span class="o">::</span><span class="no">JPEG</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">JpegDecoder</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>戻り値の型 <code>unique_ptr&lt;Decoder&gt;</code> は、呼び出し側が排他的な所有権を受け取り、解放も自動で行われることを示す。<code>return std::make_unique&lt;PngDecoder&gt;()</code> では、変換用ムーブコンストラクタが一時オブジェクトの所有権を <code>unique_ptr&lt;Decoder&gt;</code> に渡す。C++17 では、呼び出し側で <code>auto d = createDecoder(fmt);</code> と書く場合のように、同じ型の prvalue からの初期化で追加のムーブが省略される。<code>d</code> がデコーダーを所有し、スコープから外れればデコーダーが破棄される。</p>
+<p>Stroustrup が『The C++ Programming Language』第4版で繰り返し述べる RAII の考え方もこれだ。リソースの寿命をローカルオブジェクトに結び付け、構築で取得し、破棄で解放する。後始末を「<code>delete</code> を書き忘れないように」という心がけに任せなくて済む。C++ Core Guidelines も、所有する生ポインタを避けて、リソースを管理する型を使うよう勧めている。生ポインタを受け渡すコードで残りがちな「結局、誰が解放するのか」という問いに、<code>unique_ptr</code> なら型で答えられる。</p>
+<p>グラフィックス API ではカスタムデリータもよく必要になる。ライブラリが生成したリソースは、そのライブラリの対応する関数で解放する。たとえば Vulkan のバッファは <code>vkDestroyBuffer</code> で破棄する。次はカスタムデリータのパターンを示す例だ。</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">del</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">device</span><span class="p">](</span><span class="n">VkBuffer</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">vkDestroyBuffer</span><span class="p">(</span><span class="n">device</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">);</span><span class="w"> </span><span class="p">};</span>
+<span class="k">using</span><span class="w"> </span><span class="n">BufferPtr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">VkBuffer</span><span class="p">,</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">del</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="n">BufferPtr</span><span class="w"> </span><span class="nf">wrapBuffer</span><span class="p">(</span><span class="n">VkBuffer</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">BufferPtr</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">del</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>既定のデリータは <code>delete</code> を使う。カスタムデリータを使えば、取得と解放が対になったリソースも同じ仕組みで管理できる。上の Vulkan の例を実際に使うには、格納するポインタ型をハンドル型に合わせる必要がある。<code>VkBuffer</code> 自体がポインタ型の場合、既定の <code>VkBuffer*</code> ではポインタが一段多くなる。デリータの型は <code>unique_ptr</code> の型の一部になるので、関数が受け取るときはテンプレート引数をすべて書くか、関数自体をテンプレートにする。<code>shared_ptr</code> より少し記述が増える一方、デリータ用の別個のコントロールブロックは要らない。</p>
+<p>デリータ自体は <code>unique_ptr</code> に値で保存される。この例では、デリータも <code>device</code> ハンドルを値でキャプチャしている。もし <code>[&amp;device]</code> と書き、元の変数よりデリータが長く生きれば、残るのはダングリング参照だ。次節の参照キャプチャと同じ寿命の問題が、デリータの中に潜んでいる。</p>
+<h2>4. ラムダとキャプチャ：クロージャが借りるもの、所有するもの</h2>
+<p>ラムダは C++11 で入った。構文は簡単だが、キャプチャで何が起こるかを見てみよう。</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">128</span><span class="p">;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">filter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">threshold</span><span class="p">](</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+
+<p><code>[threshold]</code> は値キャプチャだ。コンパイラが作るクロージャ型は、大まかには次のようになる。</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">__Filter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span><span class="w">                       </span><span class="c1">// キャプチャした変数がデータメンバになる</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">operator</span><span class="p">()(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>ラムダで得られるのは<strong>関数のように呼べるオブジェクト</strong>だ。コピーでキャプチャした値はそのオブジェクトの一部になる。<code>[=]</code> は使う外側の変数を値でコピーし、<code>[&amp;]</code> は参照で取り込む。前者にはコピーのコストがあり、後者ではコピーを避けられるが、参照先よりクロージャが長く生きるとダングリング参照が残る。</p>
+<p>事故が起きやすいのはここだ。一見問題のなさそうな例を挙げる。</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">Image</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">makeLoader</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="n">path</span><span class="p">);</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// 危険</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>[&amp;]</code> は <code>path</code> を参照でキャプチャする。<code>path</code> は参照引数なので、返したクロージャは呼び出し側の文字列を参照する。その文字列は、クロージャを実行する時点で既に破棄されているかもしれない。元のメモリが上書きされるまで、偶然動いてしまうのが厄介だ。Meyers は項目 31 で、<code>[=]</code> と <code>[&amp;]</code> の既定キャプチャに頼らず、取り込む変数を一つずつ書くよう勧めている。手間は増えるが、変数ごとに値か参照かを考えるきっかけになる。</p>
+<p><code>path</code> は値でキャプチャできる。ただし、1920×1080 の画像や頂点で埋まった <code>vector</code> をコピーすれば、相応のコストがかかる。<code>unique_ptr</code> のようなムーブ専用の型にはコピーコンストラクタがないので、単純な値キャプチャはコンパイルさえ通らない。ここでムーブとラムダが交わる。C++14 の<strong>初期化キャプチャ</strong>（一般化ラムダキャプチャ）なら、キャプチャリストに初期化式を書ける。</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">Image</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">makeLoader</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span><span class="w"> </span><span class="p">{</span><span class="w">         </span><span class="c1">// C++14：ムーブでキャプチャ</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="n">path</span><span class="p">);</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>path = std::move(path)</code> の左側はクロージャ側の名前、右側は引数からムーブする式だ。文字列のデータをコピーせず、引数を参照したままにもせず、クロージャにリソースを引き渡せる。Meyers は項目 32 で、ムーブ専用のオブジェクトを入れたいときや、取り込み方を細かく制御したいときに初期化キャプチャを勧めている。これを使って、現在のオブジェクトの一部を明示的にコピーすることもできる。C++17 の <code>[*this]</code> はオブジェクト全体をコピーしてキャプチャするので、<code>this</code> ポインタだけを保持する場合の寿命の問題を避けられる。</p>
+<p>C++14 では、引数を <code>auto</code> で宣言できるジェネリックラムダも入った。</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">adder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="n">adder</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">        </span><span class="c1">// int</span>
+<span class="n">adder</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">);</span><span class="w">    </span><span class="c1">// double</span>
+</code></pre></div>
+
+<p>呼び出し演算子はテンプレートになり、使用した引数型の組み合わせごとに実体化される。C++17 では条件を満たすラムダの暗黙の <code>constexpr</code> と <code>[*this]</code> が入り、C++20 ではキャプチャリストの直後に明示的なテンプレート仮引数リストを書けるようになった。便利な構文から、使い出のある言語機能に育ってきた。</p>
+<h2>5. std::function が求めるコピー可能性</h2>
+<p>コールバックは関数をまたいで受け渡す。一方、ラムダは一つひとつが異なる無名の型を持ち、その型名を直接シグネチャには書けない。C++11 の <code>std::function</code> は、異なる呼び出し可能オブジェクトに共通のインターフェースを与える。</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">Callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setOnProgress</span><span class="p">(</span><span class="n">Callback</span><span class="w"> </span><span class="n">cb</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">setOnProgress</span><span class="p">([](</span><span class="kt">int</span><span class="w"> </span><span class="n">percent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;%</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>仕組みは<strong>型消去</strong>と呼ばれる。ラムダも関数ポインタも状態を持つ関数オブジェクトも、同じ <code>std::function&lt;void(int)&gt;</code> の裏側に格納され、間接的に呼び出される。ヒープ確保が発生することもあるが、小さいターゲットは内部の領域に収まることが多い。間接呼び出しはインライン化を難しくすることもある。イベントの多いグラフィックスフレームワークには共通のコールバック型が便利で、多くの場合このコストは許容できる。毎フレームやピクセルごとのホットパスでは、コストを考え、可能なら呼び出し可能オブジェクトをテンプレート引数として渡す。</p>
+<p>つまずきやすいのは、<code>std::function</code> のターゲットが<strong>コピー構築可能</strong>でなければならないことだ。ムーブ専用のクロージャを考える。</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">buf</span><span class="p">)]()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* buf を使う処理 */</span><span class="w"> </span><span class="p">};</span>
+
+<span class="c1">// std::function&lt;void()&gt; f = std::move(task);   // コンパイルエラー</span>
+</code></pre></div>
+
+<p><code>unique_ptr</code> をキャプチャすると、<code>task</code> もムーブ専用になり、<code>std::function</code> のコピー要件を満たさない。このラッパーは格納したターゲットをコピーできる設計だ。対処するなら、<code>shared_ptr</code> で状態を共有所有するか、コールバックをテンプレート引数で受け取ってムーブ専用のクロージャを直接渡す。C++23 には、この種のオブジェクトを受け取る <code>std::move_only_function</code> が入った。</p>
+<p><code>[&amp;]</code> のダングリング参照は、<code>std::function</code> で特に厄介だ。コールバックは後で呼ぶために保存されることが多い。関数がとっくに返った後もクロージャが残り、中の参照だけが無効になっていることがある。コールバックがデータを持ち続ける必要があるなら、値をコピーして持たせる。</p>
+<h2>6. ほかの「新しい」機能</h2>
+<p>ムーブとラムダ以外にも、今では見慣れた機能を同じ時間軸に置いておこう。</p>
+<p>共通するのは、意図をコードに表すという点だ。<code>optional</code> は値がない可能性を示し、構造化束縛は値を構成する要素に名前を付ける。<code>if constexpr</code> と <code>string_view</code> はそれぞれコンパイル時の分岐と文字列の受け渡しに役立つ。</p>
+<p>C++17 の <code>std::optional</code> は、値がある場合とない場合を表す。以前はデバイスを検索する関数で、生ポインタを返して <code>nullptr</code> で失敗を示すか、真偽値と出力引数を組み合わせていた。この例では、それを戻り値の型で表している。</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">GpuInfo</span><span class="o">&gt;</span><span class="w"> </span><span class="n">queryPrimaryGpu</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="cm">/* 見つかった場合 */</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">GpuInfo</span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">gpu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">queryPrimaryGpu</span><span class="p">();</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">gpu</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">use</span><span class="p">(</span><span class="o">*</span><span class="n">gpu</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>戻り値の型から、値がない可能性が分かる。中身を使うにも明示的な操作が必要なので、「null を返す可能性あり」と書いたコメントより意図が伝わる。Rust の <code>Option&lt;T&gt;</code> と狙いは同じだが、値がないことを伝播させる Rust の <code>?</code> に相当する構文が C++ にはないので、その分を手で書く。</p>
+<p>構造化束縛も C++17 の機能で、タプルや構造体を分解できる。</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">score</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_pair</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="s">&quot;abc&quot;</span><span class="p">),</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span>
+</code></pre></div>
+
+<p><code>if constexpr</code> も C++17 だ。テンプレートの分岐をコンパイル時に選べる。</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">describe</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_arithmetic_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="n">v</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w">                                   </span><span class="k">return</span><span class="w"> </span><span class="k">typeid</span><span class="p">(</span><span class="n">T</span><span class="p">).</span><span class="n">name</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>選ばれなかった分岐は、その特殊化では実体化されないので、ジェネリックコードを書きやすくなる。C++17 の <code>std::string_view</code> は文字データを所有しないビューで、文字列を引数に渡す際のコピーを避けられる。元のデータの寿命を超えてビューを保存すれば、ダングリングになる。これも参照キャプチャと同じ種類の寿命の問題だ。</p>
+<p>規格ごとに並べておく。ムーブセマンティクス、右辺値参照、<code>std::move</code> と <code>std::forward</code>、ラムダ、<code>std::function</code>、<code>std::unique_ptr</code> は <strong>C++11</strong>。初期化キャプチャ、ジェネリックラムダ、<code>std::make_unique</code> は <strong>C++14</strong>。<code>std::optional</code>、構造化束縛、<code>if constexpr</code>、<code>std::string_view</code>、<code>[*this]</code> は <strong>C++17</strong>。この対応が分かれば、コードを見たときに必要な最低限の規格を判断しやすい。</p>
+<h2>おわりに</h2>
+<p>最初の問いに戻る。<code>std::move</code> は式を右辺値にキャストし、ムーブコンストラクタがリソースを渡せるようにする。渡した後も元のオブジェクト自体は残り、中身が空になることはある。Rust では、ムーブした束縛を使おうとすればコンパイラが止める。C++ ではプログラマーがそこを管理する。Rust は安全性を、C++ は制御と互換性を重視する。その違いを知ると、C++ で自分が注意すべき箇所が見えてくる。</p>
+<p>普段のコードではこう覚えている。排他的に所有するリソースは <code>unique_ptr</code> で管理し、所有する生ポインタを避ける。引き渡すつもりのときに <code>std::move</code> を使い、以後は元の値を当てにしない。ムーブ後に空になることが保証される <code>unique_ptr</code> なら、ヌルかどうかを調べたり、代入し直したりできる。コールバックのキャプチャは一つずつ書く。大きなオブジェクトやムーブ専用のオブジェクトをクロージャに渡すなら、C++14 の初期化キャプチャを使う。<code>std::function</code> はコピー要件があり、ホットパスではコストにも気を配る。ほかの小さな機能は、どの規格に入り、どんな問題を解くかを知っておけばよい。</p>
+<p>このブログも含め、ブログで読めるのは二次的な説明だ。体系的に学ぶために参照したのは、次の書籍、ガイドライン、講演だ。</p>
+<ul>
+<li>Scott Meyers, <em>Effective Modern C++: 42 Specific Ways to Improve Your Use of C++11 and C++14</em>, 2014。項目 23～25 がムーブと転送参照、項目 31～32 がラムダキャプチャを扱う。この記事の判断の多くはここから来ている。</li>
+<li>Bjarne Stroustrup, <em>The C++ Programming Language</em>, 第4版、2013。RAII、所有権、ムーブセマンティクスを体系的に解説する。</li>
+<li>Bjarne Stroustrup &amp; Herb Sutter（編）, <em>C++ Core Guidelines</em>。C.20 はゼロのルール、R.3 は生ポインタの位置付けについて。</li>
+<li>Herb Sutter, <em>Back to Basics: Move Semantics</em>, CppCon 2019。右辺値参照と転送参照を基礎からたどる講演。</li>
+<li>Steve Klabnik &amp; Carol Nichols, <em>The Rust Programming Language</em>, 第4章 “Understanding Ownership”。Rust のムーブと借用のルール。</li>
+</ul>
+</div>
+		</div>
+	</body>
+</html>

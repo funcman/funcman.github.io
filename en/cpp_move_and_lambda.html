@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:description" content="A game programmer. I&#39;ve worked on Xianlü Qiyuan 3, Water Margin, Mi Fit, Mi Dong, and Infinite Combat.">
+	<meta property="og:title" content="What Actually Moves? C++ Move Semantics and Lambda Captures" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://funcman.me/en/cpp_move_and_lambda.html" />
+				<link rel="alternate" hreflang="zh-CN" href="https://funcman.me/category/coding.html">
+				<link rel="alternate" hreflang="zh-Hant" href="https://funcman.me/zh-hant/category/coding.html">
+				<link rel="alternate" hreflang="ko" href="https://funcman.me/ko/category/coding.html">
+				<link rel="alternate" hreflang="ja" href="https://funcman.me/ja/category/coding.html">
+				<link rel="alternate" hreflang="en" href="https://funcman.me/en/category/coding.html">
+		<meta property="og:image" content="https://funcman.me/images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>What Actually Moves? C++ Move Semantics and Lambda Captures · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="https://funcman.me/theme/css/poole.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/hyde.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/syntax.css" />
+		<script defer src="https://funcman.me/theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+<link href="https://funcman.me/en/rss.xml" type="application/atom+xml" rel="alternate" title="funcman's blog Atom Feed (en)" />
+
+		<!-- Analytics -->
+<!-- GoatCounter analytics -->
+<script data-goatcounter="https://funcman.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="https://funcman.me/en/">
+					<img class="profile-picture" src="https://funcman.me/images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="Language">
+					<a data-language="zh-CN" href="https://funcman.me/cpp_move_and_lambda.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="https://funcman.me/zh-hant/cpp_move_and_lambda.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="https://funcman.me/ko/cpp_move_and_lambda.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="https://funcman.me/ja/cpp_move_and_lambda.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="https://funcman.me/en/cpp_move_and_lambda.html" lang="en" hreflang="en" aria-current="page">English</a>
+			</nav>
+			<p class="lead">A game programmer. I've worked on <a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>Xianlü Qiyuan 3</a>, <a href='http://sh.70yx.com'>Water Margin</a>, <a href='https://itunes.apple.com/cn/app/id938688461'>Mi Fit</a>, <a href='https://itunes.apple.com/cn/app/id1034182617'>Mi Dong</a>, and <a href='https://www.taptap.com/app/143658'>Infinite Combat</a>.</p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+			<a class="sidebar-social-item" href="https://funcman.me/en/rss.xml" aria-label="RSS">
+				<i class="fa-solid fa-rss"></i>
+			</a>
+		</nav>
+<div class="sidebar-taxonomy">
+    <nav class="sidebar-categories" aria-labelledby="sidebar-categories-title">
+        <h2 id="sidebar-categories-title">Categories</h2>
+        <ul>
+                <li>
+                    <a href="https://funcman.me/en/category/coding.html" aria-current="page">
+                        <span>coding</span>
+                        <span class="taxonomy-count">12</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/en/category/gamedev.html">
+                        <span>gamedev</span>
+                        <span class="taxonomy-count">18</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/en/category/mathematics.html">
+                        <span>mathematics</span>
+                        <span class="taxonomy-count">6</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/en/category/others.html">
+                        <span>others</span>
+                        <span class="taxonomy-count">10</span>
+                    </a>
+                </li>
+        </ul>
+    </nav>
+    <nav class="sidebar-tags" aria-labelledby="sidebar-tags-title">
+        <h2 id="sidebar-tags-title">Tags</h2>
+        <div class="tag-cloud">
+                <a href="https://funcman.me/en/tag/25d.html" style="--tag-weight: 0.0" title="2.5D (1)">2.5D</a>
+                <a href="https://funcman.me/en/tag/2d-engine.html" style="--tag-weight: 0.0" title="2D engine (1)">2D engine</a>
+                <a href="https://funcman.me/en/tag/68000.html" style="--tag-weight: 0.0" title="68000 (1)">68000</a>
+                <a href="https://funcman.me/en/tag/a-far-off-savior.html" style="--tag-weight: 0.0" title="A far-off savior. (1)">A far-off savior.</a>
+                <a href="https://funcman.me/en/tag/ai.html" style="--tag-weight: 0.0" title="AI (1)">AI</a>
+                <a href="https://funcman.me/en/tag/animal-protection.html" style="--tag-weight: 0.0" title="animal protection (1)">animal protection</a>
+                <a href="https://funcman.me/en/tag/apple-health.html" style="--tag-weight: 0.0" title="Apple health. (1)">Apple health.</a>
+                <a href="https://funcman.me/en/tag/archival-research.html" style="--tag-weight: 0.0" title="archival research (1)">archival research</a>
+                <a href="https://funcman.me/en/tag/artificial-intelligence.html" style="--tag-weight: 0.286" title="Artificial intelligence (3)">Artificial intelligence</a>
+                <a href="https://funcman.me/en/tag/arts.html" style="--tag-weight: 0.0" title="Arts (1)">Arts</a>
+                <a href="https://funcman.me/en/tag/back-words.html" style="--tag-weight: 0.0" title="Back Words (1)">Back Words</a>
+                <a href="https://funcman.me/en/tag/blitter.html" style="--tag-weight: 0.143" title="Blitter (2)">Blitter</a>
+                <a href="https://funcman.me/en/tag/blog.html" style="--tag-weight: 0.286" title="Blog (3)">Blog</a>
+                <a href="https://funcman.me/en/tag/blogging.html" style="--tag-weight: 0.0" title="blogging (1)">blogging</a>
+                <a href="https://funcman.me/en/tag/blood-lion.html" style="--tag-weight: 0.0" title="Blood lion. (1)">Blood lion.</a>
+                <a href="https://funcman.me/en/tag/business-strategy.html" style="--tag-weight: 0.0" title="Business strategy (1)">Business strategy</a>
+                <a href="https://funcman.me/en/tag/c.html" style="--tag-weight: 1.0" title="C++ (8)">C++</a>
+                <a href="https://funcman.me/en/tag/captures.html" style="--tag-weight: 0.0" title="Captures (1)">Captures</a>
+                <a href="https://funcman.me/en/tag/career.html" style="--tag-weight: 0.0" title="career (1)">career</a>
+                <a href="https://funcman.me/en/tag/ch34x.html" style="--tag-weight: 0.0" title="CH34x (1)">CH34x</a>
+                <a href="https://funcman.me/en/tag/china-learning-machine.html" style="--tag-weight: 0.0" title="China Learning Machine (1)">China Learning Machine</a>
+                <a href="https://funcman.me/en/tag/chinese-games.html" style="--tag-weight: 0.0" title="Chinese games (1)">Chinese games</a>
+                <a href="https://funcman.me/en/tag/chip.html" style="--tag-weight: 0.286" title="Chip. (3)">Chip.</a>
+                <a href="https://funcman.me/en/tag/colour-quantification.html" style="--tag-weight: 0.0" title="Colour Quantification (1)">Colour Quantification</a>
+                <a href="https://funcman.me/en/tag/combles.html" style="--tag-weight: 0.0" title="Combles (1)">Combles</a>
+                <a href="https://funcman.me/en/tag/console.html" style="--tag-weight: 0.0" title="Console (1)">Console</a>
+                <a href="https://funcman.me/en/tag/containers.html" style="--tag-weight: 0.0" title="Containers (1)">Containers</a>
+                <a href="https://funcman.me/en/tag/cover.html" style="--tag-weight: 0.0" title="Cover (1)">Cover</a>
+                <a href="https://funcman.me/en/tag/cpm.html" style="--tag-weight: 0.0" title="CP/M (1)">CP/M</a>
+                <a href="https://funcman.me/en/tag/cpu.html" style="--tag-weight: 0.0" title="CPU (1)">CPU</a>
+                <a href="https://funcman.me/en/tag/crtc.html" style="--tag-weight: 0.0" title="CRTC (1)">CRTC</a>
+                <a href="https://funcman.me/en/tag/debug.html" style="--tag-weight: 0.143" title="Debug (2)">Debug</a>
+                <a href="https://funcman.me/en/tag/depth-sorting.html" style="--tag-weight: 0.0" title="Depth Sorting (1)">Depth Sorting</a>
+                <a href="https://funcman.me/en/tag/directdraw.html" style="--tag-weight: 0.0" title="DirectDraw (1)">DirectDraw</a>
+                <a href="https://funcman.me/en/tag/docker.html" style="--tag-weight: 0.0" title="Docker (1)">Docker</a>
+                <a href="https://funcman.me/en/tag/documentary.html" style="--tag-weight: 0.0" title="documentary (1)">documentary</a>
+                <a href="https://funcman.me/en/tag/domestic-game.html" style="--tag-weight: 0.0" title="Domestic Game (1)">Domestic Game</a>
+                <a href="https://funcman.me/en/tag/dos.html" style="--tag-weight: 0.0" title="DOS (1)">DOS</a>
+                <a href="https://funcman.me/en/tag/dwarf-fortress.html" style="--tag-weight: 0.0" title="Dwarf fortress. (1)">Dwarf fortress.</a>
+                <a href="https://funcman.me/en/tag/employment.html" style="--tag-weight: 0.0" title="Employment (1)">Employment</a>
+                <a href="https://funcman.me/en/tag/english.html" style="--tag-weight: 0.0" title="English (1)">English</a>
+                <a href="https://funcman.me/en/tag/essay.html" style="--tag-weight: 0.286" title="essay (3)">essay</a>
+                <a href="https://funcman.me/en/tag/evie.html" style="--tag-weight: 0.0" title="Evie. (1)">Evie.</a>
+                <a href="https://funcman.me/en/tag/fc.html" style="--tag-weight: 0.286" title="FC (3)">FC</a>
+                <a href="https://funcman.me/en/tag/film.html" style="--tag-weight: 0.0" title="film (1)">film</a>
+                <a href="https://funcman.me/en/tag/finance.html" style="--tag-weight: 0.0" title="Finance (1)">Finance</a>
+                <a href="https://funcman.me/en/tag/find-a-way.html" style="--tag-weight: 0.0" title="Find a way. (1)">Find a way.</a>
+                <a href="https://funcman.me/en/tag/fpga.html" style="--tag-weight: 0.0" title="FPGA (1)">FPGA</a>
+                <a href="https://funcman.me/en/tag/friendslop.html" style="--tag-weight: 0.143" title="Friendslop (2)">Friendslop</a>
+                <a href="https://funcman.me/en/tag/game-development.html" style="--tag-weight: 0.429" title="game development (4)">game development</a>
+                <a href="https://funcman.me/en/tag/game-engine.html" style="--tag-weight: 0.143" title="Game engine (2)">Game engine</a>
+                <a href="https://funcman.me/en/tag/game-history.html" style="--tag-weight: 0.143" title="Game history (2)">Game history</a>
+                <a href="https://funcman.me/en/tag/game-industry.html" style="--tag-weight: 0.143" title="Game industry (2)">Game industry</a>
+                <a href="https://funcman.me/en/tag/git.html" style="--tag-weight: 0.0" title="Git (1)">Git</a>
+                <a href="https://funcman.me/en/tag/gitlab.html" style="--tag-weight: 0.0" title="GitLab (1)">GitLab</a>
+                <a href="https://funcman.me/en/tag/gpu.html" style="--tag-weight: 0.143" title="GPU (2)">GPU</a>
+                <a href="https://funcman.me/en/tag/han-chul.html" style="--tag-weight: 0.0" title="Han-chul. (1)">Han-chul.</a>
+                <a href="https://funcman.me/en/tag/healthkit.html" style="--tag-weight: 0.0" title="HealthKit (1)">HealthKit</a>
+                <a href="https://funcman.me/en/tag/heaven.html" style="--tag-weight: 0.0" title="Heaven. (1)">Heaven.</a>
+                <a href="https://funcman.me/en/tag/hefei.html" style="--tag-weight: 0.0" title="Hefei (1)">Hefei</a>
+                <a href="https://funcman.me/en/tag/human-ai-collaboration.html" style="--tag-weight: 0.0" title="human-AI collaboration (1)">human-AI collaboration</a>
+                <a href="https://funcman.me/en/tag/independent-game.html" style="--tag-weight: 0.143" title="Independent Game (2)">Independent Game</a>
+                <a href="https://funcman.me/en/tag/indie-games.html" style="--tag-weight: 0.0" title="indie games (1)">indie games</a>
+                <a href="https://funcman.me/en/tag/industrial-analysis.html" style="--tag-weight: 0.0" title="Industrial analysis (1)">Industrial analysis</a>
+                <a href="https://funcman.me/en/tag/install.html" style="--tag-weight: 0.0" title="Install (1)">Install</a>
+                <a href="https://funcman.me/en/tag/interface.html" style="--tag-weight: 0.0" title="Interface (1)">Interface</a>
+                <a href="https://funcman.me/en/tag/interviews.html" style="--tag-weight: 0.0" title="Interviews (1)">Interviews</a>
+                <a href="https://funcman.me/en/tag/irq.html" style="--tag-weight: 0.0" title="IRQ (1)">IRQ</a>
+                <a href="https://funcman.me/en/tag/isometric.html" style="--tag-weight: 0.0" title="Isometric (1)">Isometric</a>
+                <a href="https://funcman.me/en/tag/jekyll.html" style="--tag-weight: 0.0" title="Jekyll (1)">Jekyll</a>
+                <a href="https://funcman.me/en/tag/kim-o-tao.html" style="--tag-weight: 0.0" title="KIM O-Tao. (1)">KIM O-Tao.</a>
+                <a href="https://funcman.me/en/tag/knowledge-mapping.html" style="--tag-weight: 0.0" title="Knowledge Mapping (1)">Knowledge Mapping</a>
+                <a href="https://funcman.me/en/tag/lambda.html" style="--tag-weight: 0.0" title="Lambda (1)">Lambda</a>
+                <a href="https://funcman.me/en/tag/large-language-models.html" style="--tag-weight: 0.0" title="large language models (1)">large language models</a>
+                <a href="https://funcman.me/en/tag/learning.html" style="--tag-weight: 0.0" title="Learning (1)">Learning</a>
+                <a href="https://funcman.me/en/tag/learning-machine.html" style="--tag-weight: 0.0" title="Learning machine (1)">Learning machine</a>
+                <a href="https://funcman.me/en/tag/life.html" style="--tag-weight: 0.0" title="life (1)">life</a>
+                <a href="https://funcman.me/en/tag/linear-algebra.html" style="--tag-weight: 0.0" title="Linear algebra (1)">Linear algebra</a>
+                <a href="https://funcman.me/en/tag/linux.html" style="--tag-weight: 0.0" title="Linux (1)">Linux</a>
+                <a href="https://funcman.me/en/tag/llm.html" style="--tag-weight: 0.0" title="LLM (1)">LLM</a>
+                <a href="https://funcman.me/en/tag/machine-learning.html" style="--tag-weight: 0.0" title="machine learning (1)">machine learning</a>
+                <a href="https://funcman.me/en/tag/mapper.html" style="--tag-weight: 0.143" title="Mapper (2)">Mapper</a>
+                <a href="https://funcman.me/en/tag/math.html" style="--tag-weight: 0.714" title="Math (6)">Math</a>
+                <a href="https://funcman.me/en/tag/math-language.html" style="--tag-weight: 0.0" title="Math Language (1)">Math Language</a>
+                <a href="https://funcman.me/en/tag/math-terminology.html" style="--tag-weight: 0.0" title="Math Terminology (1)">Math Terminology</a>
+                <a href="https://funcman.me/en/tag/mathematics.html" style="--tag-weight: 0.0" title="mathematics (1)">mathematics</a>
+                <a href="https://funcman.me/en/tag/md.html" style="--tag-weight: 0.0" title="MD (1)">MD</a>
+                <a href="https://funcman.me/en/tag/memory-management.html" style="--tag-weight: 0.0" title="Memory management (1)">Memory management</a>
+                <a href="https://funcman.me/en/tag/mirror.html" style="--tag-weight: 0.0" title="Mirror (1)">Mirror</a>
+                <a href="https://funcman.me/en/tag/mmc3.html" style="--tag-weight: 0.143" title="MMC3 (2)">MMC3</a>
+                <a href="https://funcman.me/en/tag/move-semantics.html" style="--tag-weight: 0.0" title="Move Semantics (1)">Move Semantics</a>
+                <a href="https://funcman.me/en/tag/nakama.html" style="--tag-weight: 0.0" title="Nakama (1)">Nakama</a>
+                <a href="https://funcman.me/en/tag/nes.html" style="--tag-weight: 0.286" title="NES (3)">NES</a>
+                <a href="https://funcman.me/en/tag/network-architecture.html" style="--tag-weight: 0.143" title="network architecture (2)">network architecture</a>
+                <a href="https://funcman.me/en/tag/neural-network.html" style="--tag-weight: 0.0" title="Neural network (1)">Neural network</a>
+                <a href="https://funcman.me/en/tag/neural-networks.html" style="--tag-weight: 0.0" title="neural networks (1)">neural networks</a>
+                <a href="https://funcman.me/en/tag/notes.html" style="--tag-weight: 0.429" title="notes (4)">notes</a>
+                <a href="https://funcman.me/en/tag/octree.html" style="--tag-weight: 0.0" title="Octree (1)">Octree</a>
+                <a href="https://funcman.me/en/tag/optimization.html" style="--tag-weight: 0.0" title="Optimization (1)">Optimization</a>
+                <a href="https://funcman.me/en/tag/osx-el-capitan.html" style="--tag-weight: 0.0" title="OSX El Capitan (1)">OSX El Capitan</a>
+                <a href="https://funcman.me/en/tag/ownership.html" style="--tag-weight: 0.0" title="Ownership (1)">Ownership</a>
+                <a href="https://funcman.me/en/tag/p2p.html" style="--tag-weight: 0.0" title="P2P (1)">P2P</a>
+                <a href="https://funcman.me/en/tag/painter-algorithm.html" style="--tag-weight: 0.0" title="Painter algorithm (1)">Painter algorithm</a>
+                <a href="https://funcman.me/en/tag/palette.html" style="--tag-weight: 0.0" title="Palette (1)">Palette</a>
+                <a href="https://funcman.me/en/tag/pelican.html" style="--tag-weight: 0.143" title="Pelican (2)">Pelican</a>
+                <a href="https://funcman.me/en/tag/perceptron.html" style="--tag-weight: 0.0" title="perceptron (1)">perceptron</a>
+                <a href="https://funcman.me/en/tag/photon.html" style="--tag-weight: 0.143" title="Photon (2)">Photon</a>
+                <a href="https://funcman.me/en/tag/pointers.html" style="--tag-weight: 0.0" title="pointers (1)">pointers</a>
+                <a href="https://funcman.me/en/tag/political-correctness.html" style="--tag-weight: 0.0" title="political correctness (1)">political correctness</a>
+                <a href="https://funcman.me/en/tag/popular-software.html" style="--tag-weight: 0.0" title="Popular Software (1)">Popular Software</a>
+                <a href="https://funcman.me/en/tag/ppu.html" style="--tag-weight: 0.143" title="PPU (2)">PPU</a>
+                <a href="https://funcman.me/en/tag/programming-environment.html" style="--tag-weight: 0.143" title="Programming Environment (2)">Programming Environment</a>
+                <a href="https://funcman.me/en/tag/programming-languages.html" style="--tag-weight: 0.0" title="Programming languages (1)">Programming languages</a>
+                <a href="https://funcman.me/en/tag/programming-style.html" style="--tag-weight: 0.0" title="Programming style (1)">Programming style</a>
+                <a href="https://funcman.me/en/tag/quantum.html" style="--tag-weight: 0.0" title="Quantum (1)">Quantum</a>
+                <a href="https://funcman.me/en/tag/rational.html" style="--tag-weight: 0.0" title="Rational (1)">Rational</a>
+                <a href="https://funcman.me/en/tag/red-and-white-machine.html" style="--tag-weight: 0.286" title="Red and white machine. (3)">Red and white machine.</a>
+                <a href="https://funcman.me/en/tag/retro.html" style="--tag-weight: 0.0" title="Retro. (1)">Retro.</a>
+                <a href="https://funcman.me/en/tag/rle.html" style="--tag-weight: 0.0" title="RLE (1)">RLE</a>
+                <a href="https://funcman.me/en/tag/ruby.html" style="--tag-weight: 0.0" title="Ruby (1)">Ruby</a>
+                <a href="https://funcman.me/en/tag/rvalue-references.html" style="--tag-weight: 0.0" title="Rvalue References (1)">Rvalue References</a>
+                <a href="https://funcman.me/en/tag/sensor.html" style="--tag-weight: 0.0" title="Sensor. (1)">Sensor.</a>
+                <a href="https://funcman.me/en/tag/serial.html" style="--tag-weight: 0.0" title="Serial (1)">Serial</a>
+                <a href="https://funcman.me/en/tag/shade.html" style="--tag-weight: 0.0" title="Shade (1)">Shade</a>
+                <a href="https://funcman.me/en/tag/shaderlab.html" style="--tag-weight: 0.0" title="ShaderLab (1)">ShaderLab</a>
+                <a href="https://funcman.me/en/tag/simulation.html" style="--tag-weight: 0.0" title="Simulation (1)">Simulation</a>
+                <a href="https://funcman.me/en/tag/sleep.html" style="--tag-weight: 0.0" title="sleep (1)">sleep</a>
+                <a href="https://funcman.me/en/tag/star-rivalry.html" style="--tag-weight: 0.0" title="Star rivalry. (1)">Star rivalry.</a>
+                <a href="https://funcman.me/en/tag/steamworks.html" style="--tag-weight: 0.143" title="Steamworks (2)">Steamworks</a>
+                <a href="https://funcman.me/en/tag/stl.html" style="--tag-weight: 0.0" title="STL (1)">STL</a>
+                <a href="https://funcman.me/en/tag/summoning-formula.html" style="--tag-weight: 0.0" title="Summoning Formula (1)">Summoning Formula</a>
+                <a href="https://funcman.me/en/tag/symbolism.html" style="--tag-weight: 0.0" title="Symbolism (1)">Symbolism</a>
+                <a href="https://funcman.me/en/tag/technical-selection.html" style="--tag-weight: 0.0" title="Technical Selection (1)">Technical Selection</a>
+                <a href="https://funcman.me/en/tag/technological-fantasies.html" style="--tag-weight: 0.0" title="Technological fantasies (1)">Technological fantasies</a>
+                <a href="https://funcman.me/en/tag/technology-and-society.html" style="--tag-weight: 0.0" title="technology and society (1)">technology and society</a>
+                <a href="https://funcman.me/en/tag/three-kingdoms.html" style="--tag-weight: 0.0" title="Three Kingdoms (1)">Three Kingdoms</a>
+                <a href="https://funcman.me/en/tag/turn-around.html" style="--tag-weight: 0.0" title="Turn around. (1)">Turn around.</a>
+                <a href="https://funcman.me/en/tag/unity.html" style="--tag-weight: 0.143" title="Unity (2)">Unity</a>
+                <a href="https://funcman.me/en/tag/uos.html" style="--tag-weight: 0.0" title="UOS (1)">UOS</a>
+                <a href="https://funcman.me/en/tag/vdp.html" style="--tag-weight: 0.143" title="VDP (2)">VDP</a>
+                <a href="https://funcman.me/en/tag/win32.html" style="--tag-weight: 0.0" title="Win32 (1)">Win32</a>
+                <a href="https://funcman.me/en/tag/windows.html" style="--tag-weight: 0.286" title="Windows (3)">Windows</a>
+                <a href="https://funcman.me/en/tag/word.html" style="--tag-weight: 0.571" title="Word (5)">Word</a>
+        </div>
+    </nav>
+</div>	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">What Actually Moves? C++ Move Semantics and Lambda Captures</h1>
+	<time class="post-date" datetime="2026-12-16">2026-12-16</time>
+	<p>When Rust first appeared, its ownership and move semantics drew me in. Here was a language with no garbage collector that could keep memory management straight and prevent data races with rules enforced at compile time. That made a real impression on me. As I wrote more C++, I realized I had been looking for somewhere to apply those ideas. C++ has moves and ownership too, but the machinery behind them is entirely different.</p>
+<p>My own work has taken me only as far as C++17. Since C++11, a new standard has come along every three years, all the way to C++26, bringing concepts, ranges, coroutines, and modules. Most of the code I write and the projects I see around me are still on or around C++17. Going further is much rarer. In C++, the standard moves faster than the people using it. A lot of what gets called modern C++ is something I reach for occasionally, after checking the semantics one more time.</p>
+<p>I started with C++98, so I have a soft spot for the old ways. The first generation of C++ programmers in China largely learned on C++98. There was little choice at the time. Verbose iterator declarations, hand-written copy control, and raw pointers paired with <code>new</code> and <code>delete</code> were lessons learned on real projects. That generation’s judgment still matters. Many new language features solve the same problems that used to get people out of bed to fix bugs. Understanding those old problems makes it easier to see what the new features buy you. This is the perspective of someone who came up through C++98, and that is the perspective I want to write from.</p>
+<p>My project happens to use a few of these features. There is <code>std::move</code>, a factory that returns a <code>unique_ptr</code>, a lambda with <code>[&amp;]</code>, and a lookup that returns <code>std::optional</code>. This is how I write this kind of project. C++ has always accommodated many styles, and there is nothing wrong with the fairly traditional style most people use. I wanted to use these examples to sort out the related language features. Someone once asked me what a particular call to <code>std::move</code> actually did. My first instinct was to say that it transferred ownership. But what was being transferred, how did it happen, and what state was the source object in afterward? I found I could not answer those questions on the spot.</p>
+<p>One idea runs through Meyers’s <em>Effective Modern C++</em>. Before using a feature, understand what it does and what it costs. I’ll start with the problem each feature solves and then get to how to use it. In particular, I want to clear up the confusion between C++ moves and Rust moves. They share a name and can look similar, but they work in fundamentally different ways. I rewrote all the examples for this article to illustrate the ideas. They do not come from an actual project. I have no forty-two items to offer, just a few things that took me a while to figure out.</p>
+<h2>1. The intuition behind moves in Rust and C++</h2>
+<p>Suppose we have an image class that owns a large pixel buffer.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Image</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Image</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">h</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">w</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">h</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">uint8_t</span><span class="p">[</span><span class="n">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">])</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="n">Image</span><span class="p">(</span><span class="n">Image</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">uint8_t</span><span class="p">[</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">copy</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">,</span><span class="w"> </span><span class="n">pixels_</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="o">~</span><span class="n">Image</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">delete</span><span class="p">[]</span><span class="w"> </span><span class="n">pixels_</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">w_</span><span class="p">,</span><span class="w"> </span><span class="n">h_</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">pixels_</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>This version has a copy constructor. Now consider a function that returns an image.</p>
+<div class="highlight"><pre><span></span><code><span class="n">Image</span><span class="w"> </span><span class="nf">makeImage</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Image</span><span class="w"> </span><span class="n">img</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">img</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>In early C++, this could copy an entire screen’s worth of pixels. Compilers have return value optimization (RVO and NRVO), and in practice that often eliminates the copy. The type still has copy semantics. If a <code>vector</code> holding these images grows, or you write <code>Image b = a;</code>, you really do pay for a deep copy. Move semantics address the cases where the source object has outlived its usefulness. Why make a byte-for-byte copy when the destination could take over the buffer?</p>
+<p>That is the intuition behind moving. <strong>Transfer ownership of a resource from one object to another instead of duplicating the resource.</strong> Rust and C++ agree that this is useful. They differ in when the transfer happens.</p>
+<p>In Rust, moving is the default for a value whose type is not <code>Copy</code>. Assign it to another variable, pass it to a function by value, or put it in a container, and the original binding can no longer be used.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">&quot;hello&quot;</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">                    </span><span class="c1">// move: b takes ownership of a&#39;s resource</span>
+<span class="c1">// println!(&quot;{}&quot;, a);         // Compile error: a can no longer be used</span>
+</code></pre></div>
+
+<p>The compiler enforces this rule. If you forget that you handed <code>a</code> over and try to read it afterward, compilation fails.</p>
+<p>Copying is the default for an ordinary C++ lvalue. To let the destination move from it, say so explicitly.</p>
+<div class="highlight"><pre><span></span><code><span class="n">Image</span><span class="w"> </span><span class="nf">a</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="n">Image</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w">       </span><span class="c1">// This can select the move constructor</span>
+</code></pre></div>
+
+<p>More importantly, <code>a</code> does not become invalid after <code>std::move(a)</code>. It is still an <code>Image</code> object. If the move constructor below runs, it leaves <code>a</code> empty. <strong>Valid but unspecified state</strong> is the standard library’s general description of a moved-from state. You can destroy the object or assign a new value where the type supports assignment. You should not expect its original pixels to be there, and any operation you perform still has to satisfy its preconditions.</p>
+<p>This reflects two approaches to ownership. Rust enforces the rules at compile time and makes you work with the borrow checker. C++ gives you the decision and leaves it to you to catch mistakes involving moved-from objects. Meyers gives practical advice in Item 25 of <em>Effective Modern C++</em>. Use <code>std::move</code> on rvalue references and <code>std::forward</code> on forwarding references, which he calls universal references. The second half is easy to forget. Treat <code>std::move</code> as a blanket optimization, and you may empty an object you still need.</p>
+<h2>2. What std::move actually does</h2>
+<p>Here is the most counterintuitive part and the answer to that original question. <code>std::move</code> <strong>moves nothing by itself</strong>. It never touches the resource. It performs a cast. An implementation looks roughly like this.</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">remove_reference</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">type</span><span class="o">&amp;&amp;</span>
+<span class="n">move</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">remove_reference</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">type</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>It casts its argument to an rvalue reference. The name comes from what that cast makes possible. It lets subsequent construction or assignment select a move overload. A move constructor or move assignment operator does the actual resource transfer. As Meyers puts it in Item 23, move is a cast.</p>
+<p>It follows that <code>std::move</code> itself leaves the object alone. The move constructor that runs afterward can take the old object’s pointer. Add one to <code>Image</code> and the distinction becomes visible.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Image</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Image</span><span class="p">(</span><span class="n">Image</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span><span class="w">       </span><span class="c1">// Empty the source and leave it in a safe state</span>
+<span class="w">        </span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// ... copy constructor and destructor as above</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>There are two details to notice. First, the move constructor sets <code>other.pixels_</code> to null, so the source can safely run <code>delete[] nullptr</code> when destroyed. The standard requires moved-from standard library objects to remain valid unless specified otherwise. Leaving your own types safe to destroy and ready for reassignment is a good rule to follow too. Second, <code>noexcept</code> matters. When <code>std::vector</code> grows, it can use a non-throwing move constructor and preserve its strong exception guarantee. If moving might throw and copying is available, it can copy instead. A missing <code>noexcept</code> can turn a few pointer transfers into a deep copy of the whole container. The full Rule of Five also includes move assignment. The example only shows construction. In a real class, account for all five special member functions by implementing them or explicitly defaulting or deleting them as appropriate.</p>
+<p><code>std::forward</code> often gets confused with <code>std::move</code>. Consider this template.</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">wrap</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// T&amp;&amp; is a forwarding reference here</span>
+<span class="w">    </span><span class="n">consume</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">arg</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>If <code>T</code> is deduced as an lvalue reference, as in <code>wrap(x)</code> for an lvalue <code>x</code>, <code>std::forward&lt;T&gt;</code> passes it along as an lvalue. If <code>T</code> is deduced as an ordinary non-reference type, as in <code>wrap(42)</code>, it passes the argument as an rvalue. Preserving the original value category is called perfect forwarding. For the function-template case, Meyers’s rule in Item 24 is to look for a parameter of the form <code>T&amp;&amp;</code> where <code>T</code> is deduced. Neither <code>const T&amp;&amp;</code> nor <code>std::vector&lt;T&gt;&amp;&amp;</code> qualifies. Herb Sutter works through the mechanism in his CppCon talk <em>Back to Basics: Move Semantics</em>.</p>
+<p>Rvalue references, <code>std::move</code>, <code>std::forward</code>, move construction, and move assignment all arrived together in C++11. C++14 and C++17 refined details without changing the core semantics.</p>
+<h2>3. Expressing ownership with unique_ptr and factories</h2>
+<p>One of the most practical applications of move semantics is exclusive ownership. Introduced in C++11, <code>std::unique_ptr</code> gives one pointer ownership of an object at a time. To transfer that ownership, you <strong>move the pointer</strong>. Copying it is prohibited.</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="c1">// auto q = p;                      // Compile error: unique_ptr cannot be copied</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">p</span><span class="p">);</span><span class="w">              </span><span class="c1">// OK: ownership passes from p to q</span>
+</code></pre></div>
+
+<p><code>std::make_unique</code> arrived in C++14. In C++11 you would have written <code>std::unique_ptr&lt;Image&gt;(new Image(...))</code>. A factory lets you express who owns a resource through the function signature. This comes up often in graphics frameworks, where different backends implement the same abstraction and you choose one at runtime.</p>
+<div class="highlight"><pre><span></span><code><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Format</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PNG</span><span class="p">,</span><span class="w"> </span><span class="n">JPEG</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Decoder</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">Decoder</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">Image</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">istream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">src</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Decoder</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createDecoder</span><span class="p">(</span><span class="n">Format</span><span class="w"> </span><span class="n">fmt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">fmt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">Format</span><span class="o">::</span><span class="no">PNG</span><span class="p">:</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">PngDecoder</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">Format</span><span class="o">::</span><span class="no">JPEG</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">JpegDecoder</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The return type <code>unique_ptr&lt;Decoder&gt;</code> tells callers they receive exclusive ownership, with cleanup handled automatically. The return expression <code>std::make_unique&lt;PngDecoder&gt;()</code> works because ownership can be moved from the temporary into the resulting <code>unique_ptr&lt;Decoder&gt;</code> through its converting move constructor. Since C++17, guaranteed copy elision removes an additional move for a same-type prvalue, such as when the caller initializes <code>auto d = createDecoder(fmt);</code>. The decoder belongs to <code>d</code> and is destroyed when <code>d</code> goes out of scope.</p>
+<p>This is the RAII approach Stroustrup emphasizes throughout the fourth edition of <em>The C++ Programming Language</em>. Tie the resource to the lifetime of a local object, acquire it in construction, and release it in destruction. Cleanup no longer depends on a programmer remembering to write <code>delete</code>. The C++ Core Guidelines likewise advocate avoiding raw owning pointers and favoring types that manage their resources. Traditional code that passes raw pointers around leaves a question open: who frees this thing? With <code>unique_ptr</code>, the type gives you the answer.</p>
+<p>Graphics APIs often need custom deleters. Many resources come from a library and must be released through its matching destruction function. A Vulkan buffer, for example, is released with <code>vkDestroyBuffer</code>. The following illustrates the custom-deleter pattern.</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">del</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">device</span><span class="p">](</span><span class="n">VkBuffer</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">vkDestroyBuffer</span><span class="p">(</span><span class="n">device</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">);</span><span class="w"> </span><span class="p">};</span>
+<span class="k">using</span><span class="w"> </span><span class="n">BufferPtr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">VkBuffer</span><span class="p">,</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">del</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="n">BufferPtr</span><span class="w"> </span><span class="nf">wrapBuffer</span><span class="p">(</span><span class="n">VkBuffer</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">BufferPtr</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">del</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The default deleter uses <code>delete</code>. With a custom one, matched acquire and release operations can use the same ownership model. For the Vulkan sketch above to work, the stored pointer type must match the handle. When <code>VkBuffer</code> is already a pointer type, the default <code>VkBuffer*</code> adds an extra level of indirection. The deleter’s type is part of the <code>unique_ptr</code> type, so a function taking it must spell out the template arguments or itself be templated. That is a little more verbose than <code>shared_ptr</code>, though the deleter does not require a separate control block.</p>
+<p><code>unique_ptr</code> stores the deleter by value. In this example the deleter also captures the <code>device</code> handle by value. If the deleter used <code>[&amp;device]</code> and outlived the referenced variable, the stored closure would have a dangling reference. It is the same lifetime problem as the one in the next section, tucked inside a deleter.</p>
+<h2>4. Lambdas and capture: what the closure borrows and what it owns</h2>
+<p>Lambdas came in with C++11. The syntax is easy to use. It is worth looking at what capture does under the hood.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">128</span><span class="p">;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">filter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">threshold</span><span class="p">](</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+
+<p><code>[threshold]</code> captures by value. The compiler creates a closure type roughly like this one.</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">__Filter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span><span class="w">                       </span><span class="c1">// The captured variable becomes a data member</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">operator</span><span class="p">()(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>A lambda gives you <strong>an object you can call like a function</strong>. Values captured by copy become part of that object. <code>[=]</code> copies the outside variables you use, while <code>[&amp;]</code> captures them by reference. Copying costs whatever copying those values costs. Capturing by reference avoids that cost but can leave you with a dangling reference if the closure outlives what it refers to.</p>
+<p>That is where bugs tend to appear. This function looks innocuous.</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">Image</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">makeLoader</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="n">path</span><span class="p">);</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// Dangerous</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>[&amp;]</code> captures <code>path</code> by reference. Since <code>path</code> is a reference parameter, the returned closure refers to the caller’s string. The string may already be gone by the time the closure runs. These bugs are frustrating because the code can appear to work until something overwrites the old memory. In Item 31 of <em>Effective Modern C++</em>, Meyers recommends spelling out each capture instead of using <code>[=]</code> or <code>[&amp;]</code>. It is more to type, but it makes you decide how each variable should be captured.</p>
+<p>Capturing <code>path</code> by value works. If the value is a 1920×1080 image or a <code>vector</code> full of vertices, making a copy costs real time and memory. A plain by-value capture of a <code>unique_ptr</code> cannot even compile, because it has no copy constructor. This is where moving and lambdas meet. C++14 introduced <strong>init-capture</strong>, also known as generalized lambda capture, which lets you put an initializer in the capture list.</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">Image</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">makeLoader</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span><span class="w"> </span><span class="p">{</span><span class="w">         </span><span class="c1">// C++14: capture by move</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="n">path</span><span class="p">);</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>In <code>path = std::move(path)</code>, the left-hand name belongs to the closure and the expression on the right moves from the parameter. The closure takes over the string’s resources without copying its contents and without borrowing the parameter. In Item 32, Meyers recommends init-capture for moving move-only objects into closures or otherwise controlling how they are captured. Init-capture also lets you explicitly copy some state from the current object. C++17 added <code>[*this]</code> to capture a copy of the whole object, avoiding the lifetime problem of merely capturing the <code>this</code> pointer.</p>
+<p>C++14 also introduced generic lambdas, with parameters declared using <code>auto</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">adder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="n">adder</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">        </span><span class="c1">// int</span>
+<span class="n">adder</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">);</span><span class="w">    </span><span class="c1">// double</span>
+</code></pre></div>
+
+<p>The call operator is a template, instantiated for the combinations of argument types you use. C++17 added implicit <code>constexpr</code> for eligible lambdas and <code>[*this]</code>. C++20 added explicit template parameter lists to lambdas, written after the capture list. What started as convenient syntax has grown into a substantial language feature.</p>
+<h2>5. std::function and the copyability requirement</h2>
+<p>Callbacks often cross function boundaries, but each lambda has a distinct unnamed type that you cannot spell directly in the function signature. <code>std::function</code>, introduced in C++11, gives those different callables a common interface.</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">Callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setOnProgress</span><span class="p">(</span><span class="n">Callback</span><span class="w"> </span><span class="n">cb</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">setOnProgress</span><span class="p">([](</span><span class="kt">int</span><span class="w"> </span><span class="n">percent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;%</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>The mechanism is called <strong>type erasure</strong>. A lambda, a function pointer, or a stateful function object can all be stored behind the same <code>std::function&lt;void(int)&gt;</code> interface, which dispatches the call indirectly. There may be a heap allocation, though small targets often fit in inline storage. The indirect call can also make inlining harder. A unified callback interface is useful in a graphics framework with lots of events, and most of the time those costs are acceptable. In a per-frame or per-pixel hot path, weigh the cost and pass the callable as a template parameter where you can.</p>
+<p>The catch is that the target of <code>std::function</code> must be <strong>copy-constructible</strong>. Consider a move-only closure.</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">buf</span><span class="p">)]()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* Work with buf */</span><span class="w"> </span><span class="p">};</span>
+
+<span class="c1">// std::function&lt;void()&gt; f = std::move(task);   // Compile error</span>
+</code></pre></div>
+
+<p>Capturing a <code>unique_ptr</code> makes <code>task</code> move-only, so it does not meet <code>std::function</code>’s copy requirement. The wrapper is designed to support copying its stored target. You can give the state shared ownership with <code>shared_ptr</code>, or accept the callback as a template parameter and pass the move-only closure directly. C++23 added <code>std::move_only_function</code> to hold this kind of callable.</p>
+<p>The dangling-reference problem with <code>[&amp;]</code> is particularly serious with <code>std::function</code>. Callbacks are often stored for later. The original function may have returned long before the closure runs, leaving invalid references behind. When the callback needs its own data, make the copy.</p>
+<h2>6. A few other “new” features</h2>
+<p>Several smaller, now-common features are worth putting on the same timeline.</p>
+<p>They help put intent into code. <code>optional</code> expresses that a value might be absent. Structured bindings give names to the parts of a value. <code>if constexpr</code> and <code>string_view</code> address compile-time branching and string parameters respectively.</p>
+<p><code>std::optional</code> (C++17) represents a value that may be present or absent. A device lookup might once have returned a raw pointer with <code>nullptr</code> signaling failure, or a Boolean and an output parameter. This version expresses the possibility in the type.</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">GpuInfo</span><span class="o">&gt;</span><span class="w"> </span><span class="n">queryPrimaryGpu</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="cm">/* found */</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">GpuInfo</span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">gpu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">queryPrimaryGpu</span><span class="p">();</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">gpu</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">use</span><span class="p">(</span><span class="o">*</span><span class="n">gpu</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The return type tells callers there may be no value, and using the underlying value requires an explicit step, which is clearer than a comment about possible null results. It expresses the same intent as Rust’s <code>Option&lt;T&gt;</code>. C++ does not have Rust’s <code>?</code> syntax for propagating absence, so you do more of that work by hand.</p>
+<p>Structured bindings also came with C++17. They unpack tuples and structs.</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">score</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_pair</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="s">&quot;abc&quot;</span><span class="p">),</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span>
+</code></pre></div>
+
+<p><code>if constexpr</code>, another C++17 feature, lets a template discard a branch at compile time.</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">describe</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_arithmetic_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="n">v</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w">                                   </span><span class="k">return</span><span class="w"> </span><span class="k">typeid</span><span class="p">(</span><span class="n">T</span><span class="p">).</span><span class="n">name</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The discarded branch is not instantiated for that specialization, which makes generic code easier to write. C++17’s <code>std::string_view</code> provides a non-owning view of character data, avoiding a copy when passing strings. A view can dangle if you keep it after the underlying data goes away. That is the same lifetime issue as capturing by reference.</p>
+<p>For reference, <strong>C++11</strong> brought move semantics, rvalue references, <code>std::move</code> and <code>std::forward</code>, lambdas, <code>std::function</code>, and <code>std::unique_ptr</code>. <strong>C++14</strong> brought init-capture, generic lambdas, and <code>std::make_unique</code>. <strong>C++17</strong> brought <code>std::optional</code>, structured bindings, <code>if constexpr</code>, <code>std::string_view</code>, and <code>[*this]</code>. This is enough to estimate the minimum language standard a piece of code needs.</p>
+<h2>In closing</h2>
+<p>Back to the original question. <code>std::move</code> casts an expression to an rvalue, allowing a move constructor to transfer the resource. The old object survives the transfer and can be left empty. That is the fundamental difference from Rust, where the compiler prevents you from using a moved binding. C++ leaves the responsibility with you. Rust gains safety. C++ favors control and compatibility. Understanding that trade-off tells you where to pay extra attention in C++.</p>
+<p>Here is how I remember it in practice. Use <code>unique_ptr</code> for exclusive ownership and avoid raw owning pointers. Use <code>std::move</code> when you mean to hand something off, and stop relying on the old value once you do. With types such as <code>unique_ptr</code> that specify an empty moved-from state, checking for null or assigning a new value is safe. Spell out callback captures individually. Use C++14 init-capture to hand a large or move-only object to a closure. Remember that <code>std::function</code> requires a copyable target and can be a poor fit for hot paths. For the other features, it is enough to know what problem they solve and which standard introduced them.</p>
+<p>Blog posts, including this one, give you a secondhand account of these language details. The following books, guidelines, and talk cover the material more systematically.</p>
+<ul>
+<li>Scott Meyers, <em>Effective Modern C++: 42 Specific Ways to Improve Your Use of C++11 and C++14</em>, 2014. Items 23–25 cover moves and forwarding references. Items 31–32 cover lambda captures. Many of the judgments in this article come from these items.</li>
+<li>Bjarne Stroustrup, <em>The C++ Programming Language</em>, 4th Edition, 2013. A systematic treatment of RAII, ownership, and move semantics.</li>
+<li>Bjarne Stroustrup &amp; Herb Sutter (eds.), <em>C++ Core Guidelines</em>. See C.20 for the rule of zero and R.3 for how the guidelines treat raw pointers.</li>
+<li>Herb Sutter, <em>Back to Basics: Move Semantics</em>, CppCon 2019. A walkthrough of rvalue references and forwarding references from first principles.</li>
+<li>Steve Klabnik &amp; Carol Nichols, <em>The Rust Programming Language</em>, Chapter 4, “Understanding Ownership.” Rust’s move and borrowing rules.</li>
+</ul>
+</div>
+		</div>
+	</body>
+</html>

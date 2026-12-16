@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:description" content="一個遊戲程式設計師。曾參與開發過仙侶奇緣3、水滸傳、小米運動、米動和無限激戰">
+	<meta property="og:title" content="移動的到底是什麼：C++ 的 move 與 Lambda 擷取" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://funcman.me/zh-hant/cpp_move_and_lambda.html" />
+				<link rel="alternate" hreflang="zh-CN" href="https://funcman.me/category/coding.html">
+				<link rel="alternate" hreflang="zh-Hant" href="https://funcman.me/zh-hant/category/coding.html">
+				<link rel="alternate" hreflang="ko" href="https://funcman.me/ko/category/coding.html">
+				<link rel="alternate" hreflang="ja" href="https://funcman.me/ja/category/coding.html">
+				<link rel="alternate" hreflang="en" href="https://funcman.me/en/category/coding.html">
+		<meta property="og:image" content="https://funcman.me/images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>移動的到底是什麼：C++ 的 move 與 Lambda 擷取 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="https://funcman.me/theme/css/poole.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/hyde.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/syntax.css" />
+		<script defer src="https://funcman.me/theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+<link href="https://funcman.me/zh-hant/rss.xml" type="application/atom+xml" rel="alternate" title="funcman's blog Atom Feed (zh-Hant)" />
+
+		<!-- Analytics -->
+<!-- GoatCounter analytics -->
+<script data-goatcounter="https://funcman.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="https://funcman.me/zh-hant/">
+					<img class="profile-picture" src="https://funcman.me/images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="語言">
+					<a data-language="zh-CN" href="https://funcman.me/cpp_move_and_lambda.html" lang="zh-CN" hreflang="zh-CN">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="https://funcman.me/zh-hant/cpp_move_and_lambda.html" lang="zh-CN" hreflang="zh-Hant" aria-current="page">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="https://funcman.me/ko/cpp_move_and_lambda.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="https://funcman.me/ja/cpp_move_and_lambda.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="https://funcman.me/en/cpp_move_and_lambda.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一個遊戲程式設計師。曾參與開發過<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侶奇緣3</a>、<a href='http://sh.70yx.com'>水滸傳</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米運動</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米動</a>和<a href='https://www.taptap.com/app/143658'>無限激戰</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+			<a class="sidebar-social-item" href="https://funcman.me/zh-hant/rss.xml" aria-label="RSS">
+				<i class="fa-solid fa-rss"></i>
+			</a>
+		</nav>
+<div class="sidebar-taxonomy">
+    <nav class="sidebar-categories" aria-labelledby="sidebar-categories-title">
+        <h2 id="sidebar-categories-title">分類</h2>
+        <ul>
+                <li>
+                    <a href="https://funcman.me/zh-hant/category/coding.html" aria-current="page">
+                        <span>coding</span>
+                        <span class="taxonomy-count">12</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/zh-hant/category/gamedev.html">
+                        <span>gamedev</span>
+                        <span class="taxonomy-count">18</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/zh-hant/category/mathematics.html">
+                        <span>mathematics</span>
+                        <span class="taxonomy-count">6</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/zh-hant/category/others.html">
+                        <span>others</span>
+                        <span class="taxonomy-count">10</span>
+                    </a>
+                </li>
+        </ul>
+    </nav>
+    <nav class="sidebar-tags" aria-labelledby="sidebar-tags-title">
+        <h2 id="sidebar-tags-title">標籤</h2>
+        <div class="tag-cloud">
+                <a href="https://funcman.me/zh-hant/tag/25d.html" style="--tag-weight: 0.0" title="2.5D (1)">2.5D</a>
+                <a href="https://funcman.me/zh-hant/tag/2dyin-qing.html" style="--tag-weight: 0.0" title="2D引擎 (1)">2D引擎</a>
+                <a href="https://funcman.me/zh-hant/tag/68000.html" style="--tag-weight: 0.0" title="68000 (1)">68000</a>
+                <a href="https://funcman.me/zh-hant/tag/blitter.html" style="--tag-weight: 0.143" title="Blitter (2)">Blitter</a>
+                <a href="https://funcman.me/zh-hant/tag/c.html" style="--tag-weight: 1.0" title="C++ (8)">C++</a>
+                <a href="https://funcman.me/zh-hant/tag/ch34x.html" style="--tag-weight: 0.0" title="CH34x (1)">CH34x</a>
+                <a href="https://funcman.me/zh-hant/tag/cpm.html" style="--tag-weight: 0.0" title="CP/M (1)">CP/M</a>
+                <a href="https://funcman.me/zh-hant/tag/cpu.html" style="--tag-weight: 0.0" title="CPU (1)">CPU</a>
+                <a href="https://funcman.me/zh-hant/tag/crtc.html" style="--tag-weight: 0.0" title="CRTC (1)">CRTC</a>
+                <a href="https://funcman.me/zh-hant/tag/debug.html" style="--tag-weight: 0.143" title="Debug (2)">Debug</a>
+                <a href="https://funcman.me/zh-hant/tag/directdraw.html" style="--tag-weight: 0.0" title="DirectDraw (1)">DirectDraw</a>
+                <a href="https://funcman.me/zh-hant/tag/docker.html" style="--tag-weight: 0.0" title="Docker (1)">Docker</a>
+                <a href="https://funcman.me/zh-hant/tag/dos.html" style="--tag-weight: 0.0" title="DOS (1)">DOS</a>
+                <a href="https://funcman.me/zh-hant/tag/fc.html" style="--tag-weight: 0.286" title="FC (3)">FC</a>
+                <a href="https://funcman.me/zh-hant/tag/fpga.html" style="--tag-weight: 0.0" title="FPGA (1)">FPGA</a>
+                <a href="https://funcman.me/zh-hant/tag/friendslop.html" style="--tag-weight: 0.143" title="Friendslop (2)">Friendslop</a>
+                <a href="https://funcman.me/zh-hant/tag/git.html" style="--tag-weight: 0.0" title="Git (1)">Git</a>
+                <a href="https://funcman.me/zh-hant/tag/gitlab.html" style="--tag-weight: 0.0" title="GitLab (1)">GitLab</a>
+                <a href="https://funcman.me/zh-hant/tag/gpu.html" style="--tag-weight: 0.143" title="GPU (2)">GPU</a>
+                <a href="https://funcman.me/zh-hant/tag/healthkit.html" style="--tag-weight: 0.0" title="HealthKit (1)">HealthKit</a>
+                <a href="https://funcman.me/zh-hant/tag/irq.html" style="--tag-weight: 0.0" title="IRQ (1)">IRQ</a>
+                <a href="https://funcman.me/zh-hant/tag/isometric.html" style="--tag-weight: 0.0" title="Isometric (1)">Isometric</a>
+                <a href="https://funcman.me/zh-hant/tag/jekyll.html" style="--tag-weight: 0.0" title="Jekyll (1)">Jekyll</a>
+                <a href="https://funcman.me/zh-hant/tag/lambda.html" style="--tag-weight: 0.0" title="Lambda (1)">Lambda</a>
+                <a href="https://funcman.me/zh-hant/tag/linux.html" style="--tag-weight: 0.0" title="Linux (1)">Linux</a>
+                <a href="https://funcman.me/zh-hant/tag/llm.html" style="--tag-weight: 0.0" title="LLM (1)">LLM</a>
+                <a href="https://funcman.me/zh-hant/tag/mapper.html" style="--tag-weight: 0.143" title="Mapper (2)">Mapper</a>
+                <a href="https://funcman.me/zh-hant/tag/md.html" style="--tag-weight: 0.0" title="MD (1)">MD</a>
+                <a href="https://funcman.me/zh-hant/tag/mirror.html" style="--tag-weight: 0.0" title="Mirror (1)">Mirror</a>
+                <a href="https://funcman.me/zh-hant/tag/mmc3.html" style="--tag-weight: 0.143" title="MMC3 (2)">MMC3</a>
+                <a href="https://funcman.me/zh-hant/tag/nakama.html" style="--tag-weight: 0.0" title="Nakama (1)">Nakama</a>
+                <a href="https://funcman.me/zh-hant/tag/nes.html" style="--tag-weight: 0.286" title="NES (3)">NES</a>
+                <a href="https://funcman.me/zh-hant/tag/octree.html" style="--tag-weight: 0.0" title="Octree (1)">Octree</a>
+                <a href="https://funcman.me/zh-hant/tag/osx-el-capitan.html" style="--tag-weight: 0.0" title="OSX El Capitan (1)">OSX El Capitan</a>
+                <a href="https://funcman.me/zh-hant/tag/p2p.html" style="--tag-weight: 0.0" title="P2P (1)">P2P</a>
+                <a href="https://funcman.me/zh-hant/tag/pelican.html" style="--tag-weight: 0.143" title="Pelican (2)">Pelican</a>
+                <a href="https://funcman.me/zh-hant/tag/photon.html" style="--tag-weight: 0.143" title="Photon (2)">Photon</a>
+                <a href="https://funcman.me/zh-hant/tag/ppu.html" style="--tag-weight: 0.143" title="PPU (2)">PPU</a>
+                <a href="https://funcman.me/zh-hant/tag/rle.html" style="--tag-weight: 0.0" title="RLE (1)">RLE</a>
+                <a href="https://funcman.me/zh-hant/tag/ruby.html" style="--tag-weight: 0.0" title="Ruby (1)">Ruby</a>
+                <a href="https://funcman.me/zh-hant/tag/shaderlab.html" style="--tag-weight: 0.0" title="ShaderLab (1)">ShaderLab</a>
+                <a href="https://funcman.me/zh-hant/tag/steamworks.html" style="--tag-weight: 0.143" title="Steamworks (2)">Steamworks</a>
+                <a href="https://funcman.me/zh-hant/tag/stl.html" style="--tag-weight: 0.0" title="STL (1)">STL</a>
+                <a href="https://funcman.me/zh-hant/tag/unity.html" style="--tag-weight: 0.143" title="Unity (2)">Unity</a>
+                <a href="https://funcman.me/zh-hant/tag/uos.html" style="--tag-weight: 0.0" title="UOS (1)">UOS</a>
+                <a href="https://funcman.me/zh-hant/tag/vdp.html" style="--tag-weight: 0.143" title="VDP (2)">VDP</a>
+                <a href="https://funcman.me/zh-hant/tag/win32.html" style="--tag-weight: 0.0" title="Win32 (1)">Win32</a>
+                <a href="https://funcman.me/zh-hant/tag/windows.html" style="--tag-weight: 0.286" title="Windows (3)">Windows</a>
+                <a href="https://funcman.me/zh-hant/tag/san-guo.html" style="--tag-weight: 0.0" title="三國 (1)">三國</a>
+                <a href="https://funcman.me/zh-hant/tag/zhong-hua-xue-xi-ji.html" style="--tag-weight: 0.0" title="中華學習機 (1)">中華學習機</a>
+                <a href="https://funcman.me/zh-hant/tag/chuan-lie-bu.html" style="--tag-weight: 0.0" title="串列埠 (1)">串列埠</a>
+                <a href="https://funcman.me/zh-hant/tag/ren-gong-zhi-hui.html" style="--tag-weight: 0.429" title="人工智慧 (4)">人工智慧</a>
+                <a href="https://funcman.me/zh-hant/tag/ren-ji-xie-zuo.html" style="--tag-weight: 0.0" title="人機協作 (1)">人機協作</a>
+                <a href="https://funcman.me/zh-hant/tag/jie-mian.html" style="--tag-weight: 0.0" title="介面 (1)">介面</a>
+                <a href="https://funcman.me/zh-hant/tag/tu-han-shi.html" style="--tag-weight: 0.0" title="凸函式 (1)">凸函式</a>
+                <a href="https://funcman.me/zh-hant/tag/dong-wu-bao-hu.html" style="--tag-weight: 0.0" title="動物保護 (1)">動物保護</a>
+                <a href="https://funcman.me/zh-hant/tag/you-jin-you-xi.html" style="--tag-weight: 0.143" title="友盡遊戲 (2)">友盡遊戲</a>
+                <a href="https://funcman.me/zh-hant/tag/you-zhi-can-kao.html" style="--tag-weight: 0.0" title="右值參考 (1)">右值參考</a>
+                <a href="https://funcman.me/zh-hant/tag/he-fei.html" style="--tag-weight: 0.0" title="合肥 (1)">合肥</a>
+                <a href="https://funcman.me/zh-hant/tag/shang-ye-ce-lue.html" style="--tag-weight: 0.0" title="商業策略 (1)">商業策略</a>
+                <a href="https://funcman.me/zh-hant/tag/guo-chan-you-xi.html" style="--tag-weight: 0.143" title="國產遊戲 (2)">國產遊戲</a>
+                <a href="https://funcman.me/zh-hant/tag/da-zhong-ruan-ti.html" style="--tag-weight: 0.0" title="大眾軟體 (1)">大眾軟體</a>
+                <a href="https://funcman.me/zh-hant/tag/da-yu-yan-mo-xing.html" style="--tag-weight: 0.0" title="大語言模型 (1)">大語言模型</a>
+                <a href="https://funcman.me/zh-hant/tag/tian-dao.html" style="--tag-weight: 0.0" title="天道 (1)">天道</a>
+                <a href="https://funcman.me/zh-hant/tag/xue-xi.html" style="--tag-weight: 0.0" title="學習 (1)">學習</a>
+                <a href="https://funcman.me/zh-hant/tag/xue-xi-ji.html" style="--tag-weight: 0.0" title="學習機 (1)">學習機</a>
+                <a href="https://funcman.me/zh-hant/tag/an-zhuang.html" style="--tag-weight: 0.0" title="安裝 (1)">安裝</a>
+                <a href="https://funcman.me/zh-hant/tag/rong-qi.html" style="--tag-weight: 0.0" title="容器 (1)">容器</a>
+                <a href="https://funcman.me/zh-hant/tag/feng-zhuang.html" style="--tag-weight: 0.0" title="封裝 (1)">封裝</a>
+                <a href="https://funcman.me/zh-hant/tag/xun-lu.html" style="--tag-weight: 0.0" title="尋路 (1)">尋路</a>
+                <a href="https://funcman.me/zh-hant/tag/jiu-ye.html" style="--tag-weight: 0.0" title="就業 (1)">就業</a>
+                <a href="https://funcman.me/zh-hant/tag/fu-gu.html" style="--tag-weight: 0.0" title="復古 (1)">復古</a>
+                <a href="https://funcman.me/zh-hant/tag/gan-zhi-ji.html" style="--tag-weight: 0.143" title="感知機 (2)">感知機</a>
+                <a href="https://funcman.me/zh-hant/tag/suo-you-quan.html" style="--tag-weight: 0.0" title="所有權 (1)">所有權</a>
+                <a href="https://funcman.me/zh-hant/tag/ji-shu-huan-xiang.html" style="--tag-weight: 0.0" title="技術幻想 (1)">技術幻想</a>
+                <a href="https://funcman.me/zh-hant/tag/ji-shu-yu-she-hui.html" style="--tag-weight: 0.0" title="技術與社會 (1)">技術與社會</a>
+                <a href="https://funcman.me/zh-hant/tag/ji-shu-xuan-xing.html" style="--tag-weight: 0.0" title="技術選型 (1)">技術選型</a>
+                <a href="https://funcman.me/zh-hant/tag/guai-dian.html" style="--tag-weight: 0.0" title="拐點 (1)">拐點</a>
+                <a href="https://funcman.me/zh-hant/tag/zhi-biao.html" style="--tag-weight: 0.0" title="指標 (1)">指標</a>
+                <a href="https://funcman.me/zh-hant/tag/kong-zhi-tai.html" style="--tag-weight: 0.0" title="控制檯 (1)">控制檯</a>
+                <a href="https://funcman.me/zh-hant/tag/xie-qu.html" style="--tag-weight: 0.0" title="擷取 (1)">擷取</a>
+                <a href="https://funcman.me/zh-hant/tag/zheng-zhi-zheng-que.html" style="--tag-weight: 0.0" title="政治正確 (1)">政治正確</a>
+                <a href="https://funcman.me/zh-hant/tag/shu-xue.html" style="--tag-weight: 0.857" title="數學 (7)">數學</a>
+                <a href="https://funcman.me/zh-hant/tag/shu-xue-shu-yu.html" style="--tag-weight: 0.0" title="數學術語 (1)">數學術語</a>
+                <a href="https://funcman.me/zh-hant/tag/shu-xue-yu-yan.html" style="--tag-weight: 0.0" title="數學語言 (1)">數學語言</a>
+                <a href="https://funcman.me/zh-hant/tag/xing-ji-zheng-ba.html" style="--tag-weight: 0.0" title="星際爭霸 (1)">星際爭霸</a>
+                <a href="https://funcman.me/zh-hant/tag/jing-pian.html" style="--tag-weight: 0.286" title="晶片 (3)">晶片</a>
+                <a href="https://funcman.me/zh-hant/tag/zui-jia-hua.html" style="--tag-weight: 0.0" title="最佳化 (1)">最佳化</a>
+                <a href="https://funcman.me/zh-hant/tag/you-li-shu.html" style="--tag-weight: 0.0" title="有理數 (1)">有理數</a>
+                <a href="https://funcman.me/zh-hant/tag/mo-ni.html" style="--tag-weight: 0.0" title="模擬 (1)">模擬</a>
+                <a href="https://funcman.me/zh-hant/tag/ji-qi-xue-xi.html" style="--tag-weight: 0.0" title="機器學習 (1)">機器學習</a>
+                <a href="https://funcman.me/zh-hant/tag/qiu-he-gong-shi.html" style="--tag-weight: 0.0" title="求和公式 (1)">求和公式</a>
+                <a href="https://funcman.me/zh-hant/tag/shen-du-pai-xu.html" style="--tag-weight: 0.0" title="深度排序 (1)">深度排序</a>
+                <a href="https://funcman.me/zh-hant/tag/han-hua.html" style="--tag-weight: 0.0" title="漢化 (1)">漢化</a>
+                <a href="https://funcman.me/zh-hant/tag/du-li-you-xi.html" style="--tag-weight: 0.286" title="獨立遊戲 (3)">獨立遊戲</a>
+                <a href="https://funcman.me/zh-hant/tag/sheng-huo.html" style="--tag-weight: 0.0" title="生活 (1)">生活</a>
+                <a href="https://funcman.me/zh-hant/tag/chan-ye-fen-xi.html" style="--tag-weight: 0.0" title="產業分析 (1)">產業分析</a>
+                <a href="https://funcman.me/zh-hant/tag/hua-jia-yan-suan-fa.html" style="--tag-weight: 0.0" title="畫家演算法 (1)">畫家演算法</a>
+                <a href="https://funcman.me/zh-hant/tag/shui-mian.html" style="--tag-weight: 0.0" title="睡眠 (1)">睡眠</a>
+                <a href="https://funcman.me/zh-hant/tag/zhi-shi-tu-pu.html" style="--tag-weight: 0.0" title="知識圖譜 (1)">知識圖譜</a>
+                <a href="https://funcman.me/zh-hant/tag/ai-ren-yao-sai.html" style="--tag-weight: 0.0" title="矮人要塞 (1)">矮人要塞</a>
+                <a href="https://funcman.me/zh-hant/tag/shen-jing-wang-lu.html" style="--tag-weight: 0.143" title="神經網路 (2)">神經網路</a>
+                <a href="https://funcman.me/zh-hant/tag/yi-dong-yu-yi.html" style="--tag-weight: 0.0" title="移動語意 (1)">移動語意</a>
+                <a href="https://funcman.me/zh-hant/tag/cheng-shi-she-ji-huan-jing.html" style="--tag-weight: 0.143" title="程式設計環境 (2)">程式設計環境</a>
+                <a href="https://funcman.me/zh-hant/tag/cheng-shi-she-ji-feng-ge.html" style="--tag-weight: 0.0" title="程式設計風格 (1)">程式設計風格</a>
+                <a href="https://funcman.me/zh-hant/tag/cheng-shi-yu-yan.html" style="--tag-weight: 0.0" title="程式語言 (1)">程式語言</a>
+                <a href="https://funcman.me/zh-hant/tag/fu-hao-zhu-yi.html" style="--tag-weight: 0.0" title="符號主義 (1)">符號主義</a>
+                <a href="https://funcman.me/zh-hant/tag/bi-ji.html" style="--tag-weight: 0.429" title="筆記 (4)">筆記</a>
+                <a href="https://funcman.me/zh-hant/tag/ji-lu-pian.html" style="--tag-weight: 0.0" title="紀錄片 (1)">紀錄片</a>
+                <a href="https://funcman.me/zh-hant/tag/hong-bai-ji.html" style="--tag-weight: 0.286" title="紅白機 (3)">紅白機</a>
+                <a href="https://funcman.me/zh-hant/tag/wang-lu-jia-gou.html" style="--tag-weight: 0.143" title="網路架構 (2)">網路架構</a>
+                <a href="https://funcman.me/zh-hant/tag/xian-xing-dai-shu.html" style="--tag-weight: 0.0" title="線性代數 (1)">線性代數</a>
+                <a href="https://funcman.me/zh-hant/tag/kao-zheng.html" style="--tag-weight: 0.0" title="考證 (1)">考證</a>
+                <a href="https://funcman.me/zh-hant/tag/zhi-ye.html" style="--tag-weight: 0.0" title="職業 (1)">職業</a>
+                <a href="https://funcman.me/zh-hant/tag/bei-dan-ci.html" style="--tag-weight: 0.0" title="背單詞 (1)">背單詞</a>
+                <a href="https://funcman.me/zh-hant/tag/ai-wei-wei.html" style="--tag-weight: 0.0" title="艾未未 (1)">艾未未</a>
+                <a href="https://funcman.me/zh-hant/tag/ying-yu.html" style="--tag-weight: 0.0" title="英語 (1)">英語</a>
+                <a href="https://funcman.me/zh-hant/tag/yi-shu.html" style="--tag-weight: 0.0" title="藝術 (1)">藝術</a>
+                <a href="https://funcman.me/zh-hant/tag/pin-guo-jian-kang.html" style="--tag-weight: 0.0" title="蘋果健康 (1)">蘋果健康</a>
+                <a href="https://funcman.me/zh-hant/tag/xie-shi.html" style="--tag-weight: 0.0" title="血獅 (1)">血獅</a>
+                <a href="https://funcman.me/zh-hant/tag/ji-yi-ti-guan-li.html" style="--tag-weight: 0.0" title="記憶體管理 (1)">記憶體管理</a>
+                <a href="https://funcman.me/zh-hant/tag/diao-se-pan.html" style="--tag-weight: 0.0" title="調色盤 (1)">調色盤</a>
+                <a href="https://funcman.me/zh-hant/tag/you-xi-shi.html" style="--tag-weight: 0.143" title="遊戲史 (2)">遊戲史</a>
+                <a href="https://funcman.me/zh-hant/tag/you-xi-yin-qing.html" style="--tag-weight: 0.143" title="遊戲引擎 (2)">遊戲引擎</a>
+                <a href="https://funcman.me/zh-hant/tag/you-xi-xing-ye.html" style="--tag-weight: 0.143" title="遊戲行業 (2)">遊戲行業</a>
+                <a href="https://funcman.me/zh-hant/tag/you-xi-kai-fa.html" style="--tag-weight: 0.429" title="遊戲開發 (4)">遊戲開發</a>
+                <a href="https://funcman.me/zh-hant/tag/yao-yuan-de-jiu-shi-zhu.html" style="--tag-weight: 0.0" title="遙遠的救世主 (1)">遙遠的救世主</a>
+                <a href="https://funcman.me/zh-hant/tag/zhe-bi.html" style="--tag-weight: 0.0" title="遮蔽 (1)">遮蔽</a>
+                <a href="https://funcman.me/zh-hant/tag/bu-luo-ge.html" style="--tag-weight: 0.429" title="部落格 (4)">部落格</a>
+                <a href="https://funcman.me/zh-hant/tag/liang-ci.html" style="--tag-weight: 0.0" title="量詞 (1)">量詞</a>
+                <a href="https://funcman.me/zh-hant/tag/jin-rong.html" style="--tag-weight: 0.0" title="金融 (1)">金融</a>
+                <a href="https://funcman.me/zh-hant/tag/jin-guan-tao.html" style="--tag-weight: 0.0" title="金觀濤 (1)">金觀濤</a>
+                <a href="https://funcman.me/zh-hant/tag/sui-bi.html" style="--tag-weight: 1.0" title="隨筆 (8)">隨筆</a>
+                <a href="https://funcman.me/zh-hant/tag/dian-ying.html" style="--tag-weight: 0.0" title="電影 (1)">電影</a>
+                <a href="https://funcman.me/zh-hant/tag/mian-shi.html" style="--tag-weight: 0.0" title="面試 (1)">面試</a>
+                <a href="https://funcman.me/zh-hant/tag/yan-se-liang-hua.html" style="--tag-weight: 0.0" title="顏色量化 (1)">顏色量化</a>
+        </div>
+    </nav>
+</div>	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">移動的到底是什麼：C++ 的 move 與 Lambda 擷取</h1>
+	<time class="post-date" datetime="2026-12-16">2026年12月16日 星期三</time>
+	<p>Rust 剛出來那陣子，我就被它的所有權和移動語意吸引住了。一個沒有垃圾回收的語言，光靠編譯期的規則就能把記憶體管得明明白白，還能防止並行程式發生資料競爭，這在當時給了我不小的衝擊。後來 C++ 寫多了，才發現這些想法其實一直在心裡找個落點。C++ 裡也有 move，也有所有權，只是背後的機制完全不同。</p>
+<p>說起來慚愧，我實際用過的最新版也就 C++17。標準從 C++11 起三年一版，一路推到了 C++26，概念、範圍、協程、模組，一樣接一樣地進來。可我自己平常寫的程式，加上身邊看到的專案，多半還停在 C++17 上下，再往前就少見了。標準跑得比用它的人快，這話放在 C++ 身上尤其明顯。很多所謂「現代 C++」的寫法，對我來說是偶爾才用一次、用之前還得再確認一遍語意的東西。</p>
+<p>我入行時摸的是 C++98 那一套，對老寫法有份特別的看重。中國早期的 C++ 程式設計師大多從 C++98 入門，那時候沒什麼別的選擇。冗長的迭代器寫法、手寫複製控制、裸指標配 <code>new</code>／<code>delete</code>，這些經驗都是在實際專案裡磨出來的。那一代人的判斷到今天仍值得聽。很多新功能解決的，正是當年讓人半夜爬起來改 bug 的老問題。弄懂老問題，才能看清新功能的價值。所以這篇，我想站在一個 C++98 過來人的位置上聊。</p>
+<p>我自己的專案裡剛好用上幾樣東西：<code>std::move</code>、回傳 <code>unique_ptr</code> 的工廠、帶 <code>[&amp;]</code> 的 lambda，以及查不到時回傳一個空的 <code>std::optional</code>。這只是我寫這類專案的做法。C++ 的寫法向來很多，多數人的作法其實相當傳統，這沒什麼不好。這篇就是想借這幾個例子把相關功能理一理。有一次被人問「你這句 <code>std::move</code> 到底做了什麼」，我張口就想說「把所有權轉移了」。可是轉移的是什麼、怎麼轉移、轉移完原來的物件是什麼狀態？細究下去，我一時竟說不清楚。</p>
+<p>Meyers 的《Effective Modern C++》從頭到尾都在強調一件事：用某個功能之前，先搞清楚它做了什麼、代價是什麼。這篇也照這個順序，先說它解決什麼問題，再說怎麼用。尤其想講清楚的是，C++ 的 move 和 Rust 的 move 名字一樣、長得也像，運作方式卻從根本上就不同。文中的程式碼是我為了說明觀念而重寫的例子，和任何實際專案無關。寫不出像 Meyers 那樣的四十二個條款，只求把自己卡過的地方講明白。</p>
+<h2>一、先說清楚 move 的直覺：Rust 和 C++</h2>
+<p>假設有個表示影像的類別，裡面有一大塊像素資料。</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Image</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Image</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">h</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">w</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">h</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">uint8_t</span><span class="p">[</span><span class="n">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">])</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="n">Image</span><span class="p">(</span><span class="n">Image</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">uint8_t</span><span class="p">[</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">copy</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">,</span><span class="w"> </span><span class="n">pixels_</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="o">~</span><span class="n">Image</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">delete</span><span class="p">[]</span><span class="w"> </span><span class="n">pixels_</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">w_</span><span class="p">,</span><span class="w"> </span><span class="n">h_</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">pixels_</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>這個類別有一個複製建構函式。現在寫一個回傳影像的函式。</p>
+<div class="highlight"><pre><span></span><code><span class="n">Image</span><span class="w"> </span><span class="nf">makeImage</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Image</span><span class="w"> </span><span class="n">img</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">img</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>在早期的 C++ 裡，這裡可能要複製一整個畫面的像素。當然，編譯器通常會用回傳值最佳化（RVO／NRVO）省下這次複製，但型別還是採用複製語意。你把 <code>Image</code> 放進 <code>vector</code> 再擴充容量，或是寫 <code>Image b = a;</code>，就確實會發生深層複製。移動語意處理的就是這件事：很多時候來源物件用完就不要了，何必逐位元組再複製一份？直接接手那塊記憶體不就好了嗎？</p>
+<p>這就是 move 的直覺：<strong>把物件持有的資源轉交給另一個物件，省下一次複製</strong>。到這裡，Rust 和 C++ 是一致的。差別出在什麼時候轉交。</p>
+<p>在 Rust 裡，只要型別沒有實作 <code>Copy</code>，把值賦給另一個變數、以值傳給函式或放進容器，就會發生 move，原本的變數繫結隨即不能再用。</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">&quot;hello&quot;</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">                    </span><span class="c1">// move：a 的資源交給了 b</span>
+<span class="c1">// println!(&quot;{}&quot;, a);         // 編譯錯誤：a 已經不能用了</span>
+</code></pre></div>
+
+<p>編譯器會強制執行這條規則。假如你忘了 <code>a</code> 已經交出去，還想再讀它，編譯器會直接攔下來。</p>
+<p>C++ 從一般左值預設會走複製。要讓程式有機會選擇移動，就得明確寫出來。</p>
+<div class="highlight"><pre><span></span><code><span class="n">Image</span><span class="w"> </span><span class="nf">a</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="n">Image</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w">       </span><span class="c1">// 現在才可能使用移動建構函式</span>
+</code></pre></div>
+
+<p>更要緊的是，<code>std::move(a)</code> 之後，<code>a</code> 仍是有效的 <code>Image</code> 物件。如果執行下文的移動建構函式，物件的內容會被清空。標準程式庫對移動後的狀態一般稱為 <strong>valid but unspecified state</strong>（有效但未指定的狀態）。可以銷毀物件，型別支援賦值的話也可以重新賦值。別指望原來的像素還在，讀取等操作仍然得滿足各自的前置條件。</p>
+<p>這是兩種語言處理所有權的方式不同。Rust 由編譯器強制執行規則，寫程式時得和借用檢查器打交道。C++ 把決定權交給你，移動後繼續使用來源物件造成的錯誤，也得自己防。Meyers 在《Effective Modern C++》第 25 條裡建議，對右值參考用 <code>std::move</code>，對轉送參考（書裡稱為 universal reference）用 <code>std::forward</code>。後半句很容易漏掉。一旦把 <code>std::move</code> 當作強制最佳化的咒語到處貼，就可能提前掏空一個還要用的物件。</p>
+<h2>二、std::move 的真面目：它其實什麼都不移動</h2>
+<p>這是整篇最反直覺的一點，也是開頭那個問題的答案。<code>std::move</code> <strong>本身不移動任何東西</strong>。它連資源都不碰，只做一次型別轉換。標準程式庫的實作大致是這個樣子。</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">remove_reference</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">type</span><span class="o">&amp;&amp;</span>
+<span class="n">move</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">remove_reference</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">type</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>它把引數轉成右值參考，讓接下來的建構或賦值可以選到移動版本。真正搬資源的是移動建構函式和移動賦值運算子。Meyers 在第 23 條說得很直接：<code>std::move</code> 做的是轉型。</p>
+<p>既然 <code>std::move</code> 本身沒搬走任何東西，物件當然還在。真正拿走內部指標的，是隨後執行的移動建構函式。給 <code>Image</code> 補上這個建構函式就清楚了。</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Image</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Image</span><span class="p">(</span><span class="n">Image</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span><span class="w">       </span><span class="c1">// 清空來源物件，讓它處於安全狀態</span>
+<span class="w">        </span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// ... 複製建構函式、解構函式同上</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>注意兩個細節。第一，把 <code>other.pixels_</code> 設成空指標後，來源物件解構時執行 <code>delete[] nullptr</code> 是安全的。標準程式庫的型別除非另有規定，在移動後仍須保持有效。自己寫類別時，也應該讓物件可以安全銷毀、可以重新賦值。第二，<code>noexcept</code> 會影響實際執行的路徑。<code>std::vector</code> 擴充容量時，如果元素的移動建構不會擲出例外，就能使用移動並維持強例外安全保證。如果移動可能擲出例外而型別可複製，則可能改用複製。漏寫一個 <code>noexcept</code>，就可能讓搬幾個指標變成深層複製整個容器。另外，完整的五法則（Rule of Five）也包含移動賦值運算子。這裡只示範建構的路徑，實際寫類別時還要考慮這五個特殊成員函式是否應自行實作、明確寫成 <code>= default</code>，或用 <code>= delete</code> 禁止。</p>
+<p>順帶說一下 <code>std::forward</code>。它和 <code>std::move</code> 經常被混為一談。看這個模板。</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">wrap</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// 這裡的 T&amp;&amp; 是轉送參考</span>
+<span class="w">    </span><span class="n">consume</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">arg</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>像 <code>wrap(x)</code> 這樣傳入左值 <code>x</code>，<code>T</code> 會推導成左值參考，<code>std::forward&lt;T&gt;</code> 就把它原樣當成左值傳下去。像 <code>wrap(42)</code> 這樣，<code>T</code> 推導成非參考型別，才會轉成右值。這保留了引數原本的值類別，稱為完美轉送。要判斷函式模板裡的 <code>T&amp;&amp;</code> 是不是轉送參考，可以用 Meyers 第 24 條的判斷方式：參數寫成 <code>T&amp;&amp;</code>，而且 <code>T</code> 是要推導的模板參數。寫成 <code>const T&amp;&amp;</code> 或 <code>std::vector&lt;T&gt;&amp;&amp;</code> 都不算。Herb Sutter 在 CppCon 的《Back to Basics: Move Semantics》演講裡把這套機制從頭講了一遍。</p>
+<p>右值參考、<code>std::move</code>、<code>std::forward</code>、移動建構和移動賦值，是 C++11 一起引入的。C++14 和 C++17 只調整了細節，核心語意沒有改變。</p>
+<h2>三、把所有權寫進型別：unique_ptr 與工廠函式</h2>
+<p>移動語意最實在的用處，是表達唯一所有權。C++11 加入的 <code>std::unique_ptr</code> 保證同一時間只有一個指標擁有物件。要交出所有權，必須<strong>移動它</strong>，不能複製。</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="c1">// auto q = p;                      // 編譯錯誤：unique_ptr 不能複製</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">p</span><span class="p">);</span><span class="w">              </span><span class="c1">// 可以：所有權從 p 轉到 q</span>
+</code></pre></div>
+
+<p><code>std::make_unique</code> 是 C++14 才有的。用 C++11 寫，就得用 <code>std::unique_ptr&lt;Image&gt;(new Image(...))</code>。工廠函式的好處，是能把資源歸誰寫進函式簽章。圖形框架裡經常遇到這種情況：同一個抽象有多種後端實作，到執行時才知道該建立哪一個。</p>
+<div class="highlight"><pre><span></span><code><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Format</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PNG</span><span class="p">,</span><span class="w"> </span><span class="n">JPEG</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Decoder</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">Decoder</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">Image</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">istream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">src</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Decoder</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createDecoder</span><span class="p">(</span><span class="n">Format</span><span class="w"> </span><span class="n">fmt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">fmt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">Format</span><span class="o">::</span><span class="no">PNG</span><span class="p">:</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">PngDecoder</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">Format</span><span class="o">::</span><span class="no">JPEG</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">JpegDecoder</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>回傳 <code>unique_ptr&lt;Decoder&gt;</code> 等於在簽章裡寫明：呼叫端取得唯一所有權，資源會自動釋放。<code>return std::make_unique&lt;PngDecoder&gt;()</code> 能成立，是因為轉換用的移動建構函式把暫時物件的所有權交給 <code>unique_ptr&lt;Decoder&gt;</code>。從 C++17 起，像呼叫端的 <code>auto d = createDecoder(fmt);</code> 這樣以同型別的純右值初始化的步驟，則保證省去額外的移動。之後解碼器就歸 <code>d</code>，出了作用域便會自動銷毀。</p>
+<p>這也是 Stroustrup 在《The C++ Programming Language》第四版裡反覆強調的 RAII：把資源的生命週期綁在區域物件上，建構時取得，解構時釋放，省得靠人記住要寫 <code>delete</code>。C++ Core Guidelines 也建議避免用裸指標表示所有權，改用能自己管理資源的型別。傳統程式碼到處傳裸指標，總會留下「這個東西到底誰負責釋放」的疑問。換成 <code>unique_ptr</code>，型別就給出了答案。</p>
+<p>自訂刪除器也是常見需求。圖形 API 裡不少物件是底層程式庫建立的，必須用配套的函式釋放。例如 Vulkan 的緩衝區要用 <code>vkDestroyBuffer</code> 銷毀。下面的程式碼示範自訂刪除器的寫法。</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">del</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">device</span><span class="p">](</span><span class="n">VkBuffer</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">vkDestroyBuffer</span><span class="p">(</span><span class="n">device</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">);</span><span class="w"> </span><span class="p">};</span>
+<span class="k">using</span><span class="w"> </span><span class="n">BufferPtr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">VkBuffer</span><span class="p">,</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">del</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="n">BufferPtr</span><span class="w"> </span><span class="nf">wrapBuffer</span><span class="p">(</span><span class="n">VkBuffer</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">BufferPtr</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">del</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>unique_ptr</code> 的預設刪除器使用 <code>delete</code>。有了自訂刪除器，取得和釋放成對的資源也能納入同一套所有權管理。要實際使用上面的 Vulkan 範例，儲存的指標型別得和控制代碼相符。如果 <code>VkBuffer</code> 本身是指標型別，預設的 <code>VkBuffer*</code> 就會多一層間接存取。刪除器型別是 <code>unique_ptr</code> 型別的一部分，所以把它當函式參數時得寫全模板引數，或者把函式寫成模板。比 <code>shared_ptr</code> 囉嗦一點，但不用為刪除器另外配置控制區塊。</p>
+<p><code>unique_ptr</code> 會以值儲存刪除器。在這個例子裡，刪除器也是以值擷取 <code>device</code> 控制代碼。假如改寫成 <code>[&amp;device]</code>，而刪除器活得比它所參考的變數久，就會留下懸空參考。這和下一節的參考擷取是同一類生命週期問題，只是藏在刪除器裡。</p>
+<h2>四、Lambda 與擷取：閉包借了什麼，又擁有了什麼</h2>
+<p>Lambda 是 C++11 引入的，語法不難，但擷取時到底發生了什麼，值得拆開來看。</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">128</span><span class="p">;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">filter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">threshold</span><span class="p">](</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+
+<p><code>[threshold]</code> 是以值擷取，編譯器大致會產生如下的閉包型別。</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">__Filter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span><span class="w">                       </span><span class="c1">// 擷取進來的變數成了成員變數</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">operator</span><span class="p">()(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>Lambda 產生一個<strong>能像函式一樣呼叫的物件</strong>。以值擷取的資料成了物件的一部分。<code>[=]</code> 以值複製用到的外部變數，<code>[&amp;]</code> 則以參考擷取。前者要付出複製的成本，後者省下一次複製，但如果閉包活得比參考的對象久，就會留下懸空參考。</p>
+<p>這是很容易出事的地方。看一段乍看沒問題的程式碼。</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">Image</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">makeLoader</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="n">path</span><span class="p">);</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// 危險</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>[&amp;]</code> 以參考擷取 <code>path</code>。<code>path</code> 本身是參考參數，所以回傳的閉包參考的是呼叫端的字串。等閉包執行時，那個字串可能早就銷毀了。這類 bug 最討厭的地方，是程式很可能碰巧能跑，直到原本的記憶體被覆寫才出問題。Meyers 在《Effective Modern C++》第 31 條建議，少用預設擷取模式 <code>[=]</code> 和 <code>[&amp;]</code>，把要擷取的變數一個個寫出來。雖然囉嗦，但會迫使你想清楚每個變數該以值還是以參考擷取。</p>
+<p>把 <code>path</code> 改成以值擷取當然可以。可是碰上 1920×1080 的影像，或是裝滿頂點的 <code>vector</code>，複製成本就得實實在在地付出來。至於 <code>unique_ptr</code> 這種只能移動的物件，沒有複製建構函式，直接以值擷取連編譯都過不了。這就是移動語意和 lambda 交會的地方。C++14 引入了 <strong>init-capture</strong>（初始化擷取，也稱廣義 lambda 擷取），讓你在擷取清單裡直接寫初始化運算式。</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">Image</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">makeLoader</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span><span class="w"> </span><span class="p">{</span><span class="w">         </span><span class="c1">// C++14：以移動方式擷取</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="n">path</span><span class="p">);</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>path = std::move(path)</code> 左邊是閉包內的名稱，右邊則從參數移動。字串的資源因此交到閉包手上，既不用複製字串內容，也不必參考參數。Meyers 在第 32 條特別推薦這個做法：把只能移動的物件放進閉包，或是要精確控制擷取方式時，就用初始化擷取。這個功能也可以明確複製目前物件的一部分狀態。C++17 又加了 <code>[*this]</code>，可以把整個物件複製到閉包裡，避開光擷取 <code>this</code> 指標時的生命週期問題。</p>
+<p>C++14 還加了泛型 lambda，參數可以寫成 <code>auto</code>。</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">adder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="n">adder</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">        </span><span class="c1">// int</span>
+<span class="n">adder</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">);</span><span class="w">    </span><span class="c1">// double</span>
+</code></pre></div>
+
+<p>呼叫運算子是模板，會依用到的引數型別組合具現化。到了 C++17，符合條件的 lambda 可以是隱含的 <code>constexpr</code>，也能擷取 <code>*this</code>。C++20 又允許在擷取清單後面明確寫出模板參數清單。一路看下來，lambda 從方便的語法慢慢長成了實用的語言功能。</p>
+<h2>五、std::function 的可複製要求</h2>
+<p>回呼要跨函式傳，lambda 的型別卻沒有名字，而且每個都不一樣，沒辦法直接把型別名稱寫進函式簽章裡。C++11 加入的 <code>std::function</code>，就是為了用同一套介面接住不同的可呼叫物件。</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">Callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setOnProgress</span><span class="p">(</span><span class="n">Callback</span><span class="w"> </span><span class="n">cb</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">setOnProgress</span><span class="p">([](</span><span class="kt">int</span><span class="w"> </span><span class="n">percent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;%</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>它的原理叫<strong>型別擦除</strong>。不管放進來的是 lambda、函式指標，還是帶狀態的函式物件，都能存在同一種 <code>std::function&lt;void(int)&gt;</code> 介面背後，呼叫時再透過間接層轉過去。一是可能需要配置堆積記憶體，不過小物件通常能放進內部空間。二是間接呼叫也可能讓編譯器較難行內展開。圖形框架的事件和回呼很多，統一的介面相當方便，這點開銷通常可以接受。每個影格、每個像素都會跑的熱路徑，就值得掂量一下，能用模板參數直接傳可呼叫物件就直接傳。</p>
+<p>真正容易讓人栽跟頭的是，<code>std::function</code> 要求裝進去的可呼叫物件<strong>可以複製建構</strong>。看看前一節那類只能移動的閉包。</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">buf</span><span class="p">)]()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* 用 buf 處理工作 */</span><span class="w"> </span><span class="p">};</span>
+
+<span class="c1">// std::function&lt;void()&gt; f = std::move(task);   // 編譯錯誤</span>
+</code></pre></div>
+
+<p><code>task</code> 擷取了 <code>unique_ptr</code>，整個閉包也跟著成為只能移動的物件，無法滿足 <code>std::function</code> 的複製要求，因此編譯不過。這個包裝器的設計需要能複製它儲存的對象。可以把狀態改用 <code>shared_ptr</code>，讓所有權改為共享，或把回呼做成模板參數，直接傳入只能移動的閉包。C++23 加入了 <code>std::move_only_function</code>，專門接這類可呼叫物件。</p>
+<p><code>[&amp;]</code> 的懸空參考在 <code>std::function</code> 裡格外容易出事，因為回呼經常會先被存起來，留到以後呼叫。函式早就回傳了，閉包還活著，裡頭的參考卻可能都失效了。回呼如果需要長期持有某筆資料，就讓它自己保有一份。</p>
+<h2>六、順帶說幾個「新」東西</h2>
+<p>除了 move 和 lambda，現在到處都看得到的幾個小功能，也一起標清楚是哪一版加入的。</p>
+<p>它們有個共同點，就是把意圖寫進程式碼。<code>optional</code> 說的是「可能沒有值」，結構化繫結讓值的各個部分都有自己的名字，<code>if constexpr</code> 和 <code>string_view</code> 則分別處理編譯期分支和字串傳參。</p>
+<p>C++17 的 <code>std::optional</code> 表達「可能有值，也可能沒有」。以前查裝置資訊，要嘛回傳裸指標、用 <code>nullptr</code> 表示沒找到，要嘛用布林回傳值搭配輸出參數。這裡直接把這種可能性寫在型別裡。</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">GpuInfo</span><span class="o">&gt;</span><span class="w"> </span><span class="n">queryPrimaryGpu</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="cm">/* 找到了 */</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">GpuInfo</span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">gpu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">queryPrimaryGpu</span><span class="p">();</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">gpu</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">use</span><span class="p">(</span><span class="o">*</span><span class="n">gpu</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>呼叫端一看回傳型別，就知道值可能不存在。要用裡面的值，也得明確取出來，比在註解裡寫一句「可能回傳 null」清楚。這和 Rust 的 <code>Option&lt;T&gt;</code> 用意相同，只是 C++ 沒有 Rust 的 <code>?</code> 語法來傳遞沒有值的情況，要多寫幾步。</p>
+<p>結構化繫結也是 C++17 的功能，可以拆開元組和結構。</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">score</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_pair</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="s">&quot;abc&quot;</span><span class="p">),</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span>
+</code></pre></div>
+
+<p>同屬 C++17 的 <code>if constexpr</code> 讓模板在編譯期選擇分支。</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">describe</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_arithmetic_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="n">v</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w">                                   </span><span class="k">return</span><span class="w"> </span><span class="k">typeid</span><span class="p">(</span><span class="n">T</span><span class="p">).</span><span class="n">name</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>被捨棄的分支不會在該特化裡具現化，讓泛型程式碼好寫不少。C++17 的 <code>std::string_view</code> 則提供不擁有字元資料的檢視，傳遞字串時可以省下一次複製。如果底層資料銷毀後還把檢視留著，檢視就會懸空。這和前面參考擷取的問題一樣，都和資料的生命週期有關。</p>
+<p>把版本排一下：移動語意、右值參考、<code>std::move</code>／<code>std::forward</code>、lambda、<code>std::function</code>、<code>std::unique_ptr</code> 都是 <strong>C++11</strong>。初始化擷取、泛型 lambda、<code>std::make_unique</code> 是 <strong>C++14</strong>。<code>std::optional</code>、結構化繫結、<code>if constexpr</code>、<code>std::string_view</code>、<code>[*this]</code> 是 <strong>C++17</strong>。有了這個對照，讀程式碼時大致就能判斷最低的編譯標準要求。</p>
+<h2>最後</h2>
+<p>繞回開頭的問題。<code>std::move</code> 把運算式轉成右值，讓移動建構函式有機會把資源過戶到新物件。過戶後，舊物件還在，內容可能已經清空。Rust 在編譯期禁止你繼續使用移動過的變數繫結，C++ 把這份責任留給你。Rust 換來安全，C++ 看重控制和相容性。理解這個取捨，才知道寫 C++ 時哪些地方得自己留意。</p>
+<p>平常寫程式，我是這麼記的：有唯一所有權的資源用 <code>unique_ptr</code> 管，避免用裸指標持有。確定要交出去再寫 <code>std::move</code>，交出後就別依賴來源物件原本的值。像 <code>unique_ptr</code> 這樣保證移動後為空的型別，可以安全地判斷是不是空指標，也可以重新賦值。回呼的擷取一個個寫清楚。大物件或只能移動的物件要交給閉包，就用 C++14 的初始化擷取。<code>std::function</code> 有可複製的要求，在熱路徑上也要留意成本。其餘小功能，知道在哪一版加入、解決什麼問題，就夠了。</p>
+<p>這類語言細節，光看部落格，包括這篇，都只是二手說明。以下參考資料講得更有系統。</p>
+<ul>
+<li>Scott Meyers，<em>Effective Modern C++: 42 Specific Ways to Improve Your Use of C++11 and C++14</em>，2014 年。第 23～25 條談移動和轉送參考，第 31～32 條談 lambda 擷取。本文不少判斷都來自這些條款。</li>
+<li>Bjarne Stroustrup，<em>The C++ Programming Language</em>，第 4 版，2013 年。系統性地介紹 RAII、所有權與移動語意。</li>
+<li>Bjarne Stroustrup、Herb Sutter（編），<em>C++ Core Guidelines</em>。C.20 談零法則，R.3 說明裸指標的慣例。</li>
+<li>Herb Sutter，<em>Back to Basics: Move Semantics</em>，CppCon 2019。從頭說明右值參考和轉送參考的演講。</li>
+<li>Steve Klabnik、Carol Nichols，<em>The Rust Programming Language</em>，第 4 章〈Understanding Ownership〉。說明 Rust 的移動與借用規則。</li>
+</ul>
+</div>
+		</div>
+	</body>
+</html>

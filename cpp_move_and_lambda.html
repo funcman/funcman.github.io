@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN" prefix="og: http://ogp.me/ns#">
+	<head>
+		<link href="http://gmpg.org/xfn/11" rel="profile">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="content-type" content="text/html; charset=utf-8">
+
+		<!-- Metadata -->
+	<meta name="description" content="一个游戏程序员。曾经参与开发过仙侣奇缘3、水浒传、小米运动、米动和无限激战">
+	<meta property="og:description" content="一个游戏程序员。曾经参与开发过仙侣奇缘3、水浒传、小米运动、米动和无限激战">
+	<meta property="og:title" content="移动的到底是什么：C++ 的 move 与 Lambda 捕获" />
+	<meta property="og:type" content="article" />
+	<meta property="og:url" content="https://funcman.me/cpp_move_and_lambda.html" />
+				<link rel="alternate" hreflang="zh-CN" href="https://funcman.me/category/coding.html">
+				<link rel="alternate" hreflang="zh-Hant" href="https://funcman.me/zh-hant/category/coding.html">
+				<link rel="alternate" hreflang="ko" href="https://funcman.me/ko/category/coding.html">
+				<link rel="alternate" hreflang="ja" href="https://funcman.me/ja/category/coding.html">
+				<link rel="alternate" hreflang="en" href="https://funcman.me/en/category/coding.html">
+		<meta property="og:image" content="https://funcman.me/images/avatar.png" />
+
+		<!-- Enable responsiveness on mobile devices-->
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+
+		<title>移动的到底是什么：C++ 的 move 与 Lambda 捕获 · funcman's blog</title>
+
+		<!-- CSS -->
+		<link href="//fonts.googleapis.com/" rel="dns-prefetch">
+		<link href="//fonts.googleapis.com/css?family=Droid+Serif:400,700,400italic|Abril+Fatface|PT+Sans:400,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet">
+
+		<link rel="stylesheet" href="https://funcman.me/theme/css/poole.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/hyde.css" />
+		<link rel="stylesheet" href="https://funcman.me/theme/css/syntax.css" />
+		<script defer src="https://funcman.me/theme/js/language.js"></script>
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous">
+
+		<!-- Feeds -->
+<link href="https://funcman.me/rss.xml" type="application/atom+xml" rel="alternate" title="funcman's blog Full Atom Feed" />
+
+		<!-- Analytics -->
+<!-- GoatCounter analytics -->
+<script data-goatcounter="https://funcman.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+	</head>
+
+	<body class="theme-base-0e">
+<div class="sidebar">
+	<div class="container sidebar-sticky">
+		<div class="sidebar-about">
+
+			<h1>
+				<a href="https://funcman.me/">
+					<img class="profile-picture" src="https://funcman.me/images/avatar.png">
+					funcman's blog
+				</a>
+			</h1>
+			<nav class="sidebar-languages" aria-label="语言">
+					<a data-language="zh-CN" href="https://funcman.me/cpp_move_and_lambda.html" lang="zh-CN" hreflang="zh-CN" aria-current="page">简体</a>
+<span aria-hidden="true"> | </span>					<a data-language="zh-Hant" href="https://funcman.me/zh-hant/cpp_move_and_lambda.html" lang="zh-CN" hreflang="zh-Hant">繁体</a>
+<span aria-hidden="true"> | </span>					<a data-language="ko" href="https://funcman.me/ko/cpp_move_and_lambda.html" lang="ko" hreflang="ko">한국어</a>
+<span aria-hidden="true"> | </span>					<a data-language="ja" href="https://funcman.me/ja/cpp_move_and_lambda.html" lang="ja" hreflang="ja">日本語</a>
+<span aria-hidden="true"> | </span>					<a data-language="en" href="https://funcman.me/en/cpp_move_and_lambda.html" lang="en" hreflang="en">English</a>
+			</nav>
+			<p class="lead">一个游戏程序员。曾经参与开发过<a href='https://www.bing.com/search?q=%E4%BB%99%E4%BE%A3%E5%A5%87%E7%BC%983'>仙侣奇缘3</a>、<a href='http://sh.70yx.com'>水浒传</a>、<a href='https://itunes.apple.com/cn/app/id938688461'>小米运动</a>、<a href='https://itunes.apple.com/cn/app/id1034182617'>米动</a>和<a href='https://www.taptap.com/app/143658'>无限激战</a></p>
+			<p></p>
+		</div>
+		<nav class="sidebar-social">
+					<a class="sidebar-social-item" href="mailto:hyq1986@gmail.com">
+						<i class="fa-solid fa-envelope"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://twitter.com/funcman" target="_blank">
+						<i class="fa-brands fa-twitter"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://github.com/funcman" target="_blank">
+						<i class="fa-brands fa-github"></i>
+					</a>
+					<a class="sidebar-social-item" href="https://funcman.itch.io" target="_blank">
+						<i class="fa-brands fa-itch-io"></i>
+					</a>
+			<a class="sidebar-social-item" href="https://funcman.me/rss.xml" aria-label="RSS">
+				<i class="fa-solid fa-rss"></i>
+			</a>
+		</nav>
+<div class="sidebar-taxonomy">
+    <nav class="sidebar-categories" aria-labelledby="sidebar-categories-title">
+        <h2 id="sidebar-categories-title">分类</h2>
+        <ul>
+                <li>
+                    <a href="https://funcman.me/category/coding.html" aria-current="page">
+                        <span>coding</span>
+                        <span class="taxonomy-count">12</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/category/gamedev.html">
+                        <span>gamedev</span>
+                        <span class="taxonomy-count">18</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/category/mathematics.html">
+                        <span>mathematics</span>
+                        <span class="taxonomy-count">6</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://funcman.me/category/others.html">
+                        <span>others</span>
+                        <span class="taxonomy-count">10</span>
+                    </a>
+                </li>
+        </ul>
+    </nav>
+    <nav class="sidebar-tags" aria-labelledby="sidebar-tags-title">
+        <h2 id="sidebar-tags-title">标签</h2>
+        <div class="tag-cloud">
+                <a href="https://funcman.me/tag/25d.html" style="--tag-weight: 0.0" title="2.5D (1)">2.5D</a>
+                <a href="https://funcman.me/tag/2dyin-qing.html" style="--tag-weight: 0.0" title="2D引擎 (1)">2D引擎</a>
+                <a href="https://funcman.me/tag/68000.html" style="--tag-weight: 0.0" title="68000 (1)">68000</a>
+                <a href="https://funcman.me/tag/blitter.html" style="--tag-weight: 0.143" title="Blitter (2)">Blitter</a>
+                <a href="https://funcman.me/tag/c.html" style="--tag-weight: 1.0" title="C++ (8)">C++</a>
+                <a href="https://funcman.me/tag/ch34x.html" style="--tag-weight: 0.0" title="CH34x (1)">CH34x</a>
+                <a href="https://funcman.me/tag/cpm.html" style="--tag-weight: 0.0" title="CP/M (1)">CP/M</a>
+                <a href="https://funcman.me/tag/cpu.html" style="--tag-weight: 0.0" title="CPU (1)">CPU</a>
+                <a href="https://funcman.me/tag/crtc.html" style="--tag-weight: 0.0" title="CRTC (1)">CRTC</a>
+                <a href="https://funcman.me/tag/debug.html" style="--tag-weight: 0.143" title="Debug (2)">Debug</a>
+                <a href="https://funcman.me/tag/directdraw.html" style="--tag-weight: 0.0" title="DirectDraw (1)">DirectDraw</a>
+                <a href="https://funcman.me/tag/docker.html" style="--tag-weight: 0.0" title="Docker (1)">Docker</a>
+                <a href="https://funcman.me/tag/dos.html" style="--tag-weight: 0.0" title="DOS (1)">DOS</a>
+                <a href="https://funcman.me/tag/fc.html" style="--tag-weight: 0.286" title="FC (3)">FC</a>
+                <a href="https://funcman.me/tag/fpga.html" style="--tag-weight: 0.0" title="FPGA (1)">FPGA</a>
+                <a href="https://funcman.me/tag/friendslop.html" style="--tag-weight: 0.143" title="Friendslop (2)">Friendslop</a>
+                <a href="https://funcman.me/tag/git.html" style="--tag-weight: 0.0" title="Git (1)">Git</a>
+                <a href="https://funcman.me/tag/gitlab.html" style="--tag-weight: 0.0" title="GitLab (1)">GitLab</a>
+                <a href="https://funcman.me/tag/gpu.html" style="--tag-weight: 0.143" title="GPU (2)">GPU</a>
+                <a href="https://funcman.me/tag/healthkit.html" style="--tag-weight: 0.0" title="HealthKit (1)">HealthKit</a>
+                <a href="https://funcman.me/tag/irq.html" style="--tag-weight: 0.0" title="IRQ (1)">IRQ</a>
+                <a href="https://funcman.me/tag/isometric.html" style="--tag-weight: 0.0" title="Isometric (1)">Isometric</a>
+                <a href="https://funcman.me/tag/jekyll.html" style="--tag-weight: 0.0" title="Jekyll (1)">Jekyll</a>
+                <a href="https://funcman.me/tag/lambda.html" style="--tag-weight: 0.0" title="Lambda (1)">Lambda</a>
+                <a href="https://funcman.me/tag/linux.html" style="--tag-weight: 0.0" title="Linux (1)">Linux</a>
+                <a href="https://funcman.me/tag/llm.html" style="--tag-weight: 0.0" title="LLM (1)">LLM</a>
+                <a href="https://funcman.me/tag/mapper.html" style="--tag-weight: 0.143" title="Mapper (2)">Mapper</a>
+                <a href="https://funcman.me/tag/md.html" style="--tag-weight: 0.0" title="MD (1)">MD</a>
+                <a href="https://funcman.me/tag/mirror.html" style="--tag-weight: 0.0" title="Mirror (1)">Mirror</a>
+                <a href="https://funcman.me/tag/mmc3.html" style="--tag-weight: 0.143" title="MMC3 (2)">MMC3</a>
+                <a href="https://funcman.me/tag/moveyu-yi.html" style="--tag-weight: 0.0" title="move语义 (1)">move语义</a>
+                <a href="https://funcman.me/tag/nakama.html" style="--tag-weight: 0.0" title="Nakama (1)">Nakama</a>
+                <a href="https://funcman.me/tag/nes.html" style="--tag-weight: 0.286" title="NES (3)">NES</a>
+                <a href="https://funcman.me/tag/octree.html" style="--tag-weight: 0.0" title="Octree (1)">Octree</a>
+                <a href="https://funcman.me/tag/osx-el-capitan.html" style="--tag-weight: 0.0" title="OSX El Capitan (1)">OSX El Capitan</a>
+                <a href="https://funcman.me/tag/p2p.html" style="--tag-weight: 0.0" title="P2P (1)">P2P</a>
+                <a href="https://funcman.me/tag/pelican.html" style="--tag-weight: 0.143" title="Pelican (2)">Pelican</a>
+                <a href="https://funcman.me/tag/photon.html" style="--tag-weight: 0.143" title="Photon (2)">Photon</a>
+                <a href="https://funcman.me/tag/ppu.html" style="--tag-weight: 0.143" title="PPU (2)">PPU</a>
+                <a href="https://funcman.me/tag/rle.html" style="--tag-weight: 0.0" title="RLE (1)">RLE</a>
+                <a href="https://funcman.me/tag/ruby.html" style="--tag-weight: 0.0" title="Ruby (1)">Ruby</a>
+                <a href="https://funcman.me/tag/shaderlab.html" style="--tag-weight: 0.0" title="ShaderLab (1)">ShaderLab</a>
+                <a href="https://funcman.me/tag/steamworks.html" style="--tag-weight: 0.143" title="Steamworks (2)">Steamworks</a>
+                <a href="https://funcman.me/tag/stl.html" style="--tag-weight: 0.0" title="STL (1)">STL</a>
+                <a href="https://funcman.me/tag/unity.html" style="--tag-weight: 0.143" title="Unity (2)">Unity</a>
+                <a href="https://funcman.me/tag/uos.html" style="--tag-weight: 0.0" title="UOS (1)">UOS</a>
+                <a href="https://funcman.me/tag/vdp.html" style="--tag-weight: 0.143" title="VDP (2)">VDP</a>
+                <a href="https://funcman.me/tag/win32.html" style="--tag-weight: 0.0" title="Win32 (1)">Win32</a>
+                <a href="https://funcman.me/tag/windows.html" style="--tag-weight: 0.286" title="Windows (3)">Windows</a>
+                <a href="https://funcman.me/tag/san-guo.html" style="--tag-weight: 0.0" title="三国 (1)">三国</a>
+                <a href="https://funcman.me/tag/zhong-hua-xue-xi-ji.html" style="--tag-weight: 0.0" title="中华学习机 (1)">中华学习机</a>
+                <a href="https://funcman.me/tag/chuan-kou.html" style="--tag-weight: 0.0" title="串口 (1)">串口</a>
+                <a href="https://funcman.me/tag/chan-ye-fen-xi.html" style="--tag-weight: 0.0" title="产业分析 (1)">产业分析</a>
+                <a href="https://funcman.me/tag/ren-gong-zhi-neng.html" style="--tag-weight: 0.429" title="人工智能 (4)">人工智能</a>
+                <a href="https://funcman.me/tag/ren-ji-xie-zuo.html" style="--tag-weight: 0.0" title="人机协作 (1)">人机协作</a>
+                <a href="https://funcman.me/tag/you-hua.html" style="--tag-weight: 0.0" title="优化 (1)">优化</a>
+                <a href="https://funcman.me/tag/nei-cun-guan-li.html" style="--tag-weight: 0.0" title="内存管理 (1)">内存管理</a>
+                <a href="https://funcman.me/tag/tu-han-shu.html" style="--tag-weight: 0.0" title="凸函数 (1)">凸函数</a>
+                <a href="https://funcman.me/tag/dong-wu-bao-hu.html" style="--tag-weight: 0.0" title="动物保护 (1)">动物保护</a>
+                <a href="https://funcman.me/tag/bo-ke.html" style="--tag-weight: 0.429" title="博客 (4)">博客</a>
+                <a href="https://funcman.me/tag/you-jin-you-xi.html" style="--tag-weight: 0.143" title="友尽游戏 (2)">友尽游戏</a>
+                <a href="https://funcman.me/tag/you-zhi-yin-yong.html" style="--tag-weight: 0.0" title="右值引用 (1)">右值引用</a>
+                <a href="https://funcman.me/tag/he-fei.html" style="--tag-weight: 0.0" title="合肥 (1)">合肥</a>
+                <a href="https://funcman.me/tag/shang-ye-ce-lue.html" style="--tag-weight: 0.0" title="商业策略 (1)">商业策略</a>
+                <a href="https://funcman.me/tag/guo-chan-you-xi.html" style="--tag-weight: 0.143" title="国产游戏 (2)">国产游戏</a>
+                <a href="https://funcman.me/tag/fu-gu.html" style="--tag-weight: 0.0" title="复古 (1)">复古</a>
+                <a href="https://funcman.me/tag/da-zhong-ruan-jian.html" style="--tag-weight: 0.0" title="大众软件 (1)">大众软件</a>
+                <a href="https://funcman.me/tag/da-yu-yan-mo-xing.html" style="--tag-weight: 0.0" title="大语言模型 (1)">大语言模型</a>
+                <a href="https://funcman.me/tag/tian-dao.html" style="--tag-weight: 0.0" title="天道 (1)">天道</a>
+                <a href="https://funcman.me/tag/xue-xi.html" style="--tag-weight: 0.0" title="学习 (1)">学习</a>
+                <a href="https://funcman.me/tag/xue-xi-ji.html" style="--tag-weight: 0.0" title="学习机 (1)">学习机</a>
+                <a href="https://funcman.me/tag/an-zhuang.html" style="--tag-weight: 0.0" title="安装 (1)">安装</a>
+                <a href="https://funcman.me/tag/rong-qi.html" style="--tag-weight: 0.0" title="容器 (1)">容器</a>
+                <a href="https://funcman.me/tag/xun-lu.html" style="--tag-weight: 0.0" title="寻路 (1)">寻路</a>
+                <a href="https://funcman.me/tag/feng-zhuang.html" style="--tag-weight: 0.0" title="封装 (1)">封装</a>
+                <a href="https://funcman.me/tag/jiu-ye.html" style="--tag-weight: 0.0" title="就业 (1)">就业</a>
+                <a href="https://funcman.me/tag/gan-zhi-ji.html" style="--tag-weight: 0.143" title="感知机 (2)">感知机</a>
+                <a href="https://funcman.me/tag/suo-you-quan.html" style="--tag-weight: 0.0" title="所有权 (1)">所有权</a>
+                <a href="https://funcman.me/tag/ji-zhu-yu-she-hui.html" style="--tag-weight: 0.0" title="技术与社会 (1)">技术与社会</a>
+                <a href="https://funcman.me/tag/ji-zhu-huan-xiang.html" style="--tag-weight: 0.0" title="技术幻想 (1)">技术幻想</a>
+                <a href="https://funcman.me/tag/ji-zhu-xuan-xing.html" style="--tag-weight: 0.0" title="技术选型 (1)">技术选型</a>
+                <a href="https://funcman.me/tag/guai-dian.html" style="--tag-weight: 0.0" title="拐点 (1)">拐点</a>
+                <a href="https://funcman.me/tag/zhi-zhen.html" style="--tag-weight: 0.0" title="指针 (1)">指针</a>
+                <a href="https://funcman.me/tag/bu-huo.html" style="--tag-weight: 0.0" title="捕获 (1)">捕获</a>
+                <a href="https://funcman.me/tag/jie-kou.html" style="--tag-weight: 0.0" title="接口 (1)">接口</a>
+                <a href="https://funcman.me/tag/kong-zhi-tai.html" style="--tag-weight: 0.0" title="控制台 (1)">控制台</a>
+                <a href="https://funcman.me/tag/zheng-zhi-zheng-que.html" style="--tag-weight: 0.0" title="政治正确 (1)">政治正确</a>
+                <a href="https://funcman.me/tag/shu-xue.html" style="--tag-weight: 0.857" title="数学 (7)">数学</a>
+                <a href="https://funcman.me/tag/shu-xue-zhu-yu.html" style="--tag-weight: 0.0" title="数学术语 (1)">数学术语</a>
+                <a href="https://funcman.me/tag/shu-xue-yu-yan.html" style="--tag-weight: 0.0" title="数学语言 (1)">数学语言</a>
+                <a href="https://funcman.me/tag/xing-ji-zheng-ba.html" style="--tag-weight: 0.0" title="星际争霸 (1)">星际争霸</a>
+                <a href="https://funcman.me/tag/you-li-shu.html" style="--tag-weight: 0.0" title="有理数 (1)">有理数</a>
+                <a href="https://funcman.me/tag/ji-qi-xue-xi.html" style="--tag-weight: 0.0" title="机器学习 (1)">机器学习</a>
+                <a href="https://funcman.me/tag/mo-ni.html" style="--tag-weight: 0.0" title="模拟 (1)">模拟</a>
+                <a href="https://funcman.me/tag/qiu-he-gong-shi.html" style="--tag-weight: 0.0" title="求和公式 (1)">求和公式</a>
+                <a href="https://funcman.me/tag/yi-hua.html" style="--tag-weight: 0.0" title="汉化 (1)">汉化</a>
+                <a href="https://funcman.me/tag/shen-du-pai-xu.html" style="--tag-weight: 0.0" title="深度排序 (1)">深度排序</a>
+                <a href="https://funcman.me/tag/you-xi-shi.html" style="--tag-weight: 0.143" title="游戏史 (2)">游戏史</a>
+                <a href="https://funcman.me/tag/you-xi-kai-fa.html" style="--tag-weight: 0.429" title="游戏开发 (4)">游戏开发</a>
+                <a href="https://funcman.me/tag/you-xi-yin-qing.html" style="--tag-weight: 0.143" title="游戏引擎 (2)">游戏引擎</a>
+                <a href="https://funcman.me/tag/you-xi-xing-ye.html" style="--tag-weight: 0.143" title="游戏行业 (2)">游戏行业</a>
+                <a href="https://funcman.me/tag/du-li-you-xi.html" style="--tag-weight: 0.286" title="独立游戏 (3)">独立游戏</a>
+                <a href="https://funcman.me/tag/sheng-huo.html" style="--tag-weight: 0.0" title="生活 (1)">生活</a>
+                <a href="https://funcman.me/tag/dian-ying.html" style="--tag-weight: 0.0" title="电影 (1)">电影</a>
+                <a href="https://funcman.me/tag/hua-jia-suan-fa.html" style="--tag-weight: 0.0" title="画家算法 (1)">画家算法</a>
+                <a href="https://funcman.me/tag/shui-mian.html" style="--tag-weight: 0.0" title="睡眠 (1)">睡眠</a>
+                <a href="https://funcman.me/tag/zhi-shi-tu-pu.html" style="--tag-weight: 0.0" title="知识图谱 (1)">知识图谱</a>
+                <a href="https://funcman.me/tag/ai-ren-yao-sai.html" style="--tag-weight: 0.0" title="矮人要塞 (1)">矮人要塞</a>
+                <a href="https://funcman.me/tag/shen-jing-wang-luo.html" style="--tag-weight: 0.143" title="神经网络 (2)">神经网络</a>
+                <a href="https://funcman.me/tag/bi-ji.html" style="--tag-weight: 0.429" title="笔记 (4)">笔记</a>
+                <a href="https://funcman.me/tag/fu-hao-zhu-yi.html" style="--tag-weight: 0.0" title="符号主义 (1)">符号主义</a>
+                <a href="https://funcman.me/tag/hong-bai-ji.html" style="--tag-weight: 0.286" title="红白机 (3)">红白机</a>
+                <a href="https://funcman.me/tag/ji-lu-pian.html" style="--tag-weight: 0.0" title="纪录片 (1)">纪录片</a>
+                <a href="https://funcman.me/tag/xian-xing-dai-shu.html" style="--tag-weight: 0.0" title="线性代数 (1)">线性代数</a>
+                <a href="https://funcman.me/tag/bian-cheng-huan-jing.html" style="--tag-weight: 0.143" title="编程环境 (2)">编程环境</a>
+                <a href="https://funcman.me/tag/bian-cheng-yu-yan.html" style="--tag-weight: 0.0" title="编程语言 (1)">编程语言</a>
+                <a href="https://funcman.me/tag/bian-cheng-feng-ge.html" style="--tag-weight: 0.0" title="编程风格 (1)">编程风格</a>
+                <a href="https://funcman.me/tag/wang-luo-jia-gou.html" style="--tag-weight: 0.143" title="网络架构 (2)">网络架构</a>
+                <a href="https://funcman.me/tag/kao-zheng.html" style="--tag-weight: 0.0" title="考证 (1)">考证</a>
+                <a href="https://funcman.me/tag/zhi-ye.html" style="--tag-weight: 0.0" title="职业 (1)">职业</a>
+                <a href="https://funcman.me/tag/bei-dan-ci.html" style="--tag-weight: 0.0" title="背单词 (1)">背单词</a>
+                <a href="https://funcman.me/tag/yi-zhu.html" style="--tag-weight: 0.0" title="艺术 (1)">艺术</a>
+                <a href="https://funcman.me/tag/ai-wei-wei.html" style="--tag-weight: 0.0" title="艾未未 (1)">艾未未</a>
+                <a href="https://funcman.me/tag/xin-pian.html" style="--tag-weight: 0.286" title="芯片 (3)">芯片</a>
+                <a href="https://funcman.me/tag/ying-yu.html" style="--tag-weight: 0.0" title="英语 (1)">英语</a>
+                <a href="https://funcman.me/tag/ping-guo-jian-kang.html" style="--tag-weight: 0.0" title="苹果健康 (1)">苹果健康</a>
+                <a href="https://funcman.me/tag/xie-shi.html" style="--tag-weight: 0.0" title="血狮 (1)">血狮</a>
+                <a href="https://funcman.me/tag/diao-se-ban.html" style="--tag-weight: 0.0" title="调色板 (1)">调色板</a>
+                <a href="https://funcman.me/tag/yao-yuan-de-jiu-shi-zhu.html" style="--tag-weight: 0.0" title="遥远的救世主 (1)">遥远的救世主</a>
+                <a href="https://funcman.me/tag/zhe-bi.html" style="--tag-weight: 0.0" title="遮蔽 (1)">遮蔽</a>
+                <a href="https://funcman.me/tag/liang-ci.html" style="--tag-weight: 0.0" title="量词 (1)">量词</a>
+                <a href="https://funcman.me/tag/jin-rong.html" style="--tag-weight: 0.0" title="金融 (1)">金融</a>
+                <a href="https://funcman.me/tag/jin-guan-tao.html" style="--tag-weight: 0.0" title="金观涛 (1)">金观涛</a>
+                <a href="https://funcman.me/tag/sui-bi.html" style="--tag-weight: 1.0" title="随笔 (8)">随笔</a>
+                <a href="https://funcman.me/tag/mian-shi.html" style="--tag-weight: 0.0" title="面试 (1)">面试</a>
+                <a href="https://funcman.me/tag/yan-se-liang-hua.html" style="--tag-weight: 0.0" title="颜色量化 (1)">颜色量化</a>
+        </div>
+    </nav>
+</div>	</div>
+</div>		<div class="content container">
+<div class="post">
+	<h1 class="post-title">移动的到底是什么：C++ 的 move 与 Lambda 捕获</h1>
+	<time class="post-date" datetime="2026-12-16">2026年12月16日 星期三</time>
+	<p>Rust 刚出来那阵，我就被它的所有权和 move 语义吸引住了。一个没有垃圾回收的语言，靠编译期的规则就能把内存管得明明白白，还能并发得不打架，这在当时对我的冲击不小。后来写 C++ 多了，才发现这些念头其实一直在心里找个落点——C++ 里也有 move，也有所有权，只是藏在一套完全不同的机制背后。</p>
+<p>说起来惭愧，我手上用到最新的也就 C++17。标准从 C++11 起三年一版，一路推到了 C++26，概念、范围、协程、模块，一样接一样地进来。可我自己日常写的东西，加上身边看到的项目，多数还停在 C++17 上下，再往前就少见了——标准跑得比用它的人快，这话放在 C++ 身上尤其明显。很多所谓“现代 C++”的写法，对我并不是日常，而是偶尔用一下、用之前还得先确认一遍语义的东西。</p>
+<p>也正因为我入行时摸的是 C++98 那套，对老写法有份特别的看重。国内初代 C++ 程序员基本都是在 C++98 里入的门，那时候没有别的选择，冗长的迭代器写法、手写拷贝控制、裸指针配 <code>new</code>/<code>delete</code>，这些经验是实打实从项目里磨出来的。那一代人的判断到今天其实挺有话语权——不是说要守着旧东西不放，而是很多新特性解决的，正是当年让人半夜爬起来改 bug 的老问题；明白了老问题，才看得清新特性到底值在哪。所以这篇我更愿意站在“一个 C++98 过来人”的位置上聊，而不是摆出一副总结行业范式的架势。</p>
+<p>我自己这个项目里恰好用到了那么几样：<code>std::move</code>、返回 <code>unique_ptr</code> 的工厂、带 <code>[&amp;]</code> 的 lambda、查不到就返回 <code>std::optional</code>。这只是我一类项目的用法，不代表别人也这么写——C++ 的书写范式一直很多，多数人的写法其实相当传统，这没什么不好。借这几处用法把相关特性理一理，就是这篇的由来。有一次被人问了句“你这句 <code>std::move</code> 到底做了什么”，我发现自己的回答薄弱得可疑——张口就想说“把所有权转移了”，这话不算错，可转移的是什么、怎么转移的、转移完原来的对象处于什么状态，细究下去我竟一时说不清。</p>
+<p>Meyers 那本《Effective Modern C++》从头到尾都在强调一个态度：用某个特性之前，先搞清它到底做了什么、代价是什么，而不是会写就行。这篇也照这个顺序来——先说它解决什么问题，再说怎么用。尤其想把一个误会讲透：C++ 的 move 和 Rust 的 move 名字一样、长得也像，但根本不是一回事。文中代码都是我自己重写的示例，只为把道理说清楚，跟哪份真实项目无关。这篇没能像他那样给出四十二条条款，只求把自己踩过的困惑讲明白。</p>
+<h2>一、先说清楚 move 的直觉：Rust 和 C++ 像在哪，不像在哪</h2>
+<p>先从一个常见的场景说起。假设有个表示图像的类，里面是一大块像素：</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Image</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">Image</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">h</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">w</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">h</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">uint8_t</span><span class="p">[</span><span class="n">w</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">])</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="n">Image</span><span class="p">(</span><span class="n">Image</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">uint8_t</span><span class="p">[</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">copy</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">,</span><span class="w"> </span><span class="n">pixels_</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="o">~</span><span class="n">Image</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">delete</span><span class="p">[]</span><span class="w"> </span><span class="n">pixels_</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">w_</span><span class="p">,</span><span class="w"> </span><span class="n">h_</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">pixels_</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>这份代码只有拷贝构造，没有别的。现在写这样一句：</p>
+<div class="highlight"><pre><span></span><code><span class="n">Image</span><span class="w"> </span><span class="nf">makeImage</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Image</span><span class="w"> </span><span class="n">img</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">img</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>在早年的 C++ 里，这里潜在地要拷贝一整屏的像素。当然编译器有返回值优化（RVO / NRVO），大多数时候会把这次拷贝省掉，但优化归优化，语言规则上对象还是“拷贝语义”的：只要你把 <code>Image</code> 放进 <code>vector</code> 再扩容，或者写 <code>Image b = a;</code>，深拷贝就实打实地发生了。move 语义要解决的就是这件事——很多时候源对象用完就不要了，何必一字不差地再复制一份，直接把它管着的那块内存接手过来不行吗？</p>
+<p>这就是 move 的直觉：<strong>把一个对象持有的资源“过户”给另一个对象，而不是复制一份</strong>。到这里，Rust 和 C++ 是一致的。分歧从“什么时候过户”开始。</p>
+<p>Rust 里 move 是默认的。把值赋给另一个变量、传给函数、放进容器，只要这个类型不是 <code>Copy</code>，发生的就是 move，而且原变量随即失效：</p>
+<div class="highlight"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">&quot;hello&quot;</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">                    </span><span class="c1">// move：a 的资源给了 b</span>
+<span class="c1">// println!(&quot;{}&quot;, a);         // 编译错误：a 已经不能用了</span>
+</code></pre></div>
+
+<p>这是编译期强制的。你忘了 <code>a</code> 已经交出去，编译器直接拦下来，所以 Rust 里不存在“move 完还拿旧变量读一读”这种事故。</p>
+<p>C++ 反过来，默认全是拷贝。想触发 move，你得亲手说出来：</p>
+<div class="highlight"><pre><span></span><code><span class="n">Image</span><span class="w"> </span><span class="nf">a</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="n">Image</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">a</span><span class="p">);</span><span class="w">       </span><span class="c1">// 这才可能走移动构造</span>
+</code></pre></div>
+
+<p>更要紧的是，<code>std::move(a)</code> 之后，<code>a</code> 并没有“失效”，它还是一个合法的 <code>Image</code> 对象，只是内部结构被掏空了——标准管这叫 <strong>valid but unspecified state</strong>（有效但未指定状态）。你可以析构它，可以给它重新赋值，但别指望再去读它原来那些像素。读是合法的，读到什么是不保证的。</p>
+<p>这个差别不是实现上的小疏忽，是两种语言在所有权问题上的不同哲学。Rust 选择让编译器把规则焊死，代价是你得跟借用检查器周旋；C++ 选择把决定权交给你，代价是“move 完还用旧对象”这类错误编译器不管，得你自己管。Meyers 在《Effective Modern C++》Item 25 里给的建议很实在：对右值引用用 <code>std::move</code>，对转发引用（universal reference）用 <code>std::forward</code>，其余情况别乱写 <code>std::move</code>。后半句尤其值得记牢——“对转发引用用 <code>std::forward</code>”是一般人最容易漏掉的那半，很多人把 <code>std::move</code> 当“强制优化”的咒语到处贴，结果把一个还要继续用的对象提前掏空了。</p>
+<h2>二、std::move 的真面目：它其实什么都不移动</h2>
+<p>这是整篇最反直觉的一点，也是开头那个问题的答案：<code>std::move</code> <strong>不移动任何东西</strong>。它连资源都不碰，只是做了一次类型转换。标准库里的实现大体是这个样子：</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="k">constexpr</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">remove_reference</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">type</span><span class="o">&amp;&amp;</span>
+<span class="n">move</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">std</span><span class="o">::</span><span class="n">remove_reference</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;::</span><span class="n">type</span><span class="o">&amp;&amp;&gt;</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>把参数强转成右值引用，就这么点事。它之所以叫 move，是因为“把一个东西转成右值”这个动作，会让接下来发生的构造或赋值去匹配移动版本——真正干搬资源活的是移动构造函数和移动赋值运算符，<code>std::move</code> 只是递了张条子说“这边可以接手”。Meyers 把它讲得很直接：move 只是 cast，仅此而已（Item 23）。</p>
+<p>理解这一点，前面那个“move 完旧对象还能用”就不再诡异了：既然 <code>std::move</code> 什么都没做，对象当然还在，只不过随后的移动构造把它的内部指针拿走了。给 <code>Image</code> 补上移动构造就清楚：</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Image</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">Image</span><span class="p">(</span><span class="n">Image</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">w_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="p">),</span><span class="w"> </span><span class="n">h_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="p">),</span><span class="w"> </span><span class="n">pixels_</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">other</span><span class="p">.</span><span class="n">pixels_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span><span class="w">       </span><span class="c1">// 把源对象清空，交给它一个安全的状态</span>
+<span class="w">        </span><span class="n">other</span><span class="p">.</span><span class="n">w_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">h_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// ... 拷贝构造、析构同上</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>注意两处细节。一是移动构造里把 <code>other.pixels_</code> 置空了，这样源对象析构时 <code>delete[] nullptr</code> 是安全的——移动之后源对象处于“有效但未指定状态”，但作为类的作者，你至少要保证它是“有效”的，能安全析构、能重新赋值，这是 C++ 标准对标准库类型提出的要求，自己写类时也应照此办理。二是那个 <code>noexcept</code>，它不是可有可无的装饰：像 <code>std::vector</code> 扩容时，只有当元素的移动构造承诺不抛异常，它才敢用移动，否则为了强异常安全会退回拷贝。一个漏写 <code>noexcept</code> 的移动构造，可能让扩容从“搬几个指针”退化成“深拷贝整个容器”。另外，完整的 Rule of Five 还要求写出移动赋值运算符，示例为省篇幅只演示了构造这条路径，实际写类时五个特殊成员函数要么都写、要么明确 <code>= default</code> / <code>= delete</code>。</p>
+<p>顺带说下 <code>std::forward</code>，它和 <code>std::move</code> 是一对，常被混为一谈。看这个模板：</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="kt">void</span><span class="w"> </span><span class="n">wrap</span><span class="p">(</span><span class="n">T</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">arg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="c1">// 这里的 T&amp;&amp; 是转发引用，不是普通的右值引用</span>
+<span class="w">    </span><span class="n">consume</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">forward</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">arg</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>当 <code>T</code> 被推导成左值引用时（<code>wrap(x)</code>，x 是左值），<code>std::forward&lt;T&gt;</code> 把它原样传成左值；当 <code>T</code> 是普通类型时（<code>wrap(42)</code>），才转成右值。这就保住了参数原本的值类别，叫“完美转发”。判断 <code>T&amp;&amp;</code> 是不是转发引用，记住 Meyers 的说法（Item 24）：只有当它出现在函数模板参数位置、且类型 <code>T</code> 是待推导的模板参数时才是，写成 <code>const T&amp;&amp;</code> 或者 <code>std::vector&lt;T&gt;&amp;&amp;</code> 都不算。Sutter 在 CppCon 的《Back to Basics: Move Semantics》讲座里把这套机制从头推了一遍，想彻底弄明白的可以去看。</p>
+<p>这些是 C++11 引入的：右值引用、<code>std::move</code>、<code>std::forward</code>、移动构造与移动赋值，一整套一起进入标准。C++14 和 C++17 没有改动它们的核心语义，只在细节上做了修补。</p>
+<h2>三、所有权落地：unique_ptr 与工厂函数</h2>
+<p>move 语义最实在的用处，是把“唯一所有权”这件事表达出来。<code>std::unique_ptr</code> 是 C++11 进标准的，它保证同一时刻只有一个指针拥有对象，而且——关键在这里——它<strong>只能移动，不能拷贝</strong>：</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="c1">// auto q = p;                      // 编译错误：unique_ptr 不可拷贝</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">p</span><span class="p">);</span><span class="w">              </span><span class="c1">// 可以：所有权从 p 转到 q</span>
+</code></pre></div>
+
+<p><code>std::make_unique</code> 是 C++14 才有的，早一年写就得 <code>std::unique_ptr&lt;Image&gt;(new Image(...))</code>。之所以劝你用工厂函数，是因为它能把“这个资源归谁”写成函数签名的一部分。图形框架里这类需求特别多：同一种抽象，后端不同实现，运行时才知道该造哪一个：</p>
+<div class="highlight"><pre><span></span><code><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Format</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">PNG</span><span class="p">,</span><span class="w"> </span><span class="n">JPEG</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Decoder</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">Decoder</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">Image</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">istream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">src</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Decoder</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createDecoder</span><span class="p">(</span><span class="n">Format</span><span class="w"> </span><span class="n">fmt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">fmt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">Format</span><span class="o">::</span><span class="no">PNG</span><span class="p">:</span><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">PngDecoder</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">Format</span><span class="o">::</span><span class="no">JPEG</span><span class="p">:</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">JpegDecoder</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">nullptr</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>返回值是 <code>unique_ptr&lt;Decoder&gt;</code>，等于在签名里写明：调用方拿到的是唯一的所有权，不用管释放，也不该有第二个人同时拿着它。这里 <code>return std::make_unique&lt;PngDecoder&gt;()</code> 之所以能成立，靠的正是移动——<code>unique_ptr</code> 拷贝不了，唯有把临时对象的资源转交出来（C++17 起这条路径连移动都省了，标准保证了复制消除，直接就地构造）。在函数里 <code>auto d = createDecoder(fmt);</code> 之后，所有权就稳稳落在 <code>d</code> 手上，<code>d</code> 出作用域，对象自动析构。</p>
+<p>这也是 Stroustrup 在《The C++ Programming Language》第四版里反复强调的 RAII 思路：资源的生命周期绑定到栈对象的生命周期上，用构造获取、用析构释放，别把“记得 delete”当成一种纪律来要求程序员。C++ Core Guidelines 里那条 C.20——“能不用裸的拥有型指针就不用”——讲的就是同一件事。传统写法里到处传裸指针，代码里永远有个悬而未决的问题：“这玩意儿到底谁负责释放？”换成 <code>unique_ptr</code> 之后，这个问题在类型层面就有了答案。</p>
+<p>自定义删除器是另一个常见需求。图形 API 里很多对象不是 <code>new</code> 出来的，而是由底层库创建、必须用配套的销毁函数释放，比如一个句柄要用 <code>vkDestroyBuffer</code> 回收。这时候给 <code>unique_ptr</code> 塞一个删除器就行：</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">del</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">device</span><span class="p">](</span><span class="n">VkBuffer</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">vkDestroyBuffer</span><span class="p">(</span><span class="n">device</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="k">nullptr</span><span class="p">);</span><span class="w"> </span><span class="p">};</span>
+<span class="k">using</span><span class="w"> </span><span class="n">BufferPtr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">VkBuffer</span><span class="p">,</span><span class="w"> </span><span class="k">decltype</span><span class="p">(</span><span class="n">del</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="n">BufferPtr</span><span class="w"> </span><span class="nf">wrapBuffer</span><span class="p">(</span><span class="n">VkBuffer</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">BufferPtr</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">del</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>unique_ptr</code> 的默认删除器只是 <code>delete</code>，有了自定义删除器，任何“获取—释放”成对出现的资源都能纳入同一套所有权管理。注意删除器类型是 <code>unique_ptr</code> 类型的一部分，所以拿它当函数参数时得写全模板实参，或者干脆做成模板——这也是它比 <code>shared_ptr</code> 用起来啰嗦一点的地方，但换来的是零额外开销。</p>
+<p>这里还有个容易被忽略的坑：删除器会被 <code>unique_ptr</code> 按值存下来，所以示例里 <code>del</code> 捕获 <code>device</code> 必须是按值捕获。谁要是图省事写成 <code>[&amp;device]</code>，等 <code>wrapBuffer</code> 返回、删除器还留在 <code>BufferPtr</code> 里的时候，那个引用早就悬空了——这正是后文引用捕获那一节要讲的同一类错误，只不过换了身马甲，藏在删除器里。</p>
+<h2>四、Lambda 与捕获：闭包里到底“借”了什么、“搬”了什么</h2>
+<p>lambda 是 C++11 引入的，语法不难写，但“捕获”到底发生了什么，值得拆开看。看这个例子：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">128</span><span class="p">;</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">filter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">threshold</span><span class="p">](</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+
+<p><code>[threshold]</code> 按值捕获，编译器大致把这句话翻译成一个匿名类：</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">__Filter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span><span class="w">                       </span><span class="c1">// 捕获进来的变量成了成员变量</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">operator</span><span class="p">()(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">threshold</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>所以 lambda 不是什么魔法，它是一个<strong>能像函数一样调用的对象</strong>，捕获列表里的东西就是这个对象的成员。<code>[=]</code> 是按值把用到的外部变量拷一份进来，<code>[&amp;]</code> 是按引用存一份引用进来。这么一看，两类捕获的成本和危险就都清楚了：按值要付拷贝的代价，按引用什么都不拷，但如果闭包活得比被引用变量久，留下来的是个悬空引用。</p>
+<p>这里就是事故高发区。看这个看着没问题的代码：</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">Image</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">makeLoader</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="n">path</span><span class="p">);</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// 危险</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>[&amp;]</code> 把 <code>path</code> 按引用捕获了，可 <code>path</code> 本身是个引用参数，函数一返回，闭包里存的引用就可能指向一个已经消失的字符串。这种 bug 最讨厌的地方在于，它有相当概率“碰巧能跑”，直到某天栈内容被改写才突然崩掉。Meyers 在《Effective Modern C++》Item 31 里干脆建议别用默认捕获模式 <code>[=]</code> 和 <code>[&amp;]</code>，把要捕获的东西一个个写明白，虽然啰嗦，但强迫你想清楚每一个变量该按值还是按引用。</p>
+<p>那么把 <code>path</code> 改成按值捕获行不行？行，但如果捕获的是一个 1920×1080 的图像、一个装满顶点的 <code>vector</code>，拷贝代价就得实打实地付一遍；而要捕获的是 <code>unique_ptr</code> 这种 move-only 的对象，按值捕获干脆连编译都过不了——拷贝构造不存在。既要长期持有、又不想付拷贝代价，这正是 move 和 lambda 交叉的地方。C++14 引入了 <strong>init capture</strong>（广义 Lambda 捕获），允许在捕获列表里直接写初始化表达式：</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">Image</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">makeLoader</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span><span class="w"> </span><span class="p">{</span><span class="w">         </span><span class="c1">// C++14：按移动捕获</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">loadImage</span><span class="p">(</span><span class="n">path</span><span class="p">);</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>path = std::move(path)</code> 这行，左边是闭包新成员的名字，右边是对参数的移动。结果是把字符串的资源直接搬进闭包，既不拷贝，也不会悬空。这是 Meyers 在 Item 32 里专门推荐的做法：要往闭包里放 move-only 的对象，或者需要精确控制捕获方式时，init capture 是标准答案。同一个特性还顺手解决了另一个老问题——在 lambda 里按值捕获 <code>this</code> 指针的坑（C++17 又补上了 <code>[*this]</code>，把整个对象按值搬进闭包）。</p>
+<p>C++14 还给 lambda 加了泛型能力，参数可以写成 <code>auto</code>：</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">adder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[](</span><span class="k">auto</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="n">adder</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">        </span><span class="c1">// int</span>
+<span class="n">adder</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5</span><span class="p">);</span><span class="w">    </span><span class="c1">// double</span>
+</code></pre></div>
+
+<p>编译器为每种用到的参数组合各生成一个 <code>operator()</code>，本质上就是个函数对象模板。到 C++17，lambda 又补上了隐式 <code>constexpr</code> 和捕获 <code>*this</code>，到 C++20 甚至允许在捕获列表里写模板参数。一路看下来，lambda 从“写法糖”慢慢长成了正经的语言设施。</p>
+<h2>五、std::function：装得下一切，除了不能拷贝的那些</h2>
+<p>回调要跨函数传，lambda 的类型却是匿名的、每个都独一无二，没法直接写进函数签名。std::function 就是来抹平这个差异的（C++11 引入）：</p>
+<div class="highlight"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="n">Callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">setOnProgress</span><span class="p">(</span><span class="n">Callback</span><span class="w"> </span><span class="n">cb</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">setOnProgress</span><span class="p">([](</span><span class="kt">int</span><span class="w"> </span><span class="n">percent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;%</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">;</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>它的原理叫<strong>类型擦除</strong>：不管你塞进来的是 lambda、函数指针、还是带状态的函数对象，<code>std::function&lt;void(int)&gt;</code> 都用统一的内部形式存下来，调用时通过一个间接层转过去。代价有两处，一是可能有堆分配（小对象通常能优化掉），二是一次间接调用，编译器不太容易内联。图形框架里事件多、回调多，用 <code>std::function</code> 图的是接口统一，这点开销在多数场合可以接受，但在每帧、每像素的热路径上就值得掂量了，能用模板参数直接传可调用对象的地方，就别套 <code>std::function</code>。</p>
+<p>真正让人栽跟头的是它的限制：<code>std::function</code> 要求装进去的可调用对象是<strong>可拷贝构造的</strong>。回想上一节那个 move-only 的闭包：</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Image</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">1920</span><span class="p">,</span><span class="w"> </span><span class="mi">1080</span><span class="p">);</span>
+<span class="k">auto</span><span class="w"> </span><span class="n">task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">buf</span><span class="p">)]()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* 用 buf 干活 */</span><span class="w"> </span><span class="p">};</span>
+
+<span class="c1">// std::function&lt;void()&gt; f = std::move(task);   // 编译错误</span>
+</code></pre></div>
+
+<p><code>task</code> 捕获了 <code>unique_ptr</code>，整个闭包跟着变成 move-only，而 <code>std::function</code> 要拷贝它，于是编译不过。这不是 <code>std::function</code> 的 bug，是它的设计如此——为了能存进任意类型的可调用物，它选择了按值拷贝这条路。解决办法有几个：把状态改成 <code>shared_ptr</code>（代价是共享所有权，不再唯一），或者干脆别用 <code>std::function</code>，把回调做成模板参数接进来，让 move-only 的闭包直接传进去。C++23 后来补了个 <code>std::move_only_function</code>，专门收这类闭包，算是把这块短板正式补上了。</p>
+<p>顺带提醒一句，前面 <code>[&amp;]</code> 那个悬空引用的坑，在 <code>std::function</code> 上尤其致命，因为回调经常被存起来延迟调用——函数早就返回了，闭包还活着，里面却全是失效的引用。这种时候宁可拷贝一份也别图省事按引用捕获。</p>
+<h2>六、顺带说几个“新”东西</h2>
+<p>move 和 lambda 之外，那几样现在满眼都是的小特性，也一并说清楚版本，免得查文档时还得来回翻。</p>
+<p>这节的内容其实有一条暗线：把模糊的意图写进类型系统。<code>optional</code> 写的是“可能没有”，结构化绑定写的是“这份数据天然是成对的”，<code>if constexpr</code> 和 <code>string_view</code> 则分别是编译期分支和传参层面上的两个补充。</p>
+<p><code>std::optional</code>（C++17）表达“可能有、也可能没有”。以前查个设备信息，要么返回裸指针用 <code>nullptr</code> 表示没找到，要么传出参数加 bool 返回值，都不如把它写进类型里：</p>
+<div class="highlight"><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">GpuInfo</span><span class="o">&gt;</span><span class="w"> </span><span class="n">queryPrimaryGpu</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="cm">/* 找到了 */</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">GpuInfo</span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">auto</span><span class="w"> </span><span class="n">gpu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">queryPrimaryGpu</span><span class="p">();</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">gpu</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">use</span><span class="p">(</span><span class="o">*</span><span class="n">gpu</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>调用方看到返回类型就知道“这里可能为空”，编译器也会逼你处理这种情况，比注释里写一句“可能返回 null”可靠得多。它和 Rust 的 <code>Option&lt;T&gt;</code> 在意图上是一致的，只是 C++ 这版没有 <code>?</code> 那套语法糖，展开得手动一点。</p>
+<p>结构化绑定也是 C++17 的，用来拆元组和结构体：</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">score</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_pair</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="s">&quot;abc&quot;</span><span class="p">),</span><span class="w"> </span><span class="mi">42</span><span class="p">);</span>
+</code></pre></div>
+
+<p><code>if constexpr</code> 同属 C++17，让模板里按条件丢掉整段代码，而不是运行期判断：</p>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">describe</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">is_arithmetic_v</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="n">v</span><span class="p">);</span>
+<span class="w">    </span><span class="k">else</span><span class="w">                                   </span><span class="k">return</span><span class="w"> </span><span class="k">typeid</span><span class="p">(</span><span class="n">T</span><span class="p">).</span><span class="n">name</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>被丢弃的分支根本不会实例化，这对写泛型代码是很大的解放。<code>std::string_view</code> 也是 C++17，提供一个不拥有字符数据的视图，传字符串参数时免掉一次拷贝——注意它不拥有内存，所以别把 <code>string_view</code> 存下来长期用，这和前面引用捕获的悬空问题其实是同一类错误，只是换了个马甲。</p>
+<p>最后是 C++ 标准的年份，容易被问到，索性列明：move 语义、右值引用、<code>std::move</code>/<code>std::forward</code>、lambda、<code>std::function</code>、<code>std::unique_ptr</code> 都是 <strong>C++11</strong>；init capture、泛型 lambda、<code>std::make_unique</code> 是 <strong>C++14</strong>；<code>std::optional</code>、结构化绑定、<code>if constexpr</code>、<code>std::string_view</code>、<code>[*this]</code> 是 <strong>C++17</strong>。有了这张对照，读代码时看到某个写法，基本就能判断这份代码的最低编译要求。</p>
+<h2>最后</h2>
+<p>绕一圈回来，开头那个问题可以回答了：<code>std::move</code> 什么都没移动，它只是把对象转成右值，递个话给移动构造，由后者把资源从旧对象过户到新对象。过户之后旧对象还在，只是被掏空了——这是 C++ 和 Rust 最根本的分野。Rust 让编译器把“交出去就不能再用”执行到底，C++ 把这份自觉留给你自己。没有谁对谁错，前者换的是安全，后者换的是控制和兼容，理解了这个取舍，写 C++ 时才知道哪些地方该自己绷紧弦。</p>
+<p>具体到日常写代码，我这几条是这么记的：资源用 <code>unique_ptr</code> 管，别留裸指针；要转移所有权时才写 <code>std::move</code>，写完就当旧对象已经废了——唯一宽松的例外是 <code>unique_ptr</code> 这类能明确“移动后为空”的类型，移动后判判空、重新赋值都是安全的；回调里捕获变量一个个写清楚，别用 <code>[=]</code> <code>[&amp;]</code> 图省事；要把大对象或 move-only 对象交给闭包，用 C++14 的 init capture；<code>std::function</code> 好用但有拷贝要求，热路径和 move-only 场合绕开它。剩下那些小特性，知道它属于哪个标准、解决什么问题，就够了。</p>
+<p>这类语言细节，光看博客包括这篇都只是二手转述，真正讲得系统的是几本书。这篇主要参考的是：</p>
+<ul>
+<li>Scott Meyers, <em>Effective Modern C++: 42 Specific Ways to Improve Your Use of C++11 and C++14</em>, 2014 —— Item 23～25 讲 move 与转发引用，Item 31～32 讲 lambda 捕获，本文不少判断直接来自这里</li>
+<li>Bjarne Stroustrup, <em>The C++ Programming Language</em>, 4th Edition, 2013 —— RAII、所有权与 move 语义的系统论述</li>
+<li>Bjarne Stroustrup &amp; Herb Sutter (eds.), <em>C++ Core Guidelines</em> —— 尤其是 C.20 关于拥有型指针的建议</li>
+<li>Herb Sutter, <em>Back to Basics: Move Semantics</em>, CppCon 2019 —— 把右值引用和转发引用从头推了一遍的讲座</li>
+<li>Steve Klabnik &amp; Carol Nichols, <em>The Rust Programming Language</em>, Chapter 4 "Understanding Ownership" —— Rust 的 move 与借用规则</li>
+</ul>
+</div>
+		</div>
+	</body>
+</html>
